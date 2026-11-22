@@ -5,6 +5,7 @@
    says so and counts down again after that first tap.
    Volume is a loudness scale that starts at 30%. Each halving of loudness is -10 dB, so a level p
    plays at 10*log2(p) dB: 30% is about -17 dB, an amplitude of 0.135.
+   While a song plays the panel stays open; a pause folds it back into the disc.
    During one visit the listener's choice wins: a pause or hide carries across pages, and the song
    continues from the same position. The volume level is remembered on this device. */
 (function () {
@@ -92,7 +93,6 @@
   var count = 0;
   var countTimer = null;
   var noticeTimer = null;
-  var openTimer = null;
   var fadeFrame = null;
   var armed = false;
   var lastSave = 0;
@@ -117,10 +117,28 @@
     var left = Math.max(0, Math.ceil(total - audio.currentTime));
     timeEl.textContent = Math.floor(left / 60) + ':' + ('0' + (left % 60)).slice(-2);
   }
+  /* While music plays the panel stays open ("Now playing"); after a pause it shows "Paused"
+     for a moment, then folds back into the disc. The short wait also keeps the panel still
+     between two songs, when the player is paused for an instant. */
+  var collapseTimer = null;
+  function setExpanded(on) {
+    if (on) {
+      clearTimeout(collapseTimer);
+      collapseTimer = null;
+      root.classList.add('is-expanded');
+      return;
+    }
+    if (!root.classList.contains('is-expanded') || collapseTimer) return;
+    collapseTimer = setTimeout(function () {
+      collapseTimer = null;
+      if (audio.paused || audio.muted) root.classList.remove('is-expanded');
+    }, 1200);
+  }
   function render() {
     var t = text(), tr = track();
     var audible = !audio.paused && !audio.muted;
     var asking = state === 'counting' || state === 'waiting';
+    setExpanded(audible || asking);
     root.classList.toggle('is-playing', audible);
     root.classList.toggle('is-asking', asking);
     root.setAttribute('aria-label', t.region);
@@ -262,12 +280,6 @@
     var audible = !audio.paused && !audio.muted;
     if (audible) listenerPause();
     else playNow().catch(function () {});
-    /* Touch screens have no hover, so a tap also opens the panel for a moment. */
-    if (window.matchMedia && window.matchMedia('(hover: none)').matches) {
-      root.classList.add('is-open');
-      clearTimeout(openTimer);
-      openTimer = setTimeout(function () { root.classList.remove('is-open'); }, 5000);
-    }
   });
   cancelBtn.addEventListener('click', listenerPause);
   nextBtn.addEventListener('click', function () {

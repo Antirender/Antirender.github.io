@@ -76,9 +76,9 @@ nav.primary a.active{color:var(--accent);background:var(--accent-soft)}
 .music-player.is-fresh .mp-cancel{display:inline-block}
 .music-player.is-fresh .mp-next,.music-player.is-fresh .mp-vol,.music-player.is-fresh .mp-link{display:none}
 .music-player.no-volume .mp-vol{display:none}
-.music-player.is-open,.music-player.is-notice,.music-player:has(:focus-visible){padding-left:20px;background:var(--ink);box-shadow:0 12px 28px var(--shadow)}
-.music-player.is-open .mp-panel,.music-player.is-notice .mp-panel,.music-player:has(:focus-visible) .mp-panel{max-width:240px;opacity:1;margin-right:.9rem}
-.music-player.is-open .mp-controls,.music-player.is-notice .mp-controls,.music-player:has(:focus-visible) .mp-controls{max-width:300px;opacity:1;margin-right:.6rem}
+.music-player.is-expanded,.music-player.is-open,.music-player.is-notice,.music-player:has(:focus-visible){padding-left:20px;background:var(--ink);box-shadow:0 12px 28px var(--shadow)}
+.music-player.is-expanded .mp-panel,.music-player.is-open .mp-panel,.music-player.is-notice .mp-panel,.music-player:has(:focus-visible) .mp-panel{max-width:240px;opacity:1;margin-right:.9rem}
+.music-player.is-expanded .mp-controls,.music-player.is-open .mp-controls,.music-player.is-notice .mp-controls,.music-player:has(:focus-visible) .mp-controls{max-width:300px;opacity:1;margin-right:.6rem}
 @media(hover:hover){
   .music-player:hover{padding-left:20px;background:var(--ink);box-shadow:0 12px 28px var(--shadow)}
   .music-player:hover .mp-panel{max-width:240px;opacity:1;margin-right:.9rem}
@@ -88,9 +88,9 @@ body:has(.music-player) footer{padding-bottom:calc(clamp(24px,4vw,40px) + 64px)}
 @media(max-width:640px){
   .music-player{right:12px;bottom:12px;height:56px}
   .mp-disc{width:56px;height:56px}
-  .music-player.is-open,.music-player.is-notice,.music-player:has(:focus-visible){padding-left:14px}
-  .music-player.is-open .mp-panel,.music-player.is-notice .mp-panel{max-width:190px;margin-right:.5rem}
-  .music-player.is-open .mp-controls,.music-player.is-notice .mp-controls{max-width:130px;margin-right:.2rem}
+  .music-player.is-expanded,.music-player.is-open,.music-player.is-notice,.music-player:has(:focus-visible){padding-left:14px}
+  .music-player.is-expanded .mp-panel,.music-player.is-open .mp-panel,.music-player.is-notice .mp-panel{max-width:190px;margin-right:.5rem}
+  .music-player.is-expanded .mp-controls,.music-player.is-open .mp-controls,.music-player.is-notice .mp-controls{max-width:130px;margin-right:.2rem}
   .mp-link,.mp-vol{display:none}
 }
 @media(prefers-reduced-motion:reduce){.mp-disc img{animation:none!important}}

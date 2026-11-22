@@ -4,7 +4,12 @@
    Interactive blocks that need unique ids (live charts, calculators, a hero video) exist once:
    each sits in a [data-piece] element, and the versions hold a [data-slot] of the same name.
    Switching moves every piece into the visible version, then fires a resize so charts and
-   embedded pages fit again. */
+   embedded pages fit again.
+   Loading: a hidden version downloads nothing. Its images are loading="lazy" (the browser fetches
+   them only once they are shown and near the screen) and its videos wait with preload="none".
+   When someone points at, focuses or touches a version button, the first few images of that
+   version start downloading, so they are ready by the time the click lands; the rest arrive
+   while scrolling. Data Saver and 2G connections skip that head start. */
 (function () {
   var toggles = document.querySelectorAll('.ver-toggle');
   if (!toggles.length) return;
@@ -21,11 +26,37 @@
     });
   }
 
+  var warmed = {};
+  function lowData() {
+    var c = navigator.connection;
+    return !!(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || '')));
+  }
+  function warm(v) {
+    if (warmed[v] || lowData()) return;
+    var box = document.querySelector('[data-version="' + v + '"]');
+    if (!box || !box.hidden) return;
+    warmed[v] = true;
+    var imgs = box.querySelectorAll('img[src]');
+    for (var i = 0, n = 0; i < imgs.length && n < 6; i++) {
+      var im = new Image();
+      if (imgs[i].srcset) { im.sizes = imgs[i].sizes; im.srcset = imgs[i].srcset; }
+      im.src = imgs[i].getAttribute('src');
+      n++;
+    }
+  }
+  function wake(v) {
+    document.querySelectorAll('[data-version="' + v + '"] video[data-preload]').forEach(function (vid) {
+      vid.preload = vid.getAttribute('data-preload');
+      vid.removeAttribute('data-preload');
+    });
+  }
+
   function show(v, remember) {
     document.querySelectorAll('[data-version]').forEach(function (el) {
       el.hidden = el.getAttribute('data-version') !== v;
     });
     place(v);
+    wake(v);
     buttons.forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-v') === v ? 'true' : 'false');
     });
@@ -36,7 +67,11 @@
   }
 
   buttons.forEach(function (b) {
-    b.addEventListener('click', function () { show(b.getAttribute('data-v'), true); });
+    var v = b.getAttribute('data-v');
+    b.addEventListener('click', function () { show(v, true); });
+    ['pointerenter', 'focus', 'touchstart'].forEach(function (type) {
+      b.addEventListener(type, function () { warm(v); }, { passive: true });
+    });
   });
   var h = location.hash.slice(1);
   if (h && h !== defaultV && has(h)) show(h, false);
