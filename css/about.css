@@ -61,6 +61,7 @@
 .resume-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.75rem}
 .resume-head h2{margin:0}
 .resume-controls{display:flex;gap:.5rem}
+.about-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
 .btn-outline{background:transparent;color:var(--accent);border:1.5px solid var(--accent);font:inherit;font-weight:700;font-size:.875rem;padding:.45rem .85rem;border-radius:8px;cursor:pointer}
 .btn-outline:hover{background:var(--accent);color:#fff}
 #resume-full{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:clamp(14px,2vw,20px)}

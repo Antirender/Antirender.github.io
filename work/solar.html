@@ -260,9 +260,7 @@
         <ul>
           <li><a href="../work.html" class="active" data-i18n="nav.work">Work</a></li>
           <li><a href="../about.html" data-i18n="nav.about">About</a></li>
-          <li><a href="../about.html#resume" data-i18n="nav.resume">Resume</a></li>
           <li><a href="../music.html" data-i18n="nav.music">Beyond design</a></li>
-          <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
       <div class="site-tools">
@@ -2482,7 +2480,7 @@
   try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
 })();
 /* ===== i18n ===== */
-var T={en:{'work.back':'← All work','nav.work':'Work','nav.music':'Music','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'← 全部作品','nav.work':'作品','nav.music':'音乐','nav.about':'关于','nav.contact':'联系','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'← 全部作品','nav.work':'作品','nav.music':'音樂','nav.about':'關於','nav.contact':'聯絡','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'← すべての作品','nav.work':'作品','nav.music':'音楽','nav.about':'紹介','nav.contact':'連絡','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'← Tous les travaux','nav.work':'Travaux','nav.music':'Musique','nav.about':'À propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Musik','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
+var T={en:{'work.back':'← All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'← 全部作品','nav.work':'作品','nav.music':'设计之外','nav.about':'关于','nav.contact':'联系','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'← 全部作品','nav.work':'作品','nav.music':'設計之外','nav.about':'關於','nav.contact':'聯絡','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'← すべての作品','nav.work':'作品','nav.music':'デザインの外','nav.about':'紹介','nav.contact':'連絡','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'← Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'À propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
 var TITLE={en:'Solar + Storage for AI Compute | Yiyang Zhang',fr:'Solaire + stockage pour le calcul IA | Yiyang Zhang','zh-CN':'为 AI 算力供电的光伏储能电站 | Yiyang Zhang','zh-TW':'為 AI 算力供電的光伏儲能電站 | Yiyang Zhang',ja:'AI コンピューティングのための太陽光 + 蓄電 | Yiyang Zhang',de:'Solar + Speicher für KI-Rechenleistung | Yiyang Zhang'};
 function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});
   /* long-form copy follows the root lang: each language has its own blocks */

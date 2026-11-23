@@ -29,9 +29,7 @@
         <ul>
           <li><a href="work.html" data-i18n="nav.work">Work</a></li>
           <li><a href="about.html" class="active" data-i18n="nav.about">About</a></li>
-          <li><a href="#resume" data-i18n="nav.resume">Resume</a></li>
           <li><a href="music.html" data-i18n="nav.music">Beyond design</a></li>
-          <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
       <div class="site-tools">
@@ -48,55 +46,17 @@
     </div>
   </header>
   <div class="wrap">
-    <!-- Replaced by the site header above
-    <div class="site-tools">
-      <select class="lang-sel" aria-label="Language">
-        <option value="en">EN</option>
-        <option value="zh-CN">简中</option>
-        <option value="zh-TW">繁中</option>
-        <option value="ja">日本語</option>
-        <option value="fr">FR</option>
-        <option value="de">DE</option>
-      </select>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
-    </div>
-    <nav class="about-nav" aria-label="Site">
-      <a class="back" href="index.html" data-i18n="about.back">&larr; Back to Portfolio</a>
-      <a class="back" href="work.html" data-i18n="nav.work">Work</a>
-      <a class="back" href="music.html" data-i18n="nav.music">Beyond design</a>
-      <a class="back" href="#resume" data-i18n="nav.resume">Resume</a>
-    </nav>
-    -->
-
-    <!-- Persona hero moved to index.html — kept here for reference
-    (Hero with persona switching)
-    <section class="about-hero" id="aboutHero">
-      <div class="hero-bg-word" id="heroWord" aria-hidden="true">YIYANG</div>
-      <div class="hero-layout">
-        <div class="hero-text">
-          <span class="hero-label" id="heroLabel">Interaction Design</span>
-          <h1 class="hero-title" id="heroTitle">Yiyang Zhang</h1>
-          <p class="hero-subtitle" id="heroSubtitle">I design from the real &mdash; prototyping, testing, and iterating until the thing works.</p>
-          <p class="hero-tip" data-i18n="about.hero.tip">Click a figure to switch persona</p>
-        </div>
-        <div class="hero-figures" id="heroFigures">
-          <div class="hero-fig hero-fig-primary" id="heroFigPrimary" role="button" tabindex="0" aria-label="Switch identity">
-            <img src="image/outer.webp" width="780" height="1040" alt="Yiyang Zhang" id="heroImgPrimary">
-          </div>
-          <div class="hero-fig hero-fig-secondary" id="heroFigSecondary" role="button" tabindex="0" aria-label="Switch identity">
-            <img src="image/inner.webp" width="780" height="1040" alt="Antirender" id="heroImgSecondary">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    -->
 
     <!-- Bio -->
     <section class="about-section">
       <h2 data-i18n="about.who">Who I Am</h2>
       <p data-i18n="about.who.p1">I'm an Interaction Design student at Sheridan College, based in Oakville, ON. I prototype, test, and iterate. My work spans UX research, responsive web design, full-stack prototyping, and music production.</p>
-      <!-- <p data-i18n="about.who.p2">Outside the portfolio, I compose and produce original music under the name Antirender — an alter ego for the creative work that doesn’t fit neatly into a case study.</p> -->
+      <div class="about-actions">
+        <a class="btn" href="image/Yiyang-Zhang-Resume.pdf" download data-i18n="about.dl">Download resume (PDF)</a>
+        <a class="btn btn-outline" href="mailto:antirender3@gmail.com" data-i18n="about.email">Email me</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/yiyang-zhang-04aa21313/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-outline" href="https://github.com/Antirender" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </section>
 
     <!-- Two sides -->
@@ -126,21 +86,13 @@
       <p data-i18n="about.phil.text">I design from the real. I keep what’s real, using limits to define form. If beauty shows up, it’s because the thing works. Value should be discovered in the hand and over time. I treat software and electronics as craft, not magic.</p>
     </section>
 
-    <!-- Music: the Antirender card above covers this
-    <section class="about-section">
-      <h2 data-i18n="about.music">Music</h2>
-      <p data-i18n="about.music.text">As Antirender, I write and produce original tracks across genres using Logic Pro and Ableton Live — end-to-end from composition to basic mastering.</p>
-      <p><a class="btn" href="music.html">Selected tracks &amp; discography &rarr;</a></p>
-    </section>
-    -->
-
     <!-- Resume -->
     <section class="about-section" id="resume">
       <div class="resume-head">
-        <h2>Resume</h2>
+        <h2 data-i18n="nav.resume">Resume</h2>
         <div class="no-print resume-controls">
-          <a class="btn" href="image/Yiyang-Zhang-Resume.pdf" download>Download PDF</a>
-          <button class="btn btn-outline" id="printResume" type="button" aria-label="Print or save resume as PDF">Print</button>
+          <a class="btn" href="image/Yiyang-Zhang-Resume.pdf" download data-i18n="about.dlpdf">Download PDF</a>
+          <button class="btn btn-outline" id="printResume" type="button" aria-label="Print or save resume as PDF" data-i18n="about.print">Print</button>
         </div>
       </div>
 
@@ -204,11 +156,14 @@
 
         <h3>Projects</h3>
         <ul>
-          <li><a href="work/learn-code.html">Learn Code: Interactive Learning App</a>: responsive card layout &amp; hierarchy.</li>
-          <li><a href="work/snapchat.html">Making Data Use Visible</a>: interactive flow explanation.</li>
-          <li><a href="VDES15738P2/reese11.html">Typographic Systems Exploration</a>: iterative exploration.</li>
-          <li><a href="https://moodpeek1.vercel.app/" target="_blank" rel="noopener">MoodPeek v1</a>: emotion + weather correlation visualization.</li>
-          <li><a href="https://moodpeek-pro.vercel.app" target="_blank" rel="noopener">MoodPeek Pro</a>: calendar-centered mood tracking with multi-user support.</li>
+          <li><a href="work/nightmare-hub.html">Trafalgar Labyrinth</a> (2026): campus-wide escape game across web puzzles, a visual novel, poster AR and a WebXR room.</li>
+          <li><a href="work/fluxmap.html">FluxMap</a> (2026): real-time news radar, with three news APIs geocoded onto a deck.gl heatmap.</li>
+          <li><a href="work/farewind.html">FareWind</a> (2026): privacy-first ride-fare timing tool built on a price history per route.</li>
+          <li><a href="work/moodpeek.html">MoodPeek Pro</a> (2026): calendar-first mood logging with multi-user accounts and iCal export.</li>
+          <li><a href="work/solar.html">Solar + Storage for AI Compute</a> (2024 to 2026): a 49 kWp array and 180 kWh battery bank on a rented farmhouse roof.</li>
+          <li><a href="work/learn-code.html">Learn Code</a> (2025): card-based learning app for beginners, seven tested versions.</li>
+          <li><a href="work/snapchat.html">Snapchat Data Transparency</a> (2025): sign-up and privacy screens where every setting explains its consequence.</li>
+          <li><a href="work/deceptive-ux.html">Unsplash Deceptive Patterns</a> (2025): five deceptive patterns rebuilt and tested with 14 people.</li>
         </ul>
 
         <h3>Languages</h3>
@@ -216,25 +171,6 @@
       </article>
     </section>
 
-    <!-- Contact: the resume above starts with the same list
-    <section class="about-section">
-      <h2 data-i18n="about.contact">Contact</h2>
-      <ul class="contact-list">
-        <li><span>Oakville, ON</span></li>
-        <li><a href="mailto:antirender3@gmail.com">antirender3@gmail.com</a></li>
-        <li><a href="mailto:zhyiyang@sheridancollege.ca">zhyiyang@sheridancollege.ca</a></li>
-        <li><a href="tel:+17783187386">+1 (778) 318-7386</a></li>
-        <li><a href="https://antirender.github.io" target="_blank" rel="noopener">GitHub Pages</a></li>
-        <li><a href="https://www.linkedin.com/in/yiyang-zhang-04aa21313/" target="_blank" rel="noopener">LinkedIn</a></li>
-      </ul>
-    </section>
-    -->
-
-    <!-- The site header links back to every page
-    <div class="nav-back">
-      <a href="index.html" data-i18n="about.back">&larr; Back to Portfolio</a>
-    </div>
-    -->
   </div>
 
   <footer class="site-foot">
@@ -269,8 +205,9 @@ if(printBtn)printBtn.addEventListener('click',function(){window.print();});
 /* ===== i18n ===== */
 var T={
 en:{
+'about.dl':'Download resume (PDF)','about.email':'Email me','about.dlpdf':'Download PDF','about.print':'Print',
 'nav.about':'About','nav.contact':'Contact','about.seeWork':'See my work \u2192','about.listen':'Music, 3D, games and more \u2192',
-'nav.work':'Work','nav.music':'Music','nav.resume':'Resume',
+'nav.work':'Work','nav.music':'Beyond design','nav.resume':'Resume',
 'about.back':'\u2190 Back to Portfolio',
 'about.hero.tip':'Click a figure to switch persona',
 'about.who':'Who I Am',
@@ -288,8 +225,9 @@ en:{
 'about.contact':'Contact'
 },
 'zh-CN':{
+'about.dl':'\u4e0b\u8f7d\u7b80\u5386\uff08PDF\uff09','about.email':'\u53d1\u90ae\u4ef6\u7ed9\u6211','about.dlpdf':'\u4e0b\u8f7d PDF','about.print':'\u6253\u5370',
 'nav.about':'关于','nav.contact':'联系','about.seeWork':'查看作品 \u2192','about.listen':'\u97f3\u4e50\u3001\u5efa\u6a21\u3001\u6e38\u620f\u7b49\u7b49 \u2192',
-'nav.work':'作品','nav.music':'音乐','nav.resume':'简历',
+'nav.work':'作品','nav.music':'设计之外','nav.resume':'简历',
 'about.back':'\u2190 \u8fd4\u56de\u4f5c\u54c1\u96c6',
 'about.hero.tip':'\u70b9\u51fb\u5934\u50cf\u5207\u6362\u4eba\u683c',
 'about.who':'\u6211\u662f\u8c01',
@@ -307,8 +245,9 @@ en:{
 'about.contact':'\u8054\u7cfb\u65b9\u5f0f'
 },
 'zh-TW':{
+'about.dl':'\u4e0b\u8f09\u5c65\u6b77\uff08PDF\uff09','about.email':'\u5bc4\u4fe1\u7d66\u6211','about.dlpdf':'\u4e0b\u8f09 PDF','about.print':'\u5217\u5370',
 'nav.about':'關於','nav.contact':'聯絡','about.seeWork':'查看作品 \u2192','about.listen':'\u97f3\u6a02\u3001\u5efa\u6a21\u3001\u904a\u6232\u7b49\u7b49 \u2192',
-'nav.work':'作品','nav.music':'音樂','nav.resume':'履歷',
+'nav.work':'作品','nav.music':'設計之外','nav.resume':'履歷',
 'about.back':'\u2190 \u8fd4\u56de\u4f5c\u54c1\u96c6',
 'about.hero.tip':'\u9ede\u64ca\u982d\u50cf\u5207\u63db\u4eba\u683c',
 'about.who':'\u6211\u662f\u8ab0',
@@ -326,8 +265,9 @@ en:{
 'about.contact':'\u806f\u7d61\u65b9\u5f0f'
 },
 ja:{
+'about.dl':'\u5c65\u6b74\u66f8\u3092\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\uff08PDF\uff09','about.email':'\u30e1\u30fc\u30eb\u3059\u308b','about.dlpdf':'PDF \u3092\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9','about.print':'\u5370\u5237',
 'nav.about':'紹介','nav.contact':'連絡','about.seeWork':'作品を見る \u2192','about.listen':'\u97f3\u697d\u30013D\u3001\u30b2\u30fc\u30e0\u306a\u3069 \u2192',
-'nav.work':'作品','nav.music':'音楽','nav.resume':'履歴書',
+'nav.work':'作品','nav.music':'デザインの外','nav.resume':'履歴書',
 'about.back':'\u2190 \u30dd\u30fc\u30c8\u30d5\u30a9\u30ea\u30aa\u306b\u623b\u308b',
 'about.hero.tip':'\u30d5\u30a3\u30ae\u30e5\u30a2\u3092\u30af\u30ea\u30c3\u30af\u3057\u3066\u30da\u30eb\u30bd\u30ca\u5207\u66ff',
 'about.who':'\u79c1\u306b\u3064\u3044\u3066',
@@ -345,8 +285,9 @@ ja:{
 'about.contact':'\u9023\u7d61\u5148'
 },
 fr:{
+'about.dl':'T\u00e9l\u00e9charger le CV (PDF)','about.email':'M\u2019\u00e9crire','about.dlpdf':'T\u00e9l\u00e9charger le PDF','about.print':'Imprimer',
 'nav.about':'À propos','nav.contact':'Contact','about.seeWork':'Voir mes travaux \u2192','about.listen':'Musique, 3D, jeux et plus \u2192',
-'nav.work':'Travaux','nav.music':'Musique','nav.resume':'CV',
+'nav.work':'Travaux','nav.music':'Hors design','nav.resume':'CV',
 'about.back':'\u2190 Retour au portfolio',
 'about.hero.tip':'Cliquez sur une figure pour changer de persona',
 'about.who':'Qui suis-je',
@@ -364,9 +305,10 @@ fr:{
 'about.contact':'Contact'
 },
 de:{
+'about.dl':'Lebenslauf herunterladen (PDF)','about.email':'E-Mail schreiben','about.dlpdf':'PDF herunterladen','about.print':'Drucken',
 'nav.about':'Über mich','nav.contact':'Kontakt','about.seeWork':'Meine Arbeiten ansehen \u2192','about.listen':'Musik, 3D, Spiele und mehr \u2192',
 'nav.work':'Arbeiten',
-'nav.music':'Musik',
+'nav.music':'Jenseits des Designs',
 'nav.resume':'Lebenslauf',
 'about.back':'← Zurück zum Portfolio',
 'about.hero.tip':'Auf eine Figur klicken, um die Persona zu wechseln',

@@ -37,9 +37,27 @@
 .alt-link{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.35rem;aspect-ratio:16/9;padding:1rem;border:1px solid var(--border);border-radius:12px;background:var(--card);color:inherit;text-decoration:none;font-weight:700;text-align:center;transition:border-color .2s}
 .alt-link small{font-weight:400;color:var(--muted)}
 .alt-link:hover{border-color:currentColor}
-.alt-masonry{columns:3;column-gap:clamp(14px,2vw,22px);margin-top:1.4rem}
-.alt-masonry img{display:block;width:100%;height:auto;margin:0 0 clamp(14px,2vw,22px);border-radius:12px;border:1px solid var(--border);background:var(--card);break-inside:avoid}
-@media(max-width:860px){.alt-grid--3{grid-template-columns:1fr}.alt-masonry{columns:2}}
+.alt-grid--thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.alt-grid--thumbs img{aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.lb-thumb{cursor:zoom-in;transition:opacity .2s}
+.lb-thumb:hover{opacity:.88}
+.lb-thumb:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lightbox{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:#fff;overflow:hidden}
+.lightbox::backdrop{background:rgba(8,10,14,.92)}
+.lightbox figure{box-sizing:border-box;width:100%;height:100%;margin:0;padding:56px 76px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem}
+.lightbox img{max-width:100%;max-height:calc(100% - 3.5rem);object-fit:contain;border-radius:8px;user-select:none;-webkit-user-drag:none}
+.lightbox figcaption{max-width:64ch;font-size:.9rem;line-height:1.45;text-align:center;opacity:.85}
+.lb-btn{position:absolute;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font:400 1.7rem/1 system-ui,sans-serif;cursor:pointer}
+.lb-btn:hover{background:rgba(255,255,255,.28)}
+.lb-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lb-close{top:12px;right:12px}
+.lb-prev,.lb-next{top:50%;transform:translateY(-50%)}
+.lb-prev{left:14px}.lb-next{right:14px}
+.lightbox.is-single .lb-prev,.lightbox.is-single .lb-next{display:none}
+.lb-count{position:absolute;top:24px;left:20px;font-size:.85rem;opacity:.7}
+html:has(.lightbox[open]){overflow:hidden}
+@media(max-width:640px){.lightbox figure{padding:56px 8px 72px}.lb-prev,.lb-next{top:auto;bottom:14px;transform:none}.lb-prev{left:calc(50% - 56px)}.lb-next{right:calc(50% - 56px)}}
+@media(max-width:860px){.alt-grid--3{grid-template-columns:1fr}.alt-grid--thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:560px){.alt-grid--2{grid-template-columns:1fr}}
   </style>
 </head>
@@ -54,9 +72,7 @@
         <ul>
           <li><a href="work.html" data-i18n="nav.work">Work</a></li>
           <li><a href="about.html" data-i18n="nav.about">About</a></li>
-          <li><a href="about.html#resume" data-i18n="nav.resume">Resume</a></li>
           <li><a href="music.html" class="active" data-i18n="nav.music">Beyond design</a></li>
-          <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
       <div class="site-tools">
@@ -177,13 +193,16 @@
         <h2><span data-i18n="m.mo.h2">3D modeling,</span> <span class="dim" data-i18n="m.mo.h2b">from a single prop to a whole city.</span></h2>
         <p class="lede" data-i18n="m.mo.lede">Models, renders and short animations, from a kitbashed city to a chain reaction built in Blender.</p>
       </div>
-      <div class="alt-grid alt-grid--2 reveal">
+      <div class="alt-grid alt-grid--2 reveal" data-lightbox>
         <figure><img src="image/alter/city.webp" width="1600" height="900" alt="Overhead render of a modular city block in warm, foggy light" data-i18n-alt="m.mo.a1" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c1">Modular City: a kitbashed street grid in volumetric light, 2023.</span></figcaption></figure>
         <figure><img src="image/alter/city-street.webp" width="1600" height="900" alt="Street-level render: a crosswalk, a yellow taxi and shop signs" data-i18n-alt="m.mo.a2" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c2">Modular City at street level: signs, traffic and crossings, 2023.</span></figcaption></figure>
         <figure><video controls playsinline preload="none" poster="image/alter/rube-goldberg.webp" width="1280" height="720" src="image/alter/rube-goldberg.mp4"></video><figcaption><span data-i18n="m.mo.c4">Rube Goldberg machine: a chain reaction ball run built and rendered in Blender, 2022.</span></figcaption></figure>
         <figure><video controls playsinline preload="none" poster="image/alter/ball-run-v04.webp" width="1280" height="720" src="image/alter/ball-run-v04.mp4"></video><figcaption><span data-i18n="m.mo.c7">Ball run, version 0.4: an earlier indoor draft of the chain reaction, 2022.</span></figcaption></figure>
         <figure><video controls playsinline preload="none" poster="image/alter/lamp-jump.webp" width="1280" height="720" src="image/alter/lamp-jump.mp4"></video><figcaption><span data-i18n="m.mo.c3">Lamp Jump: a short desk lamp animation, 2023.</span></figcaption></figure>
         <figure><img src="image/alter/bowl.webp" width="1600" height="900" alt="Render of a white bowl and an egg beater on a wooden stand in a kitchen" data-i18n-alt="m.mo.a5" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c5">Product render: the bowl and egg beater from Oxygen Not Included, modeled and set in a kitchen scene.</span></figcaption></figure>
+        <figure><img src="image/alter/arcade-room-1.webp" width="1600" height="900" alt="Render of an arcade room with textured and untextured cabinets and stools" data-i18n-alt="m.mo.a8" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c8">Arcade room: finished cabinets beside grey-box ones.</span></figcaption></figure>
+        <figure><img src="image/alter/arcade-room-2.webp" width="1600" height="900" alt="Wide render of the arcade room with cabinets, a pinball table, racing seats and metal shelves" data-i18n-alt="m.mo.a9" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c9">The room from the corner: cabinets, a pinball table, racing seats and shelving.</span></figcaption></figure>
+        <figure><img src="image/alter/arcade-room-3.webp" width="1600" height="900" alt="Arcade cabinets, stools and shelves in a row against a dark wall" data-i18n-alt="m.mo.a10" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c10">The same cabinets in a row under low light.</span></figcaption></figure>
         <figure><img src="image/alter/arcade.webp" width="1200" height="1092" alt="Grey model of an arcade cabinet from the front, three-quarter, side and back" data-i18n-alt="m.mo.a6" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c6">AlphaMax arcade cabinet, model version 0.2, 2023.</span></figcaption></figure>
       </div>
     </div>
@@ -194,7 +213,7 @@
     <div class="wrap">
       <div class="section-head reveal">
         <h2><span data-i18n="m.ed.h2">Video editing,</span> <span class="dim" data-i18n="m.ed.h2b">with more on Bilibili.</span></h2>
-        <p class="lede" data-i18n="m.ed.lede">A hand-drawn animatic from first year. More edits are on my Bilibili channel.</p>
+        <p class="lede" data-i18n="m.ed.lede">A hand-drawn animatic. More edits are on my Bilibili channel.</p>
       </div>
       <div class="alt-grid alt-grid--2 reveal">
         <figure><video controls playsinline preload="none" poster="image/alter/animatic.webp" width="960" height="540" src="image/alter/animatic.mp4"></video><figcaption><span data-i18n="m.ed.c5">Hand-drawn animatic, 2022.</span></figcaption></figure>
@@ -210,7 +229,7 @@
         <h2><span data-i18n="m.gm.h2">Games,</span> <span class="dim" data-i18n="m.gm.h2b">worlds and guides.</span></h2>
         <p class="lede" data-i18n="m.gm.lede">What I make around games: a Minecraft world and a decision dossier for IXION.</p>
       </div>
-      <div class="alt-grid alt-grid--2 reveal">
+      <div class="alt-grid alt-grid--2 reveal" data-lightbox>
         <figure><img src="image/alter/minecraft.webp" width="1600" height="900" alt="Isometric render of a square Minecraft terrain: snowy ridges, a three-peaked mountain, forests and lakes" data-i18n-alt="m.gm.a1" loading="lazy" decoding="async"><figcaption><span data-i18n="m.gm.c1">希拉瓦尔, a custom Minecraft world: snowy ridges ringing a three-peaked mountain, pine forests and alpine lakes. 2,048 × 2,048 blocks, 2022.</span></figcaption></figure>
         <figure><a href="games/ixion.html" target="_blank" rel="noopener"><img src="image/alter/ixion.webp" width="920" height="518" alt="Top of the IXION decision dossier: chapter tabs and a legend for recommended, situational and losing choices" data-i18n-alt="m.gm.a2" loading="lazy" decoding="async"></a><figcaption><span data-i18n="m.gm.c2">IXION decision dossier: every exploration event in all five chapters as a branching tree, marking the choices that keep the most resources and the route to the Beyond Time and Space achievement. Written in Chinese.</span> <a href="games/ixion.html" target="_blank" rel="noopener" data-i18n="m.gm.open">Open the dossier ↗</a></figcaption></figure>
       </div>
@@ -224,7 +243,7 @@
         <h2><span data-i18n="m.ae.h2">Aerial,</span> <span class="dim" data-i18n="m.ae.h2b">autumn from above.</span></h2>
         <p class="lede" data-i18n="m.ae.lede">Drone shots of autumn leaves, farmland and a small town under low cloud.</p>
       </div>
-      <div class="alt-grid alt-grid--3 reveal">
+      <div class="alt-grid alt-grid--3 reveal" data-lightbox>
         <figure><img src="image/alter/aerial-1.webp" width="1600" height="1200" alt="Aerial view of autumn forest beside a green hill and ploughed fields" data-i18n-alt="m.ae.a1" loading="lazy" decoding="async"><figcaption><span data-i18n="m.ae.c1">Forest edge, a grassy hill and ploughed fields.</span></figcaption></figure>
         <figure><img src="image/alter/aerial-2.webp" width="1600" height="1200" alt="Aerial view of a small town among autumn trees under heavy cloud" data-i18n-alt="m.ae.a2" loading="lazy" decoding="async"><figcaption><span data-i18n="m.ae.c2">A small town with the woods beyond.</span></figcaption></figure>
         <figure><img src="image/alter/aerial-3.webp" width="1500" height="1135" alt="Top-down aerial view of a wooded ravine between a railway and fields" data-i18n-alt="m.ae.a3" loading="lazy" decoding="async"><figcaption><span data-i18n="m.ae.c3">Straight down over a wooded ravine.</span></figcaption></figure>
@@ -237,9 +256,9 @@
     <div class="wrap">
       <div class="section-head reveal">
         <h2><span data-i18n="m.kg.h2">Cosplay,</span> <span class="dim" data-i18n="m.kg.h2b">the alter ego in costume.</span></h2>
-        <p class="lede" data-i18n="m.kg.lede">The character from the About page, in full costume: mask, wig and outfit. Indoors, by the river and under spring cherry blossoms.</p>
+        <p class="lede" data-i18n="m.kg.lede">Kigurumi, a style of cosplay with a full face mask: the character from the About page in mask, wig and outfit. Indoors, by the river, under spring cherry blossoms and at conventions. Click a photo to see it large.</p>
       </div>
-      <div class="alt-masonry reveal">
+      <div class="alt-grid alt-grid--thumbs reveal" data-lightbox>
         <img src="image/alter/cosplay-4.webp" width="1066" height="1600" alt="Cosplay character sitting on a low wall under cherry blossoms" data-i18n-alt="m.kg.a4" loading="lazy" decoding="async">
         <img src="image/alter/cosplay-1.webp" width="1400" height="1158" alt="Cosplay character with horse ears and paw gloves, reaching toward the camera" data-i18n-alt="m.kg.a1" loading="lazy" decoding="async">
         <img src="image/alter/cosplay-5.webp" width="1600" height="1066" alt="Cosplay character under a blossoming tree by a river with boats" data-i18n-alt="m.kg.a5" loading="lazy" decoding="async">
@@ -248,6 +267,7 @@
         <img src="image/alter/cosplay-7.webp" width="1600" height="1066" alt="Cosplay character among cherry trees, one finger raised to the face" data-i18n-alt="m.kg.a7" loading="lazy" decoding="async">
         <img src="image/alter/cosplay-8.webp" width="1066" height="1600" alt="Two cosplay characters posing together at a convention" data-i18n-alt="m.kg.a8" loading="lazy" decoding="async">
         <img src="image/alter/cosplay-2.webp" width="933" height="1400" alt="Cosplay character in a blue skirt and boots on a rooftop at sunset" data-i18n-alt="m.kg.a2" loading="lazy" decoding="async">
+        <img src="image/alter/cosplay-9.webp" width="1066" height="1600" alt="Two kigurumi characters with horse ears posing together in front of a kigurumi banner" data-i18n-alt="m.kg.a9" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
@@ -340,6 +360,13 @@ en: {
 
 },
 'zh-CN': {
+'m.kg.a9':'kigurumi 展板前一起摆姿势的两个马耳 kigurumi 角色',
+'m.mo.c8':'街机房：完成贴图的机柜和白模机柜并排。',
+'m.mo.a8':'街机房渲染：有贴图和未贴图的机柜，以及凳子',
+'m.mo.c9':'从角落看整个房间：机柜、弹珠台、赛车座椅和货架。',
+'m.mo.a9':'街机房广角渲染：机柜、弹珠台、赛车座椅和金属货架',
+'m.mo.c10':'同一组机柜在暗光下排成一列。',
+'m.mo.a10':'暗墙前排成一列的街机机柜、凳子和货架',
 'm.open163':'网易云音乐 ↗',
 'm.j5':'游戏',
 'm.j6':'航拍',
@@ -384,12 +411,12 @@ en: {
 'm.ed.c5':'手绘动态分镜，2022 年。',
 'm.ed.h2':'剪辑，',
 'm.ed.h2b':'更多在 B 站。',
-'m.ed.lede':'大一时的一段手绘动态分镜。更多剪辑作品在我的 B 站主页。',
+'m.ed.lede':'手绘动态分镜。更多剪辑作品在我的 B 站主页。',
 'm.kg.a1':'戴着马耳和猫爪手套、向镜头伸手的 cosplay 角色',
 'm.kg.a2':'日落时分站在天台上、穿蓝色裙子和靴子的 cosplay 角色',
 'm.kg.h2':'Cosplay，',
 'm.kg.h2b':'穿上装扮的分身。',
-'m.kg.lede':'“关于”页面里的那个角色，完整装扮：头壳、假发和服装。在室内、江边，也在春天的樱花树下。',
+'m.kg.lede':'Kigurumi（kig），一种戴全脸头壳的 cosplay：“关于”页面里的那个角色，头壳、假发和服装都齐了。在室内、江边、春天的樱花树下，也在漫展上。点击照片可查看大图。',
 'm.j1':'音乐',
 'm.j2':'建模',
 'm.j3':'剪辑',
@@ -446,6 +473,13 @@ en: {
 'm.x.2':'导电触摸垫触发用 p5.js 打造的 WebGL 鼓机。'
 },
 'zh-TW': {
+'m.kg.a9':'kigurumi 展板前一起擺姿勢的兩個馬耳 kigurumi 角色',
+'m.mo.c8':'街機房：完成貼圖的機櫃和白模機櫃並排。',
+'m.mo.a8':'街機房渲染：有貼圖和未貼圖的機櫃，以及凳子',
+'m.mo.c9':'從角落看整個房間：機櫃、彈珠台、賽車座椅和貨架。',
+'m.mo.a9':'街機房廣角渲染：機櫃、彈珠台、賽車座椅和金屬貨架',
+'m.mo.c10':'同一組機櫃在暗光下排成一列。',
+'m.mo.a10':'暗牆前排成一列的街機機櫃、凳子和貨架',
 'm.open163':'網易雲音樂 ↗',
 'm.j5':'遊戲',
 'm.j6':'空拍',
@@ -490,12 +524,12 @@ en: {
 'm.ed.c5':'手繪動態分鏡，2022 年。',
 'm.ed.h2':'剪輯，',
 'm.ed.h2b':'更多在 B 站。',
-'m.ed.lede':'大一時的一段手繪動態分鏡。更多剪輯作品在我的 B 站主頁。',
+'m.ed.lede':'手繪動態分鏡。更多剪輯作品在我的 B 站主頁。',
 'm.kg.a1':'戴著馬耳和貓爪手套、向鏡頭伸手的 cosplay 角色',
 'm.kg.a2':'日落時分站在天台上、穿藍色裙子和靴子的 cosplay 角色',
 'm.kg.h2':'Cosplay，',
 'm.kg.h2b':'穿上裝扮的分身。',
-'m.kg.lede':'「關於」頁面裡的那個角色，完整裝扮：頭殼、假髮和服裝。在室內、江邊，也在春天的櫻花樹下。',
+'m.kg.lede':'Kigurumi（kig），一種戴全臉頭殼的 cosplay：「關於」頁面裡的那個角色，頭殼、假髮和服裝都齊了。在室內、江邊、春天的櫻花樹下，也在漫展上。點擊照片可查看大圖。',
 'm.j1':'音樂',
 'm.j2':'建模',
 'm.j3':'剪輯',
@@ -552,6 +586,13 @@ en: {
 'm.cta.p':'我為學生短片、互動演示和遊戲寫原創音樂，發來需求和參考即可。'
 },
 ja: {
+'m.kg.a9':'着ぐるみのバナーの前で一緒にポーズをとる、馬の耳の着ぐるみキャラクター 2 人',
+'m.mo.c8':'アーケードルーム：テクスチャ済みの筐体とグレーボックスの筐体が並ぶ。',
+'m.mo.a8':'テクスチャ済みと未テクスチャの筐体、スツールが並ぶアーケードルームのレンダリング',
+'m.mo.c9':'部屋の隅から：筐体、ピンボール台、レースゲームの座席、棚。',
+'m.mo.a9':'筐体、ピンボール台、レースゲームの座席、金属棚が並ぶアーケードルームの広角レンダリング',
+'m.mo.c10':'同じ筐体を暗い照明の下に一列に並べて。',
+'m.mo.a10':'暗い壁の前に一列に並んだアーケード筐体、スツール、棚',
 'm.open163':'NetEase Cloud Music ↗',
 'm.j5':'ゲーム',
 'm.j6':'空撮',
@@ -596,12 +637,12 @@ ja: {
 'm.ed.c5':'手描きのアニマティック。2022 年。',
 'm.ed.h2':'映像編集、',
 'm.ed.h2b':'続きは bilibili で。',
-'m.ed.lede':'1 年次の手描きアニマティック。ほかの編集作品は bilibili のチャンネルにあります。',
+'m.ed.lede':'手描きのアニマティック。ほかの編集作品は bilibili のチャンネルにあります。',
 'm.kg.a1':'馬の耳と肉球手袋のコスプレキャラクターが、カメラに手を伸ばしている',
 'm.kg.a2':'夕暮れの屋上に立つ、青いスカートとブーツのコスプレキャラクター',
 'm.kg.h2':'コスプレ、',
 'm.kg.h2b':'衣装をまとった別人格。',
-'m.kg.lede':'About ページのキャラクターを、マスク、ウィッグ、衣装までフル装備で。屋内で、川辺で、春の桜の下で。',
+'m.kg.lede':'着ぐるみ（kigurumi）は、顔全体を覆うマスクをかぶるコスプレのスタイルです。About ページのキャラクターを、マスク、ウィッグ、衣装までフル装備で。屋内で、川辺で、春の桜の下で、イベントで。写真をクリックすると拡大できます。',
 'm.j1':'音楽',
 'm.j2':'3D モデリング',
 'm.j3':'映像編集',
@@ -658,6 +699,13 @@ ja: {
 'm.cta.p':'学生映画、インタラクションのデモ、ゲームのためにオリジナル音楽を書いています。依頼内容とリファレンスを送ってください。'
 },
 fr: {
+'m.kg.a9':'Deux personnages kigurumi aux oreilles de cheval posant ensemble devant une bannière kigurumi',
+'m.mo.c8':'Salle d’arcade : bornes texturées à côté de bornes encore en gris.',
+'m.mo.a8':'Rendu d’une salle d’arcade avec des bornes texturées et non texturées, et des tabourets',
+'m.mo.c9':'La salle vue depuis un coin : bornes, flipper, sièges de course et étagères.',
+'m.mo.a9':'Rendu grand angle de la salle d’arcade avec bornes, flipper, sièges de course et étagères métalliques',
+'m.mo.c10':'Les mêmes bornes alignées sous un éclairage faible.',
+'m.mo.a10':'Bornes d’arcade, tabourets et étagères alignés contre un mur sombre',
 'm.open163':'NetEase Cloud Music ↗',
 'm.j5':'Jeux',
 'm.j6':'Vues aériennes',
@@ -702,12 +750,12 @@ fr: {
 'm.ed.c5':'Animatique dessinée à la main, 2022.',
 'm.ed.h2':'Montage vidéo,',
 'm.ed.h2b':'et la suite sur Bilibili.',
-'m.ed.lede':'Une animatique dessinée à la main en première année. D’autres montages sont sur ma chaîne Bilibili.',
+'m.ed.lede':'Une animatique dessinée à la main. D’autres montages sont sur ma chaîne Bilibili.',
 'm.kg.a1':'Personnage en cosplay aux oreilles de cheval et gants pattes, tendant la main vers l’objectif',
 'm.kg.a2':'Personnage en cosplay en jupe bleue et bottes sur un toit au coucher du soleil',
 'm.kg.h2':'Cosplay,',
 'm.kg.h2b':'l’alter ego en costume.',
-'m.kg.lede':'Le personnage de la page À propos, en costume complet : masque, perruque et tenue. En intérieur, au bord du fleuve et sous les cerisiers au printemps.',
+'m.kg.lede':'Le kigurumi, un style de cosplay avec un masque intégral : le personnage de la page À propos, avec masque, perruque et tenue. En intérieur, au bord du fleuve, sous les cerisiers au printemps et en convention. Cliquez sur une photo pour l’agrandir.',
 'm.j1':'Musique',
 'm.j2':'Modélisation 3D',
 'm.j3':'Montage vidéo',
@@ -764,6 +812,13 @@ fr: {
 'm.x.2':'Des pastilles tactiles conductrices déclenchent une boîte à rythmes WebGL construite en p5.js.'
 },
 de: {
+'m.kg.a9':'Zwei Kigurumi-Figuren mit Pferdeohren posieren zusammen vor einem Kigurumi-Banner',
+'m.mo.c8':'Spielhalle: fertig texturierte Automaten neben grauen Rohmodellen.',
+'m.mo.a8':'Rendering einer Spielhalle mit texturierten und untexturierten Automaten und Hockern',
+'m.mo.c9':'Der Raum aus der Ecke: Automaten, ein Flipper, Rennsitze und Regale.',
+'m.mo.a9':'Weitwinkel-Rendering der Spielhalle mit Automaten, Flipper, Rennsitzen und Metallregalen',
+'m.mo.c10':'Dieselben Automaten in einer Reihe bei wenig Licht.',
+'m.mo.a10':'Arcade-Automaten, Hocker und Regale in einer Reihe vor einer dunklen Wand',
 'm.open163':'NetEase Cloud Music ↗',
 'm.j5':'Spiele',
 'm.j6':'Luftaufnahmen',
@@ -808,12 +863,12 @@ de: {
 'm.ed.c5':'Handgezeichnetes Animatic, 2022.',
 'm.ed.h2':'Videoschnitt,',
 'm.ed.h2b':'mehr davon auf Bilibili.',
-'m.ed.lede':'Ein handgezeichnetes Animatic aus dem ersten Jahr. Weitere Schnitte gibt es auf meinem Bilibili-Kanal.',
+'m.ed.lede':'Ein handgezeichnetes Animatic. Weitere Schnitte gibt es auf meinem Bilibili-Kanal.',
 'm.kg.a1':'Cosplay-Figur mit Pferdeohren und Pfotenhandschuhen, die zur Kamera greift',
 'm.kg.a2':'Cosplay-Figur in blauem Rock und Stiefeln auf einem Dach bei Sonnenuntergang',
 'm.kg.h2':'Cosplay,',
 'm.kg.h2b':'das Alter Ego im Kostüm.',
-'m.kg.lede':'Die Figur von der Über-mich-Seite im vollen Kostüm: Maske, Perücke und Outfit. Drinnen, am Fluss und unter Kirschblüten im Frühling.',
+'m.kg.lede':'Kigurumi, eine Cosplay-Form mit Vollmaske: die Figur von der Über-mich-Seite mit Maske, Perücke und Outfit. Drinnen, am Fluss, unter Kirschblüten im Frühling und auf Conventions. Zum Vergrößern auf ein Foto klicken.',
 'm.j1':'Musik',
 'm.j2':'3D-Modellierung',
 'm.j3':'Videoschnitt',
@@ -883,5 +938,6 @@ de: {
   <script src="assets/site.js"></script>
   <script src="assets/theme-fade.js"></script>
   <script src="assets/music-player.js"></script>
+  <script src="assets/lightbox.js"></script>
 </body>
 </html>
