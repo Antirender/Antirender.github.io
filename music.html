@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-music-mode="autoplay">
+<html lang="en" data-music-mode="paused">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Music | Antirender</title>
-  <meta name="description" content="Original music by Antirender (Yiyang Zhang): 36 tracks across 7 self-released albums since 2019. Selected tracks, discography, and how each one is made."/>
+  <title>Music, 3D, Video &amp; Cosplay | Antirender</title>
+  <meta name="description" content="Antirender is the creative alter ego of Yiyang Zhang: original music first, with 36 tracks across 7 self-released albums since 2019, plus 3D modeling, video editing and cosplay."/>
   <link rel="canonical" href="https://antirender.github.io/music.html"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="Yiyang Zhang"/>
-  <meta property="og:title" content="Music | Antirender"/>
-  <meta property="og:description" content="Original music by Antirender (Yiyang Zhang): 36 tracks across 7 self-released albums since 2019. Selected tracks, discography, and how each one is made."/>
+  <meta property="og:title" content="Music, 3D, Video &amp; Cosplay | Antirender"/>
+  <meta property="og:description" content="Antirender is the creative alter ego of Yiyang Zhang: original music first, with 36 tracks across 7 self-released albums since 2019, plus 3D modeling, video editing and cosplay."/>
   <meta property="og:url" content="https://antirender.github.io/music.html"/>
   <meta property="og:image" content="https://antirender.github.io/image/og-music.jpg"/>
   <meta property="og:image:width" content="1200"/>
@@ -25,6 +25,16 @@
     @media(max-width:640px){.track-grid{grid-template-columns:1fr}}
     .artist-embed{height:380px}
     .empty-note{color:var(--muted);font-size:.9rem;padding:1rem 0}
+    .jump{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.4rem}
+    .jump .chip{text-decoration:none}
+    .alt-grid{display:grid;gap:clamp(14px,2vw,22px);align-items:start;margin-top:1.4rem}
+    .alt-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .alt-grid--phones{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .alt-grid figure{margin:0}
+    .alt-grid img,.alt-grid video{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--border);background:var(--card)}
+    .alt-grid figcaption{margin-top:.55rem;font-size:.86rem;line-height:1.45;color:var(--muted)}
+    @media(max-width:860px){.alt-grid--phones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.alt-grid--2{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -39,7 +49,7 @@
           <li><a href="work.html" data-i18n="nav.work">Work</a></li>
           <li><a href="about.html" data-i18n="nav.about">About</a></li>
           <li><a href="about.html#resume" data-i18n="nav.resume">Resume</a></li>
-          <li><a href="music.html" class="active" data-i18n="nav.music">Music</a></li>
+          <li><a href="music.html" class="active" data-i18n="nav.music">Beyond design</a></li>
           <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
@@ -62,12 +72,13 @@
   <section class="hero hero--compact">
     <div class="wrap">
       <!-- <span class="eyebrow" data-i18n="m.eyebrow">Antirender · Original music</span> -->
-      <h1><span data-i18n="m.h1">Original music,</span><br><span class="dim" data-i18n="m.h1b">in many forms.</span></h1>
-      <p class="lede" data-i18n="m.lede">I write, arrange and mix every track myself and release them as Antirender.</p>
+      <h1><span data-i18n="m.h1">Music first,</span><br><span class="dim" data-i18n="m.h1b">then 3D, video and cosplay.</span></h1>
+      <p class="lede" data-i18n="m.lede">The creative alter ego. I write, arrange and mix every track myself and release them as Antirender. 3D modeling, video editing and cosplay live here too.</p>
       <div class="hero-actions">
         <a class="btn" href="#tracks" data-i18n="m.listen">Listen to selected tracks</a>
         <a class="btn btn-outline" href="https://open.spotify.com/artist/6IjMPyKB4LeW2H3cSgZLmW" target="_blank" rel="noopener" data-i18n="m.open">Open on Spotify ↗</a>
       </div>
+      <nav class="jump" aria-label="On this page"><a class="chip" href="#tracks" data-i18n="m.j1">Music</a><a class="chip" href="#modeling" data-i18n="m.j2">3D modeling</a><a class="chip" href="#editing" data-i18n="m.j3">Video editing</a><a class="chip" href="#cosplay" data-i18n="m.j4">Cosplay</a></nav>
       <div class="stats">
         <div><b>36</b><span data-i18n="m.s1">Original tracks</span></div>
         <div><b>7</b><span data-i18n="m.s2">Self-released albums</span></div>
@@ -149,6 +160,57 @@
           </a>
         </li>
       </ul>
+    </div>
+  </section>
+
+  <!-- modeling -->
+  <section class="section" id="modeling">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2><span data-i18n="m.mo.h2">3D modeling,</span> <span class="dim" data-i18n="m.mo.h2b">from a single prop to a whole city.</span></h2>
+        <p class="lede" data-i18n="m.mo.lede">Models, renders and short animations, from a kitbashed city to a chain reaction built in Blender.</p>
+      </div>
+      <div class="alt-grid alt-grid--2 reveal">
+        <figure><img src="image/alter/city.webp" width="1600" height="900" alt="Overhead render of a modular city block in warm, foggy light" data-i18n-alt="m.mo.a1" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c1">Modular City: a kitbashed street grid in volumetric light, 2023.</span></figcaption></figure>
+        <figure><img src="image/alter/city-street.webp" width="1600" height="900" alt="Street-level render: a crosswalk, a yellow taxi and shop signs" data-i18n-alt="m.mo.a2" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c2">Modular City at street level: signs, traffic and crossings, 2023.</span></figcaption></figure>
+        <figure><video controls playsinline preload="none" poster="image/alter/lamp-jump.webp" width="1280" height="720" src="image/alter/lamp-jump.mp4"></video><figcaption><span data-i18n="m.mo.c3">Lamp Jump: a short desk lamp animation, 2023.</span></figcaption></figure>
+        <figure><video controls playsinline preload="none" poster="image/alter/rube-goldberg.webp" width="1280" height="720" src="image/alter/rube-goldberg.mp4"></video><figcaption><span data-i18n="m.mo.c4">Rube Goldberg machine: a chain reaction ball run built and rendered in Blender, 2022.</span></figcaption></figure>
+        <figure><img src="image/alter/bowl.webp" width="1600" height="900" alt="Render of a white bowl and a steel spoon on a wooden stand in a kitchen" data-i18n-alt="m.mo.a5" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c5">Product render: a bowl and a spoon on a wooden stand, set in a kitchen scene.</span></figcaption></figure>
+        <figure><img src="image/alter/arcade.webp" width="1200" height="1092" alt="Grey model of an arcade cabinet from the front, three-quarter, side and back" data-i18n-alt="m.mo.a6" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c6">AlphaMax arcade cabinet, model version 0.2, 2023.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- editing -->
+  <section class="section" id="editing">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2><span data-i18n="m.ed.h2">Video editing,</span> <span class="dim" data-i18n="m.ed.h2b">for a design studio and for class.</span></h2>
+        <p class="lede" data-i18n="m.ed.lede">Nineteen vertical showcase videos edited for Pinzuo Design (Nanjing) between August and October 2024, four of them below, plus a hand-drawn animatic from first year.</p>
+      </div>
+      <div class="alt-grid alt-grid--phones reveal">
+        <figure><video controls playsinline preload="none" poster="image/alter/pinzuo-1.webp" width="540" height="960" src="image/alter/pinzuo-1.mp4"></video><figcaption><span data-i18n="m.ed.c1">Primary school campus landscape, August 2024.</span></figcaption></figure>
+        <figure><video controls playsinline preload="none" poster="image/alter/pinzuo-2.webp" width="540" height="960" src="image/alter/pinzuo-2.mp4"></video><figcaption><span data-i18n="m.ed.c2">Landscape sculpture, August 2024.</span></figcaption></figure>
+        <figure><video controls playsinline preload="none" poster="image/alter/pinzuo-3.webp" width="540" height="960" src="image/alter/pinzuo-3.mp4"></video><figcaption><span data-i18n="m.ed.c3">Art installation, China Pharmaceutical University, September 2024.</span></figcaption></figure>
+        <figure><video controls playsinline preload="none" poster="image/alter/pinzuo-4.webp" width="540" height="960" src="image/alter/pinzuo-4.mp4"></video><figcaption><span data-i18n="m.ed.c4">Campus exhibition hall, September 2024.</span></figcaption></figure>
+      </div>
+      <div class="alt-grid alt-grid--2 reveal">
+        <figure><video controls playsinline preload="none" poster="image/alter/animatic.webp" width="960" height="540" src="image/alter/animatic.mp4"></video><figcaption><span data-i18n="m.ed.c5">Hand-drawn animatic, 2022.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- cosplay -->
+  <section class="section" id="cosplay">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2><span data-i18n="m.kg.h2">Cosplay,</span> <span class="dim" data-i18n="m.kg.h2b">the alter ego in costume.</span></h2>
+        <p class="lede" data-i18n="m.kg.lede">The character from the About page, in full costume: mask, wig and outfit.</p>
+      </div>
+      <div class="alt-grid alt-grid--2 reveal">
+        <figure><img src="image/alter/cosplay-1.webp" width="1400" height="1158" alt="Cosplay character with horse ears and paw gloves, reaching toward the camera" data-i18n-alt="m.kg.a1" loading="lazy" decoding="async"><figcaption><span data-i18n="m.kg.c1">Indoors, with paw gloves.</span></figcaption></figure>
+        <figure><img src="image/alter/cosplay-2.webp" width="933" height="1400" alt="Cosplay character in a blue skirt and boots on a rooftop at sunset" data-i18n-alt="m.kg.a2" loading="lazy" decoding="async"><figcaption><span data-i18n="m.kg.c2">On a rooftop at sunset.</span></figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -240,13 +302,45 @@ en: {
 
 },
 'zh-CN': {
+'m.mo.a1':'暖色雾光中的模块化城市街区俯视渲染',
+'m.mo.c1':'Modular City：在体积光中的拼装街区，2023 年。',
+'m.mo.a2':'街道视角渲染：斑马线、黄色出租车和店铺招牌',
+'m.mo.c2':'Modular City 的街道视角：招牌、车流和斑马线，2023 年。',
+'m.mo.c3':'Lamp Jump：一段台灯短动画，2023 年。',
+'m.mo.c4':'鲁布·戈德堡机械：在 Blender 中搭建并渲染的连锁反应滚球装置，2022 年。',
+'m.mo.a5':'厨房里木质托架上的白色碗和钢勺渲染',
+'m.mo.c5':'产品渲染：木质托架上的一只碗和一把勺子，放在厨房场景中。',
+'m.mo.a6':'街机机柜灰模：正面、四分之三侧、侧面和背面',
+'m.mo.c6':'AlphaMax 街机机柜，模型第 0.2 版，2023 年。',
+'m.mo.h2':'建模，',
+'m.mo.h2b':'从一件道具到一整座城市。',
+'m.mo.lede':'模型、渲染和短动画：从拼装建模搭出的城市，到用 Blender 做的连锁反应装置。',
+'m.ed.c1':'小学校园文化景观，2024 年 8 月。',
+'m.ed.c2':'景观雕塑设计，2024 年 8 月。',
+'m.ed.c3':'中国药科大学文化景观艺术装置，2024 年 9 月。',
+'m.ed.c4':'青春色彩：校园展厅设计，2024 年 9 月。',
+'m.ed.c5':'手绘动态分镜，2022 年。',
+'m.ed.h2':'剪辑，',
+'m.ed.h2b':'为设计公司，也为课堂。',
+'m.ed.lede':'2024 年 8 月至 10 月为品作设计（南京）剪辑了十九条竖屏项目展示视频，下面是其中四条；另有一段大一时的手绘动态分镜。',
+'m.kg.a1':'戴着马耳和猫爪手套、向镜头伸手的 cosplay 角色',
+'m.kg.c1':'室内，戴着猫爪手套。',
+'m.kg.a2':'日落时分站在天台上、穿蓝色裙子和靴子的 cosplay 角色',
+'m.kg.c2':'日落时分的天台。',
+'m.kg.h2':'Cosplay，',
+'m.kg.h2b':'穿上装扮的分身。',
+'m.kg.lede':'“关于”页面里的那个角色，完整装扮：头壳、假发和服装。',
+'m.j1':'音乐',
+'m.j2':'建模',
+'m.j3':'剪辑',
+'m.j4':'Cosplay',
 'm.s3n':'2019 年起',
 'm.cta.work':'看看设计作品 →',
 'm.x.1':'收集来的声音素材库驱动生成式视觉，最终做成可交互的 Rainbow Bloom 页眉。',
 'm.eyebrow':'Antirender · 原创音乐',
-'m.h1':'原创音乐，',
-'m.h1b':'多种形态。',
-'m.lede':'每一首都由我独立作曲、编曲与混音，以 Antirender 的名义发行。',
+'m.h1':'音乐为主，',
+'m.h1b':'还有建模、剪辑和 cosplay。',
+'m.lede':'我的创意分身。每一首曲子都由我独立作曲、编曲与混音，以 Antirender 的名义发行。建模、剪辑和 cosplay 也收在这里。',
 'm.open':'在 Spotify 打开 ↗',
 'm.listen':'听精选曲目',
 'm.s1':'原创曲目',
@@ -279,7 +373,7 @@ en: {
 'm.cta.h2':'项目需要配乐、主题或音效？',
 'm.cta.p':'我为学生短片、交互演示和游戏写原创音乐，发来需求和参考即可。',
 'cta.email':'发邮件',
-'page.title':'音乐 | Antirender',
+'page.title':'音乐、3D、视频与 Cosplay | Antirender',
 'm.all':'全部',
 'm.card.eye':'原创曲目',
 'm.note.latest':'最新发行',
@@ -292,12 +386,44 @@ en: {
 'm.x.2':'导电触摸垫触发用 p5.js 打造的 WebGL 鼓机。'
 },
 'zh-TW': {
+'m.mo.a1':'暖色霧光中的模組化城市街區俯視渲染',
+'m.mo.c1':'Modular City：在體積光中的拼裝街區，2023 年。',
+'m.mo.a2':'街道視角渲染：斑馬線、黃色計程車和店鋪招牌',
+'m.mo.c2':'Modular City 的街道視角：招牌、車流和斑馬線，2023 年。',
+'m.mo.c3':'Lamp Jump：一段檯燈短動畫，2023 年。',
+'m.mo.c4':'魯布·戈德堡機械：在 Blender 中搭建並渲染的連鎖反應滾球裝置，2022 年。',
+'m.mo.a5':'廚房裡木質托架上的白色碗和鋼勺渲染',
+'m.mo.c5':'產品渲染：木質托架上的一只碗和一把勺子，放在廚房場景中。',
+'m.mo.a6':'街機機櫃灰模：正面、四分之三側、側面和背面',
+'m.mo.c6':'AlphaMax 街機機櫃，模型第 0.2 版，2023 年。',
+'m.mo.h2':'建模，',
+'m.mo.h2b':'從一件道具到一整座城市。',
+'m.mo.lede':'模型、渲染和短動畫：從拼裝建模搭出的城市，到用 Blender 做的連鎖反應裝置。',
+'m.ed.c1':'小學校園文化景觀，2024 年 8 月。',
+'m.ed.c2':'景觀雕塑設計，2024 年 8 月。',
+'m.ed.c3':'中國藥科大學文化景觀藝術裝置，2024 年 9 月。',
+'m.ed.c4':'青春色彩：校園展廳設計，2024 年 9 月。',
+'m.ed.c5':'手繪動態分鏡，2022 年。',
+'m.ed.h2':'剪輯，',
+'m.ed.h2b':'為設計公司，也為課堂。',
+'m.ed.lede':'2024 年 8 月至 10 月為品作設計（南京）剪輯了十九支直式專案展示影片，下面是其中四支；另有一段大一時的手繪動態分鏡。',
+'m.kg.a1':'戴著馬耳和貓爪手套、向鏡頭伸手的 cosplay 角色',
+'m.kg.c1':'室內，戴著貓爪手套。',
+'m.kg.a2':'日落時分站在天台上、穿藍色裙子和靴子的 cosplay 角色',
+'m.kg.c2':'日落時分的天台。',
+'m.kg.h2':'Cosplay，',
+'m.kg.h2b':'穿上裝扮的分身。',
+'m.kg.lede':'「關於」頁面裡的那個角色，完整裝扮：頭殼、假髮和服裝。',
+'m.j1':'音樂',
+'m.j2':'建模',
+'m.j3':'剪輯',
+'m.j4':'Cosplay',
 'm.s3n':'2019 年起',
 'm.cta.work':'看看設計作品 →',
 'm.d.lede':'Spotify、Apple Music、YouTube Music、TIDAL、網易雲音樂等平台都聽得到。',
 'm.eyebrow':'Antirender · 原創音樂',
-'m.h1':'原創音樂，',
-'m.h1b':'多種形態。',
+'m.h1':'音樂為主，',
+'m.h1b':'還有建模、剪輯和 cosplay。',
 'm.open':'在 Spotify 打開 ↗',
 'm.listen':'聽精選曲目',
 'm.s1':'原創曲目',
@@ -321,7 +447,7 @@ en: {
 'm.x.h2b':'用在互動作品裡。',
 'm.cta.h2':'專案需要配樂、主題或音效？',
 'cta.email':'寄信',
-'page.title':'音樂 | Antirender',
+'page.title':'音樂、3D、影片與 Cosplay | Antirender',
 'm.all':'全部',
 'm.card.eye':'原創曲目',
 'm.note.latest':'最新發行',
@@ -334,7 +460,7 @@ en: {
 'm.x.2':'導電觸控墊觸發用 p5.js 打造的 WebGL 鼓機。',
 'm.p.p1':'每首曲子都從一段和絃和一條旋律開始。然後疊加與組織樂器（pad、琶音、貝斯、鍵盤、鼓），直到編曲自己能承載想法。',
 'm.x.1':'收集來的聲音素材庫驅動生成式視覺，最終做成可互動的 Rainbow Bloom 頁首。',
-'m.lede':'每一首都由我獨立作曲、編曲與混音，以 Antirender 的名義發行。',
+'m.lede':'我的創意分身。每一首曲子都由我獨立作曲、編曲與混音，以 Antirender 的名義發行。建模、剪輯和 cosplay 也收在這裡。',
 'm.t.lede':'每次發行中播放最多的曲目，最新在前。',
 'm.p.p2':'混音和基礎母帶在同一個工程裡完成，所以你在 Spotify 聽到的，就是從第一個草稿到匯出的同一條決策鏈。',
 'm.p.1d':'先和聲後旋律；主題必須在單一樂器上也成立。',
@@ -344,12 +470,44 @@ en: {
 'm.cta.p':'我為學生短片、互動演示和遊戲寫原創音樂，發來需求和參考即可。'
 },
 ja: {
+'m.mo.a1':'暖かな霧の光に包まれたモジュール式の街区の俯瞰レンダリング',
+'m.mo.c1':'Modular City：ボリュームライトに包まれたキットバッシュの街区。2023 年。',
+'m.mo.a2':'通りの目線のレンダリング：横断歩道、黄色いタクシー、店の看板',
+'m.mo.c2':'通りの目線で見た Modular City：看板、車の流れ、横断歩道。2023 年。',
+'m.mo.c3':'Lamp Jump：デスクランプの短いアニメーション、2023 年。',
+'m.mo.c4':'ルーブ・ゴールドバーグ・マシン：Blender で組み立ててレンダリングした、連鎖反応で転がるボールの装置。2022 年。',
+'m.mo.a5':'キッチンの木製スタンドに置かれた白いボウルとスチールのスプーンのレンダリング',
+'m.mo.c5':'プロダクトレンダリング：木製スタンドに置いたボウルとスプーンを、キッチンのシーンに配置。',
+'m.mo.a6':'アーケード筐体のグレーモデル：正面、斜め、側面、背面',
+'m.mo.c6':'AlphaMax のアーケード筐体、モデル バージョン 0.2。2023 年。',
+'m.mo.h2':'3D モデリング、',
+'m.mo.h2b':'小道具から街ひとつまで。',
+'m.mo.lede':'モデル、レンダリング、短いアニメーション。キットバッシュで組んだ街から、Blender で作った連鎖反応装置まで。',
+'m.ed.c1':'小学校のキャンパス景観、2024 年 8 月。',
+'m.ed.c2':'ランドスケープ彫刻、2024 年 8 月。',
+'m.ed.c3':'中国薬科大学のアートインスタレーション、2024 年 9 月。',
+'m.ed.c4':'キャンパスの展示ホール、2024 年 9 月。',
+'m.ed.c5':'手描きのアニマティック。2022 年。',
+'m.ed.h2':'映像編集、',
+'m.ed.h2b':'デザイン事務所のために、授業のために。',
+'m.ed.lede':'2024 年 8 月から 10 月にかけて品作設計（南京）のために縦型のプロジェクト紹介動画を 19 本編集しました。下はそのうちの 4 本です。1 年次の手描きアニマティックもあります。',
+'m.kg.a1':'馬の耳と肉球手袋のコスプレキャラクターが、カメラに手を伸ばしている',
+'m.kg.c1':'室内、肉球手袋で。',
+'m.kg.a2':'夕暮れの屋上に立つ、青いスカートとブーツのコスプレキャラクター',
+'m.kg.c2':'夕暮れの屋上で。',
+'m.kg.h2':'コスプレ、',
+'m.kg.h2b':'衣装をまとった別人格。',
+'m.kg.lede':'About ページのキャラクターを、マスク、ウィッグ、衣装までフル装備で。',
+'m.j1':'音楽',
+'m.j2':'3D モデリング',
+'m.j3':'映像編集',
+'m.j4':'コスプレ',
 'm.s3n':'2019 年から',
 'm.cta.work':'デザイン作品を見る →',
 'm.d.lede':'Spotify、Apple Music、YouTube Music、TIDAL、NetEase Cloud Music などで配信中。',
 'm.eyebrow':'Antirender · オリジナル音楽',
-'m.h1':'オリジナル音楽を、',
-'m.h1b':'さまざまな形で。',
+'m.h1':'音楽を中心に、',
+'m.h1b':'3D、映像編集、コスプレも。',
 'm.open':'Spotifyで開く ↗',
 'm.listen':'選曲を聴く',
 'm.s1':'オリジナル曲',
@@ -373,7 +531,7 @@ ja: {
 'm.x.h2b':'インタラクションに。',
 'm.cta.h2':'プロジェクトに音楽が必要ですか？',
 'cta.email':'メールする',
-'page.title':'音楽 | Antirender',
+'page.title':'音楽、3D、映像、コスプレ | Antirender',
 'm.all':'すべて',
 'm.card.eye':'オリジナル曲',
 'm.note.latest':'最新リリース',
@@ -384,7 +542,7 @@ ja: {
 'm.x.t1':'サウンドとビジュアライゼーション：音に反応する 25 のスケッチ',
 'm.x.t2':'ドラムマシン：タッチをデジタルに変える楽器',
 'm.x.2':'導電性のタッチパッドで、p5.js で作った WebGL ドラムマシンを鳴らす。',
-'m.lede':'すべての曲を自分で作曲・編曲・ミックスし、Antirender としてリリースしています。',
+'m.lede':'クリエイティブな別人格です。すべての曲を自分で作曲・編曲・ミックスし、Antirender としてリリースしています。3D モデリング、映像編集、コスプレもここにまとめています。',
 'm.t.lede':'各リリースで最も再生された曲を新しい順に。',
 'm.p.p1':'どの曲もコード進行とメロディから始まります。そこからパッド、アルペジオ、ベース、キー、ドラムと楽器を重ねて組み立て、アレンジだけでアイデアが伝わるまで仕上げます。',
 'm.p.p2':'ミックスと簡単なマスタリングも同じセッションで行うので、Spotify で聴ける音は最初のスケッチから書き出しまで一続きの判断の結果です。',
@@ -396,6 +554,38 @@ ja: {
 'm.cta.p':'学生映画、インタラクションのデモ、ゲームのためにオリジナル音楽を書いています。依頼内容とリファレンスを送ってください。'
 },
 fr: {
+'m.mo.a1':'Rendu en plongée d’un quartier modulaire dans une lumière chaude et brumeuse',
+'m.mo.c1':'Modular City : une grille de rues en kitbash sous une lumière volumétrique, 2023.',
+'m.mo.a2':'Rendu au niveau de la rue : un passage piéton, un taxi jaune et des enseignes',
+'m.mo.c2':'Modular City au niveau de la rue : enseignes, circulation et passages piétons, 2023.',
+'m.mo.c3':'Lamp Jump : une courte animation de lampe de bureau, 2023.',
+'m.mo.c4':'Machine de Rube Goldberg : un parcours de billes en réaction en chaîne, construit et rendu sous Blender, 2022.',
+'m.mo.a5':'Rendu d’un bol blanc et d’une cuillère en acier sur un support en bois, dans une cuisine',
+'m.mo.c5':'Rendu produit : un bol et une cuillère sur un support en bois, dans une scène de cuisine.',
+'m.mo.a6':'Modèle gris d’une borne d’arcade de face, de trois quarts, de profil et de dos',
+'m.mo.c6':'Borne d’arcade AlphaMax, version 0.2 du modèle, 2023.',
+'m.mo.h2':'Modélisation 3D,',
+'m.mo.h2b':'d’un simple objet à une ville entière.',
+'m.mo.lede':'Modèles, rendus et courtes animations, d’une ville en kitbash à une réaction en chaîne sous Blender.',
+'m.ed.c1':'Paysage d’un campus d’école primaire, août 2024.',
+'m.ed.c2':'Sculpture paysagère, août 2024.',
+'m.ed.c3':'Installation artistique, China Pharmaceutical University, septembre 2024.',
+'m.ed.c4':'Salle d’exposition de campus, septembre 2024.',
+'m.ed.c5':'Animatique dessinée à la main, 2022.',
+'m.ed.h2':'Montage vidéo,',
+'m.ed.h2b':'pour un studio de design et pour les cours.',
+'m.ed.lede':'Dix-neuf vidéos verticales de présentation montées pour Pinzuo Design (Nankin) entre août et octobre 2024, dont quatre ci-dessous, et une animatique dessinée à la main en première année.',
+'m.kg.a1':'Personnage en cosplay aux oreilles de cheval et gants pattes, tendant la main vers l’objectif',
+'m.kg.c1':'En intérieur, avec des gants pattes.',
+'m.kg.a2':'Personnage en cosplay en jupe bleue et bottes sur un toit au coucher du soleil',
+'m.kg.c2':'Sur un toit au coucher du soleil.',
+'m.kg.h2':'Cosplay,',
+'m.kg.h2b':'l’alter ego en costume.',
+'m.kg.lede':'Le personnage de la page À propos, en costume complet : masque, perruque et tenue.',
+'m.j1':'Musique',
+'m.j2':'Modélisation 3D',
+'m.j3':'Montage vidéo',
+'m.j4':'Cosplay',
 'm.s3n':'Depuis 2019',
 'm.cta.work':'Voir mes travaux de design →',
 'm.x.1':'Une bibliothèque de sons collectés pilote des visuels génératifs, jusqu’à l’en-tête interactif Rainbow Bloom.',
@@ -406,9 +596,9 @@ fr: {
 'm.p.p1':'Chaque morceau commence par une progression d’accords et une mélodie. J’empile ensuite et je structure les instruments (nappes, arpèges, basse, claviers, batterie) jusqu’à ce que l’arrangement porte l’idée à lui seul.',
 'm.p.p2':'Le mixage et le mastering de base se font dans la même session : ce que vous entendez sur Spotify suit la même chaîne de décisions, de la première esquisse à l’export.',
 'm.eyebrow':'Antirender · Musique originale',
-'m.h1':'Musique originale,',
-'m.h1b':'sous toutes ses formes.',
-'m.lede':'J’écris, j’arrange et je mixe chaque morceau moi-même, puis je les publie sous le nom d’Antirender.',
+'m.h1':'La musique d’abord,',
+'m.h1b':'puis la 3D, la vidéo et le cosplay.',
+'m.lede':'L’alter ego créatif. J’écris, j’arrange et je mixe chaque morceau moi-même, puis je les publie sous le nom d’Antirender. La modélisation 3D, le montage vidéo et le cosplay sont ici aussi.',
 'm.open':'Ouvrir sur Spotify ↗',
 'm.listen':'Écouter la sélection',
 'm.s1':'Morceaux originaux',
@@ -435,7 +625,7 @@ fr: {
 'm.cta.h2':'Besoin d’un thème ou d’un son pour un projet ?',
 'm.cta.p':'J’écris de la musique originale pour films étudiants, démos interactives et jeux ; envoyez un brief et une référence.',
 'cta.email':'M’écrire',
-'page.title':'Musique | Antirender',
+'page.title':'Musique, 3D, vidéo et cosplay | Antirender',
 'm.all':'Tout',
 'm.card.eye':'Morceau original',
 'm.note.latest':'Dernière sortie',
@@ -448,9 +638,41 @@ fr: {
 'm.x.2':'Des pastilles tactiles conductrices déclenchent une boîte à rythmes WebGL construite en p5.js.'
 },
 de: {
+'m.mo.a1':'Draufsicht-Rendering eines modularen Stadtblocks in warmem, nebligem Licht',
+'m.mo.c1':'Modular City: ein Straßenraster aus Kitbash-Teilen in volumetrischem Licht, 2023.',
+'m.mo.a2':'Rendering auf Straßenhöhe: Zebrastreifen, gelbes Taxi und Ladenschilder',
+'m.mo.c2':'Modular City auf Straßenhöhe: Schilder, Verkehr und Übergänge, 2023.',
+'m.mo.c3':'Lamp Jump: eine kurze Schreibtischlampen-Animation, 2023.',
+'m.mo.c4':'Rube-Goldberg-Maschine: eine Kugelbahn als Kettenreaktion, gebaut und gerendert in Blender, 2022.',
+'m.mo.a5':'Rendering einer weißen Schale und eines Stahllöffels auf einem Holzständer in einer Küche',
+'m.mo.c5':'Produkt-Rendering: eine Schale und ein Löffel auf einem Holzständer, in einer Küchenszene.',
+'m.mo.a6':'Graues Modell eines Arcade-Automaten von vorn, schräg, seitlich und hinten',
+'m.mo.c6':'AlphaMax-Arcade-Automat, Modellversion 0.2, 2023.',
+'m.mo.h2':'3D-Modellierung,',
+'m.mo.h2b':'vom einzelnen Objekt bis zur ganzen Stadt.',
+'m.mo.lede':'Modelle, Renderings und kurze Animationen, von einer Kitbash-Stadt bis zu einer Kettenreaktion in Blender.',
+'m.ed.c1':'Campus-Landschaft einer Grundschule, August 2024.',
+'m.ed.c2':'Landschaftsskulptur, August 2024.',
+'m.ed.c3':'Kunstinstallation, China Pharmaceutical University, September 2024.',
+'m.ed.c4':'Ausstellungshalle auf einem Campus, September 2024.',
+'m.ed.c5':'Handgezeichnetes Animatic, 2022.',
+'m.ed.h2':'Videoschnitt,',
+'m.ed.h2b':'für ein Designbüro und für den Unterricht.',
+'m.ed.lede':'Neunzehn vertikale Präsentationsvideos, geschnitten für Pinzuo Design (Nanjing) zwischen August und Oktober 2024, vier davon unten, dazu ein handgezeichnetes Animatic aus dem ersten Jahr.',
+'m.kg.a1':'Cosplay-Figur mit Pferdeohren und Pfotenhandschuhen, die zur Kamera greift',
+'m.kg.c1':'Drinnen, mit Pfotenhandschuhen.',
+'m.kg.a2':'Cosplay-Figur in blauem Rock und Stiefeln auf einem Dach bei Sonnenuntergang',
+'m.kg.c2':'Auf einem Dach bei Sonnenuntergang.',
+'m.kg.h2':'Cosplay,',
+'m.kg.h2b':'das Alter Ego im Kostüm.',
+'m.kg.lede':'Die Figur von der Über-mich-Seite im vollen Kostüm: Maske, Perücke und Outfit.',
+'m.j1':'Musik',
+'m.j2':'3D-Modellierung',
+'m.j3':'Videoschnitt',
+'m.j4':'Cosplay',
 'm.s3n':'Seit 2019',
 'm.cta.work':'Design-Arbeiten ansehen →',
-'page.title':'Musik | Antirender',
+'page.title':'Musik, 3D, Video und Cosplay | Antirender',
 'm.all':'Alle',
 'm.card.eye':'Eigener Track',
 'm.note.latest':'Neueste Veröffentlichung',
@@ -462,9 +684,9 @@ de: {
 'm.x.t2':'Drumcomputer: ein Instrument vom Berühren zum Digitalen',
 'm.x.2':'Leitfähige Touchpads lösen einen in p5.js gebauten WebGL-Drumcomputer aus.',
 'm.eyebrow':'Antirender · Eigene Musik',
-'m.h1':'Eigene Musik,',
-'m.h1b':'in vielen Formen.',
-'m.lede':'Ich schreibe, arrangiere und mische jeden Track selbst und veröffentliche sie als Antirender.',
+'m.h1':'Musik zuerst,',
+'m.h1b':'dann 3D, Video und Cosplay.',
+'m.lede':'Das kreative Alter Ego. Ich schreibe, arrangiere und mische jeden Track selbst und veröffentliche sie als Antirender. 3D-Modellierung, Videoschnitt und Cosplay sind auch hier zu finden.',
 'm.open':'Auf Spotify öffnen ↗',
 'm.listen':'Ausgewählte Tracks anhören',
 'm.s1':'Eigene Tracks',
