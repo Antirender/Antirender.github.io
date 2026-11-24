@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="zh-CN"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="《IXION》全部五章探索事件的抉择档案：每个事件画成分支树，标出保住资源最多的选项，以及通往 Beyond Time and Space 成就的路线。"><meta property="og:type" content="article"><meta property="og:title" content="IXION 抉择档案 | Antirender"><meta property="og:description" content="《IXION》全部五章探索事件的分支树与推荐选项。"><meta property="og:image" content="https://antirender.github.io/games/ixion-og.jpg"><meta property="og:image:width" content="920"><meta property="og:image:height" content="518"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Ixion 抉择档案</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,7 +56,7 @@ p { margin: 0; }
 
 .wrap { max-width: 920px; margin: 0 auto; padding-inline: 20px; padding-block: 40px 72px; display: grid; gap: 40px; }
 
-.eyebrow, .loc-code { font-family: var(--font-display); font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.eyebrow, .loc-code { font-family: var(--font-display); font-weight: 600; font-size: 13px; letter-spacing: .02em; color: var(--accent); }
 
 /* masthead */
 .masthead { display: grid; gap: 12px; }
@@ -118,7 +118,7 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
 .loc-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font-weight: 700; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 1.9rem); line-height: 1.25; }
 .loc-title .event { font-family: var(--font-display); font-weight: 600; font-size: .74em; color: var(--muted); }
 .route { display: grid; gap: 10px; margin-top: 8px; padding: 14px 16px; background: var(--good-bg); border: 1px solid var(--good-line); border-radius: 12px; }
-.label { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--muted); }
+.label { font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--muted); }
 .route .label { color: var(--good); }
 .route-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-family: var(--font-display); font-weight: 600; font-size: 17px; }
 .route-steps li { display: inline-flex; align-items: center; gap: 8px; }
@@ -167,12 +167,12 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
 .alt .r { text-align: right; }
 .alt td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .alt td.wrap { white-space: normal; font-family: var(--font-body); font-weight: 400; }
-.alt tr.group th { padding-top: 16px; font-size: 12px; letter-spacing: .1em; color: var(--accent); border-bottom: 1px solid var(--line-strong); }
+.alt tr.group th { padding-top: 16px; font-size: 12px; letter-spacing: .02em; color: var(--accent); border-bottom: 1px solid var(--line-strong); }
 
 /* grid lists: 建筑分数和农业卡片，窄屏自动变一列 */
 .block { display: grid; gap: 10px; }
 .score-groups { display: grid; gap: 22px; }
-.grid-label { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--accent); }
+.grid-label { font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--accent); }
 .score-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 8px; }
 .score-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; align-content: start; gap: 2px 10px; padding: 10px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
 .score-name { min-width: 0; overflow-wrap: anywhere; font-family: var(--font-display); font-weight: 600; font-size: 16px; line-height: 1.3; }
@@ -194,7 +194,7 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
 .timeline li { position: relative; display: grid; gap: 4px; padding: 0 0 22px 22px; }
 .timeline li:last-child { padding-bottom: 0; }
 .timeline li::before { content: ""; position: absolute; left: -8px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
-.timeline .when { font-family: var(--font-display); font-weight: 600; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.timeline .when { font-family: var(--font-display); font-weight: 600; font-size: 13px; letter-spacing: .02em; color: var(--accent); }
 .timeline .what { font-weight: 700; font-size: 17px; line-height: 1.4; }
 .timeline p { max-width: 66ch; }
 .card-text { font-size: 15px; line-height: 1.65; }
@@ -244,14 +244,14 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
     <dl class="meta">
       <div><dt>游戏</dt><dd>IXION</dd></div>
       <div><dt>难度</dt><dd>困难</dd></div>
-      <div><dt>已收录</dt><dd>第 1–5 章（全部）</dd></div>
+      <div><dt>已收录</dt><dd>第 1 到 5 章（全部）</dd></div>
       <div><dt>目标成就</dt><dd>Beyond Time and Space</dd></div>
     </dl>
     <div class="legend" aria-label="图例">
       <span class="item"><span class="badge step">1</span>推荐走法，按序号点</span>
       <span class="item"><span class="badge opt">视情况</span>特定情况下才选</span>
       <span class="item"><span class="badge bad">别选</span>会死人、丢船或白费</span>
-      <span class="item"><span class="chip lock">锁地点</span>选了就不能再做别的</span>
+      <span class="item"><span class="chip lock">锁地点</span>选了就没法再做别的</span>
     </div>
   </header>
 
@@ -262,7 +262,7 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
     <a class="chapter-tab" href="#ch3" data-target="3"><span class="t1">第 3 章</span><span class="t2">风暴中的残骸 · 14 个地点</span></a>
     <a class="chapter-tab" href="#ch4" data-target="4"><span class="t1">第 4 章</span><span class="t2">脉冲星和 Piranesi · 10 个地点</span></a>
     <a class="chapter-tab" href="#ch5" data-target="5"><span class="t1">第 5 章</span><span class="t2">Remus 和终局 · 9 个地点</span></a>
-    <a class="chapter-tab" href="#sphere" data-target="sphere"><span class="t1">圆球成就</span><span class="t2">Beyond Time and Space · 第 2–5 章</span></a>
+    <a class="chapter-tab" href="#sphere" data-target="sphere"><span class="t1">圆球成就</span><span class="t2">Beyond Time and Space · 第 2 到 5 章</span></a>
     <a class="chapter-tab" href="#build" data-target="build"><span class="t1">基建</span><span class="t2">区域专精 · 垃圾 · 农业</span></a>
   </nav>
 
@@ -302,7 +302,7 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
           <p>联合国宣布 DOLOS 是人类公敌，自己变成威权的生态法西斯政府。DOLOS 仍造出第二座空间站 Protagoras，前往宜居行星 Remus。联合国的 Etemenanki 从内部瓦解了 Protagoras，之后又被黑市组织 BMS 的战舰 Piranesi 摧毁。联合国、DOLOS 和 BMS 最后都垮了。</p>
         </li>
         <li>
-          <span class="when">第 1–2 章</span>
+          <span class="when">第 1 到 2 章</span>
           <span class="what">废墟太阳系，追查 Protagoras</span>
           <p>Tiqqun 回到被毁的太阳系打捞幸存者，得知 Protagoras 去了 Remus，一路追查它的下落。维基百科的剧情概要说 Tiqqun 在途中找回了更稳定的 IXION 引擎。</p>
         </li>
@@ -1855,10 +1855,10 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
       <div class="notes">
         <h4>备注</h4>
         <ul>
-          <li>这一带的冰云会损坏外部设施，可能打掉 1–2 块太阳能板。TechRaptor 建议先把 Tiqqun 开到 Deville 59 躲开大部分冰云，需要对接时再过去。</li>
+          <li>这一带的冰云会损坏外部设施，可能打掉 1 到 2 块太阳能板。TechRaptor 建议先把 Tiqqun 开到 Deville 59 躲开大部分冰云，需要对接时再过去。</li>
           <li>修复阶段要把 Tiqqun 停在 Protagoras 旁边，玩家说这段很难，先备足合金和电。</li>
           <li>一次进来 950 个冷冻舱和 250 人：提前开第 3 区放冷冻舱、腾出住处，并留一艘货船专门运人。</li>
-          <li>想见长老的话，开第 2 区后那个 The Dangers of Space Exploration 请求要承诺“死亡不超过 5 人”，不能选 0 人（玩家说法）。</li>
+          <li>想见长老的话，开第 2 区后那个 The Dangers of Space Exploration 请求要承诺“死亡不超过 5 人”，别选 0 人（玩家说法）。</li>
         </ul>
       </div>
     </section>
@@ -2221,7 +2221,7 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
         <li>圆球成就在第 2 章只涉及 Rokatansky D79 一处，其余地点照常按推荐走。整条路线见“圆球成就”页。</li>
         <li>第二次 VOHLE 跃迁会永久减少 100 船体上限，掉血也更快。多建一个 EVA 气闸。</li>
         <li>灰色云团里飞过的飞船和探测器都会被摧毁，派出去之前先看航线。</li>
-        <li>Immortan Star 的冰云会损坏外部设施，可能打掉 1–2 块太阳能板。把 Tiqqun 开到 Deville 59 能躲开大部分。</li>
+        <li>Immortan Star 的冰云会损坏外部设施，可能打掉 1 到 2 块太阳能板。把 Tiqqun 开到 Deville 59 能躲开大部分。</li>
         <li>提前研究：科学船的 Exoskeletons（Fargo 39、Tatra V8）和 Deep Dive Apparatus（Perenti 85、Chevy 34、Tatra V8；有攻略说圆球链也要它）；Tech Lab 的 Assistant Promotion，科研从每 30 周期 1 点变成每 5 周期 3 点。</li>
         <li>开第 2 区用 Override Locks，要 80 合金、1 电子、16 食物，会搬过去 40 人。开区后的请求里有一个永久 −1 稳定度，另外两个各 +10% 信任。</li>
         <li>查 Protagoras 下落的线索地点做完第 3 个时，剧情会给一次永久 −1 稳定度，躲不掉。困难模式攻略统计，第 2 章一共有两次这样的剧情扣分。实测在 Tatra V8 选 Naomi Protocol: Interrogate the P.A. 之后 −1，可能就是这一次。</li>
@@ -3349,7 +3349,7 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
     <header class="chapter-head">
       <p class="loc-code">Chapter 4</p>
       <h2 class="chapter-title" id="ch4-title">第 4 章 · 脉冲星和 Piranesi</h2>
-      <p class="lede">星系是 PSR B1257+12，中间是一颗脉冲星（12A），行星按 12C–12J 编号。Piranesi 被叫醒后会一路追着 Tiqqun 打，最后要引爆脉冲星把它毁掉。</p>
+      <p class="lede">星系是 PSR B1257+12，中间是一颗脉冲星（12A），行星按 12C 到 12J 编号。Piranesi 被叫醒后会一路追着 Tiqqun 打，最后要引爆脉冲星把它毁掉。</p>
       <div class="total">
         <p class="label">本章合计（10 个地点，按推荐走法；12J、12C、未知结构的到达科研没查到）</p>
         <p class="chips"><span class="chip">科研 <b>约 +1040</b></span><span class="chip">冷冻舱 <b>+800</b></span><span class="chip">合金 <b>+22</b></span><span class="chip">电子 <b>+1</b></span><span class="chip key">Sedation Cell（Cell Housing 容量 +60%）</span></p>
@@ -3986,7 +3986,7 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
             <div class="node">
               <div class="node-top"><span class="badge bad">别选</span><span class="opt">悄悄处理掉并解剖</span></div>
               <p class="gloss">拿这几名队员换一点科研。</p>
-              <p class="chips"><span class="chip">科研 <b>约 +6–10</b></span></p>
+              <p class="chips"><span class="chip">科研 <b>约 +6 到 10</b></span></p>
             </div>
           </li>
         </ul>
@@ -4118,7 +4118,7 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
               <li class="n-rec">
                 <div class="node">
                   <div class="node-top"><span class="badge step">2</span><span class="opt">Construct Icarus III</span></div>
-                  <p class="gloss">要先研究两项科技：一个装在 Icarus 外面的法拉第笼，和一个探测器。会用掉一艘科学船。</p>
+                  <p class="gloss">要先研究两项科技：装在 Icarus 外面的法拉第笼，以及探测器。会用掉一艘科学船。</p>
                   <p class="chips"><span class="chip cost">科学船 <b>−1</b></span></p>
                 </div>
                 <ul>
@@ -4152,7 +4152,7 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
       <p class="loc-code">Chapter 4 · Notes</p>
       <h3 class="loc-title" id="memo4-title">第四章备忘</h3>
       <ul>
-        <li>时间：从这一章起，一章待超过 120 周期，每个区稳定度 −2（第 1–3 章是 180 周期、−1）。困难模式攻略还记了本章有一次剧情 −2 稳定度。</li>
+        <li>时间：从这一章起，一章待超过 120 周期，每个区稳定度 −2（第 1 到 3 章是 180 周期、−1）。困难模式攻略还记了本章有一次剧情 −2 稳定度。</li>
         <li>科学船：Piranesi 和 Icarus III 各用掉一艘，提前造两艘新的去送，有经验的老船留着。</li>
         <li>自动返航：12H、12C、12J 和 Piranesi 都有把船遥控带回来的选项，看起来要科学船有自动返航升级（Steam 玩家叫它 auto-return），具体名字没查到。</li>
         <li>顺序：叫醒 Piranesi 之前把能做的地点做完，叫醒后照<a href="#c4-chase">躲避顺序</a>挪 Tiqqun。</li>
@@ -4269,7 +4269,7 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
           <div class="step-head"><span class="badge step">1</span><span class="step-place">第 4 章末就要备好</span></div>
           <dl class="step-row">
             <dt>清单</dt>
-            <dd>多建 1–2 个 EVA 气闸；存约 1200 合金、500 聚合物；电池尽量往 1000 格铺；太阳能板建满。走结局 B 还要训练好约 600 名殖民者。</dd>
+            <dd>多建 1 到 2 个 EVA 气闸；存约 1200 合金、500 聚合物；电池尽量往 1000 格铺；太阳能板建满。走结局 B 还要训练好约 600 名殖民者。</dd>
             <dt>理由</dt>
             <dd>有玩家说电池只用多余的电充，到第 5 章再补来不及。一位玩家第 5 章才开始铺，被打爆前只铺到 930 格。</dd>
           </dl>
@@ -4289,7 +4289,7 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
             <dt>做</dt>
             <dd>在 Remus 见 Ashtangites，从三座神庙拿回设计图碎片，研究并建造 Bioengineering Center（500 合金 + 9 电子，14×14），让全体船员适应 Remus 的大气，要 10 个周期。不理会关于 Romulus 和“Edden 在说谎”的通讯。</dd>
             <dt>注意</dt>
-            <dd>过了 Last Stand 才能加入 Ashtangites。每个区都建火车站，船员才去得了那栋楼；有玩家没建，适应拖了 50–100 个周期。</dd>
+            <dd>过了 Last Stand 才能加入 Ashtangites。每个区都建火车站，船员才去得了那栋楼；有玩家没建，适应拖了 50 到 100 个周期。</dd>
           </dl>
         </li>
         <li class="step-card">
@@ -4782,7 +4782,7 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
       <p class="loc-code">Chapter 5 · Notes</p>
       <h3 class="loc-title" id="memo5-title">第五章备忘</h3>
       <ul>
-        <li>第 4 章末的清单：再加 1–2 个 EVA 气闸，存约 1200 合金和 500 聚合物，电池往 1000 格铺，太阳能板建满；走结局 B 要训练约 600 名殖民者。</li>
+        <li>第 4 章末的清单：再加 1 到 2 个 EVA 气闸，存约 1200 合金和 500 聚合物，电池往 1000 格铺，太阳能板建满；走结局 B 要训练约 600 名殖民者。</li>
         <li>存档：进第 5 章马上存一个，开始 Remus 事件之前再存一个，Aventine 选 Balance 之前再存一个。</li>
         <li>合金：这一章合金优先给电池和修船。科研只在还缺关键研究时才拿合金换。</li>
         <li>时间：一章 120 周期、−2 的抑郁计时还在，Piranesi 也在逼近。</li>
@@ -4891,7 +4891,7 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
       <p class="loc-code">Notes</p>
       <h3 class="loc-title" id="sphere-notes-title">注意事项</h3>
       <ul>
-        <li>这条路线拼自 2022–2024 年的几份玩家攻略，细节有出入。每一步之前存一个档。</li>
+        <li>这条路线拼自 2022 到 2024 年的几份玩家攻略，细节有出入。每一步之前存一个档。</li>
         <li>如果 Rokatansky D79 已经选了 Leave the planet 或 Study center，这个档的圆球链大概率已经断了。</li>
         <li>有攻略说要科学船研究 Deep Dive Apparatus 才能做完整条链，没有证实；第 2 章本来就要研究它。</li>
         <li>第 5 章有两个结局，攻略没说这条链和结局会不会互相影响。</li>
@@ -4934,7 +4934,7 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
           <tbody>
             <tr><td>回收 Recycling</td><td class="r num">300</td><td class="r num">800</td><td>回收建筑产量 +30%；垃圾堆积的稳定度惩罚减半</td><td>食物产量 +15%；工业建筑速度 +30%</td><td>A Junker's Dream</td></tr>
             <tr><td>食物 Food</td><td class="r num">400</td><td class="r num">800</td><td>食物建筑用水 −10%；所有建筑垃圾 +30%</td><td>本区稳定度 +1</td><td>Space Greenhouse</td></tr>
-            <tr><td>太空 Space</td><td class="r num">450</td><td class="r num">700</td><td>船坞装卸 +30%；修船效率 +10%</td><td>飞船和探测器组装 +30%；修船效率 +20%</td><td>—</td></tr>
+            <tr><td>太空 Space</td><td class="r num">450</td><td class="r num">700</td><td>船坞装卸 +30%；修船效率 +10%</td><td>飞船和探测器组装 +30%；修船效率 +20%</td><td>无</td></tr>
             <tr><td>工业 Industry</td><td class="r num">300</td><td class="r num">800</td><td>电池容量 +20%</td><td>维修速度 +30%</td><td>Work Harder</td></tr>
             <tr><td>人口 Population</td><td class="r num">400</td><td class="r num">1000</td><td>食堂供餐量翻倍</td><td>每个稳定度建筑多 +1 稳定度</td><td>Suburban Perfection</td></tr>
           </tbody>
@@ -5088,7 +5088,7 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
       <ul>
         <li>平时最值的是回收区：蘑菇墙加 Waste Treatment Center，回收 T2 之外还能顺带食物或工业 T1。</li>
         <li>为成就冲 T2：先腾出一个区，建好就关电，成就跳出来再拆，换回原来的布局。拆之前确认仓库有地方放退回来的资源。</li>
-        <li>T2 要 700–1000 分，差不多要把整个区按一种专精来建；住宅和仓库塞多了就到不了线。</li>
+        <li>T2 要 700 到 1000 分，差不多要把整个区按一种专精来建；住宅和仓库塞多了就到不了线。</li>
         <li>按 NamuWiki，一个区的地方通常只够两个 T1 或一个 T2；靠双标签建筑可以叠出两个 T2。</li>
         <li>分数性价比差的建筑（攻略作者的说法）：Optimized Quarter、Crop Farm、Drone Bay、Exo-fighting Dome。</li>
         <li>想直接看分数：SpecializationsCustomizer mod 会在建筑说明里显示分数，在 DLS 里显示全区合计。装 mod 会不会影响成就，我没查到。</li>
@@ -5125,7 +5125,7 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
               <tr><td>DLS Center</td><td>研究 + 建筑</td><td>用来颁布政令；冲回收专精的区里也建一个</td></tr>
               <tr><td>Waste Recycling</td><td>DLS 政令</td><td>垃圾进仓库，不再被排进太空；这个区稳定度 −1</td></tr>
               <tr><td>垃圾仓库</td><td>建筑</td><td>仓库设成 Waste。多建几个小仓库，搬运车更多</td></tr>
-              <tr><td>Waste Treatment Center</td><td>研究（第 2 层）+ 建筑</td><td>每 10 周期把 50 垃圾换成 50 合金、20–25 聚合物或 1 电子</td></tr>
+              <tr><td>Waste Treatment Center</td><td>研究（第 2 层）+ 建筑</td><td>每 10 周期把 50 垃圾换成 50 合金、20 到 25 聚合物或 1 电子</td></tr>
               <tr><td>Nihei Quarter Protocol</td><td>研究（第 3 层）</td><td>住宅产的垃圾大幅增加，这是“无限”的来源</td></tr>
               <tr><td>Cell Housing</td><td>建筑（墙）</td><td>产垃圾是普通住宅的 3 倍，也最省电</td></tr>
               <tr><td>Sedation Cell</td><td>Cell Housing 升级</td><td>容量 +60%，同样的墙位住更多人。第 4 章拆掉<a href="#c4-structure">未知结构</a>得到</td></tr>
@@ -5146,7 +5146,7 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
               <tr class="group"><th colspan="3">产垃圾</th></tr>
               <tr><td>Cell Housing</td><td>每 100 人每周期约 1</td><td>原始数据：每 20 人每 5 周期 1</td></tr>
               <tr><td>其他住宅</td><td>每 300 人每周期约 1</td><td>原始数据：每 20 人每 15 周期 1</td></tr>
-              <tr><td>Nuclear Power Plant</td><td>每周期 3–8</td><td>每烧 1 氢产 1 垃圾；氢会用完</td></tr>
+              <tr><td>Nuclear Power Plant</td><td>每周期 3 到 8</td><td>每烧 1 氢产 1 垃圾；氢会用完</td></tr>
               <tr><td>Crop Farm（9 块田）</td><td>每周期约 1.3</td><td>每次收获 13</td></tr>
               <tr><td>Algae Farm（4 个池）</td><td>每次收获 9</td><td>每多一个池再 +1</td></tr>
               <tr><td>Steel Mill 等工厂</td><td>每次加工 1</td><td>Polymer Refinery、Electronics Factory、Fusion Station 同样</td></tr>
@@ -5169,13 +5169,13 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
             <dt>需求</dt>
             <dd>困难模式下修船每周期最多吃 24 合金（困难模式攻略记的上限）。</dd>
             <dt>处理</dt>
-            <dd>每个处理中心每周期约 5 合金，有回收专精约 6.5。顶满 24 要 5 个，有专精 4 个就够；再多建 1–2 个给建筑和飞船用。</dd>
+            <dd>每个处理中心每周期约 5 合金，有回收专精约 6.5。顶满 24 要 5 个，有专精 4 个就够；再多建 1 到 2 个给建筑和飞船用。</dd>
             <dt>垃圾</dt>
-            <dd>4–5 个处理中心每周期吃 20–25 垃圾。</dd>
+            <dd>4 到 5 个处理中心每周期吃 20 到 25 垃圾。</dd>
             <dt>人口</dt>
-            <dd>按上表的数字，要约 2000–2500 人住在 Cell Housing；住普通住宅要 3 倍。NamuWiki 的说法是，人口 4000 以上，光靠回收区就能满足大部分资源需求。这个估算可能偏乐观，见下面的注意事项。</dd>
+            <dd>按上表的数字，要约 2000 到 2500 人住在 Cell Housing；住普通住宅要 3 倍。NamuWiki 的说法是，人口 4000 以上，光靠回收区就能满足大部分资源需求。这个估算可能偏乐观，见下面的注意事项。</dd>
             <dt>补充</dt>
-            <dd>一座核电站每周期多 3–8 垃圾，能补缺口，但氢用完就没了。</dd>
+            <dd>一座核电站每周期多 3 到 8 垃圾，能补缺口，但氢用完就没了。</dd>
           </dl>
         </li>
       </ol>
@@ -5186,7 +5186,7 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
       <h3 class="loc-title" id="waste-tips-title">布局和注意事项</h3>
       <ul>
         <li>回收区：处理中心和蘑菇墙放同一个区，凑回收 T2，处理中心产量 +30%。蘑菇墙建好关电，只当专精分，开着会跟处理中心抢垃圾。配方见上面“冲 T2 的配方”。</li>
-        <li>人口估算可能偏乐观：一位玩家说游戏后来删掉了 Cell Housing 的垃圾说明，他实测比“每 20 人每 5 周期 1”低很多；一位 5000 多人口的玩家说垃圾不够让水处理中心和一个处理中心一直开着，后来听说是 Cell Housing 的 bug；还有一位说 Nihei 反而让住宅垃圾变少，跟多数人的说法相反。先建 2–3 个处理中心，看垃圾仓库涨得多快再加。</li>
+        <li>人口估算可能偏乐观：一位玩家说游戏后来删掉了 Cell Housing 的垃圾说明，他实测比“每 20 人每 5 周期 1”低很多；一位 5000 多人口的玩家说垃圾不够让水处理中心和一个处理中心一直开着，后来听说是 Cell Housing 的 bug；还有一位说 Nihei 反而让住宅垃圾变少，跟多数人的说法相反。先建 2 到 3 个处理中心，看垃圾仓库涨得多快再加。</li>
         <li>食物：Crop Farm 和 Algae Farm 要水。别用 Water Treatment Center 供水，它每周期吃 25 垃圾，差不多是整个循环一周期的量；用 Fusion Station 烧冰。见<a href="#farms">农业设施</a>。</li>
         <li>搬运：每个仓库的搬运车有限，小仓库 5 辆，研究能加。住宅附近多放几个小的垃圾仓库，处理中心旁边也放垃圾仓库，合金仓库放在 EVA 气闸旁边。整个循环尽量放在同一个区，跨区运输很慢。</li>
         <li>稳定度：回收政令每个区 −1，垃圾堆积也会扣稳定度（回收专精 T1 起减半），用 Propaganda 之类抵掉。</li>
@@ -5210,8 +5210,8 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
           <li>每 5 周期开一顿饭，1 食物喂 10 人，所以每周期 1 食物养约 50 人。</li>
           <li>配给政令（在 DLS 里设）：Restricted 时 1 食物喂 16 人，稳定度 −1；Increased 时喂 7 人，稳定度 +1。困难模式攻略说 Restricted 非常划算。</li>
           <li>Mess Hall 的最后一级升级（最后一圈科技）让 1 食物喂 20 人，玩家说这是食物上最大的一次提升。</li>
-          <li>食物条留在 125–130%，给人口增长留余量。</li>
-          <li>水不能跨区运。种 Crop 或 Algae 的区，每个区都要有自己的水源。</li>
+          <li>食物条留在 125 到 130%，给人口增长留余量。</li>
+          <li>水没法跨区运。种 Crop 或 Algae 的区，每个区都要有自己的水源。</li>
         </ul>
       </div>
 
@@ -5291,7 +5291,7 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
             <dl class="step-row">
               <dt>造价</dt><dd>80 合金 + 5 电子</dd>
               <dt>专精</dt><dd>回收 + 工业各 35</dd>
-              <dt>备注</dt><dd>25 垃圾送进处理中心能换约 25 合金，差不多是困难模式修船一周期的上限。有冰就用聚变站，这个只在垃圾多到用不完时开；有玩家也说它贵到不能一直开。在实行 Body Recycling 政令的区启用它，拿成就 Soylent Green。</dd>
+              <dt>备注</dt><dd>25 垃圾送进处理中心能换约 25 合金，差不多是困难模式修船一周期的上限。有冰就用聚变站，这个只在垃圾多到用不完时开；有玩家也说它贵到没法一直开。在实行 Body Recycling 政令的区启用它，拿成就 Soylent Green。</dd>
             </dl>
           </li>
           <li class="card">
@@ -5312,7 +5312,7 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
             <div class="step-head"><span class="badge step">1</span><span class="step-place">前期：昆虫农场</span></div>
             <dl class="step-row">
               <dt>建</dt>
-              <dd>每个区 5–6 个 Insect Farm，不用水。</dd>
+              <dd>每个区 5 到 6 个 Insect Farm，不用水。</dd>
               <dt>政令</dt>
               <dd>配给设成 Restricted，同样的食物多养六成人。</dd>
             </dl>
@@ -5415,7 +5415,7 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
       <li><a href="https://steamcommunity.com/app/1113120/discussions/0/3720566578375601554/" rel="noopener">Self-sustaining in Chapter 1</a> · Steam 讨论 · 用垃圾自给自足的玩家经验</li>
       <li><a href="https://itemlevel.net/things-i-wish-i-knew-before-playing-ixion" rel="noopener">Things I Wish I Knew Before Playing IXION</a> · ItemLevel · 处理中心的转换比例</li>
       <li><a href="https://steamcommunity.com/app/1113120/discussions/0/3764482197526613392/" rel="noopener">Crops and Algae Farm Question</a> · Steam 讨论 · 作物和藻类的满升级数据</li>
-      <li><a href="https://steamcommunity.com/app/1113120/discussions/0/4413046385619873721/" rel="noopener">Early Game Food</a> · Steam 讨论 · 每周期 1 食物养 50 人、食物条 125–130%</li>
+      <li><a href="https://steamcommunity.com/app/1113120/discussions/0/4413046385619873721/" rel="noopener">Early Game Food</a> · Steam 讨论 · 每周期 1 食物养 50 人、食物条 125 到 130%</li>
       <li><a href="https://steamcommunity.com/app/1113120/discussions/0/3735205021132212782/" rel="noopener">Best/ effective FOOD building</a> · Steam 讨论 · 玩家的食物配置、Mess Hall 升级和水处理中心</li>
       <li><a href="https://steamcommunity.com/app/1113120/discussions/0/3720566578372710381/" rel="noopener">Crop farms ineffiecent and a waste of space</a> · Steam 讨论 · 作物农场的早期数据和藻类的解锁条件</li>
     </ul>

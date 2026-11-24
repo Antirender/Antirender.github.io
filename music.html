@@ -37,6 +37,26 @@
 .alt-link{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.35rem;aspect-ratio:16/9;padding:1rem;border:1px solid var(--border);border-radius:12px;background:var(--card);color:inherit;text-decoration:none;font-weight:700;text-align:center;transition:border-color .2s}
 .alt-link small{font-weight:400;color:var(--muted)}
 .alt-link:hover{border-color:currentColor}
+.pano-block{margin-top:1.4rem}
+.pano{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#0c1a2c}
+.pano canvas{display:block;width:100%;aspect-ratio:16/9;cursor:grab;touch-action:pan-y;outline:none}
+.pano canvas:active{cursor:grabbing}
+.pano canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--accent)}
+.pano-fallback{display:block;width:100%;height:auto}
+.pano--live .pano-fallback{display:none}
+.pano-hint{position:absolute;left:50%;bottom:.8rem;transform:translateX(-50%);margin:0;padding:.35rem .8rem;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:.8rem;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.pano:not(.pano--live) .pano-hint,.pano.is-touched .pano-hint{opacity:0}
+.pano-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;margin-top:.7rem}
+.pano-bar .chips{margin:0}
+.pano-cap{margin:0;font-size:.86rem;line-height:1.45;color:var(--muted);flex:1 1 18rem}
+.pano-strip-fig{margin:1.4rem 0 0}
+.pano-strip{overflow-x:auto;border-radius:12px;border:1px solid var(--border);cursor:grab;scrollbar-width:thin}
+.pano-strip img{display:block;height:clamp(260px,42vw,480px);width:auto;max-width:none}
+.pano-strip.is-dragging{cursor:grabbing;user-select:none}
+.pano-strip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.pano-strip-fig figcaption{margin-top:.55rem;font-size:.86rem;line-height:1.45;color:var(--muted)}
+@media(min-width:861px){.alt-grid--3>:last-child:nth-child(3n+1){grid-column:2}}
+@media(max-width:640px){.pano canvas{aspect-ratio:4/3}}
 .alt-grid--thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}
 .alt-grid--thumbs img{aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
 .lb-thumb{cursor:zoom-in;transition:opacity .2s}
@@ -73,7 +93,7 @@ html:has(.lightbox[open]){overflow:hidden}
           <li><a href="work.html" data-i18n="nav.work">Work</a></li>
           <li><a href="about.html" data-i18n="nav.about">About</a></li>
           <!-- <li><a href="about.html#resume" data-i18n="nav.resume">Resume</a></li> -->
-          <li><a href="music.html" class="active" data-i18n="nav.music">Beyond design</a></li>
+          <li><a href="music.html" class="active" aria-current="page" data-i18n="nav.music">Beyond design</a></li>
           <!-- <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li> -->
         </ul>
       </nav>
@@ -97,13 +117,13 @@ html:has(.lightbox[open]){overflow:hidden}
     <div class="wrap">
       <!-- <span class="eyebrow" data-i18n="m.eyebrow">Antirender · Original music</span> -->
       <h1><span data-i18n="m.h1">Music first,</span><br><span class="dim" data-i18n="m.h1b">then 3D, video, games and more.</span></h1>
-      <p class="lede" data-i18n="m.lede">The creative alter ego. I write, arrange and mix every track myself and release them as Antirender. 3D modeling, video editing, games, aerial photos and cosplay live here too.</p>
+      <p class="lede" data-i18n="m.lede">The creative alter ego. I write, arrange and mix every track myself and release them as Antirender. 3D modeling, compositing, video editing, games, aerial photos and cosplay live here too.</p>
       <div class="hero-actions">
         <a class="btn" href="#tracks" data-i18n="m.listen">Listen to selected tracks</a>
         <a class="btn btn-outline" href="https://open.spotify.com/artist/6IjMPyKB4LeW2H3cSgZLmW" target="_blank" rel="noopener" data-i18n="m.open">Open on Spotify ↗</a>
         <a class="btn btn-outline" href="https://music.163.com/#/artist?id=33136081" target="_blank" rel="noopener" data-i18n="m.open163">NetEase Cloud Music ↗</a>
       </div>
-      <nav class="jump" aria-label="On this page"><a class="chip" href="#tracks" data-i18n="m.j1">Music</a><a class="chip" href="#modeling" data-i18n="m.j2">3D modeling</a><a class="chip" href="#editing" data-i18n="m.j3">Video editing</a><a class="chip" href="#games" data-i18n="m.j5">Games</a><a class="chip" href="#aerial" data-i18n="m.j6">Aerial</a><a class="chip" href="#cosplay" data-i18n="m.j4">Cosplay</a></nav>
+      <nav class="jump" aria-label="On this page"><a class="chip" href="#tracks" data-i18n="m.j1">Music</a><a class="chip" href="#modeling" data-i18n="m.j2">3D modeling</a><a class="chip" href="#compositing" data-i18n="m.j7">Compositing</a><a class="chip" href="#editing" data-i18n="m.j3">Video editing</a><a class="chip" href="#games" data-i18n="m.j5">Games</a><a class="chip" href="#aerial" data-i18n="m.j6">Aerial</a><a class="chip" href="#cosplay" data-i18n="m.j4">Cosplay</a></nav>
       <div class="stats">
         <div><b>36</b><span data-i18n="m.s1">Original tracks</span></div>
         <div><b>7</b><span data-i18n="m.s2">Self-released albums</span></div>
@@ -145,7 +165,7 @@ html:has(.lightbox[open]){overflow:hidden}
   <section class="section" id="process">
     <div class="wrap">
       <div class="split reveal">
-        <img src="image/logic_cap.png" alt="Logic Pro arrangement: pads, arps, bass, keys and melody layers across a multi-track session" data-i18n-alt="m.p.alt" loading="lazy">
+        <img width="1324" height="850" src="image/logic_cap.webp" alt="Logic Pro arrangement: pads, arps, bass, keys and melody layers across a multi-track session" data-i18n-alt="m.p.alt" loading="lazy">
         <div>
           <!-- <span class="eyebrow" data-i18n="m.p.eyebrow">Process</span> -->
           <h2 style="font-size:clamp(1.5rem,1.2rem + 1.4vw,2.2rem);margin-bottom:.8rem"><span data-i18n="m.p.h2">Written from scratch,</span> <span class="dim" data-i18n="m.p.h2b">finished end to end.</span></h2>
@@ -193,19 +213,40 @@ html:has(.lightbox[open]){overflow:hidden}
     <div class="wrap">
       <div class="section-head reveal">
         <h2><span data-i18n="m.mo.h2">3D modeling,</span> <span class="dim" data-i18n="m.mo.h2b">from a single prop to a whole city.</span></h2>
-        <p class="lede" data-i18n="m.mo.lede">Models, renders and short animations, from a kitbashed city to a chain reaction built in Blender.</p>
+        <p class="lede" data-i18n="m.mo.lede">Models, lit and shaded renders and short animations, from a kitbashed city to a chain reaction built in Blender.</p>
       </div>
-      <div class="alt-grid alt-grid--2 reveal" data-lightbox data-collapse="4">
+      <div class="alt-grid alt-grid--2 reveal" data-lightbox data-collapse="6">
         <figure><img src="image/alter/city.webp" width="1600" height="900" alt="Overhead render of a modular city block in warm, foggy light" data-i18n-alt="m.mo.a1" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c1">Modular City: a kitbashed street grid in volumetric light, 2023.</span></figcaption></figure>
         <figure><img src="image/alter/city-street.webp" width="1600" height="900" alt="Street-level render: a crosswalk, a yellow taxi and shop signs" data-i18n-alt="m.mo.a2" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c2">Modular City at street level: signs, traffic and crossings, 2023.</span></figcaption></figure>
         <figure><video controls playsinline preload="none" poster="image/alter/rube-goldberg.webp" width="1280" height="720" src="image/alter/rube-goldberg.mp4"></video><figcaption><span data-i18n="m.mo.c4">Rube Goldberg machine: a chain reaction ball run built and rendered in Blender, 2022.</span></figcaption></figure>
         <figure><video controls playsinline preload="none" poster="image/alter/ball-run-v04.webp" width="1280" height="720" src="image/alter/ball-run-v04.mp4"></video><figcaption><span data-i18n="m.mo.c7">Ball run, version 0.4: an earlier indoor draft of the chain reaction, 2022.</span></figcaption></figure>
         <figure><video controls playsinline preload="none" poster="image/alter/lamp-jump.webp" width="1280" height="720" src="image/alter/lamp-jump.mp4"></video><figcaption><span data-i18n="m.mo.c3">Lamp Jump: a short desk lamp animation, 2023.</span></figcaption></figure>
+        <figure><video controls playsinline preload="none" poster="image/alter/anim-exercises.webp" width="1280" height="720" src="image/alter/anim-exercises.mp4"></video><figcaption><span data-i18n="m.mo.c11">Animation exercises in Maya: a bouncing ball, a heavy and a light ball, a ball with a tail and a lamp playing with a ball, 2023.</span></figcaption></figure>
         <figure><img src="image/alter/bowl.webp" width="1600" height="900" alt="Render of a white bowl and an egg beater on a wooden stand in a kitchen" data-i18n-alt="m.mo.a5" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c5">Product render: the bowl and egg beater from Oxygen Not Included, modeled and set in a kitchen scene.</span></figcaption></figure>
         <figure><img src="image/alter/arcade-room-1.webp" width="1600" height="900" alt="Render of an arcade room with textured and untextured cabinets and stools" data-i18n-alt="m.mo.a8" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c8">Arcade room: finished cabinets beside grey-box ones.</span></figcaption></figure>
         <figure><img src="image/alter/arcade-room-2.webp" width="1600" height="900" alt="Wide render of the arcade room with cabinets, a pinball table, racing seats and metal shelves" data-i18n-alt="m.mo.a9" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c9">The room from the corner: cabinets, a pinball table, racing seats and shelving.</span></figcaption></figure>
         <figure><img src="image/alter/arcade-room-3.webp" width="1600" height="900" alt="Arcade cabinets, stools and shelves in a row against a dark wall" data-i18n-alt="m.mo.a10" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c10">The same cabinets in a row under low light.</span></figcaption></figure>
         <figure><img src="image/alter/arcade.webp" width="1200" height="1092" alt="Grey model of an arcade cabinet from the front, three-quarter, side and back" data-i18n-alt="m.mo.a6" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c6">AlphaMax arcade cabinet, model version 0.2, 2023.</span></figcaption></figure>
+        <figure><img src="image/alter/light-desk.webp" width="1600" height="900" alt="Night render of a cluttered desk lit by a desk lamp and a glowing monitor" data-i18n-alt="m.mo.a12" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c12">Lighting: a cluttered desk at night, lit by the lamp and the glow of the monitor, 2023.</span></figcaption></figure>
+        <figure><img src="image/alter/light-room.webp" width="960" height="540" alt="Daylight render of a study: sun from a window falls across a desk, a chair and white shelves" data-i18n-alt="m.mo.a13" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c13">Lighting: a study in afternoon sun, light from the window falling across the desk and shelves, 2023.</span></figcaption></figure>
+        <figure><img src="image/alter/surf-cup.webp" width="1600" height="900" alt="Render of a red plastic cup in a white room by a window" data-i18n-alt="m.mo.a14" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c14">Surfacing: a red plastic cup, shaded and lit in a white room, 2023.</span></figcaption></figure>
+        <figure><img src="image/alter/surf-wood.webp" width="960" height="540" alt="Three wooden spheres by a window, each with a different wood material" data-i18n-alt="m.mo.a15" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c15">Surfacing: three wood materials tried on spheres, 2023.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- compositing -->
+  <section class="section" id="compositing">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2><span data-i18n="m.vx.h2">Compositing,</span> <span class="dim" data-i18n="m.vx.h2b">from raw plate to finished shot.</span></h2>
+        <p class="lede" data-i18n="m.vx.lede">Shots composited in Nuke: a tracked insert with cleanup, two camera projections and a muzzle flash. Where there is a plate, the clip plays it first, then the finished shot.</p>
+      </div>
+      <div class="alt-grid alt-grid--2 reveal">
+        <figure><video controls playsinline preload="none" poster="image/alter/vfx-storefront.webp" width="1280" height="720" src="image/alter/vfx-storefront.mp4"></video><figcaption><span data-i18n="m.vx.c1">Storefront: a photo tracked into the frame beside the door and graded to the plate, with the stamp and the last letter of the sign painted out. Plate first, then the composite.</span></figcaption></figure>
+        <figure><video controls playsinline preload="none" poster="image/alter/vfx-meadow.webp" width="1280" height="720" src="image/alter/vfx-meadow.mp4"></video><figcaption><span data-i18n="m.vx.c2">Meadow: a photo split into three depth layers and projected onto cards, so the camera drifts with real parallax while a crow flies in toward the lens.</span></figcaption></figure>
+        <figure><video controls playsinline preload="none" poster="image/alter/vfx-mountains.webp" width="1280" height="720" src="image/alter/vfx-mountains.mp4"></video><figcaption><span data-i18n="m.vx.c3">Mountains: four layers of a matte painting set on cards in 3D space and seen through a moving camera, so the cliff slides past the far peaks.</span></figcaption></figure>
+        <figure><video controls playsinline preload="none" poster="image/alter/vfx-muzzle.webp" width="1280" height="720" src="image/alter/vfx-muzzle.mp4"></video><figcaption><span data-i18n="m.vx.c4">Muzzle flash: a flash element placed on the barrel in a night plate. Plate first, then the composite, both at half speed.</span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -214,12 +255,20 @@ html:has(.lightbox[open]){overflow:hidden}
   <section class="section" id="editing">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2><span data-i18n="m.ed.h2">Video editing,</span> <span class="dim" data-i18n="m.ed.h2b">with more on Bilibili.</span></h2>
-        <p class="lede" data-i18n="m.ed.lede">A hand-drawn animatic. More edits are on my Bilibili channel.</p>
+        <h2><span data-i18n="m.ed.h2">Video editing,</span> <span class="dim" data-i18n="m.ed.h2b">and a channel of my own.</span></h2>
+        <p class="lede" data-i18n="m.ed.lede">I film, cut and post my own videos on Bilibili: more than 1,500 since 2021, over 1,200 hours in all and close to a million views. Most are long records of games, rides and trips; the series below show the range, and the hand-drawn animatic sits at the end.</p>
       </div>
+      <ul class="row-list reveal">
+        <li><a class="row" href="https://space.bilibili.com/64731145/lists/9272538?type=season" target="_blank" rel="noopener"><span class="row-cat" data-i18n="m.ed.r1c">Renders and music · 4K 120 fps</span><span class="row-main"><span class="row-title" data-i18n="m.ed.r1t">Dance renders and music edits</span><p data-i18n="m.ed.r1p">Arknights: Endfield characters dancing at 4K and 120 fps, built on community motion and camera data credited in each video. Also a music video for my track “Ws7!jend;” and a side by side of one sample used in two games.</p></span><span class="row-side"><span class="year">2024</span><span>↗</span></span></a></li>
+        <li><a class="row" href="https://space.bilibili.com/64731145/lists/7046095?type=season" target="_blank" rel="noopener"><span class="row-cat" data-i18n="m.ed.r2c">Build log · 10 episodes</span><span class="row-main"><span class="row-title" data-i18n="m.ed.r2t">Building a solar station by hand</span><p data-i18n="m.ed.r2p">Day by day footage of the build behind the Solar + Storage case study: the site, the cabling, balancing BYD Blade cells and welding a battery rack rated for a tonne.</p></span><span class="row-side"><span class="year">2025</span><span>↗</span></span></a></li>
+        <li><a class="row" href="https://space.bilibili.com/64731145/lists/2475319?type=season" target="_blank" rel="noopener"><span class="row-cat" data-i18n="m.ed.r3c">Travel · 110+ videos</span><span class="row-main"><span class="row-title" data-i18n="m.ed.r3t">Trips and city walks</span><p data-i18n="m.ed.r3p">Caribbean waves at Varadero, Banff under snow, Rue Saint-Antoine in Montreal, the old walls of Ganzhou, the Sea to Sky Highway and a day at the Britannia Mine Museum.</p></span><span class="row-side"><span class="year">2024</span><span>↗</span></span></a></li>
+        <li><a class="row" href="https://space.bilibili.com/64731145/lists/5484715?type=season" target="_blank" rel="noopener"><span class="row-cat" data-i18n="m.ed.r4c">Kigurumi · 30+ clips</span><span class="row-main"><span class="row-title" data-i18n="m.ed.r4t">The character on camera</span><p data-i18n="m.ed.r4p">Short clips of the kigurumi character from the Cosplay section, in parks, at Bilibili World and on a mine tour. The most watched passed 135,000 views.</p></span><span class="row-side"><span class="year">2024</span><span>↗</span></span></a></li>
+        <li><a class="row" href="https://space.bilibili.com/64731145/lists/2185487?type=season" target="_blank" rel="noopener"><span class="row-cat" data-i18n="m.ed.r5c">Rides and flights · 200+ videos</span><span class="row-main"><span class="row-title" data-i18n="m.ed.r5t">On a bike and in the air</span><p data-i18n="m.ed.r5p">Close to two hundred first-person bike rides, plus drone footage: aerial passes over Duncan, thermal imaging from an M30 and my first FPV flights.</p></span><span class="row-side"><span class="year">2023</span><span>↗</span></span></a></li>
+        <li><a class="row" href="https://space.bilibili.com/64731145/lists/2064551?type=season" target="_blank" rel="noopener"><span class="row-cat" data-i18n="m.ed.r6c">Games · 800+ videos</span><span class="row-main"><span class="row-title" data-i18n="m.ed.r6t">Long sessions, tests and guides</span><p data-i18n="m.ed.r6p">Full sessions of Oxygen Not Included, Dota 2, World of Warships, Stardew Valley, CS2 and more, with build tests and how-tos along the way. A RimWorld video on why floors hurt the economy passed 13,000 views.</p></span><span class="row-side"><span class="year">2023</span><span>↗</span></span></a></li>
+      </ul>
       <div class="alt-grid alt-grid--2 reveal">
         <figure><video controls playsinline preload="none" poster="image/alter/animatic.webp" width="960" height="540" src="image/alter/animatic.mp4"></video><figcaption><span data-i18n="m.ed.c5">Hand-drawn animatic, 2022.</span></figcaption></figure>
-        <a class="alt-link" href="https://space.bilibili.com/64731145" target="_blank" rel="noopener"><span data-i18n="m.ed.bili">More edits on Bilibili ↗</span><small>space.bilibili.com</small></a>
+        <a class="alt-link" href="https://space.bilibili.com/64731145" target="_blank" rel="noopener"><span data-i18n="m.ed.bili">Open the channel on Bilibili ↗</span><small>space.bilibili.com/64731145</small></a>
       </div>
     </div>
   </section>
@@ -229,10 +278,10 @@ html:has(.lightbox[open]){overflow:hidden}
     <div class="wrap">
       <div class="section-head reveal">
         <h2><span data-i18n="m.gm.h2">Games,</span> <span class="dim" data-i18n="m.gm.h2b">worlds and guides.</span></h2>
-        <p class="lede" data-i18n="m.gm.lede">What I make around games: a Minecraft world and a decision dossier for IXION.</p>
+        <p class="lede" data-i18n="m.gm.lede">What I make around games: a render of a Minecraft world and a decision dossier for IXION.</p>
       </div>
       <div class="alt-grid alt-grid--2 reveal" data-lightbox>
-        <figure><img src="image/alter/minecraft.webp" width="1600" height="900" alt="Isometric render of a square Minecraft terrain: snowy ridges, a three-peaked mountain, forests and lakes" data-i18n-alt="m.gm.a1" loading="lazy" decoding="async"><figcaption><span data-i18n="m.gm.c1">希拉瓦尔, a custom Minecraft world: snowy ridges ringing a three-peaked mountain, pine forests and alpine lakes. 2,048 × 2,048 blocks, 2022.</span></figcaption></figure>
+        <figure><img src="image/alter/minecraft.webp" width="1600" height="900" alt="Isometric render of a square Minecraft terrain: snowy ridges, a three-peaked mountain, forests and lakes" data-i18n-alt="m.gm.a1" loading="lazy" decoding="async"><figcaption><span data-i18n="m.gm.c1">希拉瓦尔, a Minecraft world built by others that I rendered as an isometric map: snowy ridges ringing a three-peaked mountain, pine forests and alpine lakes. 2,048 × 2,048 blocks, 2022.</span></figcaption></figure>
         <figure><a href="games/ixion.html" target="_blank" rel="noopener"><img src="image/alter/ixion.webp" width="920" height="518" alt="Top of the IXION decision dossier: chapter tabs and a legend for recommended, situational and losing choices" data-i18n-alt="m.gm.a2" loading="lazy" decoding="async"></a><figcaption><span data-i18n="m.gm.c2">IXION decision dossier: every exploration event in all five chapters as a branching tree, marking the choices that keep the most resources and the route to the Beyond Time and Space achievement. Written in Chinese.</span> <a href="games/ixion.html" target="_blank" rel="noopener" data-i18n="m.gm.open">Open the dossier ↗</a></figcaption></figure>
       </div>
     </div>
@@ -243,12 +292,33 @@ html:has(.lightbox[open]){overflow:hidden}
     <div class="wrap">
       <div class="section-head reveal">
         <h2><span data-i18n="m.ae.h2">Aerial,</span> <span class="dim" data-i18n="m.ae.h2b">autumn from above.</span></h2>
-        <p class="lede" data-i18n="m.ae.lede">Drone shots of autumn leaves, farmland and a small town under low cloud.</p>
+        <p class="lede" data-i18n="m.ae.lede">Drone shots of autumn leaves, farmland, a small town under low cloud and a lakeshore, plus two 360° panoramas you can look around in.</p>
       </div>
+      <div class="pano-block reveal">
+        <div class="pano" data-pano>
+          <img class="pano-fallback" src="image/alter/pano-campus.webp" width="2048" height="1024" alt="360° drone panorama, shown flat" data-i18n-alt="m.ae.pa" loading="lazy" decoding="async">
+          <p class="pano-hint" data-i18n="m.ae.hint">Drag to look around · pinch to zoom</p>
+        </div>
+        <div class="pano-bar">
+          <div class="chips pano-scenes" role="group" aria-label="360°">
+            <button class="chip active" type="button" aria-pressed="true" data-pano-src="image/alter/pano-campus.webp" data-pano-cap="1" data-i18n="m.ae.p1">360° · Campus</button>
+            <button class="chip" type="button" aria-pressed="false" data-pano-src="image/alter/pano-plaza.webp" data-pano-cap="2" data-i18n="m.ae.p2">360° · Plaza</button>
+          </div>
+          <p class="pano-cap"><span data-pano-cap="1" data-i18n="m.ae.pc1">A full sphere above a college campus on a clear autumn day, with the lake on the horizon.</span><span data-pano-cap="2" data-i18n="m.ae.pc2" hidden>A full sphere over a shopping plaza and new housing under big cumulus clouds.</span></p>
+        </div>
+      </div>
+      <figure class="pano-strip-fig reveal">
+        <div class="pano-strip" tabindex="0"><img src="image/alter/pano-shore.webp" width="2000" height="659" alt="Wide panorama of a lakeshore city with the sun over the water" data-i18n-alt="m.ae.a8" loading="lazy" decoding="async"></div>
+        <figcaption><span data-i18n="m.ae.c8">A wide sweep of the lakeshore. Drag or scroll sideways to follow it.</span></figcaption>
+      </figure>
       <div class="alt-grid alt-grid--3 reveal" data-lightbox>
+        <figure><img src="image/alter/aerial-4.webp" width="1600" height="1066" alt="Aerial view of a lakeshore town with sunlight on the water" data-i18n-alt="m.ae.a4" loading="lazy" decoding="async"><figcaption><span data-i18n="m.ae.c4">Sun on the lake above the shoreline.</span></figcaption></figure>
+        <figure><img src="image/alter/aerial-5.webp" width="1600" height="1066" alt="Aerial view of a golf course and suburbs stretching along the lake" data-i18n-alt="m.ae.a5" loading="lazy" decoding="async"><figcaption><span data-i18n="m.ae.c5">A golf course, the highway and the shore.</span></figcaption></figure>
+        <figure><img src="image/alter/aerial-7.webp" width="1600" height="1066" alt="Aerial view of new housing meeting farmland under white clouds" data-i18n-alt="m.ae.a7" loading="lazy" decoding="async"><figcaption><span data-i18n="m.ae.c7">Where new streets meet the fields.</span></figcaption></figure>
         <figure><img src="image/alter/aerial-1.webp" width="1600" height="1200" alt="Aerial view of autumn forest beside a green hill and ploughed fields" data-i18n-alt="m.ae.a1" loading="lazy" decoding="async"><figcaption><span data-i18n="m.ae.c1">Forest edge, a grassy hill and ploughed fields.</span></figcaption></figure>
         <figure><img src="image/alter/aerial-2.webp" width="1600" height="1200" alt="Aerial view of a small town among autumn trees under heavy cloud" data-i18n-alt="m.ae.a2" loading="lazy" decoding="async"><figcaption><span data-i18n="m.ae.c2">A small town with the woods beyond.</span></figcaption></figure>
         <figure><img src="image/alter/aerial-3.webp" width="1500" height="1135" alt="Top-down aerial view of a wooded ravine between a railway and fields" data-i18n-alt="m.ae.a3" loading="lazy" decoding="async"><figcaption><span data-i18n="m.ae.c3">Straight down over a wooded ravine.</span></figcaption></figure>
+        <figure><img src="image/alter/aerial-6.webp" width="1500" height="1125" alt="Wide-angle aerial view of a campus with sports fields among autumn trees" data-i18n-alt="m.ae.a6" loading="lazy" decoding="async"><figcaption><span data-i18n="m.ae.c6">Sports fields and autumn colour, wide angle.</span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -270,6 +340,11 @@ html:has(.lightbox[open]){overflow:hidden}
         <img src="image/alter/cosplay-8.webp" width="1066" height="1600" alt="Two cosplay characters posing together at a convention" data-i18n-alt="m.kg.a8" loading="lazy" decoding="async">
         <img src="image/alter/cosplay-2.webp" width="933" height="1400" alt="Cosplay character in a blue skirt and boots on a rooftop at sunset" data-i18n-alt="m.kg.a2" loading="lazy" decoding="async">
         <img src="image/alter/cosplay-9.webp" width="1066" height="1600" alt="Two kigurumi characters with horse ears posing together in front of a kigurumi banner" data-i18n-alt="m.kg.a9" loading="lazy" decoding="async">
+        <img src="image/alter/cosplay-14.webp" width="1600" height="1067" alt="Close-up of a cosplay character with horse ears in a tunnel of cherry trees" data-i18n-alt="m.kg.a14" loading="lazy" decoding="async">
+        <img src="image/alter/cosplay-11.webp" width="1067" height="1600" alt="Cosplay character with hands clasped among cherry trees by the water" data-i18n-alt="m.kg.a11" loading="lazy" decoding="async">
+        <img src="image/alter/cosplay-13.webp" width="1067" height="1600" alt="Cosplay character in boots standing under a white blossoming tree by a river" data-i18n-alt="m.kg.a13" loading="lazy" decoding="async">
+        <img src="image/alter/cosplay-12.webp" width="1600" height="1067" alt="Cosplay character sharing a hug under cherry blossoms" data-i18n-alt="m.kg.a12" loading="lazy" decoding="async">
+        <img src="image/alter/cosplay-10.webp" width="1067" height="1600" alt="Cosplay character leaning on an ornate rooftop railing with towers behind at golden hour" data-i18n-alt="m.kg.a10" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
@@ -363,6 +438,27 @@ en: {
 },
 'zh-CN': {
 'm.kg.a9':'kigurumi 展板前一起摆姿势的两个马耳 kigurumi 角色',
+'m.kg.a14':'樱花树廊里戴马耳的 cosplay 角色特写',
+'m.kg.a13':'穿靴子、站在江边白花树下的 cosplay 角色',
+'m.kg.a12':'在樱花树下与人拥抱的 cosplay 角色',
+'m.kg.a11':'水边樱花树间双手交握的 cosplay 角色',
+'m.kg.a10':'黄昏时分倚在天台雕花栏杆上的 cosplay 角色，身后是高楼',
+'m.ae.c7':'新街区与农田交界的地方。',
+'m.ae.a7':'白云下新住宅区与农田交界处的航拍',
+'m.ae.c6':'运动场和秋色，广角。',
+'m.ae.a6':'秋树间带运动场的校园广角航拍',
+'m.ae.c5':'高尔夫球场、高速公路和湖岸。',
+'m.ae.a5':'沿湖延伸的高尔夫球场和郊区航拍',
+'m.ae.c4':'湖岸上空，阳光洒在湖面上。',
+'m.ae.a4':'阳光洒在湖面上的湖岸小镇航拍',
+'m.ae.c8':'沿湖岸展开的宽幅全景，左右拖动或滚动即可浏览。',
+'m.ae.a8':'湖岸城市的宽幅全景，阳光洒在湖面上',
+'m.ae.pa':'360° 无人机全景（平面展开）',
+'m.ae.pc2':'大片积云下，购物广场和新住宅区上空的完整球面全景。',
+'m.ae.pc1':'晴朗秋日里，一所大学校园上空的完整球面全景，湖面在地平线上。',
+'m.ae.p2':'360° · 购物广场',
+'m.ae.p1':'360° · 校园',
+'m.ae.hint':'拖动环顾四周 · 双指缩放',
 'm.mo.c8':'街机房：完成贴图的机柜和白模机柜并排。',
 'm.mo.a8':'街机房渲染：有贴图和未贴图的机柜，以及凳子',
 'm.mo.c9':'从角落看整个房间：机柜、弹珠台、赛车座椅和货架。',
@@ -373,18 +469,18 @@ en: {
 'm.j5':'游戏',
 'm.j6':'航拍',
 'm.mo.c7':'滚球装置 0.4 版：连锁反应的早期室内版本，2022 年。',
-'m.ed.bili':'去 B 站看更多剪辑 ↗',
+'m.ed.bili':'去 B 站看我的频道 ↗',
 'm.gm.h2':'游戏，',
 'm.gm.h2b':'地图和攻略。',
-'m.gm.lede':'围绕游戏做的东西：一张 Minecraft 地图，和一份 IXION 抉择档案。',
+'m.gm.lede':'围绕游戏做的东西：一张 Minecraft 世界的渲染图，和一份 IXION 抉择档案。',
 'm.gm.a1':'方形 Minecraft 地形的等轴渲染：雪岭、三峰山、森林和湖泊',
-'m.gm.c1':'希拉瓦尔，一张自制 Minecraft 地图：雪岭环绕着三峰山，还有松林和高山湖泊。2048 × 2048 格，2022 年。',
+'m.gm.c1':'希拉瓦尔，一张由他人建造的 Minecraft 地图，等轴渲染由我完成：雪岭环绕着三峰山，还有松林和高山湖泊。2048 × 2048 格，2022 年。',
 'm.gm.a2':'IXION 抉择档案的页首：章节标签和推荐、视情况、别选的图例',
 'm.gm.c2':'IXION 抉择档案：五章全部探索事件的完整分支树，标出资源拿得最多的走法和 Beyond Time and Space 成就路线。',
 'm.gm.open':'打开档案 ↗',
 'm.ae.h2':'航拍，',
 'm.ae.h2b':'从空中看秋天。',
-'m.ae.lede':'无人机拍的秋叶、农田和低云下的小镇。',
+'m.ae.lede':'无人机拍的秋叶、农田、低云下的小镇和湖岸，还有两张可以环顾四周的 360° 全景。',
 'm.ae.a1':'秋天的树林、绿色山坡和翻耕农田的航拍',
 'm.ae.c1':'林缘、草坡和翻耕过的农田。',
 'm.ae.a2':'厚云下秋树间的小镇航拍',
@@ -407,13 +503,48 @@ en: {
 'm.mo.c5':'产品渲染：照着《缺氧》里的碗和打蛋器建模，放在厨房场景中。',
 'm.mo.a6':'街机机柜灰模：正面、四分之三侧、侧面和背面',
 'm.mo.c6':'AlphaMax 街机机柜，模型第 0.2 版，2023 年。',
+'m.j7':'合成',
+'m.vx.h2':'合成，',
+'m.vx.h2b':'从原始素材到成片。',
+'m.vx.lede':'在 Nuke 里完成的合成镜头：带清理的跟踪替换、两个摄像机投射和一次枪口火光。有原始素材的片段先播素材，再播成片。',
+'m.vx.c1':'店面：把一张照片跟踪进门边的相框，并按原片调色；招牌上的印章和最后一个字母被擦除。先播原片，再播合成。',
+'m.vx.c2':'草地：把一张照片拆成三层景深并投射到卡片上，镜头移动时有真实的视差，一只乌鸦朝镜头飞来。',
+'m.vx.c3':'雪山：把一幅数字绘景的四个图层放到 3D 空间的卡片上，用移动的摄像机拍摄，悬崖从远处的山峰前滑过。',
+'m.vx.c4':'枪口火光：在夜景原片的枪口上合成火光素材。先播原片，再播合成，均为半速。',
+'m.mo.c11':'Maya 动画练习：弹跳的球、一重一轻两个球、带尾巴的球，以及和球玩耍的台灯，2023 年。',
+'m.mo.a12':'夜晚的杂乱书桌渲染，由台灯和发光的显示器照亮',
+'m.mo.c12':'灯光：夜里杂乱的书桌，光来自台灯和显示器，2023 年。',
+'m.mo.a13':'白天书房的渲染：阳光从窗户照进来，落在书桌、椅子和白色书架上',
+'m.mo.c13':'灯光：午后阳光里的书房，窗外的光洒在书桌和书架上，2023 年。',
+'m.mo.a14':'白色房间窗边的一只红色塑料杯渲染',
+'m.mo.c14':'材质：一只红色塑料杯，在白色房间里完成材质和打光，2023 年。',
+'m.mo.a15':'窗边的三个木球，各用一种不同的木纹材质',
+'m.mo.c15':'材质：在球体上试做的三种木纹，2023 年。',
 'm.mo.h2':'建模，',
 'm.mo.h2b':'从一件道具到一整座城市。',
-'m.mo.lede':'模型、渲染和短动画：从拼装建模搭出的城市，到用 Blender 做的连锁反应装置。',
+'m.mo.lede':'模型、灯光与材质渲染和短动画：从拼装建模搭出的城市，到用 Blender 做的连锁反应装置。',
 'm.ed.c5':'手绘动态分镜，2022 年。',
+'m.ed.r1c':'渲染与音乐 · 4K 120 帧',
+'m.ed.r1t':'舞蹈渲染和音乐剪辑',
+'m.ed.r1p':'《明日方舟：终末地》角色的 4K 120 帧舞蹈渲染，动作和镜头数据来自社区作者，每个视频里都有署名。另有我自己歌曲《Ws7!jend;》的 MV，以及同一段采样在两款游戏里的对比。',
+'m.ed.r2c':'搭建日志 · 10 集',
+'m.ed.r2t':'手搓一座太阳能电站',
+'m.ed.r2p':'光伏储能电站案例背后的施工记录，一天一天拍下来：场地、做线、给比亚迪刀片电池做均衡，还有焊一个承重一吨的电池架。',
+'m.ed.r3c':'旅行 · 110 多个',
+'m.ed.r3t':'旅行和城市漫步',
+'m.ed.r3p':'古巴巴拉德罗的加勒比海浪、雪中的班夫小镇、蒙特利尔的圣安托万街、赣州古城墙、海天公路，还有在不列颠矿山博物馆的一天。',
+'m.ed.r4c':'Kigurumi · 30 多段',
+'m.ed.r4t':'镜头里的角色',
+'m.ed.r4p':'Cosplay 部分那个 kig 角色的短片：在公园、在 BW、在矿山参观的路上。播放最多的一条超过 13.5 万。',
+'m.ed.r5c':'骑行与飞行 · 200 多个',
+'m.ed.r5t':'在车上，也在天上',
+'m.ed.r5p':'近两百段第一人称骑行，还有无人机画面：邓肯的航拍、M30 热成像，以及我的第一次 FPV 飞行。',
+'m.ed.r6c':'游戏 · 800 多个',
+'m.ed.r6t':'长录像、实测和教学',
+'m.ed.r6p':'《缺氧》《Dota 2》《战舰世界》《星露谷物语》《CS2》等游戏的完整录像，中间穿插建造实测和教学。一期讲《边缘世界》里铺地板会拖累经济的视频，播放超过 1.3 万。',
 'm.ed.h2':'剪辑，',
-'m.ed.h2b':'更多在 B 站。',
-'m.ed.lede':'手绘动态分镜。更多剪辑作品在我的 B 站主页。',
+'m.ed.h2b':'还有我自己的频道。',
+'m.ed.lede':'我在 B 站拍摄、剪辑并发布自己的视频：2021 年至今 1500 多个，总时长超过 1200 小时，播放量接近一百万。大部分是游戏、骑行和旅行的长记录；下面几组系列能看出范围，手绘动态分镜放在最后。',
 'm.kg.a1':'戴着马耳和猫爪手套、向镜头伸手的 cosplay 角色',
 'm.kg.a2':'日落时分站在天台上、穿蓝色裙子和靴子的 cosplay 角色',
 'm.kg.h2':'Cosplay，',
@@ -429,7 +560,7 @@ en: {
 'm.eyebrow':'Antirender · 原创音乐',
 'm.h1':'音乐为主，',
 'm.h1b':'还有建模、剪辑、游戏等等。',
-'m.lede':'我的创意分身。每一首曲子都由我独立作曲、编曲与混音，以 Antirender 的名义发行。建模、剪辑、游戏、航拍和 cosplay 也收在这里。',
+'m.lede':'我的创意分身。每一首曲子都由我独立作曲、编曲与混音，以 Antirender 的名义发行。建模、合成、剪辑、游戏、航拍和 cosplay 也收在这里。',
 'm.open':'在 Spotify 打开 ↗',
 'm.listen':'听精选曲目',
 'm.s1':'原创曲目',
@@ -476,6 +607,27 @@ en: {
 },
 'zh-TW': {
 'm.kg.a9':'kigurumi 展板前一起擺姿勢的兩個馬耳 kigurumi 角色',
+'m.kg.a14':'櫻花樹廊裡戴馬耳的 cosplay 角色特寫',
+'m.kg.a13':'穿靴子、站在江邊白花樹下的 cosplay 角色',
+'m.kg.a12':'在櫻花樹下與人擁抱的 cosplay 角色',
+'m.kg.a11':'水邊櫻花樹間雙手交握的 cosplay 角色',
+'m.kg.a10':'黃昏時分倚在天台雕花欄杆上的 cosplay 角色，身後是高樓',
+'m.ae.c7':'新街區與農田交界的地方。',
+'m.ae.a7':'白雲下新住宅區與農田交界處的空拍',
+'m.ae.c6':'運動場和秋色，廣角。',
+'m.ae.a6':'秋樹間帶運動場的校園廣角空拍',
+'m.ae.c5':'高爾夫球場、高速公路和湖岸。',
+'m.ae.a5':'沿湖延伸的高爾夫球場和郊區空拍',
+'m.ae.c4':'湖岸上空，陽光灑在湖面上。',
+'m.ae.a4':'陽光灑在湖面上的湖岸小鎮空拍',
+'m.ae.c8':'沿湖岸展開的寬幅全景，左右拖曳或捲動即可瀏覽。',
+'m.ae.a8':'湖岸城市的寬幅全景，陽光灑在湖面上',
+'m.ae.pa':'360° 無人機全景（平面展開）',
+'m.ae.pc2':'大片積雲下，購物廣場和新住宅區上空的完整球面全景。',
+'m.ae.pc1':'晴朗秋日裡，一所大學校園上空的完整球面全景，湖面在地平線上。',
+'m.ae.p2':'360° · 購物廣場',
+'m.ae.p1':'360° · 校園',
+'m.ae.hint':'拖曳環顧四周 · 雙指縮放',
 'm.mo.c8':'街機房：完成貼圖的機櫃和白模機櫃並排。',
 'm.mo.a8':'街機房渲染：有貼圖和未貼圖的機櫃，以及凳子',
 'm.mo.c9':'從角落看整個房間：機櫃、彈珠台、賽車座椅和貨架。',
@@ -486,18 +638,18 @@ en: {
 'm.j5':'遊戲',
 'm.j6':'空拍',
 'm.mo.c7':'滾球裝置 0.4 版：連鎖反應的早期室內版本，2022 年。',
-'m.ed.bili':'到 B 站看更多剪輯 ↗',
+'m.ed.bili':'到 B 站看我的頻道 ↗',
 'm.gm.h2':'遊戲，',
 'm.gm.h2b':'地圖和攻略。',
-'m.gm.lede':'圍繞遊戲做的東西：一張 Minecraft 地圖，和一份 IXION 抉擇檔案。',
+'m.gm.lede':'圍繞遊戲做的東西：一張 Minecraft 世界的渲染圖，和一份 IXION 抉擇檔案。',
 'm.gm.a1':'方形 Minecraft 地形的等軸渲染：雪嶺、三峰山、森林和湖泊',
-'m.gm.c1':'希拉瓦尔，一張自製 Minecraft 地圖：雪嶺環繞著三峰山，還有松林和高山湖泊。2048 × 2048 格，2022 年。',
+'m.gm.c1':'希拉瓦尔，一張由他人建造的 Minecraft 地圖，等軸渲染由我完成：雪嶺環繞著三峰山，還有松林和高山湖泊。2048 × 2048 格，2022 年。',
 'm.gm.a2':'IXION 抉擇檔案的頁首：章節標籤和推薦、視情況、別選的圖例',
 'm.gm.c2':'IXION 抉擇檔案：五章全部探索事件的完整分支樹，標出資源拿得最多的走法和 Beyond Time and Space 成就路線。以簡體中文撰寫。',
 'm.gm.open':'開啟檔案 ↗',
 'm.ae.h2':'空拍，',
 'm.ae.h2b':'從空中看秋天。',
-'m.ae.lede':'無人機拍的秋葉、農田和低雲下的小鎮。',
+'m.ae.lede':'無人機拍的秋葉、農田、低雲下的小鎮和湖岸，還有兩張可以環顧四周的 360° 全景。',
 'm.ae.a1':'秋天的樹林、綠色山坡和翻耕農田的空拍',
 'm.ae.c1':'林緣、草坡和翻耕過的農田。',
 'm.ae.a2':'厚雲下秋樹間的小鎮空拍',
@@ -520,13 +672,48 @@ en: {
 'm.mo.c5':'產品渲染：照著《缺氧》裡的碗和打蛋器建模，放在廚房場景中。',
 'm.mo.a6':'街機機櫃灰模：正面、四分之三側、側面和背面',
 'm.mo.c6':'AlphaMax 街機機櫃，模型第 0.2 版，2023 年。',
+'m.j7':'合成',
+'m.vx.h2':'合成，',
+'m.vx.h2b':'從原始素材到成片。',
+'m.vx.lede':'在 Nuke 裡完成的合成鏡頭：帶清理的追蹤替換、兩個攝影機投射和一次槍口火光。有原始素材的片段先播素材，再播成片。',
+'m.vx.c1':'店面：把一張照片追蹤進門邊的相框，並依原片調色；招牌上的印章和最後一個字母被擦除。先播原片，再播合成。',
+'m.vx.c2':'草地：把一張照片拆成三層景深並投射到卡片上，鏡頭移動時有真實的視差，一隻烏鴉朝鏡頭飛來。',
+'m.vx.c3':'雪山：把一幅數位繪景的四個圖層放到 3D 空間的卡片上，用移動的攝影機拍攝，懸崖從遠處的山峰前滑過。',
+'m.vx.c4':'槍口火光：在夜景原片的槍口上合成火光素材。先播原片，再播合成，皆為半速。',
+'m.mo.c11':'Maya 動畫練習：彈跳的球、一重一輕兩顆球、帶尾巴的球，以及和球玩耍的檯燈，2023 年。',
+'m.mo.a12':'夜晚的雜亂書桌渲染，由檯燈和發光的螢幕照亮',
+'m.mo.c12':'燈光：夜裡雜亂的書桌，光來自檯燈和螢幕，2023 年。',
+'m.mo.a13':'白天書房的渲染：陽光從窗戶照進來，落在書桌、椅子和白色書架上',
+'m.mo.c13':'燈光：午後陽光裡的書房，窗外的光灑在書桌和書架上，2023 年。',
+'m.mo.a14':'白色房間窗邊的一只紅色塑膠杯渲染',
+'m.mo.c14':'材質：一只紅色塑膠杯，在白色房間裡完成材質和打光，2023 年。',
+'m.mo.a15':'窗邊的三顆木球，各用一種不同的木紋材質',
+'m.mo.c15':'材質：在球體上試做的三種木紋，2023 年。',
 'm.mo.h2':'建模，',
 'm.mo.h2b':'從一件道具到一整座城市。',
-'m.mo.lede':'模型、渲染和短動畫：從拼裝建模搭出的城市，到用 Blender 做的連鎖反應裝置。',
+'m.mo.lede':'模型、燈光與材質渲染和短動畫：從拼裝建模搭出的城市，到用 Blender 做的連鎖反應裝置。',
 'm.ed.c5':'手繪動態分鏡，2022 年。',
+'m.ed.r1c':'渲染與音樂 · 4K 120 幀',
+'m.ed.r1t':'舞蹈渲染和音樂剪輯',
+'m.ed.r1p':'《明日方舟：終末地》角色的 4K 120 幀舞蹈渲染，動作和鏡頭資料來自社群作者，每支影片裡都有署名。另有我自己歌曲《Ws7!jend;》的 MV，以及同一段取樣在兩款遊戲裡的對比。',
+'m.ed.r2c':'搭建日誌 · 10 集',
+'m.ed.r2t':'手搓一座太陽能電站',
+'m.ed.r2p':'光伏儲能電站案例背後的施工紀錄，一天一天拍下來：場地、做線、替比亞迪刀片電池做均衡，還有焊一個承重一噸的電池架。',
+'m.ed.r3c':'旅行 · 110 多支',
+'m.ed.r3t':'旅行和城市漫步',
+'m.ed.r3p':'古巴巴拉德羅的加勒比海浪、雪中的班夫小鎮、蒙特婁的聖安托萬街、贛州古城牆、海天公路，還有在不列顛礦山博物館的一天。',
+'m.ed.r4c':'Kigurumi · 30 多段',
+'m.ed.r4t':'鏡頭裡的角色',
+'m.ed.r4p':'Cosplay 部分那個 kig 角色的短片：在公園、在 BW、在礦山參觀的路上。播放最多的一支超過 13.5 萬。',
+'m.ed.r5c':'騎行與飛行 · 200 多支',
+'m.ed.r5t':'在車上，也在天上',
+'m.ed.r5p':'近兩百段第一人稱騎行，還有無人機畫面：鄧肯的空拍、M30 熱成像，以及我的第一次 FPV 飛行。',
+'m.ed.r6c':'遊戲 · 800 多支',
+'m.ed.r6t':'長錄影、實測和教學',
+'m.ed.r6p':'《缺氧》《Dota 2》《戰艦世界》《星露谷物語》《CS2》等遊戲的完整錄影，中間穿插建造實測和教學。一支講《邊緣世界》裡鋪地板會拖累經濟的影片，播放超過 1.3 萬。',
 'm.ed.h2':'剪輯，',
-'m.ed.h2b':'更多在 B 站。',
-'m.ed.lede':'手繪動態分鏡。更多剪輯作品在我的 B 站主頁。',
+'m.ed.h2b':'還有我自己的頻道。',
+'m.ed.lede':'我在 B 站拍攝、剪輯並發布自己的影片：2021 年至今 1500 多支，總長超過 1200 小時，播放量接近一百萬。大部分是遊戲、騎行和旅行的長紀錄；下面幾組系列能看出範圍，手繪動態分鏡放在最後。',
 'm.kg.a1':'戴著馬耳和貓爪手套、向鏡頭伸手的 cosplay 角色',
 'm.kg.a2':'日落時分站在天台上、穿藍色裙子和靴子的 cosplay 角色',
 'm.kg.h2':'Cosplay，',
@@ -578,7 +765,7 @@ en: {
 'm.x.2':'導電觸控墊觸發用 p5.js 打造的 WebGL 鼓機。',
 'm.p.p1':'每首曲子都從一段和絃和一條旋律開始。然後疊加與組織樂器（pad、琶音、貝斯、鍵盤、鼓），直到編曲自己能承載想法。',
 'm.x.1':'收集來的聲音素材庫驅動生成式視覺，最終做成可互動的 Rainbow Bloom 頁首。',
-'m.lede':'我的創意分身。每一首曲子都由我獨立作曲、編曲與混音，以 Antirender 的名義發行。建模、剪輯、遊戲、空拍和 cosplay 也收在這裡。',
+'m.lede':'我的創意分身。每一首曲子都由我獨立作曲、編曲與混音，以 Antirender 的名義發行。建模、合成、剪輯、遊戲、空拍和 cosplay 也收在這裡。',
 'm.t.lede':'每次發行中播放最多的曲目，最新在前。',
 'm.p.p2':'混音和基礎母帶在同一個工程裡完成，所以你在 Spotify 聽到的，就是從第一個草稿到匯出的同一條決策鏈。',
 'm.p.1d':'先和聲後旋律；主題必須在單一樂器上也成立。',
@@ -589,6 +776,27 @@ en: {
 },
 ja: {
 'm.kg.a9':'着ぐるみのバナーの前で一緒にポーズをとる、馬の耳の着ぐるみキャラクター 2 人',
+'m.kg.a14':'桜並木の中の、馬耳のコスプレキャラクターのアップ',
+'m.kg.a13':'川辺の白い花の木の下に立つ、ブーツ姿のコスプレキャラクター',
+'m.kg.a12':'桜の下でハグを交わすコスプレキャラクター',
+'m.kg.a11':'水辺の桜の木々の間で手を組むコスプレキャラクター',
+'m.kg.a10':'夕暮れ、高層ビルを背に屋上の装飾柵にもたれるコスプレキャラクター',
+'m.ae.c7':'新しい街と畑が接するところ。',
+'m.ae.a7':'白い雲の下、新しい住宅地と農地が接する場所の空撮',
+'m.ae.c6':'運動場と紅葉、広角で。',
+'m.ae.a6':'紅葉の中の運動場があるキャンパスの広角空撮',
+'m.ae.c5':'ゴルフ場、高速道路、湖岸。',
+'m.ae.a5':'湖沿いに広がるゴルフ場と郊外の空撮',
+'m.ae.c4':'湖岸の上空、湖面に光が差す。',
+'m.ae.a4':'湖面に日が差す湖岸の町の空撮',
+'m.ae.c8':'湖岸を見渡すワイドパノラマ。横にドラッグかスクロールでたどれる。',
+'m.ae.a8':'湖岸の街のワイドパノラマ。湖面に太陽',
+'m.ae.pa':'360° ドローンパノラマ（平面表示）',
+'m.ae.pc2':'大きな積雲の下、ショッピングプラザと新しい住宅地の上空の全天球パノラマ。',
+'m.ae.pc1':'晴れた秋の日、大学のキャンパス上空の全天球パノラマ。地平線に湖が見える。',
+'m.ae.p2':'360° · ショッピングプラザ',
+'m.ae.p1':'360° · キャンパス',
+'m.ae.hint':'ドラッグで見回す · ピンチでズーム',
 'm.mo.c8':'アーケードルーム：テクスチャ済みの筐体とグレーボックスの筐体が並ぶ。',
 'm.mo.a8':'テクスチャ済みと未テクスチャの筐体、スツールが並ぶアーケードルームのレンダリング',
 'm.mo.c9':'部屋の隅から：筐体、ピンボール台、レースゲームの座席、棚。',
@@ -599,18 +807,18 @@ ja: {
 'm.j5':'ゲーム',
 'm.j6':'空撮',
 'm.mo.c7':'ボールラン バージョン 0.4：連鎖反応の初期の屋内版。2022 年。',
-'m.ed.bili':'bilibili でほかの編集を見る ↗',
+'m.ed.bili':'bilibili のチャンネルを開く ↗',
 'm.gm.h2':'ゲーム、',
 'm.gm.h2b':'ワールドと攻略。',
-'m.gm.lede':'ゲームまわりで作ったもの：Minecraft のワールドと、IXION の選択肢アーカイブ。',
+'m.gm.lede':'ゲームまわりで作ったもの：Minecraft のワールドのレンダリングと、IXION の選択肢アーカイブ。',
 'm.gm.a1':'正方形の Minecraft 地形のアイソメトリック・レンダリング：雪の稜線、三つ峰の山、森、湖',
-'m.gm.c1':'希拉瓦尔、自作の Minecraft ワールド。雪の稜線に囲まれた三つ峰の山、松林、高山湖。2048 × 2048 ブロック、2022 年。',
+'m.gm.c1':'希拉瓦尔、ほかの人が作った Minecraft のワールドを、私がアイソメトリックにレンダリングしたもの。雪の稜線に囲まれた三つ峰の山、松林、高山湖。2048 × 2048 ブロック、2022 年。',
 'm.gm.a2':'IXION 選択肢アーカイブの冒頭：章のタブと、推奨・状況次第・避けるべき選択肢の凡例',
 'm.gm.c2':'IXION 選択肢アーカイブ：全 5 章の探索イベントを分岐ツリーにまとめ、資源を最も多く得られる選び方と Beyond Time and Space 実績へのルートを示したもの。中国語で書かれています。',
 'm.gm.open':'アーカイブを開く ↗',
 'm.ae.h2':'空撮、',
 'm.ae.h2b':'空から見た秋。',
-'m.ae.lede':'ドローンで撮った紅葉、畑、低い雲の下の小さな町。',
+'m.ae.lede':'ドローンで撮った紅葉、畑、低い雲の下の小さな町、湖岸。見回せる 360° パノラマも 2 枚。',
 'm.ae.a1':'紅葉の森と緑の丘、耕された畑の空撮',
 'm.ae.c1':'森の縁、草の丘、耕された畑。',
 'm.ae.a2':'厚い雲の下、紅葉の木々に囲まれた小さな町の空撮',
@@ -633,13 +841,48 @@ ja: {
 'm.mo.c5':'プロダクトレンダリング：『Oxygen Not Included』のボウルと泡立て器をモデリングし、キッチンのシーンに配置。',
 'm.mo.a6':'アーケード筐体のグレーモデル：正面、斜め、側面、背面',
 'm.mo.c6':'AlphaMax のアーケード筐体、モデル バージョン 0.2。2023 年。',
+'m.j7':'コンポジット',
+'m.vx.h2':'コンポジット、',
+'m.vx.h2b':'素材から完成ショットまで。',
+'m.vx.lede':'Nuke で仕上げたショット：クリーンアップ付きのトラッキング合成、2 つのカメラプロジェクション、マズルフラッシュ。元素材があるクリップは、素材のあとに完成ショットが流れます。',
+'m.vx.c1':'店先：ドア横の額縁に写真をトラッキングで貼り込み、素材に合わせてグレーディング。看板のスタンプと最後の 1 文字は消しています。素材のあとに合成。',
+'m.vx.c2':'草原：写真を奥行き 3 層に分けてカードに投影。カメラが動くと本物の視差が生まれ、カラスがレンズに向かって飛んできます。',
+'m.vx.c3':'雪山：マットペイントの 4 レイヤーを 3D 空間のカードに置き、動くカメラで撮影。崖が遠くの峰の前を横切ります。',
+'m.vx.c4':'マズルフラッシュ：夜の素材の銃口に閃光素材を合成。素材のあとに合成、どちらも半分の速度です。',
+'m.mo.c11':'Maya のアニメーション課題：弾むボール、重いボールと軽いボール、しっぽのあるボール、ボールと遊ぶデスクランプ。2023 年。',
+'m.mo.a12':'デスクランプと光るモニターに照らされた、夜の散らかった机のレンダリング',
+'m.mo.c12':'ライティング：夜の散らかった机。光はランプとモニターから。2023 年。',
+'m.mo.a13':'昼の書斎のレンダリング：窓からの日差しが机、椅子、白い棚に落ちている',
+'m.mo.c13':'ライティング：午後の日差しの書斎。窓からの光が机と棚に落ちます。2023 年。',
+'m.mo.a14':'窓辺の白い部屋に置かれた赤いプラスチックカップのレンダリング',
+'m.mo.c14':'サーフェシング：赤いプラスチックカップを白い部屋でシェーディングとライティング。2023 年。',
+'m.mo.a15':'窓辺の 3 つの木の球。それぞれ違う木のマテリアル',
+'m.mo.c15':'サーフェシング：球で試した 3 種類の木のマテリアル。2023 年。',
 'm.mo.h2':'3D モデリング、',
 'm.mo.h2b':'小道具から街ひとつまで。',
-'m.mo.lede':'モデル、レンダリング、短いアニメーション。キットバッシュで組んだ街から、Blender で作った連鎖反応装置まで。',
+'m.mo.lede':'モデル、ライティングとサーフェシングのレンダリング、短いアニメーション。キットバッシュで組んだ街から、Blender で作った連鎖反応装置まで。',
 'm.ed.c5':'手描きのアニマティック。2022 年。',
+'m.ed.r1c':'レンダリングと音楽 · 4K 120 fps',
+'m.ed.r1t':'ダンスのレンダリングと音楽編集',
+'m.ed.r1p':'『アークナイツ：エンドフィールド』のキャラクターが踊る 4K 120 fps のレンダリング。モーションとカメラのデータはコミュニティの作者によるもので、各動画にクレジットがあります。ほかに自作曲「Ws7!jend;」の MV と、同じサンプルを 2 つのゲームで聴き比べる動画も。',
+'m.ed.r2c':'制作記録 · 全 10 話',
+'m.ed.r2t':'太陽光発電所を手作りする',
+'m.ed.r2p':'太陽光 + 蓄電のケーススタディの裏側を日ごとに記録：現場、配線、BYD ブレードセルのバランス調整、耐荷重 1 トンのバッテリーラックの溶接。',
+'m.ed.r3c':'旅 · 110 本以上',
+'m.ed.r3t':'旅と街歩き',
+'m.ed.r3p':'キューバ・バラデロのカリブ海の波、雪のバンフ、モントリオールのサンタントワーヌ通り、贛州の古い城壁、シー・トゥ・スカイ・ハイウェイ、ブリタニア鉱山博物館での一日。',
+'m.ed.r4c':'着ぐるみ · 30 本以上',
+'m.ed.r4t':'カメラの前のキャラクター',
+'m.ed.r4p':'コスプレのセクションにいる着ぐるみキャラクターのショートクリップ。公園で、Bilibili World で、鉱山見学で。いちばん再生された動画は 13.5 万回を超えました。',
+'m.ed.r5c':'サイクリングと空撮 · 200 本以上',
+'m.ed.r5t':'自転車の上と空の上',
+'m.ed.r5p':'200 本近い一人称視点のサイクリングに加えて、ドローン映像：ダンカンの空撮、M30 の熱画像、初めての FPV フライト。',
+'m.ed.r6c':'ゲーム · 800 本以上',
+'m.ed.r6t':'長時間プレイ、検証、解説',
+'m.ed.r6p':'Oxygen Not Included、Dota 2、World of Warships、Stardew Valley、CS2 などの通しプレイに、建築の検証や解説が混ざります。RimWorld で床を張ると経済に響く理由を話した動画は 1.3 万回再生を超えました。',
 'm.ed.h2':'映像編集、',
-'m.ed.h2b':'続きは bilibili で。',
-'m.ed.lede':'手描きのアニマティック。ほかの編集作品は bilibili のチャンネルにあります。',
+'m.ed.h2b':'そして自分のチャンネル。',
+'m.ed.lede':'bilibili で自分の動画を撮影・編集・投稿しています。2021 年から 1,500 本以上、合計 1,200 時間超、再生数は 100 万回近く。大半はゲーム、サイクリング、旅の長い記録です。下のシリーズで幅がわかり、手描きのアニマティックは最後にあります。',
 'm.kg.a1':'馬の耳と肉球手袋のコスプレキャラクターが、カメラに手を伸ばしている',
 'm.kg.a2':'夕暮れの屋上に立つ、青いスカートとブーツのコスプレキャラクター',
 'm.kg.h2':'コスプレ、',
@@ -689,7 +932,7 @@ ja: {
 'm.x.t1':'サウンドとビジュアライゼーション：音に反応する 25 のスケッチ',
 'm.x.t2':'ドラムマシン：タッチをデジタルに変える楽器',
 'm.x.2':'導電性のタッチパッドで、p5.js で作った WebGL ドラムマシンを鳴らす。',
-'m.lede':'クリエイティブな別人格です。すべての曲を自分で作曲・編曲・ミックスし、Antirender としてリリースしています。3D モデリング、映像編集、ゲーム、空撮、コスプレもここにまとめています。',
+'m.lede':'クリエイティブな別人格です。すべての曲を自分で作曲・編曲・ミックスし、Antirender としてリリースしています。3D モデリング、コンポジット、映像編集、ゲーム、空撮、コスプレもここにまとめています。',
 'm.t.lede':'各リリースで最も再生された曲を新しい順に。',
 'm.p.p1':'どの曲もコード進行とメロディから始まります。そこからパッド、アルペジオ、ベース、キー、ドラムと楽器を重ねて組み立て、アレンジだけでアイデアが伝わるまで仕上げます。',
 'm.p.p2':'ミックスと簡単なマスタリングも同じセッションで行うので、Spotify で聴ける音は最初のスケッチから書き出しまで一続きの判断の結果です。',
@@ -702,6 +945,27 @@ ja: {
 },
 fr: {
 'm.kg.a9':'Deux personnages kigurumi aux oreilles de cheval posant ensemble devant une bannière kigurumi',
+'m.kg.a14':'Gros plan d’un personnage en cosplay aux oreilles de cheval sous une voûte de cerisiers',
+'m.kg.a13':'Personnage en cosplay en bottes sous un arbre en fleurs blanches au bord d’un fleuve',
+'m.kg.a12':'Personnage en cosplay partageant une étreinte sous les cerisiers en fleurs',
+'m.kg.a11':'Personnage en cosplay, mains jointes, parmi les cerisiers au bord de l’eau',
+'m.kg.a10':'Personnage en cosplay accoudé à une rambarde ouvragée sur un toit, des tours derrière, à l’heure dorée',
+'m.ae.c7':'Là où les nouvelles rues rejoignent les champs.',
+'m.ae.a7':'Vue aérienne de nouveaux quartiers qui rejoignent les champs sous des nuages blancs',
+'m.ae.c6':'Terrains de sport et couleurs d’automne, grand angle.',
+'m.ae.a6':'Vue aérienne grand angle d’un campus et de ses terrains de sport parmi les arbres d’automne',
+'m.ae.c5':'Un golf, l’autoroute et la rive.',
+'m.ae.a5':'Vue aérienne d’un golf et de la banlieue le long du lac',
+'m.ae.c4':'Le soleil sur le lac, au-dessus de la rive.',
+'m.ae.a4':'Vue aérienne d’une ville au bord d’un lac, le soleil sur l’eau',
+'m.ae.c8':'Un large balayage de la rive. Faites glisser ou défiler pour le suivre.',
+'m.ae.a8':'Large panorama d’une ville au bord d’un lac, le soleil sur l’eau',
+'m.ae.pa':'Panorama de drone à 360°, à plat',
+'m.ae.pc2':'Une sphère complète au-dessus d’un centre commercial et de nouveaux quartiers, sous de grands cumulus.',
+'m.ae.pc1':'Une sphère complète au-dessus d’un campus par un jour d’automne clair, le lac à l’horizon.',
+'m.ae.p2':'360° · Centre commercial',
+'m.ae.p1':'360° · Campus',
+'m.ae.hint':'Glissez pour regarder autour · pincez pour zoomer',
 'm.mo.c8':'Salle d’arcade : bornes texturées à côté de bornes encore en gris.',
 'm.mo.a8':'Rendu d’une salle d’arcade avec des bornes texturées et non texturées, et des tabourets',
 'm.mo.c9':'La salle vue depuis un coin : bornes, flipper, sièges de course et étagères.',
@@ -712,18 +976,18 @@ fr: {
 'm.j5':'Jeux',
 'm.j6':'Vues aériennes',
 'm.mo.c7':'Parcours de billes, version 0.4 : une première version en intérieur de la réaction en chaîne, 2022.',
-'m.ed.bili':'D’autres montages sur Bilibili ↗',
+'m.ed.bili':'Ouvrir la chaîne sur Bilibili ↗',
 'm.gm.h2':'Jeux,',
 'm.gm.h2b':'des mondes et des guides.',
-'m.gm.lede':'Ce que je fais autour des jeux : un monde Minecraft et un dossier de choix pour IXION.',
+'m.gm.lede':'Ce que je fais autour des jeux : un rendu d’un monde Minecraft et un dossier de choix pour IXION.',
 'm.gm.a1':'Rendu isométrique d’un terrain Minecraft carré : crêtes enneigées, montagne à trois sommets, forêts et lacs',
-'m.gm.c1':'希拉瓦尔, un monde Minecraft personnalisé : des crêtes enneigées autour d’une montagne à trois sommets, des forêts de pins et des lacs alpins. 2 048 × 2 048 blocs, 2022.',
+'m.gm.c1':'希拉瓦尔, un monde Minecraft construit par d’autres, dont j’ai réalisé le rendu isométrique : des crêtes enneigées autour d’une montagne à trois sommets, des forêts de pins et des lacs alpins. 2 048 × 2 048 blocs, 2022.',
 'm.gm.a2':'Haut du dossier de choix IXION : onglets par chapitre et légende des choix recommandés, conditionnels et à éviter',
 'm.gm.c2':'Dossier de choix IXION : chaque événement d’exploration des cinq chapitres sous forme d’arbre, avec les choix qui rapportent le plus de ressources et la route vers le succès Beyond Time and Space. Rédigé en chinois.',
 'm.gm.open':'Ouvrir le dossier ↗',
 'm.ae.h2':'Vues aériennes,',
 'm.ae.h2b':'l’automne vu d’en haut.',
-'m.ae.lede':'Des prises de vue par drone : feuillage d’automne, champs et petite ville sous les nuages bas.',
+'m.ae.lede':'Des prises de vue par drone : feuillage d’automne, champs, petite ville sous les nuages bas et rive d’un lac, plus deux panoramas à 360° à explorer.',
 'm.ae.a1':'Vue aérienne d’une forêt d’automne, d’une colline verte et de champs labourés',
 'm.ae.c1':'Lisière de forêt, colline herbeuse et champs labourés.',
 'm.ae.a2':'Vue aérienne d’une petite ville parmi les arbres d’automne, sous un ciel chargé',
@@ -746,13 +1010,48 @@ fr: {
 'm.mo.c5':'Rendu produit : le bol et le batteur d’Oxygen Not Included, modélisés et placés dans une scène de cuisine.',
 'm.mo.a6':'Modèle gris d’une borne d’arcade de face, de trois quarts, de profil et de dos',
 'm.mo.c6':'Borne d’arcade AlphaMax, version 0.2 du modèle, 2023.',
+'m.j7':'Compositing',
+'m.vx.h2':'Compositing,',
+'m.vx.h2b':'de la plaque brute au plan fini.',
+'m.vx.lede':'Des plans assemblés dans Nuke : une incrustation suivie avec nettoyage, deux projections caméra et un éclair de bouche. Quand il existe une plaque, le clip la montre d’abord, puis le plan fini.',
+'m.vx.c1':'Devanture : une photo suivie dans le cadre à côté de la porte et étalonnée sur la plaque ; le tampon et la dernière lettre de l’enseigne sont effacés. D’abord la plaque, puis le composite.',
+'m.vx.c2':'Prairie : une photo découpée en trois plans de profondeur et projetée sur des cartes ; la caméra bouge avec une vraie parallaxe pendant qu’un corbeau vole vers l’objectif.',
+'m.vx.c3':'Montagnes : quatre calques d’un matte painting posés sur des cartes dans l’espace 3D et filmés par une caméra en mouvement ; la falaise glisse devant les sommets lointains.',
+'m.vx.c4':'Éclair de bouche : un élément de flash posé sur le canon dans une plaque de nuit. D’abord la plaque, puis le composite, les deux à mi-vitesse.',
+'m.mo.c11':'Exercices d’animation sous Maya : une balle qui rebondit, une balle lourde et une légère, une balle à queue et une lampe qui joue avec une balle, 2023.',
+'m.mo.a12':'Rendu de nuit d’un bureau encombré, éclairé par une lampe de bureau et un écran allumé',
+'m.mo.c12':'Éclairage : un bureau encombré la nuit, éclairé par la lampe et la lueur de l’écran, 2023.',
+'m.mo.a13':'Rendu de jour d’un bureau : le soleil entre par la fenêtre et tombe sur la table, une chaise et des étagères blanches',
+'m.mo.c13':'Éclairage : un bureau au soleil de l’après-midi, la lumière de la fenêtre sur la table et les étagères, 2023.',
+'m.mo.a14':'Rendu d’un gobelet en plastique rouge dans une pièce blanche près d’une fenêtre',
+'m.mo.c14':'Surfaçage : un gobelet en plastique rouge, ombré et éclairé dans une pièce blanche, 2023.',
+'m.mo.a15':'Trois sphères en bois près d’une fenêtre, chacune avec une matière de bois différente',
+'m.mo.c15':'Surfaçage : trois matières de bois essayées sur des sphères, 2023.',
 'm.mo.h2':'Modélisation 3D,',
 'm.mo.h2b':'d’un simple objet à une ville entière.',
-'m.mo.lede':'Modèles, rendus et courtes animations, d’une ville en kitbash à une réaction en chaîne sous Blender.',
+'m.mo.lede':'Modèles, rendus d’éclairage et de matières, courtes animations, d’une ville en kitbash à une réaction en chaîne sous Blender.',
 'm.ed.c5':'Animatique dessinée à la main, 2022.',
+'m.ed.r1c':'Rendus et musique · 4K 120 i/s',
+'m.ed.r1t':'Rendus de danse et montages musicaux',
+'m.ed.r1p':'Des personnages d’Arknights: Endfield qui dansent en 4K à 120 i/s, à partir de données de mouvement et de caméra de la communauté, créditées dans chaque vidéo. Aussi un clip pour mon morceau « Ws7!jend; » et une comparaison d’un même sample dans deux jeux.',
+'m.ed.r2c':'Journal de chantier · 10 épisodes',
+'m.ed.r2t':'Construire une centrale solaire à la main',
+'m.ed.r2p':'Le chantier derrière l’étude de cas Solar + Storage, filmé jour après jour : le site, le câblage, l’équilibrage des cellules BYD Blade et la soudure d’un rack de batteries qui porte une tonne.',
+'m.ed.r3c':'Voyages · plus de 110 vidéos',
+'m.ed.r3t':'Voyages et balades en ville',
+'m.ed.r3p':'Les vagues des Caraïbes à Varadero, Banff sous la neige, la rue Saint-Antoine à Montréal, les vieux remparts de Ganzhou, la Sea to Sky Highway et une journée au Britannia Mine Museum.',
+'m.ed.r4c':'Kigurumi · plus de 30 clips',
+'m.ed.r4t':'Le personnage à l’écran',
+'m.ed.r4p':'De courts clips du personnage kigurumi de la section Cosplay, dans des parcs, à la Bilibili World et en visite de mine. Le plus vu a dépassé 135 000 vues.',
+'m.ed.r5c':'Vélo et vols · plus de 200 vidéos',
+'m.ed.r5t':'À vélo et dans les airs',
+'m.ed.r5p':'Près de deux cents sorties à vélo en vue subjective, plus des images de drone : des survols de Duncan, de l’imagerie thermique avec un M30 et mes premiers vols FPV.',
+'m.ed.r6c':'Jeux · plus de 800 vidéos',
+'m.ed.r6t':'Longues sessions, tests et guides',
+'m.ed.r6p':'Des sessions complètes d’Oxygen Not Included, Dota 2, World of Warships, Stardew Valley, CS2 et d’autres, avec des tests de constructions et des tutoriels en chemin. Une vidéo RimWorld sur les sols qui plombent l’économie a dépassé 13 000 vues.',
 'm.ed.h2':'Montage vidéo,',
-'m.ed.h2b':'et la suite sur Bilibili.',
-'m.ed.lede':'Une animatique dessinée à la main. D’autres montages sont sur ma chaîne Bilibili.',
+'m.ed.h2b':'et une chaîne à moi.',
+'m.ed.lede':'Je filme, monte et publie mes propres vidéos sur Bilibili : plus de 1 500 depuis 2021, plus de 1 200 heures au total et près d’un million de vues. La plupart sont de longs enregistrements de jeux, de sorties à vélo et de voyages ; les séries ci-dessous en montrent l’étendue, et l’animatique dessinée à la main vient à la fin.',
 'm.kg.a1':'Personnage en cosplay aux oreilles de cheval et gants pattes, tendant la main vers l’objectif',
 'm.kg.a2':'Personnage en cosplay en jupe bleue et bottes sur un toit au coucher du soleil',
 'm.kg.h2':'Cosplay,',
@@ -774,7 +1073,7 @@ fr: {
 'm.eyebrow':'Antirender · Musique originale',
 'm.h1':'La musique d’abord,',
 'm.h1b':'puis la 3D, la vidéo, les jeux et plus encore.',
-'m.lede':'L’alter ego créatif. J’écris, j’arrange et je mixe chaque morceau moi-même, puis je les publie sous le nom d’Antirender. La modélisation 3D, le montage vidéo, les jeux, les vues aériennes et le cosplay sont ici aussi.',
+'m.lede':'L’alter ego créatif. J’écris, j’arrange et je mixe chaque morceau moi-même, puis je les publie sous le nom d’Antirender. La modélisation 3D, le compositing, le montage vidéo, les jeux, les vues aériennes et le cosplay sont ici aussi.',
 'm.open':'Ouvrir sur Spotify ↗',
 'm.listen':'Écouter la sélection',
 'm.s1':'Morceaux originaux',
@@ -815,6 +1114,27 @@ fr: {
 },
 de: {
 'm.kg.a9':'Zwei Kigurumi-Figuren mit Pferdeohren posieren zusammen vor einem Kigurumi-Banner',
+'m.kg.a14':'Nahaufnahme einer Cosplay-Figur mit Pferdeohren unter einem Kirschbaumtunnel',
+'m.kg.a13':'Cosplay-Figur in Stiefeln unter einem weiß blühenden Baum am Fluss',
+'m.kg.a12':'Cosplay-Figur in einer Umarmung unter Kirschblüten',
+'m.kg.a11':'Cosplay-Figur mit gefalteten Händen zwischen Kirschbäumen am Wasser',
+'m.kg.a10':'Cosplay-Figur an einem verzierten Dachgeländer, Hochhäuser im Abendlicht dahinter',
+'m.ae.c7':'Wo neue Straßen auf Felder treffen.',
+'m.ae.a7':'Luftbild neuer Wohngebiete am Rand von Feldern unter weißen Wolken',
+'m.ae.c6':'Sportplätze und Herbstfarben im Weitwinkel.',
+'m.ae.a6':'Weitwinkel-Luftbild eines Campus mit Sportplätzen zwischen Herbstbäumen',
+'m.ae.c5':'Ein Golfplatz, die Autobahn und das Ufer.',
+'m.ae.a5':'Luftbild eines Golfplatzes und der Vororte entlang des Sees',
+'m.ae.c4':'Sonne auf dem See über dem Ufer.',
+'m.ae.a4':'Luftbild einer Stadt am Seeufer mit Sonne auf dem Wasser',
+'m.ae.c8':'Ein weiter Schwenk über das Seeufer. Seitlich ziehen oder scrollen, um ihm zu folgen.',
+'m.ae.a8':'Weites Panorama einer Stadt am Seeufer, die Sonne über dem Wasser',
+'m.ae.pa':'360°-Drohnenpanorama, flach dargestellt',
+'m.ae.pc2':'Eine volle Kugel über einem Einkaufszentrum und neuen Wohnvierteln unter großen Kumuluswolken.',
+'m.ae.pc1':'Eine volle Kugel über einem College-Campus an einem klaren Herbsttag, der See am Horizont.',
+'m.ae.p2':'360° · Einkaufszentrum',
+'m.ae.p1':'360° · Campus',
+'m.ae.hint':'Ziehen zum Umsehen · Zwei Finger zum Zoomen',
 'm.mo.c8':'Spielhalle: fertig texturierte Automaten neben grauen Rohmodellen.',
 'm.mo.a8':'Rendering einer Spielhalle mit texturierten und untexturierten Automaten und Hockern',
 'm.mo.c9':'Der Raum aus der Ecke: Automaten, ein Flipper, Rennsitze und Regale.',
@@ -825,18 +1145,18 @@ de: {
 'm.j5':'Spiele',
 'm.j6':'Luftaufnahmen',
 'm.mo.c7':'Kugelbahn, Version 0.4: ein früher Entwurf der Kettenreaktion im Innenraum, 2022.',
-'m.ed.bili':'Weitere Schnitte auf Bilibili ↗',
+'m.ed.bili':'Kanal auf Bilibili öffnen ↗',
 'm.gm.h2':'Spiele,',
 'm.gm.h2b':'Welten und Guides.',
-'m.gm.lede':'Was ich rund um Spiele mache: eine Minecraft-Welt und ein Entscheidungsdossier für IXION.',
+'m.gm.lede':'Was ich rund um Spiele mache: ein Rendering einer Minecraft-Welt und ein Entscheidungsdossier für IXION.',
 'm.gm.a1':'Isometrisches Rendering eines quadratischen Minecraft-Geländes: verschneite Grate, ein dreigipfliger Berg, Wälder und Seen',
-'m.gm.c1':'希拉瓦尔, eine eigene Minecraft-Welt: verschneite Grate um einen dreigipfligen Berg, Kiefernwälder und Bergseen. 2.048 × 2.048 Blöcke, 2022.',
+'m.gm.c1':'希拉瓦尔, eine von anderen gebaute Minecraft-Welt, die ich isometrisch gerendert habe: verschneite Grate um einen dreigipfligen Berg, Kiefernwälder und Bergseen. 2.048 × 2.048 Blöcke, 2022.',
 'm.gm.a2':'Kopf des IXION-Entscheidungsdossiers: Kapitel-Tabs und eine Legende für empfohlene, situative und schlechte Entscheidungen',
 'm.gm.c2':'IXION-Entscheidungsdossier: alle Erkundungsereignisse der fünf Kapitel als Entscheidungsbaum, mit den Entscheidungen, die die meisten Ressourcen bringen, und dem Weg zum Erfolg Beyond Time and Space. Auf Chinesisch.',
 'm.gm.open':'Dossier öffnen ↗',
 'm.ae.h2':'Luftaufnahmen,',
 'm.ae.h2b':'der Herbst von oben.',
-'m.ae.lede':'Drohnenbilder von Herbstlaub, Feldern und einer Kleinstadt unter tiefen Wolken.',
+'m.ae.lede':'Drohnenbilder von Herbstlaub, Feldern, einer Kleinstadt unter tiefen Wolken und einem Seeufer, dazu zwei 360°-Panoramen zum Umsehen.',
 'm.ae.a1':'Luftaufnahme von Herbstwald, einem grünen Hügel und gepflügten Feldern',
 'm.ae.c1':'Waldrand, ein grüner Hügel und gepflügte Felder.',
 'm.ae.a2':'Luftaufnahme einer Kleinstadt zwischen Herbstbäumen unter dichten Wolken',
@@ -859,13 +1179,48 @@ de: {
 'm.mo.c5':'Produkt-Rendering: Schale und Schneebesen aus Oxygen Not Included, modelliert und in eine Küchenszene gesetzt.',
 'm.mo.a6':'Graues Modell eines Arcade-Automaten von vorn, schräg, seitlich und hinten',
 'm.mo.c6':'AlphaMax-Arcade-Automat, Modellversion 0.2, 2023.',
+'m.j7':'Compositing',
+'m.vx.h2':'Compositing,',
+'m.vx.h2b':'vom Rohmaterial zur fertigen Einstellung.',
+'m.vx.lede':'In Nuke zusammengesetzte Einstellungen: ein getrackter Einsatz mit Retusche, zwei Kameraprojektionen und ein Mündungsfeuer. Wo es eine Plate gibt, läuft sie zuerst, danach die fertige Einstellung.',
+'m.vx.c1':'Ladenfront: ein Foto in den Rahmen neben der Tür getrackt und farblich an die Plate angepasst; Stempel und letzter Buchstabe des Schilds sind wegretuschiert. Erst die Plate, dann das Composite.',
+'m.vx.c2':'Wiese: ein Foto in drei Tiefenebenen zerlegt und auf Karten projiziert; die Kamera bewegt sich mit echter Parallaxe, während eine Krähe auf das Objektiv zufliegt.',
+'m.vx.c3':'Berge: vier Ebenen eines Matte Paintings auf Karten im 3D-Raum, gefilmt mit bewegter Kamera; die Klippe gleitet vor den fernen Gipfeln vorbei.',
+'m.vx.c4':'Mündungsfeuer: ein Blitz-Element auf dem Lauf in einer Nachtaufnahme. Erst die Plate, dann das Composite, beide in halber Geschwindigkeit.',
+'m.mo.c11':'Animationsübungen in Maya: ein springender Ball, ein schwerer und ein leichter Ball, ein Ball mit Schwanz und eine Lampe, die mit einem Ball spielt, 2023.',
+'m.mo.a12':'Nacht-Rendering eines vollen Schreibtischs, beleuchtet von einer Schreibtischlampe und einem leuchtenden Monitor',
+'m.mo.c12':'Licht: ein voller Schreibtisch bei Nacht, beleuchtet von der Lampe und dem Schein des Monitors, 2023.',
+'m.mo.a13':'Tages-Rendering eines Arbeitszimmers: Sonne fällt durchs Fenster auf Schreibtisch, Stuhl und weiße Regale',
+'m.mo.c13':'Licht: ein Arbeitszimmer in der Nachmittagssonne, das Fensterlicht fällt über Schreibtisch und Regale, 2023.',
+'m.mo.a14':'Rendering eines roten Plastikbechers in einem weißen Raum am Fenster',
+'m.mo.c14':'Surfacing: ein roter Plastikbecher, schattiert und beleuchtet in einem weißen Raum, 2023.',
+'m.mo.a15':'Drei Holzkugeln am Fenster, jede mit einem anderen Holzmaterial',
+'m.mo.c15':'Surfacing: drei Holzmaterialien, an Kugeln ausprobiert, 2023.',
 'm.mo.h2':'3D-Modellierung,',
 'm.mo.h2b':'vom einzelnen Objekt bis zur ganzen Stadt.',
-'m.mo.lede':'Modelle, Renderings und kurze Animationen, von einer Kitbash-Stadt bis zu einer Kettenreaktion in Blender.',
+'m.mo.lede':'Modelle, Licht- und Material-Renderings und kurze Animationen, von einer Kitbash-Stadt bis zu einer Kettenreaktion in Blender.',
 'm.ed.c5':'Handgezeichnetes Animatic, 2022.',
+'m.ed.r1c':'Renderings und Musik · 4K 120 fps',
+'m.ed.r1t':'Tanz-Renderings und Musikschnitte',
+'m.ed.r1p':'Figuren aus Arknights: Endfield tanzen in 4K mit 120 fps, auf Basis von Bewegungs- und Kameradaten aus der Community, die in jedem Video genannt sind. Dazu ein Musikvideo zu meinem Track „Ws7!jend;“ und ein Vergleich desselben Samples in zwei Spielen.',
+'m.ed.r2c':'Bautagebuch · 10 Folgen',
+'m.ed.r2t':'Ein Solarkraftwerk in Handarbeit',
+'m.ed.r2p':'Der Bau hinter der Fallstudie Solar + Storage, Tag für Tag gefilmt: das Gelände, die Verkabelung, das Balancieren der BYD-Blade-Zellen und das Schweißen eines Batterieregals für eine Tonne Last.',
+'m.ed.r3c':'Reisen · über 110 Videos',
+'m.ed.r3t':'Reisen und Stadtspaziergänge',
+'m.ed.r3p':'Karibikwellen in Varadero, Banff im Schnee, die Rue Saint-Antoine in Montreal, die alten Stadtmauern von Ganzhou, der Sea to Sky Highway und ein Tag im Britannia Mine Museum.',
+'m.ed.r4c':'Kigurumi · über 30 Clips',
+'m.ed.r4t':'Die Figur vor der Kamera',
+'m.ed.r4p':'Kurze Clips der Kigurumi-Figur aus dem Cosplay-Bereich, in Parks, auf der Bilibili World und bei einer Minenführung. Der meistgesehene Clip hat über 135.000 Aufrufe.',
+'m.ed.r5c':'Rad und Flug · über 200 Videos',
+'m.ed.r5t':'Auf dem Rad und in der Luft',
+'m.ed.r5p':'Fast zweihundert Radfahrten aus der Ich-Perspektive, dazu Drohnenaufnahmen: Überflüge über Duncan, Wärmebilder mit einer M30 und meine ersten FPV-Flüge.',
+'m.ed.r6c':'Spiele · über 800 Videos',
+'m.ed.r6t':'Lange Sessions, Tests und Anleitungen',
+'m.ed.r6p':'Komplette Sessions von Oxygen Not Included, Dota 2, World of Warships, Stardew Valley, CS2 und mehr, mit Bautests und Anleitungen zwischendurch. Ein RimWorld-Video darüber, warum Böden der Wirtschaft schaden, hat über 13.000 Aufrufe.',
 'm.ed.h2':'Videoschnitt,',
-'m.ed.h2b':'mehr davon auf Bilibili.',
-'m.ed.lede':'Ein handgezeichnetes Animatic. Weitere Schnitte gibt es auf meinem Bilibili-Kanal.',
+'m.ed.h2b':'und ein eigener Kanal.',
+'m.ed.lede':'Ich filme, schneide und veröffentliche eigene Videos auf Bilibili: über 1.500 seit 2021, mehr als 1.200 Stunden insgesamt und fast eine Million Aufrufe. Die meisten sind lange Aufzeichnungen von Spielen, Radtouren und Reisen; die Reihen unten zeigen die Bandbreite, und das handgezeichnete Animatic steht am Ende.',
 'm.kg.a1':'Cosplay-Figur mit Pferdeohren und Pfotenhandschuhen, die zur Kamera greift',
 'm.kg.a2':'Cosplay-Figur in blauem Rock und Stiefeln auf einem Dach bei Sonnenuntergang',
 'm.kg.h2':'Cosplay,',
@@ -891,7 +1246,7 @@ de: {
 'm.eyebrow':'Antirender · Eigene Musik',
 'm.h1':'Musik zuerst,',
 'm.h1b':'dann 3D, Video, Spiele und mehr.',
-'m.lede':'Das kreative Alter Ego. Ich schreibe, arrangiere und mische jeden Track selbst und veröffentliche sie als Antirender. 3D-Modellierung, Videoschnitt, Spiele, Luftaufnahmen und Cosplay sind auch hier zu finden.',
+'m.lede':'Das kreative Alter Ego. Ich schreibe, arrangiere und mische jeden Track selbst und veröffentliche sie als Antirender. 3D-Modellierung, Compositing, Videoschnitt, Spiele, Luftaufnahmen und Cosplay sind auch hier zu finden.',
 'm.open':'Auf Spotify öffnen ↗',
 'm.listen':'Ausgewählte Tracks anhören',
 'm.s1':'Eigene Tracks',
@@ -930,7 +1285,7 @@ de: {
   </script>
   <!-- The player is now built by assets/music-player.js
   <aside class="music-player" id="siteMusicPlayer" aria-label="Dear Deer player">
-    <img src="image/tracks/artist.webp" alt="Dear Deer cover art" width="56" height="56">
+    <img loading="lazy" decoding="async" src="image/tracks/artist.webp" alt="Dear Deer cover art" width="56" height="56">
     <div class="music-player__info"><strong>Dear Deer</strong><span data-music-status>Paused</span></div>
     <button class="music-player__toggle" type="button" data-music-toggle aria-label="Play Dear Deer">&gt;</button>
     <a class="music-player__cover-link" href="https://open.spotify.com/search/dear%20deer" target="_blank" rel="noopener" aria-label="Find Dear Deer on Spotify">Spotify</a>
@@ -942,5 +1297,6 @@ de: {
   <script src="assets/music-player.js"></script>
   <script src="assets/lightbox.js"></script>
   <script src="assets/collapse.js"></script>
+  <script src="assets/pano.js"></script>
 </body>
 </html>
