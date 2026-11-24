@@ -29,7 +29,9 @@
         <ul>
           <li><a href="work.html" data-i18n="nav.work">Work</a></li>
           <li><a href="about.html" class="active" data-i18n="nav.about">About</a></li>
+          <!-- <li><a href="#resume" data-i18n="nav.resume">Resume</a></li> -->
           <li><a href="music.html" data-i18n="nav.music">Beyond design</a></li>
+          <!-- <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li> -->
         </ul>
       </nav>
       <div class="site-tools">
@@ -46,6 +48,49 @@
     </div>
   </header>
   <div class="wrap">
+    <!-- Replaced by the site header above
+    <div class="site-tools">
+      <select class="lang-sel" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="zh-CN">简中</option>
+        <option value="zh-TW">繁中</option>
+        <option value="ja">日本語</option>
+        <option value="fr">FR</option>
+        <option value="de">DE</option>
+      </select>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+    </div>
+    <nav class="about-nav" aria-label="Site">
+      <a class="back" href="index.html" data-i18n="about.back">&larr; Back to Portfolio</a>
+      <a class="back" href="work.html" data-i18n="nav.work">Work</a>
+      <a class="back" href="music.html" data-i18n="nav.music">Beyond design</a>
+      <a class="back" href="#resume" data-i18n="nav.resume">Resume</a>
+    </nav>
+    -->
+
+    <!-- Persona hero moved to index.html — kept here for reference
+    (Hero with persona switching)
+    <section class="about-hero" id="aboutHero">
+      <div class="hero-bg-word" id="heroWord" aria-hidden="true">YIYANG</div>
+      <div class="hero-layout">
+        <div class="hero-text">
+          <span class="hero-label" id="heroLabel">Interaction Design</span>
+          <h1 class="hero-title" id="heroTitle">Yiyang Zhang</h1>
+          <p class="hero-subtitle" id="heroSubtitle">I design from the real &mdash; prototyping, testing, and iterating until the thing works.</p>
+          <p class="hero-tip" data-i18n="about.hero.tip">Click a figure to switch persona</p>
+        </div>
+        <div class="hero-figures" id="heroFigures">
+          <div class="hero-fig hero-fig-primary" id="heroFigPrimary" role="button" tabindex="0" aria-label="Switch identity">
+            <img src="image/outer.webp" width="780" height="1040" alt="Yiyang Zhang" id="heroImgPrimary">
+          </div>
+          <div class="hero-fig hero-fig-secondary" id="heroFigSecondary" role="button" tabindex="0" aria-label="Switch identity">
+            <img src="image/inner.webp" width="780" height="1040" alt="Antirender" id="heroImgSecondary">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    -->
 
     <!-- Bio -->
     <section class="about-section">
@@ -57,6 +102,7 @@
         <a class="btn btn-outline" href="https://www.linkedin.com/in/yiyang-zhang-04aa21313/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn btn-outline" href="https://github.com/Antirender" target="_blank" rel="noopener">GitHub</a>
       </div>
+      <!-- <p data-i18n="about.who.p2">Outside the portfolio, I compose and produce original music under the name Antirender — an alter ego for the creative work that doesn’t fit neatly into a case study.</p> -->
     </section>
 
     <!-- Two sides -->
@@ -85,6 +131,14 @@
       <h2 data-i18n="about.phil">Design Philosophy</h2>
       <p data-i18n="about.phil.text">I design from the real. I keep what’s real, using limits to define form. If beauty shows up, it’s because the thing works. Value should be discovered in the hand and over time. I treat software and electronics as craft, not magic.</p>
     </section>
+
+    <!-- Music: the Antirender card above covers this
+    <section class="about-section">
+      <h2 data-i18n="about.music">Music</h2>
+      <p data-i18n="about.music.text">As Antirender, I write and produce original tracks across genres using Logic Pro and Ableton Live — end-to-end from composition to basic mastering.</p>
+      <p><a class="btn" href="music.html">Selected tracks &amp; discography &rarr;</a></p>
+    </section>
+    -->
 
     <!-- Resume -->
     <section class="about-section" id="resume">
@@ -171,6 +225,25 @@
       </article>
     </section>
 
+    <!-- Contact: the resume above starts with the same list
+    <section class="about-section">
+      <h2 data-i18n="about.contact">Contact</h2>
+      <ul class="contact-list">
+        <li><span>Oakville, ON</span></li>
+        <li><a href="mailto:antirender3@gmail.com">antirender3@gmail.com</a></li>
+        <li><a href="mailto:zhyiyang@sheridancollege.ca">zhyiyang@sheridancollege.ca</a></li>
+        <li><a href="tel:+17783187386">+1 (778) 318-7386</a></li>
+        <li><a href="https://antirender.github.io" target="_blank" rel="noopener">GitHub Pages</a></li>
+        <li><a href="https://www.linkedin.com/in/yiyang-zhang-04aa21313/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </section>
+    -->
+
+    <!-- The site header links back to every page
+    <div class="nav-back">
+      <a href="index.html" data-i18n="about.back">&larr; Back to Portfolio</a>
+    </div>
+    -->
   </div>
 
   <footer class="site-foot">
