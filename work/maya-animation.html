@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Animation in Maya | Yiyang Zhang</title>
+  <meta name="description" content="Six keyframe animation exercises in Maya at 24 fps: a pendulum, a bouncing ball, heavy and light balls, a ball with a tail, a lamp hop and a lamp that plays with a ball."/>
+  <link rel="canonical" href="https://antirender.github.io/work/maya-animation.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="Yiyang Zhang"/>
+  <meta property="og:title" content="Animation in Maya | Yiyang Zhang"/>
+  <meta property="og:description" content="Six keyframe animation exercises in Maya at 24 fps: a pendulum, a bouncing ball, heavy and light balls, a ball with a tail, a lamp hop and a lamp that plays with a ball."/>
+  <meta property="og:url" content="https://antirender.github.io/work/maya-animation.html"/>
+  <meta property="og:image" content="https://antirender.github.io/work/maya-animation/og.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="../favicon.ico"/>
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png"/>
+  <link rel="preload" href="../assets/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/inter/inter.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
+    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
+    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
+    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
+    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
+    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
+    html:not([lang="de"]) [data-lang="de"]{display:none!important}
+    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
+    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
+  </style>
+  <style>
+    /* Latest version: four chapters */
+    .cs-latest .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:560px){.cs-latest .project-hero .meta{grid-template-columns:1fr}}
+    .content ol.parts{margin:1rem 0 1.5rem}
+    .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.content ol.parts.parts--three,.content ol.parts.parts--two{grid-template-columns:1fr}}
+    .cs-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem;align-items:start}
+    .cs-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cs-figs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .cs-figs--narrow{max-width:560px}
+    .cs-figs--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
+    @media(max-width:640px){.cs-figs--2{grid-template-columns:1fr}.cs-figs--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .cs-fig{margin:0}
+    .cs-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
+    .cs-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
+    .cs-table{margin:1rem 0 1.5rem}
+    .cs-table table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+    .cs-table th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
+    .cs-table td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
+    .cs-table td.k{font-weight:750;color:var(--ink);white-space:nowrap}
+    @media(max-width:640px){
+      .cs-table table,.cs-table tbody,.cs-table tr,.cs-table td{display:block;width:auto}
+      .cs-table thead{display:none}
+      .cs-table tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
+      .cs-table td{border:0;padding:.2rem 0}
+    }
+    .content blockquote.cs-quote{margin:1rem 0 1.25rem;padding:.8rem 1rem;border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);font-size:.98rem;line-height:1.55}
+    .content blockquote.cs-quote p{margin:0}
+    .cs-flow{display:flex;gap:.4rem;align-items:stretch;margin:1rem 0 1.5rem}
+    .cs-flow .node{flex:1 1 0;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.65rem .7rem;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;line-height:1.45;color:var(--sub)}
+    .cs-flow .node b{color:var(--ink);font-size:.95rem}
+    .cs-flow .arr{align-self:center;flex:0 0 auto;font-size:1.1rem;font-weight:700;color:var(--muted)}
+    @media(max-width:760px){.cs-flow{flex-direction:column}.cs-flow .arr{transform:rotate(90deg);line-height:1}}
+    .cs-vers{list-style:none;padding:0;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+    .content ol.cs-vers li{margin:0;max-width:none;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem}
+    .cs-vers b{color:var(--ink);font-size:.98rem}
+    .cs-vers .why{font-size:.9rem;color:var(--sub);line-height:1.5}
+    .cs-latest .links{margin-top:0}
+    .content .cs-note{font-size:.82rem;color:var(--muted);line-height:1.5}
+    .content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
+    .content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}
+  </style>
+  <style>
+    .cs-cover{margin:1.5rem 0 2rem}
+    .cs-cover img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--border)}
+    .cs-cover figcaption{font-size:.82rem;color:var(--muted);margin-top:.45rem;line-height:1.45}
+    .cs-vid video{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#000}
+  </style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Animation in Maya", "description": "Six keyframe animation exercises in Maya at 24 fps: a pendulum, a bouncing ball, heavy and light balls, a ball with a tail, a lamp hop and a lamp that plays with a ball.", "url": "https://antirender.github.io/work/maya-animation.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/maya-animation/og.jpg"}</script>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Yiyang Zhang <small>Interaction Design</small></a>
+      <nav class="primary" aria-label="Primary">
+        <ul>
+          <li><a href="../work.html" class="active" aria-current="true" data-i18n="nav.work">Work</a></li>
+          <li><a href="../about.html" data-i18n="nav.about">About</a></li>
+          <!-- <li><a href="../about.html#resume" data-i18n="nav.resume">Resume</a></li> -->
+          <li><a href="../music.html" data-i18n="nav.music">Beyond design</a></li>
+          <!-- <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li> -->
+        </ul>
+      </nav>
+      <div class="site-tools">
+        <select class="lang-sel" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="zh-CN">简中</option>
+          <option value="zh-TW">繁中</option>
+          <option value="ja">日本語</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+        </select>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <a class="back" href="../work.html" data-i18n="work.back">&larr; All work</a>
+
+    <div class="cs-latest">
+    <div class="project-hero">
+      <span class="eyebrow"><span data-lang="en">Animation · 2023</span><span data-lang="zh">动画 · 2023</span><span data-lang="tw">動畫 · 2023</span><span data-lang="ja">アニメーション · 2023</span><span data-lang="fr">Animation · 2023</span><span data-lang="de">Animation · 2023</span></span>
+      <h1><span data-lang="en">Animation in Maya: six exercises, from a pendulum to a lamp that plays with a ball</span><span data-lang="zh">Maya 动画：从钟摆到和球玩耍的台灯，六个练习</span><span data-lang="tw">Maya 動畫：從鐘擺到和球玩耍的檯燈，六個練習</span><span data-lang="ja">Maya でのアニメーション：振り子から、ボールで遊ぶランプまで 6 つの課題</span><span data-lang="fr">Animation dans Maya : six exercices, du pendule à une lampe qui joue avec un ballon</span><span data-lang="de">Animation in Maya: sechs Übungen, vom Pendel bis zur Lampe, die mit einem Ball spielt</span></h1>
+      <p data-lang="en">Six keyframe animation exercises in Maya between 28 June and 9 August 2023, all at 24 frames per second. Each one adds a principle: timing on a pendulum, squash and stretch on a bouncing ball, weight with a heavy and a light ball, overlap on a ball with a tail, and finally a desk lamp that hops, then plays with a ball.</p>
+      <p data-lang="zh">2023 年 6 月 28 日到 8 月 9 日，在 Maya 里完成的六个关键帧动画练习，全部是每秒 24 帧。每个练习加入一条原则：钟摆练节奏，弹跳球练挤压与拉伸，一重一轻两个球练重量，带尾巴的球练重叠动作，最后是一盏先跳起来、再和球玩耍的台灯。</p>
+      <p data-lang="tw">2023 年 6 月 28 日到 8 月 9 日，在 Maya 裡完成的六個關鍵影格動畫練習，全部是每秒 24 格。每個練習加入一條原則：鐘擺練節奏，彈跳球練擠壓與拉伸，一重一輕兩顆球練重量，帶尾巴的球練重疊動作，最後是一盞先跳起來、再和球玩耍的檯燈。</p>
+      <p data-lang="ja">2023 年 6 月 28 日から 8 月 9 日まで、Maya で取り組んだキーフレームアニメーションの課題 6 つ。すべて 24 fps です。振り子でタイミング、弾むボールでスクワッシュとストレッチ、重いボールと軽いボールで重さ、尻尾つきのボールでオーバーラップ、そして最後に跳ねてからボールで遊ぶデスクランプと、課題ごとに原則を 1 つずつ加えます。</p>
+      <p data-lang="fr">Six exercices d’animation par images clés dans Maya, entre le 28 juin et le 9 août 2023, tous à 24 images par seconde. Chacun ajoute un principe : le timing avec un pendule, l’écrasement et l’étirement avec une balle qui rebondit, le poids avec une balle lourde et une légère, le chevauchement avec une balle à queue, et enfin une lampe de bureau qui saute puis joue avec un ballon.</p>
+      <p data-lang="de">Sechs Keyframe-Übungen in Maya zwischen dem 28. Juni und dem 9. August 2023, alle mit 24 Bildern pro Sekunde. Jede fügt ein Prinzip hinzu: Timing beim Pendel, Squash and Stretch beim springenden Ball, Gewicht mit einem schweren und einem leichten Ball, Überlappung bei einem Ball mit Schwanz und zuletzt eine Schreibtischlampe, die hüpft und dann mit einem Ball spielt.</p>
+      <div class="meta">
+        <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">Keyframe animation</span><span data-lang="zh">关键帧动画</span><span data-lang="tw">關鍵影格動畫</span><span data-lang="ja">キーフレームアニメーション</span><span data-lang="fr">Animation par images clés</span><span data-lang="de">Keyframe-Animation</span></span>
+        <span><strong><span data-lang="en">Tools</span><span data-lang="zh">工具</span><span data-lang="tw">工具</span><span data-lang="ja">ツール</span><span data-lang="fr">Outils</span><span data-lang="de">Werkzeuge</span></strong> Maya</span>
+        <span><strong><span data-lang="en">Timeline</span><span data-lang="zh">时间</span><span data-lang="tw">時間</span><span data-lang="ja">期間</span><span data-lang="fr">Durée</span><span data-lang="de">Zeitraum</span></strong> <span data-lang="en">Six weeks, June to August 2023</span><span data-lang="zh">六周，2023 年 6 月至 8 月</span><span data-lang="tw">六週，2023 年 6 月至 8 月</span><span data-lang="ja">6 週間、2023 年 6〜8 月</span><span data-lang="fr">Six semaines, juin à août 2023</span><span data-lang="de">Sechs Wochen, Juni bis August 2023</span></span>
+        <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">6 exercises · 15 playblasts and renders</span><span data-lang="zh">6 个练习 · 15 段拍屏和渲染</span><span data-lang="tw">6 個練習 · 15 段拍屏和算繪</span><span data-lang="ja">課題 6 つ · プレイブラストとレンダー 15 本</span><span data-lang="fr">6 exercices · 15 playblasts et rendus</span><span data-lang="de">6 Übungen · 15 Playblasts und Renderings</span></span>
+      </div>
+    </div>
+
+    <div class="cs-cover"><figure class="cs-fig cs-vid"><video muted loop autoplay playsinline preload="metadata" poster="../image/alter/lamp-jump.webp" width="1280" height="720" src="../image/alter/lamp-jump.mp4" aria-label="A desk lamp hops across a room"></video><figcaption><span data-lang="en">The lamp hop, rendered on 26 July 2023.</span><span data-lang="zh">台灯跳跃，2023 年 7 月 26 日渲染。</span><span data-lang="tw">檯燈跳躍，2023 年 7 月 26 日算繪。</span><span data-lang="ja">ランプのジャンプ、2023 年 7 月 26 日レンダリング。</span><span data-lang="fr">Le saut de la lampe, rendu le 26 juillet 2023.</span><span data-lang="de">Der Lampensprung, gerendert am 26. Juli 2023.</span></figcaption></figure></div>
+
+    <div class="cs">
+      <nav class="chapter-nav" aria-label="Chapters"><a href="#background"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></a><a href="#process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a><a href="#outcome"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></a></nav>
+      <div class="content">
+      <section class="chapter" id="background">
+        <h2 class="chapter-title"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></h2>
+        <p class="chapter-lede" data-lang="en">Every exercise uses a supplied rig, so the work is timing, spacing and poses.</p>
+        <p class="chapter-lede" data-lang="zh">每个练习都用课程提供的绑定，所以要做的就是节奏、间距和姿势。</p>
+        <p class="chapter-lede" data-lang="tw">每個練習都用課程提供的綁定，所以要做的就是節奏、間距和姿勢。</p>
+        <p class="chapter-lede" data-lang="ja">どの課題も支給のリグを使うので、取り組むのはタイミング、スペーシング、ポーズです。</p>
+        <p class="chapter-lede" data-lang="fr">Chaque exercice utilise un rig fourni : le travail porte sur le timing, l’espacement et les poses.</p>
+        <p class="chapter-lede" data-lang="de">Jede Übung nutzt ein vorgegebenes Rig, die Arbeit liegt also in Timing, Spacing und Posen.</p>
+        <h3><span data-lang="en">Six exercises, each adding one principle</span><span data-lang="zh">六个练习，每个加入一条原则</span><span data-lang="tw">六個練習，每個加入一條原則</span><span data-lang="ja">6 つの課題、それぞれに原則を 1 つ</span><span data-lang="fr">Six exercices, un principe de plus à chaque fois</span><span data-lang="de">Sechs Übungen, jede mit einem Prinzip mehr</span></h3>
+        <div class="cs-table">
+          <table>
+            <thead><tr><th><span data-lang="en">Exercise</span><span data-lang="zh">练习</span><span data-lang="tw">練習</span><span data-lang="ja">課題</span><span data-lang="fr">Exercice</span><span data-lang="de">Übung</span></th><th><span data-lang="en">Principle</span><span data-lang="zh">原则</span><span data-lang="tw">原則</span><span data-lang="ja">原則</span><span data-lang="fr">Principe</span><span data-lang="de">Prinzip</span></th><th><span data-lang="en">Length</span><span data-lang="zh">长度</span><span data-lang="tw">長度</span><span data-lang="ja">長さ</span><span data-lang="fr">Durée</span><span data-lang="de">Länge</span></th></tr></thead>
+            <tbody>
+              <tr><td class="k"><span data-lang="en">Pendulum, 28 June</span><span data-lang="zh">钟摆，6 月 28 日</span><span data-lang="tw">鐘擺，6 月 28 日</span><span data-lang="ja">振り子、6 月 28 日</span><span data-lang="fr">Pendule, 28 juin</span><span data-lang="de">Pendel, 28. Juni</span></td><td><span data-lang="en">Timing and drag in a chain</span><span data-lang="zh">链条中的节奏与拖曳</span><span data-lang="tw">鏈條中的節奏與拖曳</span><span data-lang="ja">鎖のタイミングと遅れ</span><span data-lang="fr">Timing et traîne dans une chaîne</span><span data-lang="de">Timing und Nachziehen in einer Kette</span></td><td><span data-lang="en">173 frames</span><span data-lang="zh">173 帧</span><span data-lang="tw">173 格</span><span data-lang="ja">173 フレーム</span><span data-lang="fr">173 images</span><span data-lang="de">173 Bilder</span></td></tr>
+              <tr><td class="k"><span data-lang="en">Bouncing ball, 7 to 18 July</span><span data-lang="zh">弹跳球，7 月 7 日至 18 日</span><span data-lang="tw">彈跳球，7 月 7 日至 18 日</span><span data-lang="ja">弾むボール、7 月 7〜18 日</span><span data-lang="fr">Balle qui rebondit, 7 au 18 juillet</span><span data-lang="de">Springender Ball, 7. bis 18. Juli</span></td><td><span data-lang="en">Squash, stretch and arcs</span><span data-lang="zh">挤压、拉伸和弧线</span><span data-lang="tw">擠壓、拉伸和弧線</span><span data-lang="ja">スクワッシュ、ストレッチ、弧</span><span data-lang="fr">Écrasement, étirement et arcs</span><span data-lang="de">Squash, Stretch und Bögen</span></td><td><span data-lang="en">43 frames, 3 passes</span><span data-lang="zh">43 帧，3 版</span><span data-lang="tw">43 格，3 版</span><span data-lang="ja">43 フレーム、3 回</span><span data-lang="fr">43 images, 3 passes</span><span data-lang="de">43 Bilder, 3 Durchgänge</span></td></tr>
+              <tr><td class="k"><span data-lang="en">Heavy and light balls, 18 to 19 July</span><span data-lang="zh">重球和轻球，7 月 18 日至 19 日</span><span data-lang="tw">重球和輕球，7 月 18 日至 19 日</span><span data-lang="ja">重いボールと軽いボール、7 月 18〜19 日</span><span data-lang="fr">Balles lourde et légère, 18 au 19 juillet</span><span data-lang="de">Schwerer und leichter Ball, 18. bis 19. Juli</span></td><td><span data-lang="en">Weight</span><span data-lang="zh">重量</span><span data-lang="tw">重量</span><span data-lang="ja">重さ</span><span data-lang="fr">Poids</span><span data-lang="de">Gewicht</span></td><td><span data-lang="en">100 frames, 2 passes</span><span data-lang="zh">100 帧，2 版</span><span data-lang="tw">100 格，2 版</span><span data-lang="ja">100 フレーム、2 回</span><span data-lang="fr">100 images, 2 passes</span><span data-lang="de">100 Bilder, 2 Durchgänge</span></td></tr>
+              <tr><td class="k"><span data-lang="en">Ball with a tail, 20 to 25 July</span><span data-lang="zh">带尾巴的球，7 月 20 日至 25 日</span><span data-lang="tw">帶尾巴的球，7 月 20 日至 25 日</span><span data-lang="ja">尻尾つきのボール、7 月 20〜25 日</span><span data-lang="fr">Balle à queue, 20 au 25 juillet</span><span data-lang="de">Ball mit Schwanz, 20. bis 25. Juli</span></td><td><span data-lang="en">Overlap and follow-through</span><span data-lang="zh">重叠与跟随动作</span><span data-lang="tw">重疊與跟隨動作</span><span data-lang="ja">オーバーラップとフォロースルー</span><span data-lang="fr">Chevauchement et continuité du mouvement</span><span data-lang="de">Überlappung und Nachschwingen</span></td><td><span data-lang="en">75 frames, 3 passes</span><span data-lang="zh">75 帧，3 版</span><span data-lang="tw">75 格，3 版</span><span data-lang="ja">75 フレーム、3 回</span><span data-lang="fr">75 images, 3 passes</span><span data-lang="de">75 Bilder, 3 Durchgänge</span></td></tr>
+              <tr><td class="k"><span data-lang="en">Lamp hop, 26 July</span><span data-lang="zh">台灯跳跃，7 月 26 日</span><span data-lang="tw">檯燈跳躍，7 月 26 日</span><span data-lang="ja">ランプのジャンプ、7 月 26 日</span><span data-lang="fr">Saut de lampe, 26 juillet</span><span data-lang="de">Lampensprung, 26. Juli</span></td><td><span data-lang="en">Anticipation and a full jump</span><span data-lang="zh">预备动作和完整的一跳</span><span data-lang="tw">預備動作和完整的一跳</span><span data-lang="ja">予備動作と 1 回のジャンプ</span><span data-lang="fr">Anticipation et saut complet</span><span data-lang="de">Antizipation und ein ganzer Sprung</span></td><td><span data-lang="en">170-frame playblast, 14-second render</span><span data-lang="zh">170 帧拍屏，14 秒渲染</span><span data-lang="tw">170 格拍屏，14 秒算繪</span><span data-lang="ja">170 フレームのプレイブラスト、14 秒のレンダー</span><span data-lang="fr">Playblast de 170 images, rendu de 14 secondes</span><span data-lang="de">Playblast mit 170 Bildern, Rendering von 14 Sekunden</span></td></tr>
+              <tr><td class="k"><span data-lang="en">Lamp and ball, 2 to 9 August</span><span data-lang="zh">台灯和球，8 月 2 日至 9 日</span><span data-lang="tw">檯燈和球，8 月 2 日至 9 日</span><span data-lang="ja">ランプとボール、8 月 2〜9 日</span><span data-lang="fr">Lampe et ballon, 2 au 9 août</span><span data-lang="de">Lampe und Ball, 2. bis 9. August</span></td><td><span data-lang="en">Acting with a prop</span><span data-lang="zh">和道具的表演</span><span data-lang="tw">和道具的表演</span><span data-lang="ja">小道具を使った演技</span><span data-lang="fr">Jeu avec un accessoire</span><span data-lang="de">Spiel mit einem Requisit</span></td><td><span data-lang="en">156 frames, then 146</span><span data-lang="zh">156 帧，之后 146 帧</span><span data-lang="tw">156 格，之後 146 格</span><span data-lang="ja">156 フレーム、のちに 146</span><span data-lang="fr">156 images, puis 146</span><span data-lang="de">156 Bilder, dann 146</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="chapter" id="process">
+        <h2 class="chapter-title"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></h2>
+        <p class="chapter-lede" data-lang="en">Most exercises went through two or three playblast passes, and the scene files show what the keys do.</p>
+        <p class="chapter-lede" data-lang="zh">大多数练习都拍了两到三版，场景文件里的关键帧能说明每一版做了什么。</p>
+        <p class="chapter-lede" data-lang="tw">大多數練習都拍了兩到三版，場景檔案裡的關鍵影格能說明每一版做了什麼。</p>
+        <p class="chapter-lede" data-lang="ja">ほとんどの課題はプレイブラストを 2〜3 回重ね、シーンファイルのキーからその中身がわかります。</p>
+        <p class="chapter-lede" data-lang="fr">La plupart des exercices passent par deux ou trois playblasts, et les fichiers de scène montrent ce que font les clés.</p>
+        <p class="chapter-lede" data-lang="de">Die meisten Übungen durchlaufen zwei oder drei Playblasts, und die Szenendateien zeigen, was die Keys tun.</p>
+        <h3><span data-lang="en">Pendulum: three segments, each two frames behind</span><span data-lang="zh">钟摆：三节链条，每节晚两帧</span><span data-lang="tw">鐘擺：三節鏈條，每節晚兩格</span><span data-lang="ja">振り子：3 つの節がそれぞれ 2 フレーム遅れる</span><span data-lang="fr">Pendule : trois segments, chacun deux images en retard</span><span data-lang="de">Pendel: drei Glieder, jedes zwei Bilder später</span></h3>
+        <p data-lang="en">The pendulum’s three chain segments are keyed 15 times each, and each segment starts two frames after the one above it, so the chain trails and the weight swings through. The shot runs 173 frames, a little over seven seconds.</p>
+        <p data-lang="zh">钟摆链条的三节各有 15 个关键帧，每一节都比上一节晚两帧开始，所以链条会拖在后面，末端的重锤顺势甩过去。镜头共 173 帧，七秒多一点。</p>
+        <p data-lang="tw">鐘擺鏈條的三節各有 15 個關鍵影格，每一節都比上一節晚兩格開始，所以鏈條會拖在後面，末端的重錘順勢甩過去。鏡頭共 173 格，七秒多一點。</p>
+        <p data-lang="ja">振り子の鎖の 3 つの節にはそれぞれ 15 個のキーがあり、各節は上の節より 2 フレーム遅れて動き出します。そのため鎖が遅れてついていき、先の重りが振り抜けます。ショットは 173 フレーム、7 秒ちょっとです。</p>
+        <p data-lang="fr">Les trois segments de la chaîne du pendule ont 15 clés chacun, et chaque segment démarre deux images après celui du dessus : la chaîne traîne et le poids passe au bout. Le plan dure 173 images, un peu plus de sept secondes.</p>
+        <p data-lang="de">Die drei Kettenglieder des Pendels haben je 15 Keys, und jedes Glied startet zwei Bilder nach dem darüber, sodass die Kette nachzieht und das Gewicht durchschwingt. Die Einstellung dauert 173 Bilder, etwas über sieben Sekunden.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig cs-vid"><video muted loop controls playsinline preload="none" poster="maya-animation/pendulum.webp" width="960" height="540" src="maya-animation/pendulum.mp4" aria-label="A spiked weight on a three-part chain swings from a beam"></video><figcaption><span data-lang="en">Pendulum, 28 June.</span><span data-lang="zh">钟摆，6 月 28 日。</span><span data-lang="tw">鐘擺，6 月 28 日。</span><span data-lang="ja">振り子、6 月 28 日。</span><span data-lang="fr">Pendule, 28 juin.</span><span data-lang="de">Pendel, 28. Juni.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">Bouncing ball: squash and stretch on a control of its own</span><span data-lang="zh">弹跳球：挤压和拉伸有单独的控制器</span><span data-lang="tw">彈跳球：擠壓和拉伸有單獨的控制器</span><span data-lang="ja">弾むボール：スクワッシュとストレッチ専用のコントロール</span><span data-lang="fr">Balle qui rebondit : l’écrasement a son propre contrôleur</span><span data-lang="de">Springender Ball: Squash and Stretch mit eigenem Regler</span></h3>
+        <p data-lang="en">The ball rig has a separate squash and stretch control, keyed 12 times over 43 frames. All three passes keep two floor contacts sixteen frames apart; the third pass on 18 July moves both contacts one frame later.</p>
+        <p data-lang="zh">球的绑定有一个单独的挤压拉伸控制器，在 43 帧里打了 12 个关键帧。三版都保留了两次落地，间隔 16 帧；7 月 18 日的第三版把两次落地都往后挪了一帧。</p>
+        <p data-lang="tw">球的綁定有一個單獨的擠壓拉伸控制器，在 43 格裡打了 12 個關鍵影格。三版都保留了兩次落地，間隔 16 格；7 月 18 日的第三版把兩次落地都往後挪了一格。</p>
+        <p data-lang="ja">ボールのリグにはスクワッシュとストレッチ専用のコントロールがあり、43 フレームの中で 12 回キーを打っています。3 回とも床への接地は 2 回で、間隔は 16 フレーム。7 月 18 日の 3 回目では、2 回の接地をどちらも 1 フレーム後ろにずらしています。</p>
+        <p data-lang="fr">Le rig de la balle a un contrôleur d’écrasement séparé, avec 12 clés sur 43 images. Les trois passes gardent deux contacts au sol espacés de seize images ; la troisième, le 18 juillet, décale les deux contacts d’une image.</p>
+        <p data-lang="de">Das Ball-Rig hat einen eigenen Squash-and-Stretch-Regler mit 12 Keys auf 43 Bildern. Alle drei Durchgänge behalten zwei Bodenkontakte im Abstand von sechzehn Bildern; der dritte am 18. Juli verschiebt beide um ein Bild nach hinten.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig cs-vid"><video muted loop controls playsinline preload="none" poster="maya-animation/bounce-passes.webp" width="1472" height="270" src="maya-animation/bounce-passes.mp4" aria-label="Three versions of a striped ball bouncing, side by side"></video><figcaption><span data-lang="en">Three passes, left to right: 7 July, 7 July, 18 July.</span><span data-lang="zh">三版，从左到右：7 月 7 日、7 月 7 日、7 月 18 日。</span><span data-lang="tw">三版，從左到右：7 月 7 日、7 月 7 日、7 月 18 日。</span><span data-lang="ja">3 回分。左から、7 月 7 日、7 月 7 日、7 月 18 日。</span><span data-lang="fr">Trois passes, de gauche à droite : 7 juillet, 7 juillet, 18 juillet.</span><span data-lang="de">Drei Durchgänge, von links: 7. Juli, 7. Juli, 18. Juli.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">Heavy and light: the same floor, different weight</span><span data-lang="zh">一重一轻：同样的地面，不同的重量</span><span data-lang="tw">一重一輕：同樣的地面，不同的重量</span><span data-lang="ja">重いと軽い：同じ床、違う重さ</span><span data-lang="fr">Lourde et légère : même sol, poids différent</span><span data-lang="de">Schwer und leicht: derselbe Boden, anderes Gewicht</span></h3>
+        <p data-lang="en">Two balls share one scene. The larger blue ball lands three times and is still by about frame 70. The small red ball bounces four times in the first pass and five in the second, and keeps moving until frame 97.</p>
+        <p data-lang="zh">两个球在同一个场景里。较大的蓝球落地三次，大约第 70 帧就停了。较小的红球第一版弹四次，第二版弹五次，一直动到第 97 帧。</p>
+        <p data-lang="tw">兩顆球在同一個場景裡。較大的藍球落地三次，大約第 70 格就停了。較小的紅球第一版彈四次，第二版彈五次，一直動到第 97 格。</p>
+        <p data-lang="ja">2 つのボールが同じシーンにあります。大きい青いボールは 3 回着地し、70 フレームあたりで止まります。小さい赤いボールは 1 回目で 4 回、2 回目で 5 回弾み、97 フレームまで動き続けます。</p>
+        <p data-lang="fr">Deux balles partagent la scène. La grande balle bleue touche le sol trois fois et s’arrête vers l’image 70. La petite rouge rebondit quatre fois dans la première passe, cinq dans la seconde, et bouge jusqu’à l’image 97.</p>
+        <p data-lang="de">Zwei Bälle teilen sich eine Szene. Der größere blaue Ball landet dreimal und liegt etwa ab Bild 70 still. Der kleine rote springt im ersten Durchgang viermal, im zweiten fünfmal und bewegt sich bis Bild 97.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig cs-vid"><video muted loop controls playsinline preload="none" poster="maya-animation/heavy-light.webp" width="960" height="540" src="maya-animation/heavy-light.mp4" aria-label="A heavy blue ball and a light red ball bounce between two walls"></video><figcaption><span data-lang="en">Second pass, 19 July.</span><span data-lang="zh">第二版，7 月 19 日。</span><span data-lang="tw">第二版，7 月 19 日。</span><span data-lang="ja">2 回目、7 月 19 日。</span><span data-lang="fr">Deuxième passe, 19 juillet.</span><span data-lang="de">Zweiter Durchgang, 19. Juli.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">Ball with a tail: 414 keys for the overlap</span><span data-lang="zh">带尾巴的球：414 个关键帧做出重叠动作</span><span data-lang="tw">帶尾巴的球：414 個關鍵影格做出重疊動作</span><span data-lang="ja">尻尾つきのボール：オーバーラップに 414 キー</span><span data-lang="fr">Balle à queue : 414 clés pour le chevauchement</span><span data-lang="de">Ball mit Schwanz: 414 Keys für die Überlappung</span></h3>
+        <p data-lang="en">The tail ball rig has seven joints in its tail. The pass of 25 July holds 414 keys, about thirty on each tail control, so the tail trails behind the body as it jumps between the platforms.</p>
+        <p data-lang="zh">带尾巴的球的绑定，尾巴里有七个关节。7 月 25 日这一版共有 414 个关键帧，每个尾巴控制器大约 30 个，所以球在平台之间跳的时候，尾巴会拖在身体后面。</p>
+        <p data-lang="tw">帶尾巴的球的綁定，尾巴裡有七個關節。7 月 25 日這一版共有 414 個關鍵影格，每個尾巴控制器大約 30 個，所以球在平台之間跳的時候，尾巴會拖在身體後面。</p>
+        <p data-lang="ja">尻尾つきボールのリグは、尻尾に 7 つのジョイントがあります。7 月 25 日の版には 414 個のキーがあり、尻尾の各コントロールに約 30 個ずつ。ボールが台から台へ跳ぶとき、尻尾が体に遅れてついていきます。</p>
+        <p data-lang="fr">Le rig de la balle à queue compte sept articulations dans la queue. La passe du 25 juillet contient 414 clés, une trentaine par contrôleur de queue : la queue suit le corps avec retard quand il saute d’une plateforme à l’autre.</p>
+        <p data-lang="de">Das Rig des Balls hat sieben Gelenke im Schwanz. Der Durchgang vom 25. Juli enthält 414 Keys, etwa dreißig pro Schwanzregler, sodass der Schwanz dem Körper nachzieht, wenn er zwischen den Plattformen springt.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig cs-vid"><video muted loop controls playsinline preload="none" poster="maya-animation/tail-passes.webp" width="1292" height="360" src="maya-animation/tail-passes.mp4" aria-label="Two versions of an orange ball with a tail jumping between platforms"></video><figcaption><span data-lang="en">First and third pass, 20 and 25 July.</span><span data-lang="zh">第一版和第三版，7 月 20 日和 25 日。</span><span data-lang="tw">第一版和第三版，7 月 20 日和 25 日。</span><span data-lang="ja">1 回目と 3 回目、7 月 20 日と 25 日。</span><span data-lang="fr">Première et troisième passe, 20 et 25 juillet.</span><span data-lang="de">Erster und dritter Durchgang, 20. und 25. Juli.</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="chapter" id="outcome">
+        <h2 class="chapter-title"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></h2>
+        <p class="chapter-lede" data-lang="en">The term ends with two lamp shots: a hop rendered in a room, and a lamp that plays with a ball.</p>
+        <p class="chapter-lede" data-lang="zh">这一学期以两段台灯镜头结束：一段在房间里渲染的跳跃，一段台灯和球玩耍。</p>
+        <p class="chapter-lede" data-lang="tw">這一學期以兩段檯燈鏡頭結束：一段在房間裡算繪的跳躍，一段檯燈和球玩耍。</p>
+        <p class="chapter-lede" data-lang="ja">最後は 2 つのランプのショットで締めくくります。部屋でレンダリングしたジャンプと、ボールで遊ぶランプです。</p>
+        <p class="chapter-lede" data-lang="fr">Le trimestre se termine par deux plans de lampe : un saut rendu dans une pièce, et une lampe qui joue avec un ballon.</p>
+        <p class="chapter-lede" data-lang="de">Das Semester endet mit zwei Lampen-Einstellungen: ein in einem Raum gerenderter Sprung und eine Lampe, die mit einem Ball spielt.</p>
+        <h3><span data-lang="en">Lamp and ball</span><span data-lang="zh">台灯和球</span><span data-lang="tw">檯燈和球</span><span data-lang="ja">ランプとボール</span><span data-lang="fr">Lampe et ballon</span><span data-lang="de">Lampe und Ball</span></h3>
+        <p data-lang="en">The last exercise gives a desk lamp a large ball to play with. The first passes on 2 and 3 August run 156 frames; the versions from 9 August are cut to 146.</p>
+        <p data-lang="zh">最后一个练习让台灯和一个大球玩耍。8 月 2 日和 3 日的前几版有 156 帧；8 月 9 日的版本剪到了 146 帧。</p>
+        <p data-lang="tw">最後一個練習讓檯燈和一顆大球玩耍。8 月 2 日和 3 日的前幾版有 156 格；8 月 9 日的版本剪到了 146 格。</p>
+        <p data-lang="ja">最後の課題では、デスクランプに大きなボールを与えて遊ばせます。8 月 2 日と 3 日の最初の版は 156 フレーム、8 月 9 日の版は 146 フレームに詰めています。</p>
+        <p data-lang="fr">Le dernier exercice donne un gros ballon à une lampe de bureau. Les premières passes des 2 et 3 août durent 156 images ; les versions du 9 août sont ramenées à 146.</p>
+        <p data-lang="de">Die letzte Übung gibt einer Schreibtischlampe einen großen Ball zum Spielen. Die ersten Durchgänge am 2. und 3. August dauern 156 Bilder; die Fassungen vom 9. August sind auf 146 gekürzt.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig cs-vid"><video muted loop controls playsinline preload="none" poster="maya-animation/lamp-ball.webp" width="960" height="540" src="maya-animation/lamp-ball.mp4" aria-label="A red desk lamp plays with a large striped ball in a stylised landscape"></video><figcaption><span data-lang="en">Lamp and ball, 9 August.</span><span data-lang="zh">台灯和球，8 月 9 日。</span><span data-lang="tw">檯燈和球，8 月 9 日。</span><span data-lang="ja">ランプとボール、8 月 9 日。</span><span data-lang="fr">Lampe et ballon, 9 août.</span><span data-lang="de">Lampe und Ball, 9. August.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">Credits</span><span data-lang="zh">致谢</span><span data-lang="tw">致謝</span><span data-lang="ja">クレジット</span><span data-lang="fr">Crédits</span><span data-lang="de">Credits</span></h3>
+        <p data-lang="en">The rigs, the lamp and ball set and the reference clips were supplied with the exercises. The keyframes are Yiyang’s.</p>
+        <p data-lang="zh">绑定、台灯和球的场景以及参考片段由练习提供。关键帧动画由 Yiyang 完成。</p>
+        <p data-lang="tw">綁定、檯燈和球的場景以及參考片段由練習提供。關鍵影格動畫由 Yiyang 完成。</p>
+        <p data-lang="ja">リグ、ランプとボールのセット、参考映像は課題として支給されたものです。キーフレームは Yiyang によるものです。</p>
+        <p data-lang="fr">Les rigs, le décor de la lampe et du ballon et les extraits de référence étaient fournis avec les exercices. Les images clés sont de Yiyang.</p>
+        <p data-lang="de">Rigs, das Set mit Lampe und Ball und die Referenzclips waren zu den Übungen vorgegeben. Die Keyframes stammen von Yiyang.</p>
+      </section>
+      </div>
+    </div>
+    </div>
+
+    <aside class="end-cta">
+      <p><span data-lang="en">Want to talk about this project?</span><span data-lang="zh">想聊聊这个项目？</span><span data-lang="tw">想聊聊這個專案？</span><span data-lang="ja">このプロジェクトについて話しませんか？</span><span data-lang="fr">Envie d’en parler ?</span><span data-lang="de">Möchten Sie darüber sprechen?</span></p>
+      <a class="end-cta-main" href="mailto:antirender3@gmail.com"><span data-lang="en">Email me</span><span data-lang="zh">发邮件</span><span data-lang="tw">寄信</span><span data-lang="ja">メールする</span><span data-lang="fr">M’écrire</span><span data-lang="de">Schreiben Sie mir</span></a>
+      <a class="end-cta-alt" href="../about.html#resume"><span data-lang="en">Resume</span><span data-lang="zh">简历</span><span data-lang="tw">履歷</span><span data-lang="ja">履歴書</span><span data-lang="fr">CV</span><span data-lang="de">Lebenslauf</span></a>
+    </aside>
+
+    <nav class="pager" aria-label="Case studies">
+      <a class="prev" href="maya-lighting.html"><small><span data-lang="en">&larr; Previous</span><span data-lang="zh">&larr; 上一篇</span><span data-lang="tw">&larr; 上一篇</span><span data-lang="ja">&larr; 前へ</span><span data-lang="fr">&larr; Précédent</span><span data-lang="de">&larr; Zurück</span></small><b>Lighting in Redshift</b></a>
+      <a class="next" href="compositing.html"><small><span data-lang="en">Next &rarr;</span><span data-lang="zh">下一篇 &rarr;</span><span data-lang="tw">下一篇 &rarr;</span><span data-lang="ja">次へ &rarr;</span><span data-lang="fr">Suivant &rarr;</span><span data-lang="de">Weiter &rarr;</span></small><b>Compositing in Nuke</b></a>
+    </nav>
+    <a class="pager-all" href="../work.html" data-i18n="work.back">&larr; All work</a>
+  </div>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>&copy; Yiyang Zhang</span>
+      <a href="mailto:antirender3@gmail.com">antirender3@gmail.com</a>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">苏ICP备2024103495号</a>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  var sel = document.getElementById('ver');
+  if (!sel) return;
+  var link = document.getElementById('openLink');
+  var box = document.getElementById('previewBox');
+  var TXT = {
+    en: { open: 'Open ↗', live: 'Live preview · {v}' },
+    zh: { open: '打开 ↗', live: '实时预览 · {v}' },
+    tw: { open: '開啟 ↗', live: '即時預覽 · {v}' },
+    ja: { open: '開く ↗', live: 'ライブプレビュー · {v}' },
+    fr: { open: 'Ouvrir ↗', live: 'Aperçu en direct · {v}' },
+    de: { open: 'Öffnen ↗', live: 'Live-Vorschau · {v}' }
+  };
+  function lang() { var l = document.documentElement.getAttribute('lang'); return l === 'zh-Hans' ? 'zh' : l === 'zh-Hant' ? 'tw' : TXT[l] ? l : 'en'; }
+  function render(load) {
+    var o = sel.options[sel.selectedIndex], t = TXT[lang()];
+    link.href = sel.value; link.textContent = t.open;
+    box.querySelector('.preview-label').textContent = t.live.replace('{v}', o.textContent);
+    if (load) box.querySelector('iframe').src = sel.value;
+  }
+  sel.addEventListener('change', function () { render(true); });
+  window.demoRefresh = function () { render(false); };
+})();
+
+/* ===== Theme Toggle ===== */
+(function(){
+  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
+  function apply(t){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';try{localStorage.setItem(KEY,t);}catch(_){}}
+  var s;try{s=localStorage.getItem(KEY);}catch(_){}
+  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
+  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
+})();
+/* ===== i18n ===== */
+var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
+function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('[data-alt-zh]').forEach(function(el){var a=el.tagName==='IMG'?'alt':'aria-label';if(!el.hasAttribute('data-alt-en'))el.setAttribute('data-alt-en',el.getAttribute(a));el.setAttribute(a,(ak&&el.getAttribute('data-alt-'+ak))||el.getAttribute('data-alt-en'));});document.querySelectorAll('[data-t-zh]').forEach(function(el){if(!el.hasAttribute('data-t-en'))el.setAttribute('data-t-en',el.textContent);el.textContent=(ak&&el.getAttribute('data-t-'+ak))||el.getAttribute('data-t-en');});if(window.demoRefresh)window.demoRefresh();try{localStorage.setItem('siteLang',l);}catch(_){}}
+document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
+try{var _sl=localStorage.getItem('siteLang');if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
+  </script>
+<script src="../assets/chapter-nav.js"></script>
+<script src="../assets/theme-fade.js"></script>
+</body>
+</html>

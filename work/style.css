@@ -94,7 +94,8 @@ nav.primary a.active{color:var(--accent);background:var(--accent-soft)}
 /* Doc link / links row */
 .doc-link{display:inline-block;margin:1rem 0;padding:.5rem 1rem;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700;font-size:.9rem;border:1px solid var(--ink)}
 .doc-link:hover{background:var(--accent);border-color:var(--accent);color:#fff;text-decoration:none}
-.links{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+.links{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0;padding:0;list-style:none}
+.links li{list-style:none;margin:0}
 .links a{display:inline-block;padding:.45rem .85rem;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700;font-size:.875rem;border:1px solid var(--ink)}
 .links a:hover{background:var(--accent);border-color:var(--accent);color:#fff;text-decoration:none}
 

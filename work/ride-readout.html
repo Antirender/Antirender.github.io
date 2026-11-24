@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Ride Readout | Yiyang Zhang</title>
+  <meta name="description" content="A local-first browser tool that turns one ride file into a short plain-language readout: how hard it was, where it got hard and how it compares with the last ride. Built by a team of three across Oakville and Nanjing."/>
+  <link rel="canonical" href="https://antirender.github.io/work/ride-readout.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="Yiyang Zhang"/>
+  <meta property="og:title" content="Ride Readout | Yiyang Zhang"/>
+  <meta property="og:description" content="A local-first browser tool that turns one ride file into a short plain-language readout: how hard it was, where it got hard and how it compares with the last ride. Built by a team of three across Oakville and Nanjing."/>
+  <meta property="og:url" content="https://antirender.github.io/work/ride-readout.html"/>
+  <meta property="og:image" content="https://antirender.github.io/work/ride-readout/og.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="../favicon.ico"/>
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png"/>
+  <link rel="preload" href="../assets/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/inter/inter.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
+    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
+    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
+    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
+    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
+    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
+    html:not([lang="de"]) [data-lang="de"]{display:none!important}
+    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
+    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
+  </style>
+  <style>
+    /* Latest version: four chapters */
+    .cs-latest .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:560px){.cs-latest .project-hero .meta{grid-template-columns:1fr}}
+    .content ol.parts{margin:1rem 0 1.5rem}
+    .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.content ol.parts.parts--three,.content ol.parts.parts--two{grid-template-columns:1fr}}
+    .cs-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem;align-items:start}
+    .cs-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cs-figs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .cs-figs--narrow{max-width:560px}
+    .cs-figs--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
+    @media(max-width:640px){.cs-figs--2{grid-template-columns:1fr}.cs-figs--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .cs-fig{margin:0}
+    .cs-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
+    .cs-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
+    .cs-table{margin:1rem 0 1.5rem}
+    .cs-table table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+    .cs-table th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
+    .cs-table td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
+    .cs-table td.k{font-weight:750;color:var(--ink);white-space:nowrap}
+    @media(max-width:640px){
+      .cs-table table,.cs-table tbody,.cs-table tr,.cs-table td{display:block;width:auto}
+      .cs-table thead{display:none}
+      .cs-table tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
+      .cs-table td{border:0;padding:.2rem 0}
+    }
+    .content blockquote.cs-quote{margin:1rem 0 1.25rem;padding:.8rem 1rem;border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);font-size:.98rem;line-height:1.55}
+    .content blockquote.cs-quote p{margin:0}
+    .cs-flow{display:flex;gap:.4rem;align-items:stretch;margin:1rem 0 1.5rem}
+    .cs-flow .node{flex:1 1 0;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.65rem .7rem;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;line-height:1.45;color:var(--sub)}
+    .cs-flow .node b{color:var(--ink);font-size:.95rem}
+    .cs-flow .arr{align-self:center;flex:0 0 auto;font-size:1.1rem;font-weight:700;color:var(--muted)}
+    @media(max-width:760px){.cs-flow{flex-direction:column}.cs-flow .arr{transform:rotate(90deg);line-height:1}}
+    .cs-vers{list-style:none;padding:0;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+    .content ol.cs-vers li{margin:0;max-width:none;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem}
+    .cs-vers b{color:var(--ink);font-size:.98rem}
+    .cs-vers .why{font-size:.9rem;color:var(--sub);line-height:1.5}
+    .cs-latest .links{margin-top:0}
+    .content .cs-note{font-size:.82rem;color:var(--muted);line-height:1.5}
+    .content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
+    .content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}
+  </style>
+  <style>
+    .cs-cover{margin:1.5rem 0 2rem}
+    .cs-cover img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--border)}
+    .cs-cover figcaption{font-size:.82rem;color:var(--muted);margin-top:.45rem;line-height:1.45}
+    .cs-vid video{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#000}
+  </style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Ride Readout", "description": "A local-first browser tool that turns one ride file into a short plain-language readout: how hard it was, where it got hard and how it compares with the last ride. Built by a team of three across Oakville and Nanjing.", "url": "https://antirender.github.io/work/ride-readout.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/ride-readout/og.jpg"}</script>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Yiyang Zhang <small>Interaction Design</small></a>
+      <nav class="primary" aria-label="Primary">
+        <ul>
+          <li><a href="../work.html" class="active" aria-current="true" data-i18n="nav.work">Work</a></li>
+          <li><a href="../about.html" data-i18n="nav.about">About</a></li>
+          <!-- <li><a href="../about.html#resume" data-i18n="nav.resume">Resume</a></li> -->
+          <li><a href="../music.html" data-i18n="nav.music">Beyond design</a></li>
+          <!-- <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li> -->
+        </ul>
+      </nav>
+      <div class="site-tools">
+        <select class="lang-sel" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="zh-CN">简中</option>
+          <option value="zh-TW">繁中</option>
+          <option value="ja">日本語</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+        </select>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <a class="back" href="../work.html" data-i18n="work.back">&larr; All work</a>
+
+    <div class="cs-latest">
+    <div class="project-hero">
+      <span class="eyebrow"><span data-lang="en">Product design · Team of three · 2026</span><span data-lang="zh">产品设计 · 三人团队 · 2026</span><span data-lang="tw">產品設計 · 三人團隊 · 2026</span><span data-lang="ja">プロダクトデザイン · 3 人チーム · 2026</span><span data-lang="fr">Design produit · Équipe de trois · 2026</span><span data-lang="de">Produktdesign · Dreierteam · 2026</span></span>
+      <h1><span data-lang="en">Ride Readout: one ride file in, a few plain sentences out</span><span data-lang="zh">Ride Readout：放进一次骑行记录，读到几句大白话</span><span data-lang="tw">Ride Readout：放進一次騎行紀錄，讀到幾句白話</span><span data-lang="ja">Ride Readout：ライドのファイルを 1 つ入れると、短い言葉が返ってくる</span><span data-lang="fr">Ride Readout : un fichier de sortie en entrée, quelques phrases simples en sortie</span><span data-lang="de">Ride Readout: eine Fahrtdatei rein, ein paar klare Sätze raus</span></h1>
+      <p data-lang="en">A browser tool for everyday cyclists. It turns one ride file into a short readout in plain language: how hard the ride was, where it got hard and how it compares with the last ride. There is no account and no server, so rides stay on the rider’s device. Yiyang led the project as project lead, UX designer and design engineer for the readout rules, with Johnny on the front-end and back-end code and Jie Zhou on the interface and promotion.</p>
+      <p data-lang="zh">一个给日常骑行者用的浏览器工具。它把一次骑行的文件变成一段简短的大白话解读：这次骑得多累、从哪里开始吃力、和上一次比怎么样。没有账号，也没有服务器，骑行数据只留在骑行者自己的设备上。Yiyang 担任项目负责人、UX 设计师和解读规则的设计工程师，Johnny 负责前端和后端代码，周洁负责界面和推广。</p>
+      <p data-lang="tw">一個給日常騎行者用的瀏覽器工具。它把一次騎行的檔案變成一段簡短的白話解讀：這次騎得多累、從哪裡開始吃力、和上一次比怎麼樣。沒有帳號，也沒有伺服器，騎行資料只留在騎行者自己的裝置上。Yiyang 擔任專案負責人、UX 設計師和解讀規則的設計工程師，Johnny 負責前端和後端程式，周潔負責介面和推廣。</p>
+      <p data-lang="ja">日常的に自転車に乗る人のためのブラウザツール。ライドのファイル 1 つを、短くわかりやすい言葉の読み解きに変えます。どれくらいきつかったか、どこからきつくなったか、前回と比べてどうか。アカウントもサーバーもなく、ライドのデータは本人の端末に残ります。Yiyang がプロジェクトリーダー、UX デザイナー、読み解きルールのデザインエンジニアを務め、Johnny がフロントエンドとバックエンドのコード、Jie Zhou がインターフェースと広報を担当しました。</p>
+      <p data-lang="fr">Un outil web pour les cyclistes du quotidien. Il transforme un fichier de sortie en un court compte rendu en langage simple : à quel point c’était dur, où ça s’est corsé, et comment ça se compare à la sortie précédente. Pas de compte, pas de serveur : les sorties restent sur l’appareil du cycliste. Yiyang mène le projet comme chef de projet, designer UX et design engineer des règles de lecture, avec Johnny sur le code front-end et back-end et Jie Zhou sur l’interface et la promotion.</p>
+      <p data-lang="de">Ein Browser-Werkzeug für Alltagsradler. Es macht aus einer Fahrtdatei eine kurze Auswertung in klarer Sprache: wie hart die Fahrt war, wo es hart wurde und wie sie sich mit der letzten vergleicht. Kein Konto, kein Server, die Fahrten bleiben auf dem Gerät. Yiyang leitet das Projekt als Projektleitung, UX-Design und Design Engineering für die Auswertungsregeln, Johnny schreibt Front- und Backend, Jie Zhou gestaltet die Oberfläche und kümmert sich um die Bekanntmachung.</p>
+      <div class="meta">
+        <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">Project lead · UX design · readout rules</span><span data-lang="zh">项目负责人 · UX 设计 · 解读规则</span><span data-lang="tw">專案負責人 · UX 設計 · 解讀規則</span><span data-lang="ja">プロジェクトリーダー · UX デザイン · 読み解きルール</span><span data-lang="fr">Chef de projet · design UX · règles de lecture</span><span data-lang="de">Projektleitung · UX-Design · Auswertungsregeln</span></span>
+        <span><strong><span data-lang="en">Team</span><span data-lang="zh">团队</span><span data-lang="tw">團隊</span><span data-lang="ja">チーム</span><span data-lang="fr">Équipe</span><span data-lang="de">Team</span></strong> <span data-lang="en">Johnny: front-end and back-end · Jie Zhou: UI and promotion</span><span data-lang="zh">Johnny：前端和后端 · 周洁：UI 和推广</span><span data-lang="tw">Johnny：前端和後端 · 周潔：UI 和推廣</span><span data-lang="ja">Johnny：フロントエンドとバックエンド · Jie Zhou：UI と広報</span><span data-lang="fr">Johnny : front-end et back-end · Jie Zhou : UI et promotion</span><span data-lang="de">Johnny: Front- und Backend · Jie Zhou: UI und Bekanntmachung</span></span>
+        <span><strong><span data-lang="en">Stack</span><span data-lang="zh">技术</span><span data-lang="tw">技術</span><span data-lang="ja">技術</span><span data-lang="fr">Technologies</span><span data-lang="de">Technik</span></strong> React · TypeScript · Vite · Garmin FIT SDK · zip.js · IndexedDB · Vercel</span>
+        <span><strong><span data-lang="en">Course</span><span data-lang="zh">课程</span><span data-lang="tw">課程</span><span data-lang="ja">授業</span><span data-lang="fr">Cours</span><span data-lang="de">Kurs</span></strong> <span data-lang="en">Portfolio 1, Projects 2 and 3, Sheridan College, Fall 2026</span><span data-lang="zh">Portfolio 1 第 2、3 个项目，谢尔丹学院，2026 年秋季</span><span data-lang="tw">Portfolio 1 第 2、3 個專案，謝爾丹學院，2026 年秋季</span><span data-lang="ja">Portfolio 1 のプロジェクト 2・3、シェリダン・カレッジ、2026 年秋学期</span><span data-lang="fr">Portfolio 1, projets 2 et 3, Sheridan College, automne 2026</span><span data-lang="de">Portfolio 1, Projekte 2 und 3, Sheridan College, Herbst 2026</span></span>
+      </div>
+    </div>
+
+        <ul class="links">
+          <li><a href="https://ride-readout.vercel.app" target="_blank" rel="noopener"><span data-lang="en">Open the app</span><span data-lang="zh">打开应用</span><span data-lang="tw">開啟應用</span><span data-lang="ja">アプリを開く</span><span data-lang="fr">Ouvrir l’app</span><span data-lang="de">App öffnen</span> ↗</a></li>
+          <li><a href="https://github.com/Antirender/ride-readout" target="_blank" rel="noopener"><span data-lang="en">Source on GitHub</span><span data-lang="zh">GitHub 源码</span><span data-lang="tw">GitHub 原始碼</span><span data-lang="ja">GitHub のソースコード</span><span data-lang="fr">Code sur GitHub</span><span data-lang="de">Code auf GitHub</span> ↗</a></li>
+        </ul>
+
+    <figure class="cs-cover"><img src="ride-readout/cover.webp" srcset="ride-readout/cover-800w.webp 800w, ride-readout/cover.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="900" alt="The first screen of Ride Readout: “One ride in. A few plain sentences out.”, a drop zone and three ways to get a ride out" data-alt-zh="Ride Readout 的首屏：标题、文件拖放区和三种导出骑行的方法" data-alt-tw="Ride Readout 的首屏：標題、檔案拖放區和三種匯出騎行的方法" data-alt-ja="Ride Readout の最初の画面：見出し、ドロップゾーン、ライドを取り出す 3 つの方法" data-alt-fr="Premier écran de Ride Readout : le titre, la zone de dépôt et trois façons de sortir une sortie" data-alt-de="Erster Bildschirm von Ride Readout: Überschrift, Ablagefläche und drei Wege, eine Fahrt zu exportieren"><figcaption><span data-lang="en">The first screen of the working build, November 2026.</span><span data-lang="zh">可用版本的首屏，2026 年 11 月。</span><span data-lang="tw">可用版本的首屏，2026 年 11 月。</span><span data-lang="ja">動作する版の最初の画面、2026 年 11 月。</span><span data-lang="fr">Le premier écran de la version qui fonctionne, novembre 2026.</span><span data-lang="de">Der erste Bildschirm der laufenden Fassung, November 2026.</span></figcaption></figure>
+
+    <div class="cs">
+      <nav class="chapter-nav" aria-label="Chapters"><a href="#background"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></a><a href="#process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a><a href="#outcome"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></a></nav>
+      <div class="content">
+      <section class="chapter" id="background">
+        <h2 class="chapter-title"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></h2>
+        <p class="chapter-lede" data-lang="en">Riders already record more numbers than they can use, and getting a single ride out of Apple Health takes a 1.2 GB export.</p>
+        <p class="chapter-lede" data-lang="zh">骑行者记录下来的数字已经多到用不完，而想从 Apple 健康里单独拿出一次骑行，得导出 1.2 GB 的数据。</p>
+        <p class="chapter-lede" data-lang="tw">騎行者記錄下來的數字已經多到用不完，而想從 Apple 健康裡單獨拿出一次騎行，得匯出 1.2 GB 的資料。</p>
+        <p class="chapter-lede" data-lang="ja">ライダーはもう使いきれないほどの数字を記録していて、Apple ヘルスケアから 1 回分のライドを取り出すには 1.2 GB を書き出す必要があります。</p>
+        <p class="chapter-lede" data-lang="fr">Les cyclistes enregistrent déjà plus de chiffres qu’ils n’en utilisent, et sortir une seule sortie d’Apple Santé demande un export de 1,2 Go.</p>
+        <p class="chapter-lede" data-lang="de">Radfahrende zeichnen schon mehr Zahlen auf, als sie nutzen können, und eine einzelne Fahrt aus Apple Health zu holen, braucht einen Export von 1,2 GB.</p>
+        <h3><span data-lang="en">Every number on the watch, and one feeling</span><span data-lang="zh">手表上的每个数字，最后只剩一个感觉</span><span data-lang="tw">手錶上的每個數字，最後只剩一個感覺</span><span data-lang="ja">ウォッチのすべての数字から、残るのは 1 つの感覚</span><span data-lang="fr">Tous les chiffres de la montre, et une seule impression</span><span data-lang="de">Alle Zahlen der Uhr, und ein einziges Gefühl</span></h3>
+        <p data-lang="en">On 14 October 2026 Yiyang rode 3.57 km with an Apple Watch and answered the team’s four rider questions about it. After reading the distance, time, speed, heart rate, route and elevation, the only answer to “how did the ride go?” was whether it had been tiring. So the tool has two questions to answer: is the rider improving, and was the effort right?</p>
+        <p data-lang="zh">2026 年 10 月 14 日，Yiyang 戴着 Apple Watch 骑了 3.57 公里，然后用团队准备的四个问题采访了自己。看完距离、时间、速度、心率、路线和爬升，对“这次骑得怎么样”唯一能回答的，只是累不累。所以这个工具要回答两个问题：骑行者有没有进步，这次的强度合不合适。</p>
+        <p data-lang="tw">2026 年 10 月 14 日，Yiyang 戴著 Apple Watch 騎了 3.57 公里，然後用團隊準備的四個問題訪問了自己。看完距離、時間、速度、心率、路線和爬升，對「這次騎得怎麼樣」唯一能回答的，只是累不累。所以這個工具要回答兩個問題：騎行者有沒有進步，這次的強度合不合適。</p>
+        <p data-lang="ja">2026 年 10 月 14 日、Yiyang は Apple Watch をつけて 3.57 km 走り、チームで用意した 4 つの質問に自分で答えました。距離、時間、速度、心拍数、ルート、標高をすべて読んでも、「どんなライドだったか」に答えられたのは疲れたかどうかだけ。そこでツールが答えるべき問いは 2 つになりました。上達しているか、強度は適切だったか。</p>
+        <p data-lang="fr">Le 14 octobre 2026, Yiyang roule 3,57 km avec une Apple Watch et répond aux quatre questions de l’équipe sur cette sortie. Après avoir lu distance, temps, vitesse, fréquence cardiaque, parcours et dénivelé, la seule réponse à « comment s’est passée la sortie ? » était : fatigante ou pas. L’outil doit donc répondre à deux questions : le cycliste progresse-t-il, et l’effort était-il le bon ?</p>
+        <p data-lang="de">Am 14. Oktober 2026 fährt Yiyang 3,57 km mit einer Apple Watch und beantwortet dazu die vier Fragen des Teams. Nach Distanz, Zeit, Tempo, Herzfrequenz, Route und Höhenmetern bleibt auf „Wie war die Fahrt?“ nur eine Antwort: anstrengend oder nicht. Das Werkzeug muss also zwei Fragen beantworten: Wird man besser, und war die Anstrengung richtig?</p>
+        <h3><span data-lang="en">One ride, 1.2 GB</span><span data-lang="zh">一次骑行，1.2 GB</span><span data-lang="tw">一次騎行，1.2 GB</span><span data-lang="ja">1 回のライドに 1.2 GB</span><span data-lang="fr">Une sortie, 1,2 Go</span><span data-lang="de">Eine Fahrt, 1,2 GB</span></h3>
+        <p data-lang="en">The Fitness app shares a summary picture, not a file. Health exports everything at once: 1.2 GB on Yiyang’s phone. One route inside it is a 2.9 MB GPX file with 13,282 points and no heart rate, which sits in a separate export.xml. HealthFit can export one ride as a .FIT file with heart rate, so it became the main way in, with Apple’s full export second and any single .FIT or .GPX accepted.</p>
+        <p data-lang="zh">“健身”App 只能分享一张摘要图片，导不出文件。“健康”只能一次导出全部数据，在 Yiyang 的手机上是 1.2 GB。里面的一条路线是 2.9 MB 的 GPX 文件，有 13,282 个点，但没有心率，心率在另一个 export.xml 里。HealthFit 可以把单次骑行连同心率导出成 .FIT 文件，所以它成了主要入口；Apple 的完整导出排第二，任何单个 .FIT 或 .GPX 文件也都能用。</p>
+        <p data-lang="tw">「健身」App 只能分享一張摘要圖片，匯不出檔案。「健康」只能一次匯出全部資料，在 Yiyang 的手機上是 1.2 GB。裡面的一條路線是 2.9 MB 的 GPX 檔案，有 13,282 個點，但沒有心率，心率在另一個 export.xml 裡。HealthFit 可以把單次騎行連同心率匯出成 .FIT 檔案，所以它成了主要入口；Apple 的完整匯出排第二，任何單個 .FIT 或 .GPX 檔案也都能用。</p>
+        <p data-lang="ja">フィットネスアプリで共有できるのは概要の画像だけで、ファイルは出せません。ヘルスケアはすべてを一度に書き出し、Yiyang の iPhone では 1.2 GB。その中のルート 1 本は 2.9 MB の GPX で 13,282 点あり、心拍数は入っていません。心拍数は別の export.xml にあります。HealthFit なら 1 回のライドを心拍数ごと .FIT で書き出せるので、これを主な入口にし、Apple の全体書き出しを 2 番目に、単体の .FIT や .GPX も受け付けることにしました。</p>
+        <p data-lang="fr">L’app Forme ne partage qu’une image de résumé, pas de fichier. Santé exporte tout d’un coup : 1,2 Go sur le téléphone de Yiyang. Un parcours à l’intérieur est un GPX de 2,9 Mo avec 13 282 points et sans fréquence cardiaque, rangée dans un export.xml séparé. HealthFit exporte une sortie en .FIT avec la fréquence cardiaque : c’est devenu l’entrée principale, l’export complet d’Apple en second, et tout .FIT ou .GPX isolé est accepté.</p>
+        <p data-lang="de">Die Fitness-App teilt nur ein Übersichtsbild, keine Datei. Health exportiert alles auf einmal: 1,2 GB auf Yiyangs Telefon. Eine Route darin ist eine GPX-Datei von 2,9 MB mit 13.282 Punkten und ohne Herzfrequenz, die in einer eigenen export.xml liegt. HealthFit exportiert eine Fahrt als .FIT mit Herzfrequenz, also wurde das der Haupteingang, Apples Komplettexport der zweite, und jede einzelne .FIT- oder .GPX-Datei wird angenommen.</p>
+        <h3><span data-lang="en">Nine ideas, one pick</span><span data-lang="zh">九个点子，选出一个</span><span data-lang="tw">九個點子，選出一個</span><span data-lang="ja">9 つのアイデアから 1 つ</span><span data-lang="fr">Neuf idées, un choix</span><span data-lang="de">Neun Ideen, eine Wahl</span></h3>
+        <p data-lang="en">Nine project ideas were scored on fit with the role Yiyang had defined in the previous project, whether a first milestone fits in four weeks, how easy it is to reach real users and what it would show in a portfolio. Ride Readout scored 16.7 out of 20, ahead of an e-bike range helper at 15.7.</p>
+        <p data-lang="zh">九个项目点子按四项打分：和 Yiyang 在上一个项目里定义的角色是否契合、四周内能否做出第一个里程碑、能否接触到真实用户，以及放进作品集能体现什么。Ride Readout 得了 16.7 分（满分 20），领先第二名电动自行车续航助手的 15.7 分。</p>
+        <p data-lang="tw">九個專案點子按四項打分：和 Yiyang 在上一個專案裡定義的角色是否契合、四週內能否做出第一個里程碑、能否接觸到真實使用者，以及放進作品集能呈現什麼。Ride Readout 得了 16.7 分（滿分 20），領先第二名電動自行車續航助手的 15.7 分。</p>
+        <p data-lang="ja">9 つのプロジェクト案を 4 つの観点で採点しました。前のプロジェクトで Yiyang が定めた役割との相性、最初のマイルストーンが 4 週間に収まるか、実際のユーザーに届くか、ポートフォリオで何を示せるか。Ride Readout は 20 点中 16.7 点で、2 位の e バイク航続距離ヘルパー（15.7 点）を上回りました。</p>
+        <p data-lang="fr">Neuf idées de projet sont notées : adéquation avec le rôle que Yiyang avait défini au projet précédent, premier jalon faisable en quatre semaines, accès à de vrais utilisateurs, et ce que cela montrerait dans un portfolio. Ride Readout obtient 16,7 sur 20, devant un assistant d’autonomie pour vélo électrique à 15,7.</p>
+        <p data-lang="de">Neun Projektideen werden bewertet: Passung zur Rolle, die Yiyang im vorigen Projekt definiert hatte, ein erster Meilenstein in vier Wochen, Zugang zu echten Nutzenden und was das Projekt im Portfolio zeigt. Ride Readout erreicht 16,7 von 20, vor einem Reichweitenhelfer für E-Bikes mit 15,7.</p>
+      </section>
+      <section class="chapter" id="process">
+        <h2 class="chapter-title"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></h2>
+        <p class="chapter-lede" data-lang="en">The plan came first: a brief all three signed, a risk register and a rider form. The build followed, with four rules for every sentence.</p>
+        <p class="chapter-lede" data-lang="zh">先有计划：一份三个人都确认的 brief、一张风险清单和一份骑行者问卷。然后才开始做，每一句解读都遵守四条规则。</p>
+        <p class="chapter-lede" data-lang="tw">先有計畫：一份三個人都確認的 brief、一張風險清單和一份騎行者問卷。然後才開始做，每一句解讀都遵守四條規則。</p>
+        <p class="chapter-lede" data-lang="ja">まず計画から。3 人全員が承認したブリーフ、リスク一覧、ライダー向けアンケート。そのあとで制作に入り、すべての文に 4 つのルールを適用しました。</p>
+        <p class="chapter-lede" data-lang="fr">Le plan d’abord : un brief validé par les trois, un registre des risques et un questionnaire pour cyclistes. Puis la construction, avec quatre règles pour chaque phrase.</p>
+        <p class="chapter-lede" data-lang="de">Zuerst der Plan: ein von allen dreien abgezeichnetes Briefing, eine Risikoliste und ein Fragebogen für Radfahrende. Dann der Bau, mit vier Regeln für jeden Satz.</p>
+        <h3><span data-lang="en">Three people, twelve hours apart</span><span data-lang="zh">三个人，相隔十二小时</span><span data-lang="tw">三個人，相隔十二小時</span><span data-lang="ja">3 人、時差 12 時間</span><span data-lang="fr">Trois personnes, douze heures d’écart</span><span data-lang="de">Drei Personen, zwölf Stunden auseinander</span></h3>
+        <p data-lang="en">Yiyang worked from Oakville, Johnny and Jie Zhou from Nanjing. A weekly call bridged the twelve-hour gap, and a decision log was updated after every call. Who decides was agreed on 18 October: scope and wording Yiyang, how it is built Johnny, how it looks Jie Zhou, and a tie goes to what riders say. All three signed off the brief in the team chat on 4 November.</p>
+        <p data-lang="zh">Yiyang 在奥克维尔，Johnny 和周洁在南京。每周一次的通话跨过了十二小时的时差，每次通话后都会更新决策记录。10 月 18 日定下了谁拍板：做什么、怎么写由 Yiyang 定，怎么实现由 Johnny 定，长什么样由周洁定，意见不一致时听骑行者的。11 月 4 日，三个人在团队群里确认了最终的 brief。</p>
+        <p data-lang="tw">Yiyang 在奧克維爾，Johnny 和周潔在南京。每週一次的通話跨過了十二小時的時差，每次通話後都會更新決策紀錄。10 月 18 日定下了誰拍板：做什麼、怎麼寫由 Yiyang 定，怎麼實作由 Johnny 定，長什麼樣由周潔定，意見不一致時聽騎行者的。11 月 4 日，三個人在團隊群組裡確認了最終的 brief。</p>
+        <p data-lang="ja">Yiyang はオークビル、Johnny と Jie Zhou は南京から参加しました。12 時間の時差は週 1 回の通話でつなぎ、通話のたびに決定ログを更新しました。誰が決めるかは 10 月 18 日に合意。範囲と文言は Yiyang、作り方は Johnny、見た目は Jie Zhou、意見が割れたらライダーの声に従う。11 月 4 日、3 人はチャットで最終ブリーフを承認しました。</p>
+        <p data-lang="fr">Yiyang travaille depuis Oakville, Johnny et Jie Zhou depuis Nankin. Un appel hebdomadaire franchit les douze heures de décalage, et un journal des décisions est mis à jour après chaque appel. Qui décide est fixé le 18 octobre : le périmètre et les mots pour Yiyang, la construction pour Johnny, l’apparence pour Jie Zhou, et en cas d’égalité, les cyclistes tranchent. Les trois valident le brief dans la discussion d’équipe le 4 novembre.</p>
+        <p data-lang="de">Yiyang arbeitet aus Oakville, Johnny und Jie Zhou aus Nanjing. Ein wöchentlicher Anruf überbrückt die zwölf Stunden Zeitunterschied, und nach jedem Anruf wird ein Entscheidungsprotokoll fortgeschrieben. Wer entscheidet, wird am 18. Oktober festgelegt: Umfang und Wortlaut Yiyang, die Umsetzung Johnny, das Aussehen Jie Zhou, und bei Gleichstand entscheiden die Radfahrenden. Am 4. November zeichnen alle drei das Briefing im Team-Chat ab.</p>
+        <h3><span data-lang="en">Risks set the order of work</span><span data-lang="zh">风险决定了工作的先后顺序</span><span data-lang="tw">風險決定了工作的先後順序</span><span data-lang="ja">リスクが作業の順番を決めた</span><span data-lang="fr">Les risques fixent l’ordre du travail</span><span data-lang="de">Risiken bestimmen die Reihenfolge der Arbeit</span></h3>
+        <p data-lang="en">The risk register rated each risk by likelihood and impact and gave it an owner. Five of the ten shaped the build:</p>
+        <p data-lang="zh">风险清单给每个风险评估了可能性和影响，并指定了负责人。十条里有五条直接影响了怎么做：</p>
+        <p data-lang="tw">風險清單給每個風險評估了可能性和影響，並指定了負責人。十條裡有五條直接影響了怎麼做：</p>
+        <p data-lang="ja">リスク一覧では、各リスクの起こりやすさと影響を評価し、担当者を決めました。10 項目のうち 5 つが作り方を左右しました。</p>
+        <p data-lang="fr">Le registre note chaque risque selon sa probabilité et son impact, avec un responsable. Cinq des dix ont orienté la construction :</p>
+        <p data-lang="de">Die Risikoliste bewertet jedes Risiko nach Wahrscheinlichkeit und Auswirkung und gibt ihm eine verantwortliche Person. Fünf der zehn prägten den Bau:</p>
+        <div class="cs-table">
+          <table>
+            <thead><tr><th><span data-lang="en">Risk</span><span data-lang="zh">风险</span><span data-lang="tw">風險</span><span data-lang="ja">リスク</span><span data-lang="fr">Risque</span><span data-lang="de">Risiko</span></th><th><span data-lang="en">Response</span><span data-lang="zh">应对</span><span data-lang="tw">應對</span><span data-lang="ja">対応</span><span data-lang="fr">Réponse</span><span data-lang="de">Antwort</span></th></tr></thead>
+            <tbody>
+              <tr><td class="k"><span data-lang="en">No single-ride export on Apple Watch</span><span data-lang="zh">Apple Watch 没有单次骑行导出</span><span data-lang="tw">Apple Watch 沒有單次騎行匯出</span><span data-lang="ja">Apple Watch には 1 回分の書き出しがない</span><span data-lang="fr">Pas d’export d’une seule sortie sur Apple Watch</span><span data-lang="de">Kein Export einzelner Fahrten auf der Apple Watch</span></td><td><span data-lang="en">HealthFit .FIT as the main way in, a guide for Apple’s full export, any .FIT or .GPX accepted</span><span data-lang="zh">HealthFit .FIT 作为主要入口，为 Apple 完整导出写操作指引，任何 .FIT 或 .GPX 都能用</span><span data-lang="tw">HealthFit .FIT 作為主要入口，為 Apple 完整匯出寫操作指引，任何 .FIT 或 .GPX 都能用</span><span data-lang="ja">HealthFit の .FIT を主な入口に、Apple の全体書き出しには手順ガイド、.FIT と .GPX はどれでも可</span><span data-lang="fr">HealthFit .FIT comme entrée principale, un guide pour l’export complet d’Apple, tout .FIT ou .GPX accepté</span><span data-lang="de">HealthFit .FIT als Haupteingang, eine Anleitung für Apples Komplettexport, jede .FIT oder .GPX willkommen</span></td></tr>
+              <tr><td class="k"><span data-lang="en">A 1.2 GB export freezes the browser</span><span data-lang="zh">1.2 GB 的导出包让浏览器卡死</span><span data-lang="tw">1.2 GB 的匯出包讓瀏覽器卡死</span><span data-lang="ja">1.2 GB の書き出しでブラウザが固まる</span><span data-lang="fr">Un export de 1,2 Go bloque le navigateur</span><span data-lang="de">Ein Export von 1,2 GB legt den Browser lahm</span></td><td><span data-lang="en">Read the zip piece by piece in a background worker</span><span data-lang="zh">在后台线程里一块一块地读取压缩包</span><span data-lang="tw">在背景執行緒裡一塊一塊地讀取壓縮檔</span><span data-lang="ja">バックグラウンドの Worker で zip を少しずつ読む</span><span data-lang="fr">Lire le zip morceau par morceau dans un worker en arrière-plan</span><span data-lang="de">Das Zip Stück für Stück in einem Hintergrund-Worker lesen</span></td></tr>
+              <tr><td class="k"><span data-lang="en">Strava access is limited and paid</span><span data-lang="zh">Strava 接口有限制，还要付费</span><span data-lang="tw">Strava 介面有限制，還要付費</span><span data-lang="ja">Strava の API は制限があり有料</span><span data-lang="fr">L’accès à Strava est limité et payant</span><span data-lang="de">Der Strava-Zugang ist begrenzt und kostenpflichtig</span></td><td><span data-lang="en">Kept as a stretch goal, outside the first milestone</span><span data-lang="zh">作为加分目标，不放进第一个里程碑</span><span data-lang="tw">作為加分目標，不放進第一個里程碑</span><span data-lang="ja">発展目標とし、最初のマイルストーンには入れない</span><span data-lang="fr">Objectif bonus, hors du premier jalon</span><span data-lang="de">Zusatzziel, nicht Teil des ersten Meilensteins</span></td></tr>
+              <tr><td class="k"><span data-lang="en">Routes show where riders live</span><span data-lang="zh">路线会暴露骑行者住在哪里</span><span data-lang="tw">路線會暴露騎行者住在哪裡</span><span data-lang="ja">ルートから住んでいる場所がわかる</span><span data-lang="fr">Les parcours montrent où vivent les cyclistes</span><span data-lang="de">Routen zeigen, wo Radfahrende wohnen</span></td><td><span data-lang="en">Rides stay in the browser; the first and last 500 m are hidden</span><span data-lang="zh">骑行数据只留在浏览器里；开头和结尾的 500 米默认隐藏</span><span data-lang="tw">騎行資料只留在瀏覽器裡；開頭和結尾的 500 公尺預設隱藏</span><span data-lang="ja">ライドはブラウザ内に保存し、最初と最後の 500 m は隠す</span><span data-lang="fr">Les sorties restent dans le navigateur ; les 500 premiers et derniers mètres sont masqués</span><span data-lang="de">Fahrten bleiben im Browser; die ersten und letzten 500 m sind verborgen</span></td></tr>
+              <tr><td class="k"><span data-lang="en">The wording misleads people about their health</span><span data-lang="zh">措辞让人误解自己的健康状况</span><span data-lang="tw">措辭讓人誤解自己的健康狀況</span><span data-lang="ja">言葉が健康について誤解を招く</span><span data-lang="fr">Les mots induisent en erreur sur la santé</span><span data-lang="de">Die Formulierung führt bei Gesundheitsfragen in die Irre</span></td><td><span data-lang="en">Describe, never prescribe; effort ranges from the American Heart Association</span><span data-lang="zh">只描述，不指导；强度区间按美国心脏协会的标准</span><span data-lang="tw">只描述，不指導；強度區間按美國心臟協會的標準</span><span data-lang="ja">描写するだけで指示はしない。強度の区分は米国心臓協会の基準</span><span data-lang="fr">Décrire, jamais prescrire ; zones d’effort de l’American Heart Association</span><span data-lang="de">Beschreiben, nie vorschreiben; Belastungsbereiche der American Heart Association</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3><span data-lang="en">Riders were asked before the plan was signed</span><span data-lang="zh">在计划签字之前，先问骑行者</span><span data-lang="tw">在計畫簽字之前，先問騎行者</span><span data-lang="ja">計画を承認する前にライダーに聞いた</span><span data-lang="fr">Les cyclistes sont consultés avant la signature du plan</span><span data-lang="de">Radfahrende wurden vor der Freigabe gefragt</span></h3>
+        <p data-lang="en">Working back from the sign-off date showed that the first timeline asked riders too late, so the rider form moved before the sign-off. It was open from 28 October to 4 November. Three riders answered: two of the three most wanted to know how much effort a ride took, and two named recording problems such as GPS drift and short distances, which added a goal to flag suspect data. The one-sentence concept check got one-word answers, so it moved to the build phase.</p>
+        <p data-lang="zh">从签字日往回倒推，发现最初的时间表问骑行者问得太晚，于是把骑行者问卷挪到了签字之前。问卷从 10 月 28 日开放到 11 月 4 日，有三位骑行者回答：三人中有两人最想知道一次骑行花了多大力气，也有两人提到了 GPS 漂移、距离记短这类记录问题，于是目标里加了一条“标出可疑数据”。用一句话说明概念的那道题只得到了一个词的回答，所以挪到了开发阶段再测。</p>
+        <p data-lang="tw">從簽字日往回倒推，發現最初的時間表問騎行者問得太晚，於是把騎行者問卷挪到了簽字之前。問卷從 10 月 28 日開放到 11 月 4 日，有三位騎行者回答：三人中有兩人最想知道一次騎行花了多大力氣，也有兩人提到了 GPS 漂移、距離記短這類記錄問題，於是目標裡加了一條「標出可疑資料」。用一句話說明概念的那道題只得到了一個詞的回答，所以挪到了開發階段再測。</p>
+        <p data-lang="ja">承認日から逆算すると、最初のスケジュールではライダーに聞くのが遅すぎるとわかり、アンケートを承認の前に移しました。アンケートは 10 月 28 日から 11 月 4 日まで公開し、3 人が回答。3 人中 2 人がいちばん知りたいのはライドの強度で、2 人が GPS のずれや距離の記録不足といった記録の問題を挙げたため、「疑わしいデータを示す」という目標を加えました。コンセプトを 1 文で説明してもらう質問は 1 語の回答しか得られず、制作段階で改めて確かめることにしました。</p>
+        <p data-lang="fr">En remontant depuis la date de signature, il apparaît que le premier calendrier consultait les cyclistes trop tard ; le questionnaire passe donc avant la signature. Il est ouvert du 28 octobre au 4 novembre. Trois cyclistes répondent : deux sur trois veulent surtout savoir quel effort une sortie a demandé, et deux citent des problèmes d’enregistrement comme la dérive GPS et des distances trop courtes, d’où un objectif de signaler les données suspectes. La vérification du concept en une phrase ne reçoit que des réponses d’un mot ; elle passe à la phase de construction.</p>
+        <p data-lang="de">Rückwärts vom Freigabedatum gerechnet, zeigt sich, dass der erste Zeitplan die Radfahrenden zu spät fragt, also kommt der Fragebogen vor die Freigabe. Er ist vom 28. Oktober bis 4. November offen. Drei Radfahrende antworten: zwei von drei wollen vor allem wissen, wie anstrengend eine Fahrt war, und zwei nennen Aufzeichnungsprobleme wie GPS-Drift und zu kurze Distanzen, woraus das Ziel entsteht, verdächtige Daten zu markieren. Der Konzepttest in einem Satz bekommt nur Ein-Wort-Antworten und wandert in die Bauphase.</p>
+        <h3><span data-lang="en">Four rules for every sentence</span><span data-lang="zh">每一句都遵守四条规则</span><span data-lang="tw">每一句都遵守四條規則</span><span data-lang="ja">すべての文に 4 つのルール</span><span data-lang="fr">Quatre règles pour chaque phrase</span><span data-lang="de">Vier Regeln für jeden Satz</span></h3>
+        <ol class="parts parts--two">
+          <li><b><span data-lang="en">Sentences first</span><span data-lang="zh">句子优先</span><span data-lang="tw">句子優先</span><span data-lang="ja">まず文章</span><span data-lang="fr">Les phrases d’abord</span><span data-lang="de">Zuerst Sätze</span></b><span class="pd"><span data-lang="en">The readout is words; the charts are there to check the words.</span><span data-lang="zh">解读是文字；图表用来核对文字。</span><span data-lang="tw">解讀是文字；圖表用來核對文字。</span><span data-lang="ja">読み解きは言葉で、グラフは言葉を確かめるためにある。</span><span data-lang="fr">Le compte rendu est fait de mots ; les graphiques servent à les vérifier.</span><span data-lang="de">Die Auswertung besteht aus Worten; die Diagramme prüfen die Worte.</span></span></li>
+          <li><b><span data-lang="en">Describe, never prescribe</span><span data-lang="zh">只描述，不指导</span><span data-lang="tw">只描述，不指導</span><span data-lang="ja">描写し、指示しない</span><span data-lang="fr">Décrire, jamais prescrire</span><span data-lang="de">Beschreiben, nie vorschreiben</span></b><span class="pd"><span data-lang="en">It says what happened. It never coaches and is not medical advice.</span><span data-lang="zh">只说发生了什么，不做训练指导，也不提供医疗建议。</span><span data-lang="tw">只說發生了什麼，不做訓練指導，也不提供醫療建議。</span><span data-lang="ja">起きたことを伝えるだけ。コーチングも医療アドバイスもしない。</span><span data-lang="fr">Il dit ce qui s’est passé. Il n’entraîne pas et ne donne pas d’avis médical.</span><span data-lang="de">Sie sagt, was passiert ist. Sie trainiert nicht und ist kein medizinischer Rat.</span></span></li>
+          <li><b><span data-lang="en">Say so when data is missing</span><span data-lang="zh">缺数据就直说</span><span data-lang="tw">缺資料就直說</span><span data-lang="ja">データがなければそう言う</span><span data-lang="fr">Dire quand des données manquent</span><span data-lang="de">Fehlende Daten offen sagen</span></b><span class="pd"><span data-lang="en">No heart rate means “I can’t say how hard this was”, never a guess.</span><span data-lang="zh">没有心率就说“我说不出这次有多累”，绝不猜。</span><span data-lang="tw">沒有心率就說「我說不出這次有多累」，絕不猜。</span><span data-lang="ja">心拍数がなければ「どれくらいきつかったかは言えない」と書き、推測はしない。</span><span data-lang="fr">Sans fréquence cardiaque : « je ne peux pas dire si c’était dur », jamais une supposition.</span><span data-lang="de">Ohne Herzfrequenz heißt es „Ich kann nicht sagen, wie hart das war“, nie eine Vermutung.</span></span></li>
+          <li><b><span data-lang="en">Rides stay on the device</span><span data-lang="zh">骑行数据留在设备上</span><span data-lang="tw">騎行資料留在裝置上</span><span data-lang="ja">ライドは端末に残す</span><span data-lang="fr">Les sorties restent sur l’appareil</span><span data-lang="de">Fahrten bleiben auf dem Gerät</span></b><span class="pd"><span data-lang="en">No account, no server, no map tiles. Files are read in the browser.</span><span data-lang="zh">没有账号，没有服务器，没有地图瓦片。文件都在浏览器里读取。</span><span data-lang="tw">沒有帳號，沒有伺服器，沒有地圖圖磚。檔案都在瀏覽器裡讀取。</span><span data-lang="ja">アカウントもサーバーも地図タイルもない。ファイルはブラウザの中で読む。</span><span data-lang="fr">Pas de compte, pas de serveur, pas de fond de carte. Les fichiers sont lus dans le navigateur.</span><span data-lang="de">Kein Konto, kein Server, keine Kartenkacheln. Dateien werden im Browser gelesen.</span></span></li>
+        </ol>
+        <h3><span data-lang="en">Reading a 1 GB export inside the browser</span><span data-lang="zh">在浏览器里读取 1 GB 的导出包</span><span data-lang="tw">在瀏覽器裡讀取 1 GB 的匯出包</span><span data-lang="ja">1 GB の書き出しをブラウザの中で読む</span><span data-lang="fr">Lire un export de 1 Go dans le navigateur</span><span data-lang="de">Einen Export von 1 GB im Browser lesen</span></h3>
+        <p data-lang="en">The team’s own Apple export holds 414 routes and a 1 GB export.xml. A background worker reads the zip’s index, then streams export.xml once to list the workouts and collect heart rate; on a Mac this took about 2.5 seconds, and nothing is uploaded. The result is a pick-list of 359 bike rides with 514,239 heart-rate readings, the three most recent ticked.</p>
+        <p data-lang="zh">团队自己的 Apple 导出包里有 414 条路线和一个 1 GB 的 export.xml。后台线程先读压缩包的目录，再把 export.xml 从头到尾流式读一遍，列出所有运动并收集心率；在一台 Mac 上大约用了 2.5 秒，而且什么都没有上传。结果是一张可勾选的清单：359 次骑行、514,239 条心率读数，最近的三次已经默认勾好。</p>
+        <p data-lang="tw">團隊自己的 Apple 匯出包裡有 414 條路線和一個 1 GB 的 export.xml。背景執行緒先讀壓縮檔的目錄，再把 export.xml 從頭到尾串流讀一遍，列出所有運動並收集心率；在一台 Mac 上大約用了 2.5 秒，而且什麼都沒有上傳。結果是一張可勾選的清單：359 次騎行、514,239 筆心率讀數，最近的三次已經預設勾好。</p>
+        <p data-lang="ja">チーム自身の Apple の書き出しには 414 本のルートと 1 GB の export.xml があります。バックグラウンドの Worker が zip の目次を読み、export.xml を 1 回だけストリームで読んでワークアウトの一覧と心拍数を集めます。Mac で約 2.5 秒、何もアップロードしません。結果は 359 回のライドと 514,239 件の心拍数をもつ選択リストで、直近 3 回にはあらかじめチェックが入ります。</p>
+        <p data-lang="fr">L’export Apple de l’équipe contient 414 parcours et un export.xml de 1 Go. Un worker en arrière-plan lit l’index du zip, puis parcourt export.xml une seule fois en flux pour lister les entraînements et la fréquence cardiaque ; sur un Mac, cela prend environ 2,5 secondes, sans rien envoyer. Résultat : une liste de 359 sorties à vélo avec 514 239 mesures cardiaques, les trois plus récentes déjà cochées.</p>
+        <p data-lang="de">Der eigene Apple-Export des Teams enthält 414 Routen und eine export.xml von 1 GB. Ein Hintergrund-Worker liest das Inhaltsverzeichnis des Zips und streamt export.xml einmal durch, um die Trainings aufzulisten und die Herzfrequenz zu sammeln; auf einem Mac dauert das etwa 2,5 Sekunden, und nichts wird hochgeladen. Heraus kommt eine Auswahlliste mit 359 Radfahrten und 514.239 Herzfrequenzwerten, die drei neuesten sind schon angehakt.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="ride-readout/apple-scan.webp" target="_blank" rel="noopener"><img src="ride-readout/apple-scan.webp" srcset="ride-readout/apple-scan-800w.webp 800w, ride-readout/apple-scan.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="325" loading="lazy" alt="Progress bar: 414 routes found, reading export.xml for workouts and heart rate, nothing uploaded" data-alt-zh="进度条：找到 414 条路线，正在读取 export.xml 中的运动和心率，不会上传" data-alt-tw="進度條：找到 414 條路線，正在讀取 export.xml 中的運動和心率，不會上傳" data-alt-ja="進行バー：ルート 414 本を検出し、export.xml からワークアウトと心拍数を読み込み中、アップロードなし" data-alt-fr="Barre de progression : 414 parcours trouvés, lecture d’export.xml, rien n’est envoyé" data-alt-de="Fortschrittsbalken: 414 Routen gefunden, export.xml wird gelesen, nichts wird hochgeladen"></a><figcaption><span data-lang="en">Scanning the export.</span><span data-lang="zh">扫描导出包。</span><span data-lang="tw">掃描匯出包。</span><span data-lang="ja">書き出しのスキャン。</span><span data-lang="fr">Lecture de l’export.</span><span data-lang="de">Den Export durchsuchen.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="ride-readout/apple-pick.webp" target="_blank" rel="noopener"><img src="ride-readout/apple-pick.webp" srcset="ride-readout/apple-pick-800w.webp 800w, ride-readout/apple-pick.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="1069" loading="lazy" alt="A list of bike rides with dates and distances, the three most recent ticked, and an Add 3 rides button" data-alt-zh="带日期和距离的骑行清单，最近三次已勾选，下方有“添加 3 次骑行”按钮" data-alt-tw="帶日期和距離的騎行清單，最近三次已勾選，下方有「新增 3 次騎行」按鈕" data-alt-ja="日付と距離つきのライド一覧。直近 3 回にチェックがあり、「Add 3 rides」ボタン" data-alt-fr="Liste de sorties avec dates et distances, les trois dernières cochées, bouton « Add 3 rides »" data-alt-de="Liste von Radfahrten mit Datum und Distanz, die drei neuesten angehakt, Schaltfläche „Add 3 rides“"></a><figcaption><span data-lang="en">Picking rides: 359 bike rides, three ticked.</span><span data-lang="zh">挑选骑行：359 次骑行，已勾三次。</span><span data-lang="tw">挑選騎行：359 次騎行，已勾三次。</span><span data-lang="ja">ライドの選択：359 回のうち 3 回にチェック。</span><span data-lang="fr">Choisir des sorties : 359 sorties, trois cochées.</span><span data-lang="de">Fahrten auswählen: 359 Radfahrten, drei angehakt.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">A data check says what looks wrong</span><span data-lang="zh">数据检查会说出哪里看起来不对</span><span data-lang="tw">資料檢查會說出哪裡看起來不對</span><span data-lang="ja">データチェックがおかしな点を伝える</span><span data-lang="fr">Un contrôle des données dit ce qui cloche</span><span data-lang="de">Ein Datencheck sagt, was falsch aussieht</span></h3>
+        <p data-lang="en">Every readout ends with a data check. It flags GPS jumps, speed that rises faster than a bike can accelerate, stretches too fast for a bike, a recording left running and elevation written as 0 m, and it keeps those numbers out of the verdict: a flagged speed is never named as the fastest, and a ride that was not on a bike is never used to say “you improved”.</p>
+        <p data-lang="zh">每份解读的最后都有一项数据检查。它会标出 GPS 跳点、比自行车加速还快的速度变化、对自行车来说太快的路段、忘了停止的记录，以及被写成 0 米的海拔，并且不让这些数字影响结论：被标记的速度不会被说成“最快”，非骑行的记录也不会被拿来说“你进步了”。</p>
+        <p data-lang="tw">每份解讀的最後都有一項資料檢查。它會標出 GPS 跳點、比自行車加速還快的速度變化、對自行車來說太快的路段、忘了停止的記錄，以及被寫成 0 公尺的海拔，並且不讓這些數字影響結論：被標記的速度不會被說成「最快」，非騎行的記錄也不會被拿來說「你進步了」。</p>
+        <p data-lang="ja">読み解きの最後には必ずデータチェックがあります。GPS の飛び、自転車では出ない加速、自転車には速すぎる区間、止め忘れた記録、0 m と書かれた標高を示し、それらの数字を結論から外します。フラグの付いた速度を「最高速度」と呼ぶことはなく、自転車ではなかった記録を「上達した」の根拠に使うこともありません。</p>
+        <p data-lang="fr">Chaque compte rendu se termine par un contrôle des données. Il signale les sauts GPS, une vitesse qui monte plus vite qu’un vélo ne peut accélérer, des tronçons trop rapides pour un vélo, un enregistrement oublié et une altitude notée 0 m, et il écarte ces chiffres du verdict : une vitesse signalée n’est jamais citée comme la plus rapide, et une sortie qui n’était pas à vélo ne sert jamais à dire « vous avez progressé ».</p>
+        <p data-lang="de">Jede Auswertung endet mit einem Datencheck. Er markiert GPS-Sprünge, Tempo, das schneller steigt, als ein Rad beschleunigen kann, Abschnitte, die für ein Rad zu schnell sind, eine weiterlaufende Aufzeichnung und Höhen, die als 0 m eingetragen sind, und hält diese Zahlen aus dem Urteil heraus: Ein markiertes Tempo wird nie als Höchstgeschwindigkeit genannt, und eine Fahrt, die nicht auf dem Rad war, dient nie als Beleg für „Du bist besser geworden“.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="ride-readout/check-vehicle.webp" target="_blank" rel="noopener"><img src="ride-readout/check-vehicle.webp" srcset="ride-readout/check-vehicle-800w.webp 800w, ride-readout/check-vehicle.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="873" loading="lazy" alt="Readout of a 51.3 km recording flagged as too fast to be all cycling, with no fastest speed named" data-alt-zh="一段 51.3 公里记录的解读：被标为速度太快、不全是骑车，因此没有给出最快速度" data-alt-tw="一段 51.3 公里記錄的解讀：被標為速度太快、不全是騎車，因此沒有給出最快速度" data-alt-ja="51.3 km の記録の読み解き。全部が自転車にしては速すぎるとして、最高速度を挙げていない" data-alt-fr="Compte rendu d’un enregistrement de 51,3 km signalé comme trop rapide pour du vélo, sans vitesse maximale citée" data-alt-de="Auswertung einer Aufzeichnung über 51,3 km, als zu schnell fürs Rad markiert, ohne genannte Höchstgeschwindigkeit"></a><figcaption><span data-lang="en">A recording too fast to be all cycling.</span><span data-lang="zh">速度太快、不全是骑车的记录。</span><span data-lang="tw">速度太快、不全是騎車的記錄。</span><span data-lang="ja">全部が自転車にしては速すぎる記録。</span><span data-lang="fr">Un enregistrement trop rapide pour n’être que du vélo.</span><span data-lang="de">Eine Aufzeichnung, zu schnell, um nur Radfahren zu sein.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="ride-readout/check-gps.webp" target="_blank" rel="noopener"><img src="ride-readout/check-gps.webp" srcset="ride-readout/check-gps-800w.webp 800w, ride-readout/check-gps.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="597" loading="lazy" alt="Readout flagging GPS drift while stopped and a speed spike left out of the fastest speed" data-alt-zh="解读标出了停车时的 GPS 漂移，以及一次被排除在最快速度之外的速度突变" data-alt-tw="解讀標出了停車時的 GPS 漂移，以及一次被排除在最快速度之外的速度突變" data-alt-ja="停車中の GPS のずれと、最高速度から外した速度の跳ねを示す読み解き" data-alt-fr="Compte rendu signalant une dérive GPS à l’arrêt et un pic de vitesse écarté du maximum" data-alt-de="Auswertung mit GPS-Drift im Stand und einer Tempospitze, die nicht als Höchstwert zählt"></a><figcaption><span data-lang="en">GPS drift and a speed spike, both flagged.</span><span data-lang="zh">GPS 漂移和速度突变，都被标出。</span><span data-lang="tw">GPS 漂移和速度突變，都被標出。</span><span data-lang="ja">GPS のずれと速度の跳ね、どちらも表示。</span><span data-lang="fr">Dérive GPS et pic de vitesse, tous deux signalés.</span><span data-lang="de">GPS-Drift und Tempospitze, beide markiert.</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="chapter" id="outcome">
+        <h2 class="chapter-title"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></h2>
+        <p class="chapter-lede" data-lang="en">A working build is live, and three riders tried it on 21 November 2026.</p>
+        <p class="chapter-lede" data-lang="zh">可用的版本已经上线，三位骑行者在 2026 年 11 月 21 日试用了它。</p>
+        <p class="chapter-lede" data-lang="tw">可用的版本已經上線，三位騎行者在 2026 年 11 月 21 日試用了它。</p>
+        <p class="chapter-lede" data-lang="ja">動作する版は公開中で、2026 年 11 月 21 日に 3 人のライダーが試しました。</p>
+        <p class="chapter-lede" data-lang="fr">Une version qui fonctionne est en ligne, et trois cyclistes l’ont essayée le 21 novembre 2026.</p>
+        <p class="chapter-lede" data-lang="de">Eine laufende Fassung ist online, und drei Radfahrende haben sie am 21. November 2026 ausprobiert.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="ride-readout/readout.webp" target="_blank" rel="noopener"><img src="ride-readout/readout.webp" srcset="ride-readout/readout-800w.webp 800w, ride-readout/readout.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="777" loading="lazy" alt="A readout: one summary sentence, effort in heart rate ranges with a bar, and a comparison with the last ride on the same route" data-alt-zh="一份解读：一句总结、按心率区间显示的强度和色条，以及与同一路线上一次骑行的比较" data-alt-tw="一份解讀：一句總結、按心率區間顯示的強度和色條，以及與同一路線上一次騎行的比較" data-alt-ja="読み解き：要約の 1 文、心拍数の区分で示す強度とバー、同じルートの前回との比較" data-alt-fr="Un compte rendu : une phrase de résumé, l’effort par zones cardiaques avec une barre, et la comparaison avec la sortie précédente sur le même parcours" data-alt-de="Eine Auswertung: ein Satz als Zusammenfassung, die Belastung in Herzfrequenzbereichen mit Balken und der Vergleich mit der letzten Fahrt auf derselben Route"></a><figcaption><span data-lang="en">A readout of a made-up sample ride, compared with the earlier ride on the same route.</span><span data-lang="zh">一份虚构示例骑行的解读，与同一路线上一次骑行做比较。</span><span data-lang="tw">一份虛構範例騎行的解讀，與同一路線上一次騎行做比較。</span><span data-lang="ja">架空のサンプルライドの読み解き。同じルートの前回と比較。</span><span data-lang="fr">Le compte rendu d’une sortie d’exemple inventée, comparée à la précédente sur le même parcours.</span><span data-lang="de">Die Auswertung einer erfundenen Beispielfahrt, verglichen mit der früheren Fahrt auf derselben Route.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="ride-readout/charts.webp" target="_blank" rel="noopener"><img src="ride-readout/charts.webp" srcset="ride-readout/charts-800w.webp 800w, ride-readout/charts.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="595" loading="lazy" alt="Elevation and heart rate charts on one distance axis, climbs in orange and the highest heart rate stretch shaded" data-alt-zh="海拔和心率两张图共用一条距离轴，爬坡标成橙色，心率最高的一段加了阴影" data-alt-tw="海拔和心率兩張圖共用一條距離軸，爬坡標成橘色，心率最高的一段加了陰影" data-alt-ja="標高と心拍数の 2 つのグラフが同じ距離軸を共有し、上りはオレンジ、心拍数が最も高い区間に網掛け" data-alt-fr="Graphiques d’altitude et de fréquence cardiaque sur le même axe de distance, montées en orange, tronçon le plus intense ombré" data-alt-de="Höhen- und Herzfrequenzdiagramm auf derselben Distanzachse, Anstiege in Orange, der Abschnitt mit der höchsten Herzfrequenz schattiert"></a><figcaption><span data-lang="en">Two charts, one distance axis: they are there to check the sentences.</span><span data-lang="zh">两张图，一条距离轴：用来核对文字。</span><span data-lang="tw">兩張圖，一條距離軸：用來核對文字。</span><span data-lang="ja">2 つのグラフに 1 つの距離軸。文章を確かめるためのもの。</span><span data-lang="fr">Deux graphiques, un axe de distance : ils servent à vérifier les phrases.</span><span data-lang="de">Zwei Diagramme, eine Distanzachse: Sie prüfen die Sätze.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">What three riders said</span><span data-lang="zh">三位骑行者怎么说</span><span data-lang="tw">三位騎行者怎麼說</span><span data-lang="ja">3 人のライダーの声</span><span data-lang="fr">Ce qu’ont dit trois cyclistes</span><span data-lang="de">Was drei Radfahrende sagten</span></h3>
+        <p data-lang="en">Three riders tried the working build with the same interview guide. All three found the stretch with the highest heart rate on the chart, called the comparison with an earlier ride useful and said the readout matched how the ride felt. Two of the three thought their file had been uploaded, though nothing leaves the device, and all three tried to click the data check row. Asked what they would change, they wanted shorter, keyword-style headings and the key numbers picked out. One of them would not use it again because it felt too simple.</p>
+        <p data-lang="zh">三位骑行者按同一份访谈提纲试用了可用版本。三人都能在图上找到心率最高的那一段，都觉得和之前骑行的比较有用，也都说解读和骑的时候的感觉一致。三人中有两人以为自己的文件被上传了，其实数据从没离开设备；三人都试着去点“数据检查”那一行。问到想改什么，他们希望标题更短、改成关键词式，并把关键数字突出出来。其中一人说不会再用，因为太简单了。</p>
+        <p data-lang="tw">三位騎行者按同一份訪談提綱試用了可用版本。三人都能在圖上找到心率最高的那一段，都覺得和之前騎行的比較有用，也都說解讀和騎的時候的感覺一致。三人中有兩人以為自己的檔案被上傳了，其實資料從沒離開裝置；三人都試著去點「資料檢查」那一列。問到想改什麼，他們希望標題更短、改成關鍵詞式，並把關鍵數字突顯出來。其中一人說不會再用，因為太簡單了。</p>
+        <p data-lang="ja">3 人のライダーが、同じインタビューガイドで動作する版を試しました。3 人ともグラフで心拍数が最も高い区間を見つけ、以前のライドとの比較は役に立つと答え、読み解きは走ったときの感覚と合っていると言いました。3 人中 2 人はファイルがアップロードされたと思っていましたが、データは端末から出ていません。また 3 人ともデータチェックの行をクリックしようとしました。変えたい点として挙がったのは、短いキーワード型の見出しと、重要な数字を目立たせること。1 人は、シンプルすぎるのでもう使わないと答えました。</p>
+        <p data-lang="fr">Trois cyclistes ont essayé la version qui fonctionne avec le même guide d’entretien. Les trois ont trouvé sur le graphique le tronçon à la fréquence cardiaque la plus haute, ont jugé utile la comparaison avec une sortie précédente et ont dit que le compte rendu correspondait à leur ressenti. Deux sur trois pensaient que leur fichier avait été envoyé, alors que rien ne quitte l’appareil, et les trois ont essayé de cliquer sur la ligne du contrôle des données. Interrogés sur ce qu’ils changeraient, ils voulaient des titres plus courts, façon mots-clés, et les chiffres clés mis en avant. L’un d’eux ne l’utiliserait plus, car il le trouvait trop simple.</p>
+        <p data-lang="de">Drei Radfahrende testeten die laufende Fassung mit demselben Interviewleitfaden. Alle drei fanden im Diagramm den Abschnitt mit der höchsten Herzfrequenz, fanden den Vergleich mit einer früheren Fahrt nützlich und sagten, die Auswertung passe zum Gefühl der Fahrt. Zwei von drei dachten, ihre Datei sei hochgeladen worden, obwohl nichts das Gerät verlässt, und alle drei versuchten, die Zeile des Datenchecks anzuklicken. Auf die Frage nach Änderungen wünschten sie kürzere Überschriften als Stichworte und hervorgehobene Kennzahlen. Eine Person würde es nicht wieder nutzen, weil es zu einfach sei.</p>
+        <div class="cs-figs cs-figs--narrow">
+          <figure class="cs-fig"><a href="ride-readout/phone.webp" target="_blank" rel="noopener"><img src="ride-readout/phone.webp" width="780" height="1300" loading="lazy" alt="A readout on a phone: date, summary sentence, effort with a bar and the heart rate ranges" data-alt-zh="手机上的解读：日期、总结句、强度色条和心率区间" data-alt-tw="手機上的解讀：日期、總結句、強度色條和心率區間" data-alt-ja="スマートフォンでの読み解き：日付、要約の文、強度のバー、心拍数の区分" data-alt-fr="Un compte rendu sur téléphone : date, phrase de résumé, effort avec barre et zones cardiaques" data-alt-de="Eine Auswertung auf dem Telefon: Datum, Zusammenfassung, Belastungsbalken und Herzfrequenzbereiche"></a><figcaption><span data-lang="en">The readout on a phone.</span><span data-lang="zh">手机上的解读。</span><span data-lang="tw">手機上的解讀。</span><span data-lang="ja">スマートフォンでの読み解き。</span><span data-lang="fr">Le compte rendu sur téléphone.</span><span data-lang="de">Die Auswertung auf dem Telefon.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">Still open</span><span data-lang="zh">还没解决的</span><span data-lang="tw">還沒解決的</span><span data-lang="ja">まだ残っていること</span><span data-lang="fr">Encore ouvert</span><span data-lang="de">Noch offen</span></h3>
+        <p data-lang="en">The rider tests point the next round at shorter headings and a privacy line people notice. The interface review also lists open issues: ride times follow the viewer’s time zone, slow vehicle stretches in city traffic are not caught, the export pick-list has no year headings, and the charts have no table view for screen readers. The first milestone, one .FIT file in and one readout out, is due on 4 December 2026.</p>
+        <p data-lang="zh">骑行者测试给下一轮指了方向：标题要更短，隐私说明要让人看得到。界面复查还列出了几个没解决的问题：骑行时间跟着看的人的时区走，城市里慢速行驶的车辆路段识别不出来，导出清单没有按年份分组，图表也还没有给读屏软件用的表格视图。第一个里程碑是“放进一个 .FIT 文件，得到一份解读”，截止日期是 2026 年 12 月 4 日。</p>
+        <p data-lang="tw">騎行者測試給下一輪指了方向：標題要更短，隱私說明要讓人看得到。介面複查還列出了幾個沒解決的問題：騎行時間跟著看的人的時區走，城市裡慢速行駛的車輛路段識別不出來，匯出清單沒有按年份分組，圖表也還沒有給螢幕閱讀器用的表格檢視。第一個里程碑是「放進一個 .FIT 檔案，得到一份解讀」，截止日期是 2026 年 12 月 4 日。</p>
+        <p data-lang="ja">ライダーのテストから、次の一歩は短い見出しと、気づいてもらえるプライバシーの一文だとわかりました。インターフェースの見直しでも未解決の点が挙がっています。ライドの時刻が見る人のタイムゾーンで表示されること、街なかの低速の乗り物区間を検出できないこと、書き出しの選択リストに年ごとの見出しがないこと、グラフにスクリーンリーダー向けの表がないこと。最初のマイルストーン「.FIT を 1 つ入れて読み解きを 1 つ出す」の期限は 2026 年 12 月 4 日です。</p>
+        <p data-lang="fr">Les tests orientent la prochaine étape vers des titres plus courts et une mention de confidentialité qu’on remarque. La revue de l’interface liste aussi des points ouverts : les heures suivent le fuseau de la personne qui regarde, les tronçons en véhicule lent en ville ne sont pas détectés, la liste d’export n’a pas de titres par année, et les graphiques n’ont pas de vue en tableau pour les lecteurs d’écran. Le premier jalon, un fichier .FIT en entrée et un compte rendu en sortie, est prévu le 4 décembre 2026.</p>
+        <p data-lang="de">Die Tests weisen der nächsten Runde den Weg: kürzere Überschriften und ein Datenschutzhinweis, der auffällt. Die Durchsicht der Oberfläche nennt weitere offene Punkte: Fahrtzeiten folgen der Zeitzone der betrachtenden Person, langsame Fahrzeugabschnitte im Stadtverkehr werden nicht erkannt, die Auswahlliste des Exports hat keine Jahresüberschriften, und die Diagramme haben keine Tabellenansicht für Screenreader. Der erste Meilenstein, eine .FIT-Datei rein und eine Auswertung raus, ist am 4. Dezember 2026 fällig.</p>
+        <h3><span data-lang="en">Credits and AI use</span><span data-lang="zh">致谢与 AI 使用说明</span><span data-lang="tw">致謝與 AI 使用說明</span><span data-lang="ja">クレジットと AI の利用</span><span data-lang="fr">Crédits et usage de l’IA</span><span data-lang="de">Credits und KI-Nutzung</span></h3>
+        <p data-lang="en">Team: Johnny (front-end and back-end code) and Jie Zhou (interface and promotion). Effort ranges follow the American Heart Association. .FIT decoding uses Garmin’s FIT JavaScript SDK and zip reading uses zip.js. The case study lists ChatGPT for researching export paths and API limits and for translating the team chat into English; the project log also records work done in Claude.</p>
+        <p data-lang="zh">团队：Johnny（前端和后端代码）和周洁（界面和推广）。强度区间依据美国心脏协会的标准。.FIT 文件用 Garmin 的 FIT JavaScript SDK 解码，压缩包用 zip.js 读取。案例报告里写明用 ChatGPT 调研了导出途径和接口限制，并把团队聊天翻译成英文；项目日志里也记录了用 Claude 完成的工作。</p>
+        <p data-lang="tw">團隊：Johnny（前端和後端程式）和周潔（介面和推廣）。強度區間依據美國心臟協會的標準。.FIT 檔案用 Garmin 的 FIT JavaScript SDK 解碼，壓縮檔用 zip.js 讀取。案例報告裡寫明用 ChatGPT 調研了匯出途徑和介面限制，並把團隊聊天翻譯成英文；專案日誌裡也記錄了用 Claude 完成的工作。</p>
+        <p data-lang="ja">チーム：Johnny（フロントエンドとバックエンドのコード）、Jie Zhou（インターフェースと広報）。強度の区分は米国心臓協会に基づきます。.FIT の解読には Garmin の FIT JavaScript SDK、zip の読み込みには zip.js を使っています。ケーススタディには、書き出しの経路と API の制限の調査、チームのチャットの英訳に ChatGPT を使ったと記載しており、プロジェクトのログには Claude での作業も記録されています。</p>
+        <p data-lang="fr">Équipe : Johnny (code front-end et back-end) et Jie Zhou (interface et promotion). Les zones d’effort suivent l’American Heart Association. Le décodage .FIT utilise le FIT JavaScript SDK de Garmin et la lecture des zip utilise zip.js. L’étude de cas cite ChatGPT pour la recherche sur les exports et les limites d’API, et pour traduire la discussion d’équipe en anglais ; le journal du projet mentionne aussi du travail fait dans Claude.</p>
+        <p data-lang="de">Team: Johnny (Front- und Backend-Code) und Jie Zhou (Oberfläche und Bekanntmachung). Die Belastungsbereiche folgen der American Heart Association. .FIT-Dateien dekodiert Garmins FIT JavaScript SDK, Zips liest zip.js. Die Fallstudie nennt ChatGPT für die Recherche zu Exportwegen und API-Grenzen und für die Übersetzung des Team-Chats ins Englische; das Projektprotokoll verzeichnet auch Arbeit mit Claude.</p>
+      </section>
+      </div>
+    </div>
+    </div>
+
+    <aside class="end-cta">
+      <p><span data-lang="en">Want to talk about this project?</span><span data-lang="zh">想聊聊这个项目？</span><span data-lang="tw">想聊聊這個專案？</span><span data-lang="ja">このプロジェクトについて話しませんか？</span><span data-lang="fr">Envie d’en parler ?</span><span data-lang="de">Möchten Sie darüber sprechen?</span></p>
+      <a class="end-cta-main" href="mailto:antirender3@gmail.com"><span data-lang="en">Email me</span><span data-lang="zh">发邮件</span><span data-lang="tw">寄信</span><span data-lang="ja">メールする</span><span data-lang="fr">M’écrire</span><span data-lang="de">Schreiben Sie mir</span></a>
+      <a class="end-cta-alt" href="../about.html#resume"><span data-lang="en">Resume</span><span data-lang="zh">简历</span><span data-lang="tw">履歷</span><span data-lang="ja">履歴書</span><span data-lang="fr">CV</span><span data-lang="de">Lebenslauf</span></a>
+    </aside>
+
+    <nav class="pager" aria-label="Case studies">
+      <a class="prev" href="farewind.html"><small><span data-lang="en">&larr; Previous</span><span data-lang="zh">&larr; 上一篇</span><span data-lang="tw">&larr; 上一篇</span><span data-lang="ja">&larr; 前へ</span><span data-lang="fr">&larr; Précédent</span><span data-lang="de">&larr; Zurück</span></small><b>FareWind</b></a>
+      <a class="next" href="infoviz.html"><small><span data-lang="en">Next &rarr;</span><span data-lang="zh">下一篇 &rarr;</span><span data-lang="tw">下一篇 &rarr;</span><span data-lang="ja">次へ &rarr;</span><span data-lang="fr">Suivant &rarr;</span><span data-lang="de">Weiter &rarr;</span></small><b>Information Graphics</b></a>
+    </nav>
+    <a class="pager-all" href="../work.html" data-i18n="work.back">&larr; All work</a>
+  </div>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>&copy; Yiyang Zhang</span>
+      <a href="mailto:antirender3@gmail.com">antirender3@gmail.com</a>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">苏ICP备2024103495号</a>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  var sel = document.getElementById('ver');
+  if (!sel) return;
+  var link = document.getElementById('openLink');
+  var box = document.getElementById('previewBox');
+  var TXT = {
+    en: { open: 'Open ↗', live: 'Live preview · {v}' },
+    zh: { open: '打开 ↗', live: '实时预览 · {v}' },
+    tw: { open: '開啟 ↗', live: '即時預覽 · {v}' },
+    ja: { open: '開く ↗', live: 'ライブプレビュー · {v}' },
+    fr: { open: 'Ouvrir ↗', live: 'Aperçu en direct · {v}' },
+    de: { open: 'Öffnen ↗', live: 'Live-Vorschau · {v}' }
+  };
+  function lang() { var l = document.documentElement.getAttribute('lang'); return l === 'zh-Hans' ? 'zh' : l === 'zh-Hant' ? 'tw' : TXT[l] ? l : 'en'; }
+  function render(load) {
+    var o = sel.options[sel.selectedIndex], t = TXT[lang()];
+    link.href = sel.value; link.textContent = t.open;
+    box.querySelector('.preview-label').textContent = t.live.replace('{v}', o.textContent);
+    if (load) box.querySelector('iframe').src = sel.value;
+  }
+  sel.addEventListener('change', function () { render(true); });
+  window.demoRefresh = function () { render(false); };
+})();
+
+/* ===== Theme Toggle ===== */
+(function(){
+  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
+  function apply(t){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';try{localStorage.setItem(KEY,t);}catch(_){}}
+  var s;try{s=localStorage.getItem(KEY);}catch(_){}
+  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
+  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
+})();
+/* ===== i18n ===== */
+var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
+function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('[data-alt-zh]').forEach(function(el){var a=el.tagName==='IMG'?'alt':'aria-label';if(!el.hasAttribute('data-alt-en'))el.setAttribute('data-alt-en',el.getAttribute(a));el.setAttribute(a,(ak&&el.getAttribute('data-alt-'+ak))||el.getAttribute('data-alt-en'));});document.querySelectorAll('[data-t-zh]').forEach(function(el){if(!el.hasAttribute('data-t-en'))el.setAttribute('data-t-en',el.textContent);el.textContent=(ak&&el.getAttribute('data-t-'+ak))||el.getAttribute('data-t-en');});if(window.demoRefresh)window.demoRefresh();try{localStorage.setItem('siteLang',l);}catch(_){}}
+document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
+try{var _sl=localStorage.getItem('siteLang');if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
+  </script>
+<script src="../assets/chapter-nav.js"></script>
+<script src="../assets/theme-fade.js"></script>
+</body>
+</html>

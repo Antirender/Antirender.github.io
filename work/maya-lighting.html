@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Lighting in Redshift | Yiyang Zhang</title>
+  <meta name="description" content="Five weeks of lighting in Maya and Redshift: a sphere matched to three suns, a supplied bedroom by day and by night with render passes, and the arcade room lit to match a real arcade."/>
+  <link rel="canonical" href="https://antirender.github.io/work/maya-lighting.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="Yiyang Zhang"/>
+  <meta property="og:title" content="Lighting in Redshift | Yiyang Zhang"/>
+  <meta property="og:description" content="Five weeks of lighting in Maya and Redshift: a sphere matched to three suns, a supplied bedroom by day and by night with render passes, and the arcade room lit to match a real arcade."/>
+  <meta property="og:url" content="https://antirender.github.io/work/maya-lighting.html"/>
+  <meta property="og:image" content="https://antirender.github.io/work/maya-lighting/og.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="../favicon.ico"/>
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png"/>
+  <link rel="preload" href="../assets/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/inter/inter.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
+    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
+    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
+    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
+    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
+    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
+    html:not([lang="de"]) [data-lang="de"]{display:none!important}
+    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
+    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
+  </style>
+  <style>
+    /* Latest version: four chapters */
+    .cs-latest .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:560px){.cs-latest .project-hero .meta{grid-template-columns:1fr}}
+    .content ol.parts{margin:1rem 0 1.5rem}
+    .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.content ol.parts.parts--three,.content ol.parts.parts--two{grid-template-columns:1fr}}
+    .cs-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem;align-items:start}
+    .cs-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cs-figs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .cs-figs--narrow{max-width:560px}
+    .cs-figs--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
+    @media(max-width:640px){.cs-figs--2{grid-template-columns:1fr}.cs-figs--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .cs-fig{margin:0}
+    .cs-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
+    .cs-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
+    .cs-table{margin:1rem 0 1.5rem}
+    .cs-table table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+    .cs-table th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
+    .cs-table td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
+    .cs-table td.k{font-weight:750;color:var(--ink);white-space:nowrap}
+    @media(max-width:640px){
+      .cs-table table,.cs-table tbody,.cs-table tr,.cs-table td{display:block;width:auto}
+      .cs-table thead{display:none}
+      .cs-table tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
+      .cs-table td{border:0;padding:.2rem 0}
+    }
+    .content blockquote.cs-quote{margin:1rem 0 1.25rem;padding:.8rem 1rem;border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);font-size:.98rem;line-height:1.55}
+    .content blockquote.cs-quote p{margin:0}
+    .cs-flow{display:flex;gap:.4rem;align-items:stretch;margin:1rem 0 1.5rem}
+    .cs-flow .node{flex:1 1 0;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.65rem .7rem;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;line-height:1.45;color:var(--sub)}
+    .cs-flow .node b{color:var(--ink);font-size:.95rem}
+    .cs-flow .arr{align-self:center;flex:0 0 auto;font-size:1.1rem;font-weight:700;color:var(--muted)}
+    @media(max-width:760px){.cs-flow{flex-direction:column}.cs-flow .arr{transform:rotate(90deg);line-height:1}}
+    .cs-vers{list-style:none;padding:0;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+    .content ol.cs-vers li{margin:0;max-width:none;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem}
+    .cs-vers b{color:var(--ink);font-size:.98rem}
+    .cs-vers .why{font-size:.9rem;color:var(--sub);line-height:1.5}
+    .cs-latest .links{margin-top:0}
+    .content .cs-note{font-size:.82rem;color:var(--muted);line-height:1.5}
+    .content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
+    .content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}
+  </style>
+  <style>
+    .cs-cover{margin:1.5rem 0 2rem}
+    .cs-cover img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--border)}
+    .cs-cover figcaption{font-size:.82rem;color:var(--muted);margin-top:.45rem;line-height:1.45}
+    .cs-vid video{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#000}
+  </style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Lighting in Redshift", "description": "Five weeks of lighting in Maya and Redshift: a sphere matched to three suns, a supplied bedroom by day and by night with render passes, and the arcade room lit to match a real arcade.", "url": "https://antirender.github.io/work/maya-lighting.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/maya-lighting/og.jpg"}</script>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Yiyang Zhang <small>Interaction Design</small></a>
+      <nav class="primary" aria-label="Primary">
+        <ul>
+          <li><a href="../work.html" class="active" aria-current="true" data-i18n="nav.work">Work</a></li>
+          <li><a href="../about.html" data-i18n="nav.about">About</a></li>
+          <!-- <li><a href="../about.html#resume" data-i18n="nav.resume">Resume</a></li> -->
+          <li><a href="../music.html" data-i18n="nav.music">Beyond design</a></li>
+          <!-- <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li> -->
+        </ul>
+      </nav>
+      <div class="site-tools">
+        <select class="lang-sel" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="zh-CN">简中</option>
+          <option value="zh-TW">繁中</option>
+          <option value="ja">日本語</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+        </select>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <a class="back" href="../work.html" data-i18n="work.back">&larr; All work</a>
+
+    <div class="cs-latest">
+    <div class="project-hero">
+      <span class="eyebrow"><span data-lang="en">Lighting · 2023</span><span data-lang="zh">灯光 · 2023</span><span data-lang="tw">燈光 · 2023</span><span data-lang="ja">ライティング · 2023</span><span data-lang="fr">Éclairage · 2023</span><span data-lang="de">Licht · 2023</span></span>
+      <h1><span data-lang="en">Lighting in Redshift: three suns, a bedroom by day and by night, and an arcade</span><span data-lang="zh">Redshift 灯光：三种阳光、昼与夜的卧室，以及一间街机厅</span><span data-lang="tw">Redshift 燈光：三種陽光、晝與夜的臥室，以及一間街機廳</span><span data-lang="ja">Redshift でのライティング：3 つの太陽、昼と夜の寝室、そしてアーケード</span><span data-lang="fr">Éclairage dans Redshift : trois soleils, une chambre de jour et de nuit, et une salle d’arcade</span><span data-lang="de">Licht in Redshift: drei Sonnen, ein Schlafzimmer bei Tag und bei Nacht und eine Spielhalle</span></h1>
+      <p data-lang="en">Five weeks of lighting in Maya with Redshift, from 13 July to 15 August 2023. Every exercise matches a photograph: a sphere under three different suns, a supplied bedroom at midday and at night, and finally the arcade room from the modeling course, lit to look like a real arcade. Each render was set next to its reference in Photoshop for review.</p>
+      <p data-lang="zh">2023 年 7 月 13 日到 8 月 15 日，在 Maya 里用 Redshift 做了五周的灯光。每个练习都要还原一张照片的光：一个球体在三种不同的阳光下，一间提供好的卧室分别在中午和夜里，最后是建模课上的街机房，要打出真实街机厅的感觉。每张渲染都在 Photoshop 里和参考照片并排放在一起评审。</p>
+      <p data-lang="tw">2023 年 7 月 13 日到 8 月 15 日，在 Maya 裡用 Redshift 做了五週的燈光。每個練習都要還原一張照片的光：一顆球體在三種不同的陽光下，一間提供好的臥室分別在中午和夜裡，最後是建模課上的街機房，要打出真實街機廳的感覺。每張算繪都在 Photoshop 裡和參考照片並排放在一起評審。</p>
+      <p data-lang="ja">2023 年 7 月 13 日から 8 月 15 日まで、Maya と Redshift で 5 週間ライティングに取り組みました。どの課題も 1 枚の写真の光を再現します。3 種類の太陽の下の球体、支給された寝室の昼と夜、そして最後にモデリングの授業のアーケードの部屋を、本物のアーケードのように照らします。各レンダーは Photoshop で参考写真と並べて講評を受けました。</p>
+      <p data-lang="fr">Cinq semaines d’éclairage dans Maya avec Redshift, du 13 juillet au 15 août 2023. Chaque exercice reproduit une photographie : une sphère sous trois soleils différents, une chambre fournie à midi et la nuit, et enfin la salle d’arcade du cours de modélisation, éclairée comme une vraie salle. Chaque rendu est placé à côté de sa référence dans Photoshop pour la revue.</p>
+      <p data-lang="de">Fünf Wochen Licht in Maya mit Redshift, vom 13. Juli bis 15. August 2023. Jede Übung trifft ein Foto: eine Kugel unter drei verschiedenen Sonnen, ein vorgegebenes Schlafzimmer am Mittag und in der Nacht und zuletzt der Arcade-Raum aus dem Modellierkurs, beleuchtet wie eine echte Spielhalle. Jedes Rendering wurde für die Besprechung in Photoshop neben seine Referenz gesetzt.</p>
+      <div class="meta">
+        <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">Lighting, rendering and compositing</span><span data-lang="zh">灯光、渲染和合成</span><span data-lang="tw">燈光、算繪和合成</span><span data-lang="ja">ライティング、レンダリング、コンポジット</span><span data-lang="fr">Éclairage, rendu et compositing</span><span data-lang="de">Licht, Rendering und Compositing</span></span>
+        <span><strong><span data-lang="en">Tools</span><span data-lang="zh">工具</span><span data-lang="tw">工具</span><span data-lang="ja">ツール</span><span data-lang="fr">Outils</span><span data-lang="de">Werkzeuge</span></strong> Maya · Redshift · Photoshop</span>
+        <span><strong><span data-lang="en">Timeline</span><span data-lang="zh">时间</span><span data-lang="tw">時間</span><span data-lang="ja">期間</span><span data-lang="fr">Durée</span><span data-lang="de">Zeitraum</span></strong> <span data-lang="en">Five weeks, July to August 2023</span><span data-lang="zh">五周，2023 年 7 月至 8 月</span><span data-lang="tw">五週，2023 年 7 月至 8 月</span><span data-lang="ja">5 週間、2023 年 7〜8 月</span><span data-lang="fr">Cinq semaines, juillet à août 2023</span><span data-lang="de">Fünf Wochen, Juli bis August 2023</span></span>
+        <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">Sun, day and night matches · a final arcade image</span><span data-lang="zh">阳光、白天和夜晚的还原 · 一张街机厅终稿</span><span data-lang="tw">陽光、白天和夜晚的還原 · 一張街機廳終稿</span><span data-lang="ja">太陽、昼、夜の再現 · アーケードの最終画像</span><span data-lang="fr">Soleil, jour et nuit reproduits · une image finale de l’arcade</span><span data-lang="de">Sonne, Tag und Nacht nachgebaut · ein finales Arcade-Bild</span></span>
+      </div>
+    </div>
+
+    <figure class="cs-cover"><img src="maya-lighting/cover.webp" srcset="maya-lighting/cover-800w.webp 800w, maya-lighting/cover.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="900" alt="Night render of a cluttered desk lit by a warm desk lamp and a glowing monitor" data-alt-zh="夜间渲染：杂乱的书桌被暖色台灯和发光的显示器照亮" data-alt-tw="夜間算繪：雜亂的書桌被暖色檯燈和發光的螢幕照亮" data-alt-ja="暖かいデスクランプと光るモニターに照らされた、散らかった机の夜のレンダー" data-alt-fr="Rendu de nuit d’un bureau encombré éclairé par une lampe chaude et un écran lumineux" data-alt-de="Nachtrendering eines vollen Schreibtischs im Licht einer warmen Lampe und eines leuchtenden Monitors"><figcaption><span data-lang="en">The bedroom desk at night, lit by the desk lamp and the monitor, 10 August 2023.</span><span data-lang="zh">夜里的卧室书桌，由台灯和显示器照亮，2023 年 8 月 10 日。</span><span data-lang="tw">夜裡的臥室書桌，由檯燈和螢幕照亮，2023 年 8 月 10 日。</span><span data-lang="ja">夜の寝室の机。デスクランプとモニターの光、2023 年 8 月 10 日。</span><span data-lang="fr">Le bureau de la chambre la nuit, éclairé par la lampe et l’écran, 10 août 2023.</span><span data-lang="de">Der Schreibtisch im Schlafzimmer bei Nacht, beleuchtet von Lampe und Monitor, 10. August 2023.</span></figcaption></figure>
+
+    <div class="cs">
+      <nav class="chapter-nav" aria-label="Chapters"><a href="#background"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></a><a href="#process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a><a href="#outcome"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></a></nav>
+      <div class="content">
+      <section class="chapter" id="background">
+        <h2 class="chapter-title"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></h2>
+        <p class="chapter-lede" data-lang="en">In every exercise the task is to read the light in a photograph and build it again.</p>
+        <p class="chapter-lede" data-lang="zh">每个练习的任务都是读懂一张照片里的光，再把它搭出来。</p>
+        <p class="chapter-lede" data-lang="tw">每個練習的任務都是讀懂一張照片裡的光，再把它搭出來。</p>
+        <p class="chapter-lede" data-lang="ja">どの課題でも、写真の光を読み取り、それを組み直すことが目標です。</p>
+        <p class="chapter-lede" data-lang="fr">Dans chaque exercice, il s’agit de lire la lumière d’une photographie et de la reconstruire.</p>
+        <p class="chapter-lede" data-lang="de">In jeder Übung geht es darum, das Licht eines Fotos zu lesen und neu aufzubauen.</p>
+        <h3><span data-lang="en">One sphere, three suns</span><span data-lang="zh">一个球体，三种阳光</span><span data-lang="tw">一顆球體，三種陽光</span><span data-lang="ja">1 つの球体、3 つの太陽</span><span data-lang="fr">Une sphère, trois soleils</span><span data-lang="de">Eine Kugel, drei Sonnen</span></h3>
+        <p data-lang="en">On 13 and 14 July a single sphere on a flat floor is lit three times to match three photographs: a high, hard midday sun, a low orange sun with a long shadow, and softer light. Each version sets the direction, color and softness of the light and the sky around it.</p>
+        <p data-lang="zh">7 月 13 日和 14 日，平地上的一个球体被打了三次光，分别对应三张照片：高而硬的正午阳光、拖着长影子的低角度橙色阳光，以及较柔和的光。每个版本都要定下光的方向、颜色、柔和度和周围的天空。</p>
+        <p data-lang="tw">7 月 13 日和 14 日，平地上的一顆球體被打了三次光，分別對應三張照片：高而硬的正午陽光、拖著長影子的低角度橙色陽光，以及較柔和的光。每個版本都要定下光的方向、顏色、柔和度和周圍的天空。</p>
+        <p data-lang="ja">7 月 13 日と 14 日、平らな床に置いた 1 つの球体を 3 枚の写真に合わせて 3 回照らしました。高く硬い真昼の太陽、長い影を落とす低いオレンジの太陽、そしてやわらかい光です。どの版でも、光の向き、色、やわらかさと、まわりの空を決めています。</p>
+        <p data-lang="fr">Les 13 et 14 juillet, une sphère posée au sol est éclairée trois fois pour correspondre à trois photographies : un soleil de midi haut et dur, un soleil bas et orangé à l’ombre longue, et une lumière plus douce. Chaque version règle la direction, la couleur et la douceur de la lumière, et le ciel autour.</p>
+        <p data-lang="de">Am 13. und 14. Juli wird eine Kugel auf einem Boden dreimal beleuchtet, passend zu drei Fotos: eine hohe, harte Mittagssonne, eine tiefe orange Sonne mit langem Schatten und weicheres Licht. Jede Fassung legt Richtung, Farbe und Weichheit des Lichts und den Himmel darum fest.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="maya-lighting/sun-match.webp" target="_blank" rel="noopener"><img src="maya-lighting/sun-match.webp" srcset="maya-lighting/sun-match-800w.webp 800w, maya-lighting/sun-match.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="400" loading="lazy" alt="Three renders of a white sphere: hard midday shadow, long orange evening shadow and a soft shadow" data-alt-zh="白色球体的三张渲染：正午的硬影子、傍晚橙色的长影子和柔和的影子" data-alt-tw="白色球體的三張算繪：正午的硬影子、傍晚橙色的長影子和柔和的影子" data-alt-ja="白い球体のレンダー 3 枚：真昼の硬い影、夕方のオレンジの長い影、やわらかい影" data-alt-fr="Trois rendus d’une sphère blanche : ombre dure de midi, longue ombre orangée du soir, ombre douce" data-alt-de="Drei Renderings einer weißen Kugel: harter Mittagsschatten, langer oranger Abendschatten, weicher Schatten"></a><figcaption><span data-lang="en">The three sun matches, 13 to 14 July. The reference photographs are not shown.</span><span data-lang="zh">三种阳光的还原，7 月 13 日至 14 日。参考照片未展示。</span><span data-lang="tw">三種陽光的還原，7 月 13 日至 14 日。參考照片未展示。</span><span data-lang="ja">3 つの太陽の再現、7 月 13〜14 日。参考写真は載せていません。</span><span data-lang="fr">Les trois soleils, 13 au 14 juillet. Les photos de référence ne sont pas montrées.</span><span data-lang="de">Die drei Sonnen, 13. bis 14. Juli. Die Referenzfotos werden nicht gezeigt.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">The bedroom came with the exercise; the light is Yiyang’s</span><span data-lang="zh">卧室场景是课程提供的，灯光是 Yiyang 打的</span><span data-lang="tw">臥室場景是課程提供的，燈光是 Yiyang 打的</span><span data-lang="ja">寝室のシーンは支給、ライトは Yiyang によるもの</span><span data-lang="fr">La chambre était fournie ; la lumière est de Yiyang</span><span data-lang="de">Das Schlafzimmer war vorgegeben, das Licht stammt von Yiyang</span></h3>
+        <p data-lang="en">The bedroom scene was supplied for the exercise. Lighting it means placing every source: portal lights in the window to bring the sky in, a photo of autumn woods outside the glass, and at night a desk lamp and a glowing monitor screen.</p>
+        <p data-lang="zh">卧室场景是练习提供的。给它打光意味着每个光源都要自己放：窗口的门户灯把天光引进来，玻璃外面放一张秋天树林的照片，夜里再加上台灯和发光的显示器屏幕。</p>
+        <p data-lang="tw">臥室場景是練習提供的。給它打光意味著每個光源都要自己放：窗口的入口燈把天光引進來，玻璃外面放一張秋天樹林的照片，夜裡再加上檯燈和發光的螢幕畫面。</p>
+        <p data-lang="ja">寝室のシーンは課題として支給されたものです。照らすには光源をすべて自分で置きます。窓にはポータルライトを置いて空の光を入れ、ガラスの外には秋の林の写真、夜にはデスクランプと光るモニター画面を加えます。</p>
+        <p data-lang="fr">La scène de la chambre était fournie. L’éclairer, c’est placer chaque source : des portal lights dans la fenêtre pour faire entrer le ciel, une photo de bois en automne derrière la vitre, et la nuit une lampe de bureau et un écran lumineux.</p>
+        <p data-lang="de">Die Schlafzimmerszene war für die Übung vorgegeben. Sie zu beleuchten heißt, jede Quelle selbst zu setzen: Portal Lights im Fenster für das Himmelslicht, ein Foto von Herbstwald hinter dem Glas und nachts eine Schreibtischlampe und ein leuchtender Monitor.</p>
+      </section>
+      <section class="chapter" id="process">
+        <h2 class="chapter-title"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></h2>
+        <p class="chapter-lede" data-lang="en">Day and night were each refined over about two weeks, with render passes to check where the light comes from.</p>
+        <p class="chapter-lede" data-lang="zh">白天和夜晚各自用了大约两周反复调整，并用渲染分层检查光从哪里来。</p>
+        <p class="chapter-lede" data-lang="tw">白天和夜晚各自用了大約兩週反覆調整，並用算繪分層檢查光從哪裡來。</p>
+        <p class="chapter-lede" data-lang="ja">昼と夜はそれぞれ約 2 週間かけて詰め、レンダーパスで光の出どころを確かめました。</p>
+        <p class="chapter-lede" data-lang="fr">Le jour et la nuit sont affinés chacun pendant environ deux semaines, avec des passes de rendu pour voir d’où vient la lumière.</p>
+        <p class="chapter-lede" data-lang="de">Tag und Nacht werden jeweils etwa zwei Wochen lang verfeinert, mit Render-Passes, die zeigen, woher das Licht kommt.</p>
+        <h3><span data-lang="en">Day: the sun through the blinds becomes the subject</span><span data-lang="zh">白天：透过百叶窗的阳光成了画面主角</span><span data-lang="tw">白天：透過百葉窗的陽光成了畫面主角</span><span data-lang="ja">昼：ブラインド越しの日差しが主役に</span><span data-lang="fr">Jour : le soleil à travers les stores devient le sujet</span><span data-lang="de">Tag: Die Sonne durch die Jalousie wird zum Motiv</span></h3>
+        <p data-lang="en">The first day render on 27 July shows the whole room in fairly dark light. By 8 August the camera is closer to the wardrobe and shelves, the room is brighter, and stripes of sun through the blinds fall across the doors.</p>
+        <p data-lang="zh">7 月 27 日的第一张白天渲染展示了整个房间，光线偏暗。到 8 月 8 日，镜头靠近了衣柜和书架，房间更亮，阳光透过百叶窗在柜门上投下一道道条纹。</p>
+        <p data-lang="tw">7 月 27 日的第一張白天算繪展示了整個房間，光線偏暗。到 8 月 8 日，鏡頭靠近了衣櫃和書架，房間更亮，陽光透過百葉窗在櫃門上投下一道道條紋。</p>
+        <p data-lang="ja">7 月 27 日の最初の昼のレンダーは部屋全体を写し、光はやや暗めです。8 月 8 日にはカメラがクローゼットと棚に寄り、部屋は明るくなり、ブラインド越しの日差しが扉に縞を落としています。</p>
+        <p data-lang="fr">Le premier rendu de jour, le 27 juillet, montre toute la pièce dans une lumière plutôt sombre. Au 8 août, la caméra se rapproche de l’armoire et des étagères, la pièce s’éclaircit, et des bandes de soleil passent à travers les stores sur les portes.</p>
+        <p data-lang="de">Das erste Tagesrendering am 27. Juli zeigt den ganzen Raum in eher dunklem Licht. Bis zum 8. August rückt die Kamera näher an Schrank und Regale, der Raum wird heller, und Sonnenstreifen fallen durch die Jalousie auf die Türen.</p>
+        <div class="cs-figs cs-figs--2">
+          <figure class="cs-fig"><a href="maya-lighting/day-0727.webp" target="_blank" rel="noopener"><img src="maya-lighting/day-0727.webp" srcset="maya-lighting/day-0727-800w.webp 800w, maya-lighting/day-0727.webp 960w" sizes="(max-width: 900px) 100vw, 840px" width="960" height="540" loading="lazy" alt="Daylight render of the whole bedroom in fairly dark light" data-alt-zh="整间卧室的白天渲染，光线偏暗" data-alt-tw="整間臥室的白天算繪，光線偏暗" data-alt-ja="部屋全体を写した、やや暗めの昼のレンダー" data-alt-fr="Rendu de jour de toute la chambre, lumière plutôt sombre" data-alt-de="Tagesrendering des ganzen Zimmers in eher dunklem Licht"></a><figcaption><span data-lang="en">27 July.</span><span data-lang="zh">7 月 27 日。</span><span data-lang="tw">7 月 27 日。</span><span data-lang="ja">7 月 27 日。</span><span data-lang="fr">27 juillet.</span><span data-lang="de">27. Juli.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="maya-lighting/day-0808.webp" target="_blank" rel="noopener"><img src="maya-lighting/day-0808.webp" srcset="maya-lighting/day-0808-800w.webp 800w, maya-lighting/day-0808.webp 960w" sizes="(max-width: 900px) 100vw, 840px" width="960" height="540" loading="lazy" alt="Brighter daylight render with striped sun across the wardrobe doors" data-alt-zh="更亮的白天渲染，条纹状阳光落在衣柜门上" data-alt-tw="更亮的白天算繪，條紋狀陽光落在衣櫃門上" data-alt-ja="クローゼットの扉に縞状の日差しが落ちる、明るい昼のレンダー" data-alt-fr="Rendu de jour plus clair, soleil en bandes sur les portes de l’armoire" data-alt-de="Helleres Tagesrendering mit Sonnenstreifen auf den Schranktüren"></a><figcaption><span data-lang="en">8 August.</span><span data-lang="zh">8 月 8 日。</span><span data-lang="tw">8 月 8 日。</span><span data-lang="ja">8 月 8 日。</span><span data-lang="fr">8 août.</span><span data-lang="de">8. August.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">Night: a desk lamp and a screen as the only sources</span><span data-lang="zh">夜晚：只有台灯和屏幕两个光源</span><span data-lang="tw">夜晚：只有檯燈和螢幕兩個光源</span><span data-lang="ja">夜：光源はデスクランプと画面だけ</span><span data-lang="fr">Nuit : une lampe et un écran pour seules sources</span><span data-lang="de">Nacht: nur eine Lampe und ein Bildschirm als Quellen</span></h3>
+        <p data-lang="en">The night version on 3 August shows the whole corner in dim light. By 10 August the camera is closer to the desk, the lamp throws a warm pool across it, and the monitor adds a cool white glow.</p>
+        <p data-lang="zh">8 月 3 日的夜晚版本里，整个角落都很暗。到 8 月 10 日，镜头靠近了书桌，台灯在桌面上投下一片暖光，显示器又补上一层冷白色的光。</p>
+        <p data-lang="tw">8 月 3 日的夜晚版本裡，整個角落都很暗。到 8 月 10 日，鏡頭靠近了書桌，檯燈在桌面上投下一片暖光，螢幕又補上一層冷白色的光。</p>
+        <p data-lang="ja">8 月 3 日の夜の版では、角全体が薄暗く写っています。8 月 10 日にはカメラが机に寄り、ランプが机に暖かい光だまりをつくり、モニターが冷たい白い光を足しています。</p>
+        <p data-lang="fr">La version de nuit du 3 août montre tout le coin dans une lumière faible. Au 10 août, la caméra se rapproche du bureau, la lampe y pose une flaque chaude et l’écran ajoute une lueur blanche et froide.</p>
+        <p data-lang="de">Die Nachtfassung vom 3. August zeigt die ganze Ecke in schwachem Licht. Bis zum 10. August rückt die Kamera an den Schreibtisch, die Lampe wirft einen warmen Lichtfleck darauf und der Monitor fügt ein kühles weißes Leuchten hinzu.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="maya-lighting/night-0803.webp" target="_blank" rel="noopener"><img src="maya-lighting/night-0803.webp" srcset="maya-lighting/night-0803-800w.webp 800w, maya-lighting/night-0803.webp 960w" sizes="(max-width: 900px) 100vw, 840px" width="960" height="540" loading="lazy" alt="Dim night render of the desk corner with the lamp and a white monitor" data-alt-zh="昏暗的夜间书桌角落渲染，有台灯和白色显示器" data-alt-tw="昏暗的夜間書桌角落算繪，有檯燈和白色螢幕" data-alt-ja="ランプと白いモニターのある机の角を写した薄暗い夜のレンダー" data-alt-fr="Rendu de nuit sombre du coin bureau avec la lampe et un écran blanc" data-alt-de="Dunkles Nachtrendering der Schreibtischecke mit Lampe und weißem Monitor"></a><figcaption><span data-lang="en">3 August. The 10 August version is the cover of this page.</span><span data-lang="zh">8 月 3 日。8 月 10 日的版本就是本页的封面图。</span><span data-lang="tw">8 月 3 日。8 月 10 日的版本就是本頁的封面圖。</span><span data-lang="ja">8 月 3 日。8 月 10 日の版はこのページの表紙です。</span><span data-lang="fr">3 août. La version du 10 août est l’image d’ouverture de la page.</span><span data-lang="de">3. August. Die Fassung vom 10. August ist das Titelbild dieser Seite.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">Render passes show each part of the light</span><span data-lang="zh">渲染分层能看出光的每一部分</span><span data-lang="tw">算繪分層能看出光的每一部分</span><span data-lang="ja">レンダーパスで光の内訳が見える</span><span data-lang="fr">Les passes de rendu montrent chaque part de la lumière</span><span data-lang="de">Render-Passes zeigen jeden Anteil des Lichts</span></h3>
+        <p data-lang="en">Redshift writes each render as separate passes. The beauty pass is the finished image, the diffuse lighting pass holds only the direct light, and the GI pass holds the light that bounces around the room. Set side by side, they show how much of the room is lit by bounce light alone.</p>
+        <p data-lang="zh">Redshift 会把每张渲染输出成几个单独的分层。美术层是完成的画面，漫反射光照层只包含直接光，GI 层只包含在房间里反弹的光。把它们并排放，就能看出房间有多少地方只靠反弹光照亮。</p>
+        <p data-lang="tw">Redshift 會把每張算繪輸出成幾個單獨的分層。美術層是完成的畫面，漫反射光照層只包含直接光，GI 層只包含在房間裡反彈的光。把它們並排放，就能看出房間有多少地方只靠反彈光照亮。</p>
+        <p data-lang="ja">Redshift はレンダーを別々のパスとして書き出します。ビューティーパスは完成画像、ディフューズライティングのパスは直接光だけ、GI パスは部屋の中で跳ね返った光だけを持ちます。並べると、部屋のどれだけが跳ね返りの光だけで照らされているかがわかります。</p>
+        <p data-lang="fr">Redshift écrit chaque rendu en passes séparées. La passe beauty est l’image finie, la passe d’éclairage diffus ne garde que la lumière directe, et la passe GI la lumière qui rebondit dans la pièce. Côte à côte, elles montrent quelle part de la pièce n’est éclairée que par le rebond.</p>
+        <p data-lang="de">Redshift schreibt jedes Rendering in getrennte Passes. Der Beauty-Pass ist das fertige Bild, der Diffuse-Lighting-Pass enthält nur das direkte Licht und der GI-Pass das Licht, das im Raum abprallt. Nebeneinander zeigen sie, wie viel des Raums nur vom Streulicht beleuchtet wird.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="maya-lighting/aov-passes.webp" target="_blank" rel="noopener"><img src="maya-lighting/aov-passes.webp" srcset="maya-lighting/aov-passes-800w.webp 800w, maya-lighting/aov-passes.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="298" loading="lazy" alt="Three passes of the day render: the finished image, direct light only, and bounce light only" data-alt-zh="白天渲染的三个分层：完成画面、只有直接光、只有反弹光" data-alt-tw="白天算繪的三個分層：完成畫面、只有直接光、只有反彈光" data-alt-ja="昼のレンダーの 3 つのパス：完成画像、直接光のみ、跳ね返りの光のみ" data-alt-fr="Trois passes du rendu de jour : image finie, lumière directe seule, rebond seul" data-alt-de="Drei Passes des Tagesrenderings: fertiges Bild, nur direktes Licht, nur Streulicht"></a><figcaption><span data-lang="en">Left to right: beauty, diffuse lighting, GI. 27 July.</span><span data-lang="zh">从左到右：美术层、漫反射光照、GI。7 月 27 日。</span><span data-lang="tw">從左到右：美術層、漫反射光照、GI。7 月 27 日。</span><span data-lang="ja">左から、ビューティー、ディフューズライティング、GI。7 月 27 日。</span><span data-lang="fr">De gauche à droite : beauty, éclairage diffus, GI. 27 juillet.</span><span data-lang="de">Von links: Beauty, Diffuse Lighting, GI. 27. Juli.</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="chapter" id="outcome">
+        <h2 class="chapter-title"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></h2>
+        <p class="chapter-lede" data-lang="en">The final piece lights the arcade room to match a photograph of a real arcade, delivered on 15 August 2023.</p>
+        <p class="chapter-lede" data-lang="zh">最终作品是给街机房打光，让它和一张真实街机厅的照片相符，于 2023 年 8 月 15 日交付。</p>
+        <p class="chapter-lede" data-lang="tw">最終作品是給街機房打光，讓它和一張真實街機廳的照片相符，於 2023 年 8 月 15 日交付。</p>
+        <p class="chapter-lede" data-lang="ja">最終作品は、アーケードの部屋を本物のアーケードの写真に合わせて照らしたもので、2023 年 8 月 15 日に提出しました。</p>
+        <p class="chapter-lede" data-lang="fr">La pièce finale éclaire la salle d’arcade d’après la photo d’une vraie salle, livrée le 15 août 2023.</p>
+        <p class="chapter-lede" data-lang="de">Die Abschlussarbeit beleuchtet den Arcade-Raum nach dem Foto einer echten Spielhalle, abgegeben am 15. August 2023.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="maya-lighting/arcade-lit.webp" target="_blank" rel="noopener"><img src="maya-lighting/arcade-lit.webp" srcset="maya-lighting/arcade-lit-800w.webp 800w, maya-lighting/arcade-lit.webp 986w" sizes="(max-width: 900px) 100vw, 840px" width="986" height="540" loading="lazy" alt="The arcade room lit in blue and purple, with warm wall lamps, an arcade neon sign and rows of cabinets" data-alt-zh="蓝紫色调的街机房，暖色壁灯、街机霓虹灯牌和一排排机台" data-alt-tw="藍紫色調的街機房，暖色壁燈、街機霓虹燈牌和一排排機台" data-alt-ja="青と紫で照らしたアーケードの部屋。暖かい壁のランプ、ネオンサイン、並んだ筐体" data-alt-fr="La salle d’arcade en bleu et violet, avec appliques chaudes, néon et rangées de bornes" data-alt-de="Der Arcade-Raum in Blau und Violett, mit warmen Wandlampen, Leuchtschild und Reihen von Automaten"></a><figcaption><span data-lang="en">The final lighting render, 15 August 2023. The reference photograph is not shown.</span><span data-lang="zh">最终灯光渲染，2023 年 8 月 15 日。参考照片未展示。</span><span data-lang="tw">最終燈光算繪，2023 年 8 月 15 日。參考照片未展示。</span><span data-lang="ja">最終ライティングのレンダー、2023 年 8 月 15 日。参考写真は載せていません。</span><span data-lang="fr">Le rendu final d’éclairage, 15 août 2023. La photo de référence n’est pas montrée.</span><span data-lang="de">Das finale Lichtrendering, 15. August 2023. Das Referenzfoto wird nicht gezeigt.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">AI images were tried as targets and set aside</span><span data-lang="zh">曾用 AI 图像当参考，后来放弃了</span><span data-lang="tw">曾用 AI 影像當參考，後來放棄了</span><span data-lang="ja">AI 画像を目標に試し、使わなかった</span><span data-lang="fr">Des images d’IA ont servi de cibles, puis ont été écartées</span><span data-lang="de">KI-Bilder wurden als Vorlage probiert und verworfen</span></h3>
+        <p data-lang="en">The first targets for the arcade were AI-generated images. The process notes record that their light did not look real, so the final target is a photograph of a real arcade, chosen to fit the render.</p>
+        <p data-lang="zh">街机厅最早的参考图是 AI 生成的图像。过程笔记里记着，这些图的光看起来不真实，所以最终的参考换成了一张真实街机厅的照片，并按渲染图来挑选。</p>
+        <p data-lang="tw">街機廳最早的參考圖是 AI 生成的影像。過程筆記裡記著，這些圖的光看起來不真實，所以最終的參考換成了一張真實街機廳的照片，並按算繪圖來挑選。</p>
+        <p data-lang="ja">アーケードの最初の目標画像は AI で生成したものでした。制作メモには、その光が本物らしく見えなかったと記録されていて、最終的な目標はレンダーに合わせて選んだ本物のアーケードの写真です。</p>
+        <p data-lang="fr">Les premières cibles pour l’arcade étaient des images générées par IA. Les notes de travail indiquent que leur lumière ne paraissait pas réelle ; la cible finale est donc la photo d’une vraie salle, choisie pour aller avec le rendu.</p>
+        <p data-lang="de">Die ersten Vorlagen für die Spielhalle waren KI-generierte Bilder. Die Arbeitsnotizen halten fest, dass ihr Licht nicht echt wirkte, deshalb ist die finale Vorlage das Foto einer echten Spielhalle, passend zum Rendering ausgewählt.</p>
+        <h3><span data-lang="en">Credits</span><span data-lang="zh">致谢</span><span data-lang="tw">致謝</span><span data-lang="ja">クレジット</span><span data-lang="fr">Crédits</span><span data-lang="de">Credits</span></h3>
+        <p data-lang="en">The bedroom scene was supplied with the exercise. The view outside the window is a Wikimedia Commons photo taken at Staunton River State Park, and the HDR skies come from free-hdri-skies.com. Reference photographs belong to their owners and are not shown here.</p>
+        <p data-lang="zh">卧室场景由练习提供。窗外的景色是 Wikimedia Commons 上一张斯汤顿河州立公园的照片，HDR 天空来自 free-hdri-skies.com。参考照片版权归原作者，这里没有展示。</p>
+        <p data-lang="tw">臥室場景由練習提供。窗外的景色是 Wikimedia Commons 上一張斯湯頓河州立公園的照片，HDR 天空來自 free-hdri-skies.com。參考照片版權歸原作者，這裡沒有展示。</p>
+        <p data-lang="ja">寝室のシーンは課題として支給されたものです。窓の外の景色は Wikimedia Commons にあるスタントン・リバー州立公園の写真、HDR の空は free-hdri-skies.com のものです。参考写真の権利は各所有者にあり、ここには載せていません。</p>
+        <p data-lang="fr">La scène de la chambre était fournie avec l’exercice. La vue par la fenêtre est une photo Wikimedia Commons prise au parc d’État de Staunton River, et les ciels HDR viennent de free-hdri-skies.com. Les photos de référence appartiennent à leurs auteurs et ne sont pas montrées ici.</p>
+        <p data-lang="de">Die Schlafzimmerszene war zur Übung vorgegeben. Der Blick aus dem Fenster ist ein Wikimedia-Commons-Foto aus dem Staunton River State Park, die HDR-Himmel stammen von free-hdri-skies.com. Referenzfotos gehören ihren Urhebern und werden hier nicht gezeigt.</p>
+      </section>
+      </div>
+    </div>
+    </div>
+
+    <aside class="end-cta">
+      <p><span data-lang="en">Want to talk about this project?</span><span data-lang="zh">想聊聊这个项目？</span><span data-lang="tw">想聊聊這個專案？</span><span data-lang="ja">このプロジェクトについて話しませんか？</span><span data-lang="fr">Envie d’en parler ?</span><span data-lang="de">Möchten Sie darüber sprechen?</span></p>
+      <a class="end-cta-main" href="mailto:antirender3@gmail.com"><span data-lang="en">Email me</span><span data-lang="zh">发邮件</span><span data-lang="tw">寄信</span><span data-lang="ja">メールする</span><span data-lang="fr">M’écrire</span><span data-lang="de">Schreiben Sie mir</span></a>
+      <a class="end-cta-alt" href="../about.html#resume"><span data-lang="en">Resume</span><span data-lang="zh">简历</span><span data-lang="tw">履歷</span><span data-lang="ja">履歴書</span><span data-lang="fr">CV</span><span data-lang="de">Lebenslauf</span></a>
+    </aside>
+
+    <nav class="pager" aria-label="Case studies">
+      <a class="prev" href="maya-surfacing.html"><small><span data-lang="en">&larr; Previous</span><span data-lang="zh">&larr; 上一篇</span><span data-lang="tw">&larr; 上一篇</span><span data-lang="ja">&larr; 前へ</span><span data-lang="fr">&larr; Précédent</span><span data-lang="de">&larr; Zurück</span></small><b>Surfacing in Redshift</b></a>
+      <a class="next" href="maya-animation.html"><small><span data-lang="en">Next &rarr;</span><span data-lang="zh">下一篇 &rarr;</span><span data-lang="tw">下一篇 &rarr;</span><span data-lang="ja">次へ &rarr;</span><span data-lang="fr">Suivant &rarr;</span><span data-lang="de">Weiter &rarr;</span></small><b>Animation in Maya</b></a>
+    </nav>
+    <a class="pager-all" href="../work.html" data-i18n="work.back">&larr; All work</a>
+  </div>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>&copy; Yiyang Zhang</span>
+      <a href="mailto:antirender3@gmail.com">antirender3@gmail.com</a>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">苏ICP备2024103495号</a>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  var sel = document.getElementById('ver');
+  if (!sel) return;
+  var link = document.getElementById('openLink');
+  var box = document.getElementById('previewBox');
+  var TXT = {
+    en: { open: 'Open ↗', live: 'Live preview · {v}' },
+    zh: { open: '打开 ↗', live: '实时预览 · {v}' },
+    tw: { open: '開啟 ↗', live: '即時預覽 · {v}' },
+    ja: { open: '開く ↗', live: 'ライブプレビュー · {v}' },
+    fr: { open: 'Ouvrir ↗', live: 'Aperçu en direct · {v}' },
+    de: { open: 'Öffnen ↗', live: 'Live-Vorschau · {v}' }
+  };
+  function lang() { var l = document.documentElement.getAttribute('lang'); return l === 'zh-Hans' ? 'zh' : l === 'zh-Hant' ? 'tw' : TXT[l] ? l : 'en'; }
+  function render(load) {
+    var o = sel.options[sel.selectedIndex], t = TXT[lang()];
+    link.href = sel.value; link.textContent = t.open;
+    box.querySelector('.preview-label').textContent = t.live.replace('{v}', o.textContent);
+    if (load) box.querySelector('iframe').src = sel.value;
+  }
+  sel.addEventListener('change', function () { render(true); });
+  window.demoRefresh = function () { render(false); };
+})();
+
+/* ===== Theme Toggle ===== */
+(function(){
+  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
+  function apply(t){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';try{localStorage.setItem(KEY,t);}catch(_){}}
+  var s;try{s=localStorage.getItem(KEY);}catch(_){}
+  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
+  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
+})();
+/* ===== i18n ===== */
+var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
+function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('[data-alt-zh]').forEach(function(el){var a=el.tagName==='IMG'?'alt':'aria-label';if(!el.hasAttribute('data-alt-en'))el.setAttribute('data-alt-en',el.getAttribute(a));el.setAttribute(a,(ak&&el.getAttribute('data-alt-'+ak))||el.getAttribute('data-alt-en'));});document.querySelectorAll('[data-t-zh]').forEach(function(el){if(!el.hasAttribute('data-t-en'))el.setAttribute('data-t-en',el.textContent);el.textContent=(ak&&el.getAttribute('data-t-'+ak))||el.getAttribute('data-t-en');});if(window.demoRefresh)window.demoRefresh();try{localStorage.setItem('siteLang',l);}catch(_){}}
+document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
+try{var _sl=localStorage.getItem('siteLang');if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
+  </script>
+<script src="../assets/chapter-nav.js"></script>
+<script src="../assets/theme-fade.js"></script>
+</body>
+</html>

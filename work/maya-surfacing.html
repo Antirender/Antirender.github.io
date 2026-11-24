@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Surfacing in Redshift | Yiyang Zhang</title>
+  <meta name="description" content="Seven weeks of shading in Maya and Redshift: HDR image light, a bump-mapped cup, 4K texture sets on wood, Substance materials and a finished arcade room in three renders."/>
+  <link rel="canonical" href="https://antirender.github.io/work/maya-surfacing.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="Yiyang Zhang"/>
+  <meta property="og:title" content="Surfacing in Redshift | Yiyang Zhang"/>
+  <meta property="og:description" content="Seven weeks of shading in Maya and Redshift: HDR image light, a bump-mapped cup, 4K texture sets on wood, Substance materials and a finished arcade room in three renders."/>
+  <meta property="og:url" content="https://antirender.github.io/work/maya-surfacing.html"/>
+  <meta property="og:image" content="https://antirender.github.io/work/maya-surfacing/og.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="../favicon.ico"/>
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png"/>
+  <link rel="preload" href="../assets/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/inter/inter.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
+    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
+    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
+    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
+    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
+    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
+    html:not([lang="de"]) [data-lang="de"]{display:none!important}
+    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
+    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
+  </style>
+  <style>
+    /* Latest version: four chapters */
+    .cs-latest .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:560px){.cs-latest .project-hero .meta{grid-template-columns:1fr}}
+    .content ol.parts{margin:1rem 0 1.5rem}
+    .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.content ol.parts.parts--three,.content ol.parts.parts--two{grid-template-columns:1fr}}
+    .cs-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem;align-items:start}
+    .cs-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cs-figs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .cs-figs--narrow{max-width:560px}
+    .cs-figs--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
+    @media(max-width:640px){.cs-figs--2{grid-template-columns:1fr}.cs-figs--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .cs-fig{margin:0}
+    .cs-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
+    .cs-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
+    .cs-table{margin:1rem 0 1.5rem}
+    .cs-table table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+    .cs-table th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
+    .cs-table td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
+    .cs-table td.k{font-weight:750;color:var(--ink);white-space:nowrap}
+    @media(max-width:640px){
+      .cs-table table,.cs-table tbody,.cs-table tr,.cs-table td{display:block;width:auto}
+      .cs-table thead{display:none}
+      .cs-table tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
+      .cs-table td{border:0;padding:.2rem 0}
+    }
+    .content blockquote.cs-quote{margin:1rem 0 1.25rem;padding:.8rem 1rem;border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);font-size:.98rem;line-height:1.55}
+    .content blockquote.cs-quote p{margin:0}
+    .cs-flow{display:flex;gap:.4rem;align-items:stretch;margin:1rem 0 1.5rem}
+    .cs-flow .node{flex:1 1 0;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.65rem .7rem;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;line-height:1.45;color:var(--sub)}
+    .cs-flow .node b{color:var(--ink);font-size:.95rem}
+    .cs-flow .arr{align-self:center;flex:0 0 auto;font-size:1.1rem;font-weight:700;color:var(--muted)}
+    @media(max-width:760px){.cs-flow{flex-direction:column}.cs-flow .arr{transform:rotate(90deg);line-height:1}}
+    .cs-vers{list-style:none;padding:0;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+    .content ol.cs-vers li{margin:0;max-width:none;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem}
+    .cs-vers b{color:var(--ink);font-size:.98rem}
+    .cs-vers .why{font-size:.9rem;color:var(--sub);line-height:1.5}
+    .cs-latest .links{margin-top:0}
+    .content .cs-note{font-size:.82rem;color:var(--muted);line-height:1.5}
+    .content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
+    .content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}
+  </style>
+  <style>
+    .cs-cover{margin:1.5rem 0 2rem}
+    .cs-cover img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--border)}
+    .cs-cover figcaption{font-size:.82rem;color:var(--muted);margin-top:.45rem;line-height:1.45}
+    .cs-vid video{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#000}
+  </style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Surfacing in Redshift", "description": "Seven weeks of shading in Maya and Redshift: HDR image light, a bump-mapped cup, 4K texture sets on wood, Substance materials and a finished arcade room in three renders.", "url": "https://antirender.github.io/work/maya-surfacing.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/maya-surfacing/og.jpg"}</script>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Yiyang Zhang <small>Interaction Design</small></a>
+      <nav class="primary" aria-label="Primary">
+        <ul>
+          <li><a href="../work.html" class="active" aria-current="true" data-i18n="nav.work">Work</a></li>
+          <li><a href="../about.html" data-i18n="nav.about">About</a></li>
+          <!-- <li><a href="../about.html#resume" data-i18n="nav.resume">Resume</a></li> -->
+          <li><a href="../music.html" data-i18n="nav.music">Beyond design</a></li>
+          <!-- <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li> -->
+        </ul>
+      </nav>
+      <div class="site-tools">
+        <select class="lang-sel" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="zh-CN">简中</option>
+          <option value="zh-TW">繁中</option>
+          <option value="ja">日本語</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+        </select>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <a class="back" href="../work.html" data-i18n="work.back">&larr; All work</a>
+
+    <div class="cs-latest">
+    <div class="project-hero">
+      <span class="eyebrow"><span data-lang="en">Surfacing · 2023</span><span data-lang="zh">材质 · 2023</span><span data-lang="tw">材質 · 2023</span><span data-lang="ja">サーフェシング · 2023</span><span data-lang="fr">Surfaçage · 2023</span><span data-lang="de">Surfacing · 2023</span></span>
+      <h1><span data-lang="en">Surfacing in Redshift: from one grey sphere to a textured arcade room</span><span data-lang="zh">Redshift 材质：从一个灰色球体到一间贴满材质的街机房</span><span data-lang="tw">Redshift 材質：從一顆灰色球體到一間貼滿材質的街機房</span><span data-lang="ja">Redshift でのサーフェシング：灰色の球体から、質感を作り込んだアーケードの部屋まで</span><span data-lang="fr">Surfaçage dans Redshift : d’une sphère grise à une salle d’arcade texturée</span><span data-lang="de">Surfacing in Redshift: von einer grauen Kugel zum texturierten Arcade-Raum</span></h1>
+      <p data-lang="en">Seven weeks of shading in Maya with the Redshift renderer, from 28 June to 16 August 2023. Each exercise adds one kind of input: light from an HDR image, a bump map, full texture sets, then Substance materials, until the arcade room from the modeling course is finished in three renders.</p>
+      <p data-lang="zh">2023 年 6 月 28 日到 8 月 16 日，在 Maya 里用 Redshift 渲染器做了七周的材质。每个练习加入一种新的输入：HDR 图像光照、凹凸贴图、完整的贴图组，再到 Substance 材质，最后用三张渲染图完成建模课上的那间街机房。</p>
+      <p data-lang="tw">2023 年 6 月 28 日到 8 月 16 日，在 Maya 裡用 Redshift 算繪器做了七週的材質。每個練習加入一種新的輸入：HDR 影像光照、凹凸貼圖、完整的貼圖組，再到 Substance 材質，最後用三張算繪圖完成建模課上的那間街機房。</p>
+      <p data-lang="ja">2023 年 6 月 28 日から 8 月 16 日まで、Maya と Redshift レンダラーで 7 週間サーフェシングに取り組みました。課題ごとに新しい要素を 1 つ加えます。HDR 画像による照明、バンプマップ、テクスチャ一式、そして Substance マテリアル。最後にモデリングの授業で作ったアーケードの部屋を 3 枚のレンダーで仕上げます。</p>
+      <p data-lang="fr">Sept semaines de shading dans Maya avec le moteur Redshift, du 28 juin au 16 août 2023. Chaque exercice ajoute un type d’entrée : la lumière d’une image HDR, une carte de relief, des jeux de textures complets, puis des matériaux Substance, jusqu’à la salle d’arcade du cours de modélisation, terminée en trois rendus.</p>
+      <p data-lang="de">Sieben Wochen Shading in Maya mit dem Renderer Redshift, vom 28. Juni bis 16. August 2023. Jede Übung bringt eine neue Zutat: Licht aus einem HDR-Bild, eine Bump-Map, vollständige Textursätze, dann Substance-Materialien, bis der Arcade-Raum aus dem Modellierkurs in drei Renderings fertig ist.</p>
+      <div class="meta">
+        <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">Shading, texturing and rendering</span><span data-lang="zh">着色、贴图和渲染</span><span data-lang="tw">著色、貼圖和算繪</span><span data-lang="ja">シェーディング、テクスチャ、レンダリング</span><span data-lang="fr">Shading, texturage et rendu</span><span data-lang="de">Shading, Texturierung und Rendering</span></span>
+        <span><strong><span data-lang="en">Tools</span><span data-lang="zh">工具</span><span data-lang="tw">工具</span><span data-lang="ja">ツール</span><span data-lang="fr">Outils</span><span data-lang="de">Werkzeuge</span></strong> Maya · Redshift · Substance · Poly Haven</span>
+        <span><strong><span data-lang="en">Timeline</span><span data-lang="zh">时间</span><span data-lang="tw">時間</span><span data-lang="ja">期間</span><span data-lang="fr">Durée</span><span data-lang="de">Zeitraum</span></strong> <span data-lang="en">Seven weeks, June to August 2023</span><span data-lang="zh">七周，2023 年 6 月至 8 月</span><span data-lang="tw">七週，2023 年 6 月至 8 月</span><span data-lang="ja">7 週間、2023 年 6〜8 月</span><span data-lang="fr">Sept semaines, juin à août 2023</span><span data-lang="de">Sieben Wochen, Juni bis August 2023</span></span>
+        <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">5 shading exercises · 3 final renders of the arcade room</span><span data-lang="zh">5 个材质练习 · 街机房 3 张最终渲染</span><span data-lang="tw">5 個材質練習 · 街機房 3 張最終算繪</span><span data-lang="ja">シェーディング課題 5 つ · アーケードの部屋の最終レンダー 3 枚</span><span data-lang="fr">5 exercices de shading · 3 rendus finaux de la salle</span><span data-lang="de">5 Shading-Übungen · 3 finale Renderings des Raums</span></span>
+      </div>
+    </div>
+
+    <figure class="cs-cover"><img src="maya-surfacing/cover.webp" srcset="maya-surfacing/cover-800w.webp 800w, maya-surfacing/cover.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="900" alt="Textured arcade room with brick walls, a wooden floor, cabinets and a pink neon sign" data-alt-zh="贴好材质的街机房：砖墙、木地板、街机和粉色霓虹灯牌" data-alt-tw="貼好材質的街機房：磚牆、木地板、街機和粉色霓虹燈牌" data-alt-ja="れんがの壁、木の床、筐体、ピンクのネオンサインがある質感付きのアーケードの部屋" data-alt-fr="Salle d’arcade texturée : murs de briques, parquet, bornes et néon rose" data-alt-de="Texturierter Arcade-Raum mit Backsteinwänden, Holzboden, Automaten und rosa Leuchtschild"><figcaption><span data-lang="en">One of the three final renders of the arcade room, 16 August 2023.</span><span data-lang="zh">街机房三张最终渲染之一，2023 年 8 月 16 日。</span><span data-lang="tw">街機房三張最終算繪之一，2023 年 8 月 16 日。</span><span data-lang="ja">アーケードの部屋の最終レンダー 3 枚のうち 1 枚、2023 年 8 月 16 日。</span><span data-lang="fr">L’un des trois rendus finaux de la salle, 16 août 2023.</span><span data-lang="de">Eines der drei finalen Renderings des Raums, 16. August 2023.</span></figcaption></figure>
+
+    <div class="cs">
+      <nav class="chapter-nav" aria-label="Chapters"><a href="#background"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></a><a href="#process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a><a href="#outcome"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></a></nav>
+      <div class="content">
+      <section class="chapter" id="background">
+        <h2 class="chapter-title"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></h2>
+        <p class="chapter-lede" data-lang="en">Every material is judged under light from a real place, captured in an HDR image.</p>
+        <p class="chapter-lede" data-lang="zh">每种材质都放在来自真实空间的光线下检查，这些光线记录在 HDR 图像里。</p>
+        <p class="chapter-lede" data-lang="tw">每種材質都放在來自真實空間的光線下檢查，這些光線記錄在 HDR 影像裡。</p>
+        <p class="chapter-lede" data-lang="ja">どのマテリアルも、実在の場所の光を記録した HDR 画像の照明の下で確かめます。</p>
+        <p class="chapter-lede" data-lang="fr">Chaque matériau est jugé sous la lumière d’un lieu réel, enregistrée dans une image HDR.</p>
+        <p class="chapter-lede" data-lang="de">Jedes Material wird im Licht eines echten Ortes beurteilt, aufgenommen in einem HDR-Bild.</p>
+        <h3><span data-lang="en">Image-based light comes first</span><span data-lang="zh">先用图像照明</span><span data-lang="tw">先用影像照明</span><span data-lang="ja">まずイメージベースドライティング</span><span data-lang="fr">La lumière par image d’abord</span><span data-lang="de">Zuerst Licht aus Bildern</span></h3>
+        <p data-lang="en">From the first session on 28 June, objects are lit by a Redshift dome light that carries an HDR image of a real space: a grey room at first, then a photo studio for the cup and the wood spheres. The materials themselves are Redshift materials.</p>
+        <p data-lang="zh">从 6 月 28 日第一节课开始，物体都由 Redshift 的穹顶灯照亮，灯里装的是真实空间的 HDR 图像：一开始是灰色房间，之后杯子和木球用的是摄影棚。材质本身用的是 Redshift 材质。</p>
+        <p data-lang="tw">從 6 月 28 日第一堂課開始，物體都由 Redshift 的穹頂燈照亮，燈裡裝的是真實空間的 HDR 影像：一開始是灰色房間，之後杯子和木球用的是攝影棚。材質本身用的是 Redshift 材質。</p>
+        <p data-lang="ja">6 月 28 日の最初の授業から、物体は Redshift のドームライトで照らしています。ドームライトには実在の空間の HDR 画像を入れ、最初はグレーの部屋、カップと木の球では写真スタジオを使いました。マテリアル自体は Redshift マテリアルです。</p>
+        <p data-lang="fr">Dès la première séance du 28 juin, les objets sont éclairés par un dôme Redshift portant l’image HDR d’un lieu réel : une pièce grise d’abord, puis un studio photo pour le gobelet et les sphères de bois. Les matériaux eux-mêmes sont des matériaux Redshift.</p>
+        <p data-lang="de">Ab der ersten Sitzung am 28. Juni beleuchtet ein Redshift-Dome-Light mit dem HDR-Bild eines echten Raums die Objekte: zuerst ein grauer Raum, dann ein Fotostudio für den Becher und die Holzkugeln. Die Materialien selbst sind Redshift-Materialien.</p>
+        <h3><span data-lang="en">Five exercises, each with a new kind of input</span><span data-lang="zh">五个练习，每个都有新的输入</span><span data-lang="tw">五個練習，每個都有新的輸入</span><span data-lang="ja">5 つの課題、それぞれに新しい要素</span><span data-lang="fr">Cinq exercices, chacun avec une nouvelle entrée</span><span data-lang="de">Fünf Übungen, jede mit einer neuen Zutat</span></h3>
+        <div class="cs-table">
+          <table>
+            <thead><tr><th><span data-lang="en">Date</span><span data-lang="zh">日期</span><span data-lang="tw">日期</span><span data-lang="ja">日付</span><span data-lang="fr">Date</span><span data-lang="de">Datum</span></th><th><span data-lang="en">Subject</span><span data-lang="zh">对象</span><span data-lang="tw">對象</span><span data-lang="ja">題材</span><span data-lang="fr">Sujet</span><span data-lang="de">Motiv</span></th><th><span data-lang="en">New input</span><span data-lang="zh">新的输入</span><span data-lang="tw">新的輸入</span><span data-lang="ja">新しい要素</span><span data-lang="fr">Nouvelle entrée</span><span data-lang="de">Neue Zutat</span></th></tr></thead>
+            <tbody>
+              <tr><td class="k"><span data-lang="en">28 June</span><span data-lang="zh">6 月 28 日</span><span data-lang="tw">6 月 28 日</span><span data-lang="ja">6 月 28 日</span><span data-lang="fr">28 juin</span><span data-lang="de">28. Juni</span></td><td><span data-lang="en">Grey sphere</span><span data-lang="zh">灰色球体</span><span data-lang="tw">灰色球體</span><span data-lang="ja">グレーの球体</span><span data-lang="fr">Sphère grise</span><span data-lang="de">Graue Kugel</span></td><td><span data-lang="en">Dome light with an HDR image</span><span data-lang="zh">带 HDR 图像的穹顶灯</span><span data-lang="tw">帶 HDR 影像的穹頂燈</span><span data-lang="ja">HDR 画像入りのドームライト</span><span data-lang="fr">Dôme avec image HDR</span><span data-lang="de">Dome-Light mit HDR-Bild</span></td></tr>
+              <tr><td class="k"><span data-lang="en">4 to 5 July</span><span data-lang="zh">7 月 4 日至 5 日</span><span data-lang="tw">7 月 4 日至 5 日</span><span data-lang="ja">7 月 4〜5 日</span><span data-lang="fr">4 au 5 juillet</span><span data-lang="de">4. bis 5. Juli</span></td><td><span data-lang="en">Party cup</span><span data-lang="zh">派对杯</span><span data-lang="tw">派對杯</span><span data-lang="ja">パーティーカップ</span><span data-lang="fr">Gobelet</span><span data-lang="de">Partybecher</span></td><td><span data-lang="en">Red plastic with a bump map</span><span data-lang="zh">带凹凸贴图的红色塑料</span><span data-lang="tw">帶凹凸貼圖的紅色塑膠</span><span data-lang="ja">バンプマップ付きの赤いプラスチック</span><span data-lang="fr">Plastique rouge avec relief</span><span data-lang="de">Rotes Plastik mit Bump-Map</span></td></tr>
+              <tr><td class="k"><span data-lang="en">12 July</span><span data-lang="zh">7 月 12 日</span><span data-lang="tw">7 月 12 日</span><span data-lang="ja">7 月 12 日</span><span data-lang="fr">12 juillet</span><span data-lang="de">12. Juli</span></td><td><span data-lang="en">Three wood spheres</span><span data-lang="zh">三个木球</span><span data-lang="tw">三顆木球</span><span data-lang="ja">3 つの木の球</span><span data-lang="fr">Trois sphères en bois</span><span data-lang="de">Drei Holzkugeln</span></td><td><span data-lang="en">4K texture sets</span><span data-lang="zh">4K 贴图组</span><span data-lang="tw">4K 貼圖組</span><span data-lang="ja">4K テクスチャ一式</span><span data-lang="fr">Jeux de textures 4K</span><span data-lang="de">4K-Textursätze</span></td></tr>
+              <tr><td class="k"><span data-lang="en">20 July</span><span data-lang="zh">7 月 20 日</span><span data-lang="tw">7 月 20 日</span><span data-lang="ja">7 月 20 日</span><span data-lang="fr">20 juillet</span><span data-lang="de">20. Juli</span></td><td><span data-lang="en">Two cups on a patterned floor</span><span data-lang="zh">花纹地面上的两个杯子</span><span data-lang="tw">花紋地面上的兩個杯子</span><span data-lang="ja">模様のある床に置いたカップ 2 つ</span><span data-lang="fr">Deux gobelets sur un sol à motif</span><span data-lang="de">Zwei Becher auf gemustertem Boden</span></td><td><span data-lang="en">Substance materials</span><span data-lang="zh">Substance 材质</span><span data-lang="tw">Substance 材質</span><span data-lang="ja">Substance マテリアル</span><span data-lang="fr">Matériaux Substance</span><span data-lang="de">Substance-Materialien</span></td></tr>
+              <tr><td class="k"><span data-lang="en">2 to 16 August</span><span data-lang="zh">8 月 2 日至 16 日</span><span data-lang="tw">8 月 2 日至 16 日</span><span data-lang="ja">8 月 2〜16 日</span><span data-lang="fr">2 au 16 août</span><span data-lang="de">2. bis 16. August</span></td><td><span data-lang="en">Arcade room</span><span data-lang="zh">街机房</span><span data-lang="tw">街機房</span><span data-lang="ja">アーケードの部屋</span><span data-lang="fr">Salle d’arcade</span><span data-lang="de">Arcade-Raum</span></td><td><span data-lang="en">Substance materials for a whole set</span><span data-lang="zh">为整个场景使用 Substance 材质</span><span data-lang="tw">為整個場景使用 Substance 材質</span><span data-lang="ja">セット全体に Substance マテリアル</span><span data-lang="fr">Matériaux Substance pour tout un décor</span><span data-lang="de">Substance-Materialien für ein ganzes Set</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="chapter" id="process">
+        <h2 class="chapter-title"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></h2>
+        <p class="chapter-lede" data-lang="en">Texture sets and Substance materials take over from colors set by hand as the exercises go on.</p>
+        <p class="chapter-lede" data-lang="zh">随着练习推进，贴图组和 Substance 材质逐渐取代了手动设置的颜色。</p>
+        <p class="chapter-lede" data-lang="tw">隨著練習推進，貼圖組和 Substance 材質逐漸取代了手動設定的顏色。</p>
+        <p class="chapter-lede" data-lang="ja">課題が進むにつれ、手で設定した色はテクスチャ一式と Substance マテリアルに置き換わっていきます。</p>
+        <p class="chapter-lede" data-lang="fr">Au fil des exercices, les jeux de textures et les matériaux Substance remplacent les couleurs réglées à la main.</p>
+        <p class="chapter-lede" data-lang="de">Mit jeder Übung lösen Textursätze und Substance-Materialien die von Hand gesetzten Farben ab.</p>
+        <h3><span data-lang="en">The cup is red plastic with a bump map</span><span data-lang="zh">杯子是带凹凸贴图的红色塑料</span><span data-lang="tw">杯子是帶凹凸貼圖的紅色塑膠</span><span data-lang="ja">カップはバンプマップ付きの赤いプラスチック</span><span data-lang="fr">Le gobelet est en plastique rouge avec relief</span><span data-lang="de">Der Becher ist rotes Plastik mit Bump-Map</span></h3>
+        <p data-lang="en">The cup from the modeling course is shaded as red plastic with a bump map, lit by the photo studio HDR image and rendered on 5 July.</p>
+        <p data-lang="zh">建模课做的杯子被设置成带凹凸贴图的红色塑料，用摄影棚的 HDR 图像照明，7 月 5 日渲染完成。</p>
+        <p data-lang="tw">建模課做的杯子被設定成帶凹凸貼圖的紅色塑膠，用攝影棚的 HDR 影像照明，7 月 5 日算繪完成。</p>
+        <p data-lang="ja">モデリングの授業のカップに、バンプマップ付きの赤いプラスチックを設定し、写真スタジオの HDR 画像で照らして 7 月 5 日にレンダリングしました。</p>
+        <p data-lang="fr">Le gobelet du cours de modélisation reçoit un plastique rouge avec relief, éclairé par l’image HDR du studio photo, et il est rendu le 5 juillet.</p>
+        <p data-lang="de">Der Becher aus dem Modellierkurs bekommt rotes Plastik mit Bump-Map, wird vom HDR-Bild des Fotostudios beleuchtet und am 5. Juli gerendert.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="maya-surfacing/cup.webp" target="_blank" rel="noopener"><img src="maya-surfacing/cup.webp" srcset="maya-surfacing/cup-800w.webp 800w, maya-surfacing/cup.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="900" loading="lazy" alt="Red plastic party cup in a white studio with a curved backdrop" data-alt-zh="白色摄影棚里的红色塑料派对杯" data-alt-tw="白色攝影棚裡的紅色塑膠派對杯" data-alt-ja="白いスタジオに置いた赤いプラスチックのパーティーカップ" data-alt-fr="Gobelet en plastique rouge dans un studio blanc" data-alt-de="Roter Plastikbecher in einem weißen Studio"></a><figcaption><span data-lang="en">The cup, 5 July 2023.</span><span data-lang="zh">杯子，2023 年 7 月 5 日。</span><span data-lang="tw">杯子，2023 年 7 月 5 日。</span><span data-lang="ja">カップ、2023 年 7 月 5 日。</span><span data-lang="fr">Le gobelet, 5 juillet 2023.</span><span data-lang="de">Der Becher, 5. Juli 2023.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">A texture set is four maps that describe one surface</span><span data-lang="zh">一组贴图用四张图描述一种表面</span><span data-lang="tw">一組貼圖用四張圖描述一種表面</span><span data-lang="ja">テクスチャ一式は 4 枚のマップで 1 つの表面を表す</span><span data-lang="fr">Un jeu de textures, c’est quatre cartes pour une surface</span><span data-lang="de">Ein Textursatz beschreibt eine Oberfläche mit vier Maps</span></h3>
+        <p data-lang="en">The wood exercise on 12 July uses 4K texture sets from Poly Haven. Each set splits one surface into a color map, a normal map for small dents, a roughness map for where it shines and a displacement map that pushes the shape. The same scene also loads a rusty metal grate set.</p>
+        <p data-lang="zh">7 月 12 日的木材练习用的是 Poly Haven 的 4K 贴图组。每组把一种表面拆成四张图：颜色贴图，法线贴图负责细小的凹痕，粗糙度贴图决定哪里反光，置换贴图会推动形状起伏。同一个场景还加载了一组生锈金属格栅的贴图。</p>
+        <p data-lang="tw">7 月 12 日的木材練習用的是 Poly Haven 的 4K 貼圖組。每組把一種表面拆成四張圖：顏色貼圖，法線貼圖負責細小的凹痕，粗糙度貼圖決定哪裡反光，置換貼圖會推動形狀起伏。同一個場景還載入了一組生鏽金屬格柵的貼圖。</p>
+        <p data-lang="ja">7 月 12 日の木の課題では、Poly Haven の 4K テクスチャ一式を使いました。1 つの表面を 4 枚に分け、カラーマップ、細かなへこみを表すノーマルマップ、光る場所を決めるラフネスマップ、形そのものを押し出すディスプレイスメントマップで表します。同じシーンには錆びた金属グレーチングの一式も読み込んでいます。</p>
+        <p data-lang="fr">L’exercice du bois, le 12 juillet, utilise des jeux de textures 4K de Poly Haven. Chaque jeu découpe une surface en une carte de couleur, une carte de normales pour les petits creux, une carte de rugosité pour les reflets et une carte de déplacement qui modifie la forme. La même scène charge aussi un jeu de grille métallique rouillée.</p>
+        <p data-lang="de">Die Holzübung am 12. Juli nutzt 4K-Textursätze von Poly Haven. Jeder Satz zerlegt eine Oberfläche in eine Farbmap, eine Normal-Map für kleine Dellen, eine Roughness-Map für die Glanzstellen und eine Displacement-Map, die die Form verschiebt. Dieselbe Szene lädt auch einen Satz für ein rostiges Metallgitter.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="maya-surfacing/plank-maps.webp" target="_blank" rel="noopener"><img src="maya-surfacing/plank-maps.webp" srcset="maya-surfacing/plank-maps-800w.webp 800w, maya-surfacing/plank-maps.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="393" loading="lazy" alt="The same patch of a plank wall in four maps: color, normal, roughness and displacement" data-alt-zh="同一块木板墙的四张贴图：颜色、法线、粗糙度和置换" data-alt-tw="同一塊木板牆的四張貼圖：顏色、法線、粗糙度和置換" data-alt-ja="板張りの壁の同じ部分を 4 枚のマップで：カラー、ノーマル、ラフネス、ディスプレイスメント" data-alt-fr="Le même morceau de mur en planches en quatre cartes : couleur, normales, rugosité et déplacement" data-alt-de="Dasselbe Stück Bretterwand in vier Maps: Farbe, Normal, Roughness und Displacement"></a><figcaption><span data-lang="en">One texture set, left to right: color, normal, roughness, displacement.</span><span data-lang="zh">一组贴图，从左到右：颜色、法线、粗糙度、置换。</span><span data-lang="tw">一組貼圖，從左到右：顏色、法線、粗糙度、置換。</span><span data-lang="ja">1 組のテクスチャ。左から、カラー、ノーマル、ラフネス、ディスプレイスメント。</span><span data-lang="fr">Un jeu de textures, de gauche à droite : couleur, normales, rugosité, déplacement.</span><span data-lang="de">Ein Textursatz, von links: Farbe, Normal, Roughness, Displacement.</span></figcaption></figure>
+        </div>
+        <div class="cs-figs cs-figs--2">
+          <figure class="cs-fig"><a href="maya-surfacing/wood-grey.webp" target="_blank" rel="noopener"><img src="maya-surfacing/wood-grey.webp" srcset="maya-surfacing/wood-grey-800w.webp 800w, maya-surfacing/wood-grey.webp 960w" sizes="(max-width: 900px) 100vw, 840px" width="960" height="540" loading="lazy" alt="Three wooden spheres with different wood surfaces on a grey background" data-alt-zh="灰色背景上的三个木球，各有不同的木纹表面" data-alt-tw="灰色背景上的三顆木球，各有不同的木紋表面" data-alt-ja="灰色の背景に、異なる木の表面の球が 3 つ" data-alt-fr="Trois sphères en bois aux surfaces différentes sur fond gris" data-alt-de="Drei Holzkugeln mit verschiedenen Oberflächen auf Grau"></a><figcaption><span data-lang="en">Three wood looks on grey, 12 July.</span><span data-lang="zh">灰色背景上的三种木材效果，7 月 12 日。</span><span data-lang="tw">灰色背景上的三種木材效果，7 月 12 日。</span><span data-lang="ja">グレー背景での 3 種類の木、7 月 12 日。</span><span data-lang="fr">Trois aspects de bois sur fond gris, 12 juillet.</span><span data-lang="de">Drei Holzarten vor Grau, 12. Juli.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="maya-surfacing/wood-room.webp" target="_blank" rel="noopener"><img src="maya-surfacing/wood-room.webp" srcset="maya-surfacing/wood-room-800w.webp 800w, maya-surfacing/wood-room.webp 960w" sizes="(max-width: 900px) 100vw, 840px" width="960" height="540" loading="lazy" alt="The same three wooden spheres close to the camera in the studio light" data-alt-zh="同样的三个木球，在摄影棚光线下靠近镜头" data-alt-tw="同樣的三顆木球，在攝影棚光線下靠近鏡頭" data-alt-ja="同じ 3 つの木の球を、スタジオの光の中でカメラに近づけたもの" data-alt-fr="Les trois mêmes sphères, près de la caméra, dans la lumière du studio" data-alt-de="Dieselben drei Kugeln nah an der Kamera im Studiolicht"></a><figcaption><span data-lang="en">The same spheres in the studio HDR light.</span><span data-lang="zh">同样的球体，在摄影棚 HDR 光线下。</span><span data-lang="tw">同樣的球體，在攝影棚 HDR 光線下。</span><span data-lang="ja">同じ球をスタジオの HDR の光で。</span><span data-lang="fr">Les mêmes sphères dans la lumière HDR du studio.</span><span data-lang="de">Dieselben Kugeln im HDR-Licht des Studios.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">Substance materials bring surfaces that can be tuned</span><span data-lang="zh">Substance 材质带来可以调节的表面</span><span data-lang="tw">Substance 材質帶來可以調節的表面</span><span data-lang="ja">Substance マテリアルで調整できる表面に</span><span data-lang="fr">Les matériaux Substance apportent des surfaces réglables</span><span data-lang="de">Substance-Materialien bringen einstellbare Oberflächen</span></h3>
+        <p data-lang="en">On 20 July the cups move onto a patterned floor and try Substance materials such as fine leather, floral lace and hammered plastic, whose look is set through their parameters. The arcade shading scene on 2 August uses the same kind of material for a bitumen roof, blue and white tile, volcanic rock, twill fabric and lamb leather.</p>
+        <p data-lang="zh">7 月 20 日，杯子被放到花纹地面上，试用了细皮革、花边蕾丝、锤纹塑料等 Substance 材质，它们的外观通过参数来设定。8 月 2 日的街机房材质场景用同类材质做了沥青屋面、蓝白瓷砖、火山岩、斜纹布和小羊皮。</p>
+        <p data-lang="tw">7 月 20 日，杯子被放到花紋地面上，試用了細皮革、花邊蕾絲、錘紋塑膠等 Substance 材質，它們的外觀透過參數來設定。8 月 2 日的街機房材質場景用同類材質做了瀝青屋面、藍白磁磚、火山岩、斜紋布和小羊皮。</p>
+        <p data-lang="ja">7 月 20 日には、カップを模様のある床に置き、ファインレザー、花柄レース、ハンマートーンのプラスチックなどの Substance マテリアルを試しました。見た目はパラメーターで決めます。8 月 2 日のアーケードのシェーディングシーンでは、同じ種類のマテリアルでアスファルトの屋根、青と白のタイル、火山岩、綾織りの布、ラムレザーを作っています。</p>
+        <p data-lang="fr">Le 20 juillet, les gobelets passent sur un sol à motif et essaient des matériaux Substance, cuir fin, dentelle florale, plastique martelé, dont l’aspect se règle par leurs paramètres. La scène de shading de l’arcade, le 2 août, utilise le même type de matériau pour un toit bitumé, un carrelage bleu et blanc, de la roche volcanique, un sergé et du cuir d’agneau.</p>
+        <p data-lang="de">Am 20. Juli kommen die Becher auf einen gemusterten Boden und testen Substance-Materialien wie feines Leder, florale Spitze und Hammerschlag-Kunststoff, deren Aussehen über Parameter eingestellt wird. Die Arcade-Shading-Szene vom 2. August nutzt dieselbe Art Material für ein Bitumendach, blau-weiße Fliesen, Vulkangestein, Köperstoff und Lammleder.</p>
+        <div class="cs-figs cs-figs--2">
+          <figure class="cs-fig"><a href="maya-surfacing/substance-1.webp" target="_blank" rel="noopener"><img src="maya-surfacing/substance-1.webp" srcset="maya-surfacing/substance-1-800w.webp 800w, maya-surfacing/substance-1.webp 960w" sizes="(max-width: 900px) 100vw, 840px" width="960" height="540" loading="lazy" alt="A teal plastic cup on a floor with a raised scale pattern" data-alt-zh="鳞纹凸起地面上的青色塑料杯" data-alt-tw="鱗紋凸起地面上的青色塑膠杯" data-alt-ja="鱗模様が浮き出た床に置いた青緑のプラスチックカップ" data-alt-fr="Gobelet en plastique turquoise sur un sol à écailles en relief" data-alt-de="Türkiser Plastikbecher auf einem Boden mit erhabenem Schuppenmuster"></a><figcaption><span data-lang="en">Substance test, 20 July.</span><span data-lang="zh">Substance 测试，7 月 20 日。</span><span data-lang="tw">Substance 測試，7 月 20 日。</span><span data-lang="ja">Substance のテスト、7 月 20 日。</span><span data-lang="fr">Test Substance, 20 juillet.</span><span data-lang="de">Substance-Test, 20. Juli.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="maya-surfacing/substance-2.webp" target="_blank" rel="noopener"><img src="maya-surfacing/substance-2.webp" srcset="maya-surfacing/substance-2-800w.webp 800w, maya-surfacing/substance-2.webp 960w" sizes="(max-width: 900px) 100vw, 840px" width="960" height="540" loading="lazy" alt="A red plastic cup with a fine surface texture on the same patterned floor" data-alt-zh="同一花纹地面上带细致表面纹理的红色塑料杯" data-alt-tw="同一花紋地面上帶細緻表面紋理的紅色塑膠杯" data-alt-ja="同じ模様の床に置いた、細かな表面テクスチャの赤いプラスチックカップ" data-alt-fr="Gobelet rouge à texture fine sur le même sol à motif" data-alt-de="Roter Plastikbecher mit feiner Oberflächenstruktur auf demselben Boden"></a><figcaption><span data-lang="en">The red cup on the same floor.</span><span data-lang="zh">同一地面上的红色杯子。</span><span data-lang="tw">同一地面上的紅色杯子。</span><span data-lang="ja">同じ床に置いた赤いカップ。</span><span data-lang="fr">Le gobelet rouge sur le même sol.</span><span data-lang="de">Der rote Becher auf demselben Boden.</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="chapter" id="outcome">
+        <h2 class="chapter-title"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></h2>
+        <p class="chapter-lede" data-lang="en">The arcade room is the final surfacing piece: three renders delivered on 16 August 2023.</p>
+        <p class="chapter-lede" data-lang="zh">街机房是材质课的最终作品：2023 年 8 月 16 日交付了三张渲染图。</p>
+        <p class="chapter-lede" data-lang="tw">街機房是材質課的最終作品：2023 年 8 月 16 日交付了三張算繪圖。</p>
+        <p class="chapter-lede" data-lang="ja">アーケードの部屋がサーフェシングの最終作品です。2023 年 8 月 16 日にレンダー 3 枚を提出しました。</p>
+        <p class="chapter-lede" data-lang="fr">La salle d’arcade est la pièce finale de surfaçage : trois rendus livrés le 16 août 2023.</p>
+        <p class="chapter-lede" data-lang="de">Der Arcade-Raum ist die Abschlussarbeit im Surfacing: drei Renderings, abgegeben am 16. August 2023.</p>
+        <div class="cs-figs cs-figs--2">
+          <figure class="cs-fig"><a href="maya-surfacing/room-2.webp" target="_blank" rel="noopener"><img src="maya-surfacing/room-2.webp" srcset="maya-surfacing/room-2-800w.webp 800w, maya-surfacing/room-2.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="900" loading="lazy" alt="Close view of cabinets under a neon sign with a pinball table in front" data-alt-zh="霓虹灯牌下的街机近景，前面是一张弹珠台" data-alt-tw="霓虹燈牌下的街機近景，前面是一張彈珠台" data-alt-ja="ネオンサインの下の筐体の近景、手前にピンボール台" data-alt-fr="Vue rapprochée de bornes sous un néon, avec un flipper devant" data-alt-de="Nahansicht von Automaten unter einem Leuchtschild, davor ein Flipper"></a><figcaption><span data-lang="en">Final render two.</span><span data-lang="zh">最终渲染之二。</span><span data-lang="tw">最終算繪之二。</span><span data-lang="ja">最終レンダー 2 枚目。</span><span data-lang="fr">Rendu final deux.</span><span data-lang="de">Finales Rendering zwei.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="maya-surfacing/room-3.webp" target="_blank" rel="noopener"><img src="maya-surfacing/room-3.webp" srcset="maya-surfacing/room-3-800w.webp 800w, maya-surfacing/room-3.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="900" loading="lazy" alt="Cabinets and metal shelves along a brick wall with a cyan neon sign" data-alt-zh="砖墙边的街机和金属货架，配青色霓虹灯牌" data-alt-tw="磚牆邊的街機和金屬貨架，配青色霓虹燈牌" data-alt-ja="れんが壁沿いの筐体と金属棚、青緑のネオンサイン" data-alt-fr="Bornes et étagères métalliques le long d’un mur de briques, néon cyan" data-alt-de="Automaten und Metallregale an einer Backsteinwand mit cyanfarbenem Leuchtschild"></a><figcaption><span data-lang="en">Final render three.</span><span data-lang="zh">最终渲染之三。</span><span data-lang="tw">最終算繪之三。</span><span data-lang="ja">最終レンダー 3 枚目。</span><span data-lang="fr">Rendu final trois.</span><span data-lang="de">Finales Rendering drei.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">Credits</span><span data-lang="zh">致谢</span><span data-lang="tw">致謝</span><span data-lang="ja">クレジット</span><span data-lang="fr">Crédits</span><span data-lang="de">Credits</span></h3>
+        <p data-lang="en">Texture sets and HDR images from Poly Haven. Substance materials come from online material libraries. Machines in the room other than the Street Fighter II cabinet were imported as finished models.</p>
+        <p data-lang="zh">贴图组和 HDR 图像来自 Poly Haven。Substance 材质来自网上的材质库。房间里除《街头霸王 II》街机以外的机台，是作为现成模型导入的。</p>
+        <p data-lang="tw">貼圖組和 HDR 影像來自 Poly Haven。Substance 材質來自網路上的材質庫。房間裡除《快打旋風 II》街機以外的機台，是作為現成模型匯入的。</p>
+        <p data-lang="ja">テクスチャ一式と HDR 画像は Poly Haven のものです。Substance マテリアルはオンラインのマテリアルライブラリから。部屋にある「ストリートファイター II」以外の機械は、完成モデルとして読み込んだものです。</p>
+        <p data-lang="fr">Jeux de textures et images HDR de Poly Haven. Les matériaux Substance viennent de bibliothèques en ligne. Les machines de la salle, hors borne Street Fighter II, ont été importées comme modèles finis.</p>
+        <p data-lang="de">Textursätze und HDR-Bilder von Poly Haven. Die Substance-Materialien stammen aus Online-Bibliotheken. Die Maschinen im Raum außer dem Street-Fighter-II-Automaten wurden als fertige Modelle importiert.</p>
+      </section>
+      </div>
+    </div>
+    </div>
+
+    <aside class="end-cta">
+      <p><span data-lang="en">Want to talk about this project?</span><span data-lang="zh">想聊聊这个项目？</span><span data-lang="tw">想聊聊這個專案？</span><span data-lang="ja">このプロジェクトについて話しませんか？</span><span data-lang="fr">Envie d’en parler ?</span><span data-lang="de">Möchten Sie darüber sprechen?</span></p>
+      <a class="end-cta-main" href="mailto:antirender3@gmail.com"><span data-lang="en">Email me</span><span data-lang="zh">发邮件</span><span data-lang="tw">寄信</span><span data-lang="ja">メールする</span><span data-lang="fr">M’écrire</span><span data-lang="de">Schreiben Sie mir</span></a>
+      <a class="end-cta-alt" href="../about.html#resume"><span data-lang="en">Resume</span><span data-lang="zh">简历</span><span data-lang="tw">履歷</span><span data-lang="ja">履歴書</span><span data-lang="fr">CV</span><span data-lang="de">Lebenslauf</span></a>
+    </aside>
+
+    <nav class="pager" aria-label="Case studies">
+      <a class="prev" href="maya-modeling.html"><small><span data-lang="en">&larr; Previous</span><span data-lang="zh">&larr; 上一篇</span><span data-lang="tw">&larr; 上一篇</span><span data-lang="ja">&larr; 前へ</span><span data-lang="fr">&larr; Précédent</span><span data-lang="de">&larr; Zurück</span></small><b>Modeling in Maya</b></a>
+      <a class="next" href="maya-lighting.html"><small><span data-lang="en">Next &rarr;</span><span data-lang="zh">下一篇 &rarr;</span><span data-lang="tw">下一篇 &rarr;</span><span data-lang="ja">次へ &rarr;</span><span data-lang="fr">Suivant &rarr;</span><span data-lang="de">Weiter &rarr;</span></small><b>Lighting in Redshift</b></a>
+    </nav>
+    <a class="pager-all" href="../work.html" data-i18n="work.back">&larr; All work</a>
+  </div>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>&copy; Yiyang Zhang</span>
+      <a href="mailto:antirender3@gmail.com">antirender3@gmail.com</a>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">苏ICP备2024103495号</a>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  var sel = document.getElementById('ver');
+  if (!sel) return;
+  var link = document.getElementById('openLink');
+  var box = document.getElementById('previewBox');
+  var TXT = {
+    en: { open: 'Open ↗', live: 'Live preview · {v}' },
+    zh: { open: '打开 ↗', live: '实时预览 · {v}' },
+    tw: { open: '開啟 ↗', live: '即時預覽 · {v}' },
+    ja: { open: '開く ↗', live: 'ライブプレビュー · {v}' },
+    fr: { open: 'Ouvrir ↗', live: 'Aperçu en direct · {v}' },
+    de: { open: 'Öffnen ↗', live: 'Live-Vorschau · {v}' }
+  };
+  function lang() { var l = document.documentElement.getAttribute('lang'); return l === 'zh-Hans' ? 'zh' : l === 'zh-Hant' ? 'tw' : TXT[l] ? l : 'en'; }
+  function render(load) {
+    var o = sel.options[sel.selectedIndex], t = TXT[lang()];
+    link.href = sel.value; link.textContent = t.open;
+    box.querySelector('.preview-label').textContent = t.live.replace('{v}', o.textContent);
+    if (load) box.querySelector('iframe').src = sel.value;
+  }
+  sel.addEventListener('change', function () { render(true); });
+  window.demoRefresh = function () { render(false); };
+})();
+
+/* ===== Theme Toggle ===== */
+(function(){
+  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
+  function apply(t){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';try{localStorage.setItem(KEY,t);}catch(_){}}
+  var s;try{s=localStorage.getItem(KEY);}catch(_){}
+  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
+  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
+})();
+/* ===== i18n ===== */
+var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
+function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('[data-alt-zh]').forEach(function(el){var a=el.tagName==='IMG'?'alt':'aria-label';if(!el.hasAttribute('data-alt-en'))el.setAttribute('data-alt-en',el.getAttribute(a));el.setAttribute(a,(ak&&el.getAttribute('data-alt-'+ak))||el.getAttribute('data-alt-en'));});document.querySelectorAll('[data-t-zh]').forEach(function(el){if(!el.hasAttribute('data-t-en'))el.setAttribute('data-t-en',el.textContent);el.textContent=(ak&&el.getAttribute('data-t-'+ak))||el.getAttribute('data-t-en');});if(window.demoRefresh)window.demoRefresh();try{localStorage.setItem('siteLang',l);}catch(_){}}
+document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
+try{var _sl=localStorage.getItem('siteLang');if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
+  </script>
+<script src="../assets/chapter-nav.js"></script>
+<script src="../assets/theme-fade.js"></script>
+</body>
+</html>

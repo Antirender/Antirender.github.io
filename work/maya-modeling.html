@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Modeling in Maya | Yiyang Zhang</title>
+  <meta name="description" content="Seven weeks of Maya modeling: a party cup to real size, two arcade cabinets from reference sheets and an arcade room laid out, shaded, lit and rendered around a Street Fighter II cabinet."/>
+  <link rel="canonical" href="https://antirender.github.io/work/maya-modeling.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="Yiyang Zhang"/>
+  <meta property="og:title" content="Modeling in Maya | Yiyang Zhang"/>
+  <meta property="og:description" content="Seven weeks of Maya modeling: a party cup to real size, two arcade cabinets from reference sheets and an arcade room laid out, shaded, lit and rendered around a Street Fighter II cabinet."/>
+  <meta property="og:url" content="https://antirender.github.io/work/maya-modeling.html"/>
+  <meta property="og:image" content="https://antirender.github.io/work/maya-modeling/og.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="../favicon.ico"/>
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png"/>
+  <link rel="preload" href="../assets/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/inter/inter.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
+    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
+    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
+    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
+    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
+    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
+    html:not([lang="de"]) [data-lang="de"]{display:none!important}
+    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
+    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
+  </style>
+  <style>
+    /* Latest version: four chapters */
+    .cs-latest .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:560px){.cs-latest .project-hero .meta{grid-template-columns:1fr}}
+    .content ol.parts{margin:1rem 0 1.5rem}
+    .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.content ol.parts.parts--three,.content ol.parts.parts--two{grid-template-columns:1fr}}
+    .cs-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem;align-items:start}
+    .cs-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cs-figs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .cs-figs--narrow{max-width:560px}
+    .cs-figs--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
+    @media(max-width:640px){.cs-figs--2{grid-template-columns:1fr}.cs-figs--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .cs-fig{margin:0}
+    .cs-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
+    .cs-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
+    .cs-table{margin:1rem 0 1.5rem}
+    .cs-table table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+    .cs-table th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
+    .cs-table td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
+    .cs-table td.k{font-weight:750;color:var(--ink);white-space:nowrap}
+    @media(max-width:640px){
+      .cs-table table,.cs-table tbody,.cs-table tr,.cs-table td{display:block;width:auto}
+      .cs-table thead{display:none}
+      .cs-table tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
+      .cs-table td{border:0;padding:.2rem 0}
+    }
+    .content blockquote.cs-quote{margin:1rem 0 1.25rem;padding:.8rem 1rem;border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);font-size:.98rem;line-height:1.55}
+    .content blockquote.cs-quote p{margin:0}
+    .cs-flow{display:flex;gap:.4rem;align-items:stretch;margin:1rem 0 1.5rem}
+    .cs-flow .node{flex:1 1 0;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.65rem .7rem;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;line-height:1.45;color:var(--sub)}
+    .cs-flow .node b{color:var(--ink);font-size:.95rem}
+    .cs-flow .arr{align-self:center;flex:0 0 auto;font-size:1.1rem;font-weight:700;color:var(--muted)}
+    @media(max-width:760px){.cs-flow{flex-direction:column}.cs-flow .arr{transform:rotate(90deg);line-height:1}}
+    .cs-vers{list-style:none;padding:0;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+    .content ol.cs-vers li{margin:0;max-width:none;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem}
+    .cs-vers b{color:var(--ink);font-size:.98rem}
+    .cs-vers .why{font-size:.9rem;color:var(--sub);line-height:1.5}
+    .cs-latest .links{margin-top:0}
+    .content .cs-note{font-size:.82rem;color:var(--muted);line-height:1.5}
+    .content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
+    .content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}
+  </style>
+  <style>
+    .cs-cover{margin:1.5rem 0 2rem}
+    .cs-cover img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--border)}
+    .cs-cover figcaption{font-size:.82rem;color:var(--muted);margin-top:.45rem;line-height:1.45}
+    .cs-vid video{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#000}
+  </style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Modeling in Maya", "description": "Seven weeks of Maya modeling: a party cup to real size, two arcade cabinets from reference sheets and an arcade room laid out, shaded, lit and rendered around a Street Fighter II cabinet.", "url": "https://antirender.github.io/work/maya-modeling.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/maya-modeling/og.jpg"}</script>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Yiyang Zhang <small>Interaction Design</small></a>
+      <nav class="primary" aria-label="Primary">
+        <ul>
+          <li><a href="../work.html" class="active" aria-current="true" data-i18n="nav.work">Work</a></li>
+          <li><a href="../about.html" data-i18n="nav.about">About</a></li>
+          <!-- <li><a href="../about.html#resume" data-i18n="nav.resume">Resume</a></li> -->
+          <li><a href="../music.html" data-i18n="nav.music">Beyond design</a></li>
+          <!-- <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li> -->
+        </ul>
+      </nav>
+      <div class="site-tools">
+        <select class="lang-sel" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="zh-CN">简中</option>
+          <option value="zh-TW">繁中</option>
+          <option value="ja">日本語</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+        </select>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <a class="back" href="../work.html" data-i18n="work.back">&larr; All work</a>
+
+    <div class="cs-latest">
+    <div class="project-hero">
+      <span class="eyebrow"><span data-lang="en">3D modeling · 2023</span><span data-lang="zh">3D 建模 · 2023</span><span data-lang="tw">3D 建模 · 2023</span><span data-lang="ja">3D モデリング · 2023</span><span data-lang="fr">Modélisation 3D · 2023</span><span data-lang="de">3D-Modellierung · 2023</span></span>
+      <h1><span data-lang="en">Modeling in Maya: a cup, two arcade cabinets and the room around them</span><span data-lang="zh">Maya 建模：杯子、两台街机和它们所在的房间</span><span data-lang="tw">Maya 建模：杯子、兩台街機和它們所在的房間</span><span data-lang="ja">Maya でのモデリング：カップ、2 台のアーケード筐体、それを置く部屋</span><span data-lang="fr">Modélisation dans Maya : un gobelet, deux bornes d’arcade et la salle qui les entoure</span><span data-lang="de">Modellieren in Maya: ein Becher, zwei Arcade-Automaten und der Raum darum</span></h1>
+      <p data-lang="en">Seven weeks of modeling in Maya, from 27 June to 15 August 2023. The work starts with a party cup built to its real size, moves on to two arcade cabinets drawn from reference sheets, and ends with a whole arcade room laid out, shaded, lit and rendered around a Street Fighter II cabinet.</p>
+      <p data-lang="zh">2023 年 6 月 27 日到 8 月 15 日，七周的 Maya 建模。从一个按真实尺寸做的派对杯开始，接着根据参考图做了两台街机，最后围绕一台《街头霸王 II》街机，完成了整间街机房的布置、材质、灯光和渲染。</p>
+      <p data-lang="tw">2023 年 6 月 27 日到 8 月 15 日，七週的 Maya 建模。從一個按真實尺寸做的派對杯開始，接著根據參考圖做了兩台街機，最後圍繞一台《快打旋風 II》街機，完成了整間街機房的布置、材質、燈光和算繪。</p>
+      <p data-lang="ja">2023 年 6 月 27 日から 8 月 15 日までの 7 週間の Maya モデリング。実寸どおりのパーティーカップから始め、参考資料をもとに 2 台のアーケード筐体を作り、最後は「ストリートファイター II」の筐体を中心に、アーケードの部屋全体をレイアウト、質感、ライティング、レンダリングまで仕上げました。</p>
+      <p data-lang="fr">Sept semaines de modélisation dans Maya, du 27 juin au 15 août 2023. Le travail commence par un gobelet de fête à taille réelle, passe à deux bornes d’arcade construites d’après des planches de référence, et se termine par une salle d’arcade entière, agencée, texturée, éclairée et rendue autour d’une borne Street Fighter II.</p>
+      <p data-lang="de">Sieben Wochen Modellieren in Maya, vom 27. Juni bis 15. August 2023. Es beginnt mit einem Partybecher in Originalgröße, geht über zwei Arcade-Automaten nach Referenzbögen und endet mit einem ganzen Arcade-Raum, angeordnet, texturiert, beleuchtet und gerendert rund um einen Street-Fighter-II-Automaten.</p>
+      <div class="meta">
+        <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">Modeling, layout and rendering</span><span data-lang="zh">建模、布置和渲染</span><span data-lang="tw">建模、布置和算繪</span><span data-lang="ja">モデリング、レイアウト、レンダリング</span><span data-lang="fr">Modélisation, agencement et rendu</span><span data-lang="de">Modellierung, Layout und Rendering</span></span>
+        <span><strong><span data-lang="en">Tools</span><span data-lang="zh">工具</span><span data-lang="tw">工具</span><span data-lang="ja">ツール</span><span data-lang="fr">Outils</span><span data-lang="de">Werkzeuge</span></strong> Maya · Redshift · PureRef · Photoshop</span>
+        <span><strong><span data-lang="en">Timeline</span><span data-lang="zh">时间</span><span data-lang="tw">時間</span><span data-lang="ja">期間</span><span data-lang="fr">Durée</span><span data-lang="de">Zeitraum</span></strong> <span data-lang="en">Seven weeks, June to August 2023</span><span data-lang="zh">七周，2023 年 6 月至 8 月</span><span data-lang="tw">七週，2023 年 6 月至 8 月</span><span data-lang="ja">7 週間、2023 年 6〜8 月</span><span data-lang="fr">Sept semaines, juin à août 2023</span><span data-lang="de">Sieben Wochen, Juni bis August 2023</span></span>
+        <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">A 536-polygon cup · a 20,650-polygon cabinet · a finished arcade room</span><span data-lang="zh">536 面的杯子 · 20,650 面的街机 · 一间完成的街机房</span><span data-lang="tw">536 面的杯子 · 20,650 面的街機 · 一間完成的街機房</span><span data-lang="ja">536 ポリゴンのカップ · 20,650 ポリゴンの筐体 · 完成したアーケードの部屋</span><span data-lang="fr">Un gobelet de 536 polygones · une borne de 20 650 polygones · une salle d’arcade finie</span><span data-lang="de">Ein Becher mit 536 Polygonen · ein Automat mit 20.650 Polygonen · ein fertiger Arcade-Raum</span></span>
+      </div>
+    </div>
+
+    <figure class="cs-cover"><img src="maya-modeling/cover.webp" srcset="maya-modeling/cover-800w.webp 800w, maya-modeling/cover.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="900" alt="Grey three-quarter render of the Street Fighter II arcade cabinet on black" data-alt-zh="《街头霸王 II》街机的灰模四分之三视角渲染，黑色背景" data-alt-tw="《快打旋風 II》街機的灰模四分之三視角算繪，黑色背景" data-alt-ja="黒背景に置いた「ストリートファイター II」筐体のグレーモデル、斜め 4 分の 3 のレンダリング" data-alt-fr="Rendu gris de trois quarts de la borne Street Fighter II sur fond noir" data-alt-de="Graues Dreiviertel-Rendering des Street-Fighter-II-Automaten auf Schwarz"><figcaption><span data-lang="en">The Street Fighter II cabinet as a grey model, rendered for its asset sheet on 2 August 2023.</span><span data-lang="zh">《街头霸王 II》街机的灰模，2023 年 8 月 2 日为资产展示页渲染。</span><span data-lang="tw">《快打旋風 II》街機的灰模，2023 年 8 月 2 日為資產展示頁算繪。</span><span data-lang="ja">グレーモデルの「ストリートファイター II」筐体。2023 年 8 月 2 日にアセットシート用にレンダリング。</span><span data-lang="fr">La borne Street Fighter II en modèle gris, rendue pour sa planche le 2 août 2023.</span><span data-lang="de">Der Street-Fighter-II-Automat als graues Modell, gerendert für sein Asset-Blatt am 2. August 2023.</span></figcaption></figure>
+
+    <div class="cs">
+      <nav class="chapter-nav" aria-label="Chapters"><a href="#background"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></a><a href="#process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a><a href="#outcome"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></a></nav>
+      <div class="content">
+      <section class="chapter" id="background">
+        <h2 class="chapter-title"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></h2>
+        <p class="chapter-lede" data-lang="en">The term grows from one prop to a full set: a cup, two cabinets, then a room.</p>
+        <p class="chapter-lede" data-lang="zh">这一学期从一个道具做到一整个场景：一个杯子、两台街机，然后是一间房。</p>
+        <p class="chapter-lede" data-lang="tw">這一學期從一個道具做到一整個場景：一個杯子、兩台街機，然後是一間房。</p>
+        <p class="chapter-lede" data-lang="ja">1 つの小道具から 1 つのセットまで広がっていきます。カップ、2 台の筐体、そして部屋。</p>
+        <p class="chapter-lede" data-lang="fr">Le trimestre passe d’un seul accessoire à un décor complet : un gobelet, deux bornes, puis une salle.</p>
+        <p class="chapter-lede" data-lang="de">Das Semester wächst von einem Requisit zu einem ganzen Set: ein Becher, zwei Automaten, dann ein Raum.</p>
+        <h3><span data-lang="en">The cup is built to the size of a real 16 oz cup</span><span data-lang="zh">杯子按真实 16 盎司杯的尺寸来做</span><span data-lang="tw">杯子按真實 16 盎司杯的尺寸來做</span><span data-lang="ja">カップは実物の 16 オンスカップの寸法どおり</span><span data-lang="fr">Le gobelet reprend les mesures d’un vrai gobelet de 16 oz</span><span data-lang="de">Der Becher hat die Maße eines echten 16-oz-Bechers</span></h3>
+        <p data-lang="en">The first exercise models a red party cup from a drawing with its real dimensions: 92 mm across the rim, 57 mm across the base and 117 mm tall. The first export on 29 June has 22,272 faces. The versions exported on 4 and 5 July, which go on to the surfacing exercise, have 536 and 760 polygons.</p>
+        <p data-lang="zh">第一个练习是根据一张标有真实尺寸的图纸做一个红色派对杯：杯口直径 92 毫米，杯底 57 毫米，高 117 毫米。6 月 29 日第一次导出时有 22,272 个面；7 月 4 日和 5 日导出、之后用于材质练习的两个版本分别是 536 和 760 个面。</p>
+        <p data-lang="tw">第一個練習是根據一張標有真實尺寸的圖紙做一個紅色派對杯：杯口直徑 92 公釐，杯底 57 公釐，高 117 公釐。6 月 29 日第一次匯出時有 22,272 個面；7 月 4 日和 5 日匯出、之後用於材質練習的兩個版本分別是 536 和 760 個面。</p>
+        <p data-lang="ja">最初の課題は、実寸を記した図面をもとに赤いパーティーカップを作ること。口径 92 mm、底 57 mm、高さ 117 mm です。6 月 29 日の最初の書き出しは 22,272 面。7 月 4 日と 5 日に書き出してサーフェシングの課題に使った版は、536 と 760 ポリゴンです。</p>
+        <p data-lang="fr">Le premier exercice modélise un gobelet de fête rouge d’après un dessin coté : 92 mm au bord, 57 mm à la base, 117 mm de haut. Le premier export du 29 juin compte 22 272 faces. Les versions exportées les 4 et 5 juillet, reprises pour l’exercice de surfaçage, ont 536 et 760 polygones.</p>
+        <p data-lang="de">Die erste Übung modelliert einen roten Partybecher nach einer Zeichnung mit echten Maßen: 92 mm am Rand, 57 mm am Boden, 117 mm hoch. Der erste Export am 29. Juni hat 22.272 Flächen. Die Versionen vom 4. und 5. Juli, die in die Surfacing-Übung gehen, haben 536 und 760 Polygone.</p>
+        <h3><span data-lang="en">The cabinets start from 41 reference images</span><span data-lang="zh">街机从 41 张参考图开始</span><span data-lang="tw">街機從 41 張參考圖開始</span><span data-lang="ja">筐体は 41 枚の参考画像から</span><span data-lang="fr">Les bornes partent de 41 images de référence</span><span data-lang="de">Die Automaten beginnen mit 41 Referenzbildern</span></h3>
+        <p data-lang="en">Between 6 July and 9 August, 41 reference images were collected for the cabinets, from photos of the original Street Fighter II cabinet to builders’ panel layouts and a game room floor plan, and arranged on a PureRef board.</p>
+        <p data-lang="zh">7 月 6 日到 8 月 9 日之间，为街机收集了 41 张参考图，从《街头霸王 II》原版机台的照片，到自制机台的面板尺寸图和一张游戏室平面图，都整理在一块 PureRef 参考板上。</p>
+        <p data-lang="tw">7 月 6 日到 8 月 9 日之間，為街機收集了 41 張參考圖，從《快打旋風 II》原版機台的照片，到自製機台的面板尺寸圖和一張遊戲室平面圖，都整理在一塊 PureRef 參考板上。</p>
+        <p data-lang="ja">7 月 6 日から 8 月 9 日までに、筐体のための参考画像を 41 枚集めました。オリジナルの「ストリートファイター II」筐体の写真から、自作筐体のパネル図面、ゲームルームの間取り図まで、PureRef のボードにまとめています。</p>
+        <p data-lang="fr">Entre le 6 juillet et le 9 août, 41 images de référence sont réunies pour les bornes, des photos de la borne Street Fighter II d’origine aux plans de panneaux de constructeurs et à un plan de salle de jeux, puis rangées dans une planche PureRef.</p>
+        <p data-lang="de">Zwischen dem 6. Juli und dem 9. August werden 41 Referenzbilder für die Automaten gesammelt, von Fotos des originalen Street-Fighter-II-Automaten bis zu Bauplänen für Seitenteile und einem Grundriss eines Spielzimmers, und auf einem PureRef-Board geordnet.</p>
+      </section>
+      <section class="chapter" id="process">
+        <h2 class="chapter-title"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></h2>
+        <p class="chapter-lede" data-lang="en">Eighteen saved versions of the scene, from 12 July to 10 August, take the work from a first cabinet to a dressed room.</p>
+        <p class="chapter-lede" data-lang="zh">从 7 月 12 日到 8 月 10 日，场景一共保存了 18 个版本，从第一台街机一直做到布置完整的房间。</p>
+        <p class="chapter-lede" data-lang="tw">從 7 月 12 日到 8 月 10 日，場景一共儲存了 18 個版本，從第一台街機一直做到布置完整的房間。</p>
+        <p class="chapter-lede" data-lang="ja">7 月 12 日から 8 月 10 日まで、シーンは 18 版保存され、最初の筐体から作り込んだ部屋までたどり着きます。</p>
+        <p class="chapter-lede" data-lang="fr">Dix-huit versions enregistrées de la scène, du 12 juillet au 10 août, mènent d’une première borne à une salle habillée.</p>
+        <p class="chapter-lede" data-lang="de">Achtzehn gespeicherte Fassungen der Szene, vom 12. Juli bis 10. August, führen vom ersten Automaten zum ausgestatteten Raum.</p>
+        <h3><span data-lang="en">The AlphaMax cabinet is the first one, shown from five sides</span><span data-lang="zh">AlphaMax 是第一台街机，从五个方向展示</span><span data-lang="tw">AlphaMax 是第一台街機，從五個方向展示</span><span data-lang="ja">最初の筐体 AlphaMax を 5 方向から</span><span data-lang="fr">La borne AlphaMax est la première, montrée sous cinq angles</span><span data-lang="de">Der AlphaMax-Automat ist der erste, von fünf Seiten gezeigt</span></h3>
+        <p data-lang="en">The first cabinet, a two-player AlphaMax upright, was presented on 17 July as version 0.2 in front, three-quarter, side, back and top views.</p>
+        <p data-lang="zh">第一台街机是双人立式的 AlphaMax，7 月 17 日以 0.2 版展示，包括正面、四分之三、侧面、背面和顶面视图。</p>
+        <p data-lang="tw">第一台街機是雙人立式的 AlphaMax，7 月 17 日以 0.2 版展示，包括正面、四分之三、側面、背面和頂面視圖。</p>
+        <p data-lang="ja">最初の筐体は 2 人用のアップライト AlphaMax。7 月 17 日にバージョン 0.2 として、正面、斜め、側面、背面、上面の各ビューで提出しました。</p>
+        <p data-lang="fr">La première borne, une AlphaMax verticale pour deux joueurs, est présentée le 17 juillet en version 0.2, de face, de trois quarts, de profil, de dos et de dessus.</p>
+        <p data-lang="de">Der erste Automat, ein AlphaMax für zwei Spieler, wird am 17. Juli als Version 0.2 gezeigt, von vorne, im Dreiviertelprofil, von der Seite, von hinten und von oben.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="maya-modeling/alphamax-v02.webp" target="_blank" rel="noopener"><img src="maya-modeling/alphamax-v02.webp" srcset="maya-modeling/alphamax-v02-800w.webp 800w, maya-modeling/alphamax-v02.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="887" loading="lazy" alt="Grey AlphaMax cabinet in front, three-quarter, side, back and top views" data-alt-zh="AlphaMax 街机灰模的正面、四分之三、侧面、背面和顶面视图" data-alt-tw="AlphaMax 街機灰模的正面、四分之三、側面、背面和頂面視圖" data-alt-ja="AlphaMax 筐体のグレーモデル。正面、斜め、側面、背面、上面" data-alt-fr="Borne AlphaMax grise de face, de trois quarts, de profil, de dos et de dessus" data-alt-de="Grauer AlphaMax-Automat von vorne, im Dreiviertelprofil, seitlich, von hinten und von oben"></a><figcaption><span data-lang="en">AlphaMax cabinet, version 0.2, 17 July 2023.</span><span data-lang="zh">AlphaMax 街机，0.2 版，2023 年 7 月 17 日。</span><span data-lang="tw">AlphaMax 街機，0.2 版，2023 年 7 月 17 日。</span><span data-lang="ja">AlphaMax 筐体、バージョン 0.2、2023 年 7 月 17 日。</span><span data-lang="fr">Borne AlphaMax, version 0.2, 17 juillet 2023.</span><span data-lang="de">AlphaMax-Automat, Version 0.2, 17. Juli 2023.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">The Street Fighter II cabinet: 20,650 polygons in 56 parts</span><span data-lang="zh">《街头霸王 II》街机：56 个部件，20,650 个面</span><span data-lang="tw">《快打旋風 II》街機：56 個部件，20,650 個面</span><span data-lang="ja">「ストリートファイター II」筐体：56 パーツ、20,650 ポリゴン</span><span data-lang="fr">La borne Street Fighter II : 20 650 polygones en 56 pièces</span><span data-lang="de">Der Street-Fighter-II-Automat: 20.650 Polygone in 56 Teilen</span></h3>
+        <p data-lang="en">The second cabinet follows the Street Fighter II upright. Its sheet from 2 and 3 August shows five orthographic views and four beauty renders, with close-ups of the two-player control panel, a joystick and six buttons for each player, and of the coin door. The export went from 20,787 polygons in 54 parts on 31 July to 20,650 polygons in 56 parts by 5 August, when the cabinet went into the model library the class shared.</p>
+        <p data-lang="zh">第二台街机照着《街头霸王 II》立式机台来做。8 月 2 日和 3 日的展示页有五个正交视图和四张效果渲染，其中有双人操作台的特写（每位玩家一个摇杆、六个按键）和投币门的特写。导出的模型从 7 月 31 日的 54 个部件、20,787 个面，到 8 月 5 日变成 56 个部件、20,650 个面，并在当天放进了全班共享的模型库。</p>
+        <p data-lang="tw">第二台街機照著《快打旋風 II》立式機台來做。8 月 2 日和 3 日的展示頁有五個正交視圖和四張效果算繪，其中有雙人操作台的特寫（每位玩家一支搖桿、六個按鍵）和投幣門的特寫。匯出的模型從 7 月 31 日的 54 個部件、20,787 個面，到 8 月 5 日變成 56 個部件、20,650 個面，並在當天放進了全班共享的模型庫。</p>
+        <p data-lang="ja">2 台目は「ストリートファイター II」のアップライト筐体がモデルです。8 月 2 日と 3 日のシートには正投影 5 ビューとビューティーレンダー 4 枚があり、2 人用コントロールパネル（各プレイヤーにレバー 1 本とボタン 6 つ）とコインドアのアップも含みます。書き出したモデルは 7 月 31 日の 54 パーツ・20,787 ポリゴンから、8 月 5 日には 56 パーツ・20,650 ポリゴンになり、その日にクラス共有のモデルライブラリに入りました。</p>
+        <p data-lang="fr">La seconde borne reprend la Street Fighter II verticale. Sa planche des 2 et 3 août montre cinq vues orthographiques et quatre rendus, avec des gros plans du panneau à deux joueurs, un joystick et six boutons chacun, et de la porte à monnaie. L’export passe de 20 787 polygones en 54 pièces le 31 juillet à 20 650 polygones en 56 pièces au 5 août, date à laquelle la borne rejoint la bibliothèque de modèles de la classe.</p>
+        <p data-lang="de">Der zweite Automat folgt dem aufrechten Street-Fighter-II-Gehäuse. Sein Blatt vom 2. und 3. August zeigt fünf orthografische Ansichten und vier Beauty-Renderings, mit Nahaufnahmen des Bedienfelds für zwei Spieler, je ein Joystick und sechs Tasten, und der Münztür. Der Export wächst von 20.787 Polygonen in 54 Teilen am 31. Juli auf 20.650 Polygone in 56 Teilen bis zum 5. August, als der Automat in die gemeinsame Modellbibliothek der Klasse kommt.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="maya-modeling/sf2-ortho.webp" target="_blank" rel="noopener"><img src="maya-modeling/sf2-ortho.webp" srcset="maya-modeling/sf2-ortho-800w.webp 800w, maya-modeling/sf2-ortho.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="477" loading="lazy" alt="Five orthographic views of the grey Street Fighter II cabinet: front, three-quarter, side, back and top" data-alt-zh="《街头霸王 II》街机灰模的五个正交视图：正面、四分之三、侧面、背面和顶面" data-alt-tw="《快打旋風 II》街機灰模的五個正交視圖：正面、四分之三、側面、背面和頂面" data-alt-ja="グレーの「ストリートファイター II」筐体の正投影 5 ビュー：正面、斜め、側面、背面、上面" data-alt-fr="Cinq vues orthographiques de la borne Street Fighter II grise : face, trois quarts, profil, dos et dessus" data-alt-de="Fünf orthografische Ansichten des grauen Street-Fighter-II-Automaten: vorne, Dreiviertel, Seite, hinten, oben"></a><figcaption><span data-lang="en">Orthographic views from the asset sheet, 3 August 2023.</span><span data-lang="zh">资产展示页上的正交视图，2023 年 8 月 3 日。</span><span data-lang="tw">資產展示頁上的正交視圖，2023 年 8 月 3 日。</span><span data-lang="ja">アセットシートの正投影ビュー、2023 年 8 月 3 日。</span><span data-lang="fr">Vues orthographiques de la planche, 3 août 2023.</span><span data-lang="de">Orthografische Ansichten vom Asset-Blatt, 3. August 2023.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="maya-modeling/sf2-beauty.webp" target="_blank" rel="noopener"><img src="maya-modeling/sf2-beauty.webp" srcset="maya-modeling/sf2-beauty-800w.webp 800w, maya-modeling/sf2-beauty.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="416" loading="lazy" alt="Beauty renders of the cabinet, the control panel and the coin door" data-alt-zh="街机、操作台和投币门的效果渲染" data-alt-tw="街機、操作台和投幣門的效果算繪" data-alt-ja="筐体、コントロールパネル、コインドアのビューティーレンダー" data-alt-fr="Rendus de la borne, du panneau de commande et de la porte à monnaie" data-alt-de="Beauty-Renderings des Automaten, des Bedienfelds und der Münztür"></a><figcaption><span data-lang="en">Beauty renders from the same sheet.</span><span data-lang="zh">同一张展示页上的效果渲染。</span><span data-lang="tw">同一張展示頁上的效果算繪。</span><span data-lang="ja">同じシートのビューティーレンダー。</span><span data-lang="fr">Rendus de la même planche.</span><span data-lang="de">Beauty-Renderings vom selben Blatt.</span></figcaption></figure>
+        </div>
+        <div class="cs-figs cs-figs--2">
+          <figure class="cs-fig"><a href="maya-modeling/sf2-panel.webp" target="_blank" rel="noopener"><img src="maya-modeling/sf2-panel.webp" srcset="maya-modeling/sf2-panel-800w.webp 800w, maya-modeling/sf2-panel.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="900" loading="lazy" alt="Close render of the control panel with two joysticks and six buttons per player" data-alt-zh="操作台特写：两支摇杆，每位玩家六个按键" data-alt-tw="操作台特寫：兩支搖桿，每位玩家六個按鍵" data-alt-ja="レバー 2 本と各プレイヤー 6 ボタンのコントロールパネルのアップ" data-alt-fr="Gros plan du panneau : deux joysticks et six boutons par joueur" data-alt-de="Nahaufnahme des Bedienfelds: zwei Joysticks und sechs Tasten pro Spieler"></a><figcaption><span data-lang="en">Control panel, 2 August.</span><span data-lang="zh">操作台，8 月 2 日。</span><span data-lang="tw">操作台，8 月 2 日。</span><span data-lang="ja">コントロールパネル、8 月 2 日。</span><span data-lang="fr">Panneau de commande, 2 août.</span><span data-lang="de">Bedienfeld, 2. August.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="maya-modeling/sf2-door.webp" target="_blank" rel="noopener"><img src="maya-modeling/sf2-door.webp" srcset="maya-modeling/sf2-door-800w.webp 800w, maya-modeling/sf2-door.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="900" loading="lazy" alt="Close render of the coin door with two coin slots and a service door" data-alt-zh="投币门特写：两个投币口和一扇维修门" data-alt-tw="投幣門特寫：兩個投幣口和一扇維修門" data-alt-ja="2 つのコイン投入口とメンテナンス扉のあるコインドアのアップ" data-alt-fr="Gros plan de la porte à monnaie : deux fentes et une trappe de service" data-alt-de="Nahaufnahme der Münztür mit zwei Einwürfen und einer Servicetür"></a><figcaption><span data-lang="en">Coin door, 2 August.</span><span data-lang="zh">投币门，8 月 2 日。</span><span data-lang="tw">投幣門，8 月 2 日。</span><span data-lang="ja">コインドア、8 月 2 日。</span><span data-lang="fr">Porte à monnaie, 2 août.</span><span data-lang="de">Münztür, 2. August.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">The room goes from grey boxes to a dressed arcade in five weeks</span><span data-lang="zh">房间用五周时间从灰盒子变成布置好的街机厅</span><span data-lang="tw">房間用五週時間從灰盒子變成布置好的街機廳</span><span data-lang="ja">部屋は 5 週間でグレーの箱から作り込んだアーケードへ</span><span data-lang="fr">La salle passe de boîtes grises à une arcade habillée en cinq semaines</span><span data-lang="de">Der Raum wird in fünf Wochen von grauen Boxen zur fertigen Spielhalle</span></h3>
+        <p data-lang="en">A grey blockout on 10 July sets the walls, a row of cabinets, a table and a shelf. By 4 August stools, bins and more cabinets fill the floor. On 9 August nine test renders try different floors, walls and light, and on 10 August brick walls and neon signs arrive.</p>
+        <p data-lang="zh">7 月 10 日的灰盒布局定下了墙、一排街机、一张桌子和一个货架。到 8 月 4 日，地上多了凳子、垃圾桶和更多街机。8 月 9 日的九张测试渲染尝试了不同的地面、墙面和灯光；8 月 10 日加入了砖墙和霓虹灯牌。</p>
+        <p data-lang="tw">7 月 10 日的灰盒布局定下了牆、一排街機、一張桌子和一個貨架。到 8 月 4 日，地上多了凳子、垃圾桶和更多街機。8 月 9 日的九張測試算繪嘗試了不同的地面、牆面和燈光；8 月 10 日加入了磚牆和霓虹燈牌。</p>
+        <p data-lang="ja">7 月 10 日のグレーのブロックアウトで、壁、並んだ筐体、テーブル、棚が決まります。8 月 4 日には床にスツール、ゴミ箱、筐体が増えます。8 月 9 日の 9 枚のテストレンダーで床、壁、光を試し、8 月 10 日にれんがの壁とネオンサインが入ります。</p>
+        <p data-lang="fr">Un blocage gris du 10 juillet fixe les murs, une rangée de bornes, une table et une étagère. Au 4 août, tabourets, poubelles et autres bornes remplissent le sol. Le 9 août, neuf rendus de test essaient d’autres sols, murs et lumières, et le 10 août arrivent les murs de briques et les enseignes au néon.</p>
+        <p data-lang="de">Ein grauer Blockout am 10. Juli legt Wände, eine Reihe Automaten, einen Tisch und ein Regal fest. Bis zum 4. August füllen Hocker, Mülleimer und weitere Automaten den Boden. Am 9. August probieren neun Testrenderings andere Böden, Wände und Licht, und am 10. August kommen Backsteinwände und Leuchtschilder dazu.</p>
+        <div class="cs-figs cs-figs--2">
+          <figure class="cs-fig"><a href="maya-modeling/room-0710.webp" target="_blank" rel="noopener"><img src="maya-modeling/room-0710.webp" srcset="maya-modeling/room-0710-800w.webp 800w, maya-modeling/room-0710.webp 960w" sizes="(max-width: 900px) 100vw, 840px" width="960" height="540" loading="lazy" alt="Grey blockout of the room with cabinets, a table and a shelf" data-alt-zh="房间的灰盒布局：街机、桌子和货架" data-alt-tw="房間的灰盒佈局：街機、桌子和貨架" data-alt-ja="筐体、テーブル、棚を置いた部屋のグレーブロックアウト" data-alt-fr="Blocage gris de la salle avec bornes, table et étagère" data-alt-de="Grauer Blockout des Raums mit Automaten, Tisch und Regal"></a><figcaption><span data-lang="en">10 July: blockout.</span><span data-lang="zh">7 月 10 日：灰盒布局。</span><span data-lang="tw">7 月 10 日：灰盒佈局。</span><span data-lang="ja">7 月 10 日：ブロックアウト。</span><span data-lang="fr">10 juillet : blocage.</span><span data-lang="de">10. Juli: Blockout.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="maya-modeling/room-0804.webp" target="_blank" rel="noopener"><img src="maya-modeling/room-0804.webp" srcset="maya-modeling/room-0804-800w.webp 800w, maya-modeling/room-0804.webp 960w" sizes="(max-width: 900px) 100vw, 840px" width="960" height="540" loading="lazy" alt="Grey room with stools, bins, a table and a row of cabinets" data-alt-zh="有凳子、垃圾桶、桌子和一排街机的灰色房间" data-alt-tw="有凳子、垃圾桶、桌子和一排街機的灰色房間" data-alt-ja="スツール、ゴミ箱、テーブル、並んだ筐体のあるグレーの部屋" data-alt-fr="Salle grise avec tabourets, poubelles, table et rangée de bornes" data-alt-de="Grauer Raum mit Hockern, Mülleimern, Tisch und einer Reihe Automaten"></a><figcaption><span data-lang="en">4 August: layout.</span><span data-lang="zh">8 月 4 日：布置。</span><span data-lang="tw">8 月 4 日：佈置。</span><span data-lang="ja">8 月 4 日：レイアウト。</span><span data-lang="fr">4 août : agencement.</span><span data-lang="de">4. August: Layout.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="maya-modeling/room-0809.webp" target="_blank" rel="noopener"><img src="maya-modeling/room-0809.webp" srcset="maya-modeling/room-0809-800w.webp 800w, maya-modeling/room-0809.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="900" loading="lazy" alt="Test render with textured cabinets in a dark room" data-alt-zh="暗色房间里带贴图街机的测试渲染" data-alt-tw="暗色房間裡帶貼圖街機的測試算繪" data-alt-ja="暗い部屋にテクスチャ付きの筐体を置いたテストレンダー" data-alt-fr="Rendu de test avec bornes texturées dans une salle sombre" data-alt-de="Testrendering mit texturierten Automaten in einem dunklen Raum"></a><figcaption><span data-lang="en">9 August: one of nine test renders.</span><span data-lang="zh">8 月 9 日：九张测试渲染之一。</span><span data-lang="tw">8 月 9 日：九張測試算繪之一。</span><span data-lang="ja">8 月 9 日：9 枚のテストレンダーの 1 枚。</span><span data-lang="fr">9 août : l’un des neuf rendus de test.</span><span data-lang="de">9. August: eines von neun Testrenderings.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="maya-modeling/room-0810.webp" target="_blank" rel="noopener"><img src="maya-modeling/room-0810.webp" srcset="maya-modeling/room-0810-800w.webp 800w, maya-modeling/room-0810.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="900" loading="lazy" alt="Room with brick walls, a wooden floor and a pink neon sign" data-alt-zh="有砖墙、木地板和粉色霓虹灯牌的房间" data-alt-tw="有磚牆、木地板和粉色霓虹燈牌的房間" data-alt-ja="れんがの壁、木の床、ピンクのネオンサインのある部屋" data-alt-fr="Salle avec murs de briques, parquet et enseigne néon rose" data-alt-de="Raum mit Backsteinwänden, Holzboden und rosa Leuchtschild"></a><figcaption><span data-lang="en">10 August: brick walls and neon.</span><span data-lang="zh">8 月 10 日：砖墙和霓虹灯。</span><span data-lang="tw">8 月 10 日：磚牆和霓虹燈。</span><span data-lang="ja">8 月 10 日：れんがの壁とネオン。</span><span data-lang="fr">10 août : briques et néons.</span><span data-lang="de">10. August: Backstein und Neon.</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="chapter" id="outcome">
+        <h2 class="chapter-title"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></h2>
+        <p class="chapter-lede" data-lang="en">The finished room places the Street Fighter II cabinet among other machines, then shades, lights and renders the whole scene in Redshift.</p>
+        <p class="chapter-lede" data-lang="zh">完成的房间把《街头霸王 II》街机和其他机台摆在一起，再用 Redshift 完成整个场景的材质、灯光和渲染。</p>
+        <p class="chapter-lede" data-lang="tw">完成的房間把《快打旋風 II》街機和其他機台擺在一起，再用 Redshift 完成整個場景的材質、燈光和算繪。</p>
+        <p class="chapter-lede" data-lang="ja">完成した部屋では「ストリートファイター II」筐体をほかの機械と並べ、シーン全体の質感、ライティング、レンダリングを Redshift で仕上げています。</p>
+        <p class="chapter-lede" data-lang="fr">La salle finie place la borne Street Fighter II parmi d’autres machines, puis texture, éclaire et rend toute la scène dans Redshift.</p>
+        <p class="chapter-lede" data-lang="de">Der fertige Raum stellt den Street-Fighter-II-Automaten zwischen andere Maschinen und texturiert, beleuchtet und rendert die ganze Szene in Redshift.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="maya-modeling/room-final.webp" target="_blank" rel="noopener"><img src="maya-modeling/room-final.webp" srcset="maya-modeling/room-final-800w.webp 800w, maya-modeling/room-final.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="900" loading="lazy" alt="Final render of the arcade room: cabinets along brick walls, a pinball table and neon signs" data-alt-zh="街机房最终渲染：砖墙边的一排街机、一张弹珠台和霓虹灯牌" data-alt-tw="街機房最終算繪：磚牆邊的一排街機、一張彈珠台和霓虹燈牌" data-alt-ja="アーケードの部屋の最終レンダー：れんが壁沿いの筐体、ピンボール台、ネオンサイン" data-alt-fr="Rendu final de la salle d’arcade : bornes le long des briques, flipper et néons" data-alt-de="Finales Rendering des Arcade-Raums: Automaten an Backsteinwänden, ein Flipper und Leuchtschilder"></a><figcaption><span data-lang="en">One of the final renders, 14 August 2023.</span><span data-lang="zh">最终渲染之一，2023 年 8 月 14 日。</span><span data-lang="tw">最終算繪之一，2023 年 8 月 14 日。</span><span data-lang="ja">最終レンダーの 1 枚、2023 年 8 月 14 日。</span><span data-lang="fr">L’un des rendus finaux, 14 août 2023.</span><span data-lang="de">Eines der finalen Renderings, 14. August 2023.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">The brief asked for three renders</span><span data-lang="zh">作业要求三张渲染图</span><span data-lang="tw">作業要求三張算繪圖</span><span data-lang="ja">課題の条件はレンダー 3 枚</span><span data-lang="fr">Le cahier des charges demandait trois rendus</span><span data-lang="de">Die Aufgabe verlangte drei Renderings</span></h3>
+        <p data-lang="en">The brief asked for a main render in the aspect ratio of the reference image, at least 1080 pixels on one side, and two more angles at 1080p composed to show the props and materials. The process notes check off each step: placing the models, assigning materials, lighting, camera, render settings, test renders and a final pass in Photoshop.</p>
+        <p data-lang="zh">作业要求一张主渲染图，比例与参考图一致，至少一边达到 1080 像素；另外两个角度用 1080p，构图要能展示道具和材质。过程笔记把每一步都打了勾：摆放模型、分配材质、灯光、相机、渲染设置、测试渲染，最后在 Photoshop 里调整。</p>
+        <p data-lang="tw">作業要求一張主算繪圖，比例與參考圖一致，至少一邊達到 1080 像素；另外兩個角度用 1080p，構圖要能展示道具和材質。過程筆記把每一步都打了勾：擺放模型、分配材質、燈光、相機、算繪設定、測試算繪，最後在 Photoshop 裡調整。</p>
+        <p data-lang="ja">課題の条件は、参考画像と同じ比率で一辺 1080 ピクセル以上のメインレンダー 1 枚と、小道具と質感が見える構図の 1080p の別アングル 2 枚。制作メモには、モデル配置、マテリアル割り当て、ライティング、カメラ、レンダー設定、テストレンダー、Photoshop での仕上げと、各ステップにチェックが付いています。</p>
+        <p data-lang="fr">Il fallait un rendu principal au format de l’image de référence, avec au moins 1080 pixels d’un côté, et deux autres angles en 1080p cadrés pour montrer accessoires et matériaux. Les notes de travail cochent chaque étape : placer les modèles, assigner les matériaux, éclairer, régler la caméra et le rendu, faire des tests, puis une finition dans Photoshop.</p>
+        <p data-lang="de">Verlangt waren ein Hauptrendering im Seitenverhältnis des Referenzbilds, mindestens 1080 Pixel an einer Seite, und zwei weitere Blickwinkel in 1080p, die Requisiten und Materialien zeigen. Die Arbeitsnotizen haken jeden Schritt ab: Modelle platzieren, Materialien zuweisen, Licht, Kamera, Render-Einstellungen, Testrenderings und ein letzter Durchgang in Photoshop.</p>
+        <h3><span data-lang="en">Credits</span><span data-lang="zh">致谢</span><span data-lang="tw">致謝</span><span data-lang="ja">クレジット</span><span data-lang="fr">Crédits</span><span data-lang="de">Credits</span></h3>
+        <p data-lang="en">The cup, both cabinets and the room layout are Yiyang’s. Other machines in the room were imported as finished models for the layout. Reference images belong to their owners and are not shown here.</p>
+        <p data-lang="zh">杯子、两台街机和房间布置都是 Yiyang 做的。房间里的其他机台是作为现成模型导入、用于布置的。参考图版权归原作者，这里没有展示。</p>
+        <p data-lang="tw">杯子、兩台街機和房間佈置都是 Yiyang 做的。房間裡的其他機台是作為現成模型匯入、用於佈置的。參考圖版權歸原作者，這裡沒有展示。</p>
+        <p data-lang="ja">カップ、2 台の筐体、部屋のレイアウトは Yiyang によるものです。部屋にあるほかの機械は、レイアウト用に完成モデルとして読み込んだものです。参考画像の権利は各所有者にあり、ここには載せていません。</p>
+        <p data-lang="fr">Le gobelet, les deux bornes et l’agencement de la salle sont de Yiyang. Les autres machines ont été importées comme modèles finis pour l’agencement. Les images de référence appartiennent à leurs auteurs et ne sont pas montrées ici.</p>
+        <p data-lang="de">Becher, beide Automaten und das Raumlayout stammen von Yiyang. Die übrigen Maschinen im Raum wurden als fertige Modelle für das Layout importiert. Referenzbilder gehören ihren Urhebern und werden hier nicht gezeigt.</p>
+      </section>
+      </div>
+    </div>
+    </div>
+
+    <aside class="end-cta">
+      <p><span data-lang="en">Want to talk about this project?</span><span data-lang="zh">想聊聊这个项目？</span><span data-lang="tw">想聊聊這個專案？</span><span data-lang="ja">このプロジェクトについて話しませんか？</span><span data-lang="fr">Envie d’en parler ?</span><span data-lang="de">Möchten Sie darüber sprechen?</span></p>
+      <a class="end-cta-main" href="mailto:antirender3@gmail.com"><span data-lang="en">Email me</span><span data-lang="zh">发邮件</span><span data-lang="tw">寄信</span><span data-lang="ja">メールする</span><span data-lang="fr">M’écrire</span><span data-lang="de">Schreiben Sie mir</span></a>
+      <a class="end-cta-alt" href="../about.html#resume"><span data-lang="en">Resume</span><span data-lang="zh">简历</span><span data-lang="tw">履歷</span><span data-lang="ja">履歴書</span><span data-lang="fr">CV</span><span data-lang="de">Lebenslauf</span></a>
+    </aside>
+
+    <nav class="pager" aria-label="Case studies">
+      <a class="prev" href="visual-language.html"><small><span data-lang="en">&larr; Previous</span><span data-lang="zh">&larr; 上一篇</span><span data-lang="tw">&larr; 上一篇</span><span data-lang="ja">&larr; 前へ</span><span data-lang="fr">&larr; Précédent</span><span data-lang="de">&larr; Zurück</span></small><b>Design and Visual Language</b></a>
+      <a class="next" href="maya-surfacing.html"><small><span data-lang="en">Next &rarr;</span><span data-lang="zh">下一篇 &rarr;</span><span data-lang="tw">下一篇 &rarr;</span><span data-lang="ja">次へ &rarr;</span><span data-lang="fr">Suivant &rarr;</span><span data-lang="de">Weiter &rarr;</span></small><b>Surfacing in Redshift</b></a>
+    </nav>
+    <a class="pager-all" href="../work.html" data-i18n="work.back">&larr; All work</a>
+  </div>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>&copy; Yiyang Zhang</span>
+      <a href="mailto:antirender3@gmail.com">antirender3@gmail.com</a>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">苏ICP备2024103495号</a>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  var sel = document.getElementById('ver');
+  if (!sel) return;
+  var link = document.getElementById('openLink');
+  var box = document.getElementById('previewBox');
+  var TXT = {
+    en: { open: 'Open ↗', live: 'Live preview · {v}' },
+    zh: { open: '打开 ↗', live: '实时预览 · {v}' },
+    tw: { open: '開啟 ↗', live: '即時預覽 · {v}' },
+    ja: { open: '開く ↗', live: 'ライブプレビュー · {v}' },
+    fr: { open: 'Ouvrir ↗', live: 'Aperçu en direct · {v}' },
+    de: { open: 'Öffnen ↗', live: 'Live-Vorschau · {v}' }
+  };
+  function lang() { var l = document.documentElement.getAttribute('lang'); return l === 'zh-Hans' ? 'zh' : l === 'zh-Hant' ? 'tw' : TXT[l] ? l : 'en'; }
+  function render(load) {
+    var o = sel.options[sel.selectedIndex], t = TXT[lang()];
+    link.href = sel.value; link.textContent = t.open;
+    box.querySelector('.preview-label').textContent = t.live.replace('{v}', o.textContent);
+    if (load) box.querySelector('iframe').src = sel.value;
+  }
+  sel.addEventListener('change', function () { render(true); });
+  window.demoRefresh = function () { render(false); };
+})();
+
+/* ===== Theme Toggle ===== */
+(function(){
+  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
+  function apply(t){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';try{localStorage.setItem(KEY,t);}catch(_){}}
+  var s;try{s=localStorage.getItem(KEY);}catch(_){}
+  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
+  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
+})();
+/* ===== i18n ===== */
+var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
+function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('[data-alt-zh]').forEach(function(el){var a=el.tagName==='IMG'?'alt':'aria-label';if(!el.hasAttribute('data-alt-en'))el.setAttribute('data-alt-en',el.getAttribute(a));el.setAttribute(a,(ak&&el.getAttribute('data-alt-'+ak))||el.getAttribute('data-alt-en'));});document.querySelectorAll('[data-t-zh]').forEach(function(el){if(!el.hasAttribute('data-t-en'))el.setAttribute('data-t-en',el.textContent);el.textContent=(ak&&el.getAttribute('data-t-'+ak))||el.getAttribute('data-t-en');});if(window.demoRefresh)window.demoRefresh();try{localStorage.setItem('siteLang',l);}catch(_){}}
+document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
+try{var _sl=localStorage.getItem('siteLang');if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
+  </script>
+<script src="../assets/chapter-nav.js"></script>
+<script src="../assets/theme-fade.js"></script>
+</body>
+</html>
