@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Dear Deer | Yiyang Zhang</title>
+  <meta name="description" content="Dear Deer began in 2021 as a six-track Logic Pro sketch. In February 2026 it was rebuilt on its own stems, recorded, mixed, mastered in three bounces and released."/>
+  <link rel="canonical" href="https://antirender.github.io/work/dear-deer.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="Yiyang Zhang"/>
+  <meta property="og:title" content="Dear Deer | Yiyang Zhang"/>
+  <meta property="og:description" content="Dear Deer began in 2021 as a six-track Logic Pro sketch. In February 2026 it was rebuilt on its own stems, recorded, mixed, mastered in three bounces and released."/>
+  <meta property="og:url" content="https://antirender.github.io/work/dear-deer.html"/>
+  <meta property="og:image" content="https://antirender.github.io/work/dear-deer/og.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="../favicon.ico"/>
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png"/>
+  <link rel="preload" href="../assets/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/inter/inter.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
+    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
+    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
+    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
+    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
+    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
+    html:not([lang="de"]) [data-lang="de"]{display:none!important}
+    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
+    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
+  </style>
+  <style>
+    /* Latest version: four chapters */
+    .cs-latest .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:560px){.cs-latest .project-hero .meta{grid-template-columns:1fr}}
+    .content ol.parts{margin:1rem 0 1.5rem}
+    .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.content ol.parts.parts--three,.content ol.parts.parts--two{grid-template-columns:1fr}}
+    .cs-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem;align-items:start}
+    .cs-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cs-figs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .cs-figs--narrow{max-width:560px}
+    .cs-figs--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
+    @media(max-width:640px){.cs-figs--2{grid-template-columns:1fr}.cs-figs--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .cs-fig{margin:0}
+    .cs-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
+    .cs-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
+    .cs-table{margin:1rem 0 1.5rem}
+    .cs-table table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+    .cs-table th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
+    .cs-table td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
+    .cs-table td.k{font-weight:750;color:var(--ink);white-space:nowrap}
+    @media(max-width:640px){
+      .cs-table table,.cs-table tbody,.cs-table tr,.cs-table td{display:block;width:auto}
+      .cs-table thead{display:none}
+      .cs-table tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
+      .cs-table td{border:0;padding:.2rem 0}
+    }
+    .content blockquote.cs-quote{margin:1rem 0 1.25rem;padding:.8rem 1rem;border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);font-size:.98rem;line-height:1.55}
+    .content blockquote.cs-quote p{margin:0}
+    .cs-flow{display:flex;gap:.4rem;align-items:stretch;margin:1rem 0 1.5rem}
+    .cs-flow .node{flex:1 1 0;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.65rem .7rem;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;line-height:1.45;color:var(--sub)}
+    .cs-flow .node b{color:var(--ink);font-size:.95rem}
+    .cs-flow .arr{align-self:center;flex:0 0 auto;font-size:1.1rem;font-weight:700;color:var(--muted)}
+    @media(max-width:760px){.cs-flow{flex-direction:column}.cs-flow .arr{transform:rotate(90deg);line-height:1}}
+    .cs-vers{list-style:none;padding:0;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+    .content ol.cs-vers li{margin:0;max-width:none;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem}
+    .cs-vers b{color:var(--ink);font-size:.98rem}
+    .cs-vers .why{font-size:.9rem;color:var(--sub);line-height:1.5}
+    .cs-latest .links{margin-top:0}
+    .content .cs-note{font-size:.82rem;color:var(--muted);line-height:1.5}
+    .content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
+    .content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}
+  </style>
+  <style>
+    .dd-cover{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:1.5rem;align-items:center;margin:1.5rem 0 2rem}
+    .dd-cover > img{width:100%;height:auto;border-radius:12px;border:1px solid var(--border)}
+    @media(max-width:640px){.dd-cover{grid-template-columns:1fr}.dd-cover > img{max-width:320px}}
+    .dd-pair{display:grid;gap:.75rem;margin:.5rem 0 1rem}
+    .dd-listen{margin:0;padding:.7rem .85rem;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+    .dd-listen figcaption{font-size:.85rem;font-weight:650;color:var(--ink);margin-bottom:.4rem}
+    .dd-listen audio{width:100%;height:36px;display:block}
+    .dd-credit{font-size:.85rem;color:var(--muted);margin:.35rem 0 0}
+    .dd-credit a{font-weight:600}
+    .dd-wave{margin:1rem 0 1.5rem;padding:.9rem 1rem;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+    .dd-wave-row{display:grid;grid-template-columns:7.5rem 1fr;gap:.75rem;align-items:center;color:var(--muted)}
+    .dd-wave-row + .dd-wave-row{margin-top:.5rem}
+    .dd-wave-row > span{font-size:.82rem;font-weight:650;color:var(--sub)}
+    .dd-wave-row.dd-new{color:var(--accent)}
+    .dd-wave svg{width:100%;height:64px;display:block}
+    .dd-wave figcaption{font-size:.82rem;color:var(--muted);margin-top:.6rem;line-height:1.45}
+    @media(max-width:560px){.dd-wave-row{grid-template-columns:1fr;gap:.25rem}}
+  </style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Dear Deer", "description": "Dear Deer began in 2021 as a six-track Logic Pro sketch. In February 2026 it was rebuilt on its own stems, recorded, mixed, mastered in three bounces and released.", "url": "https://antirender.github.io/work/dear-deer.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/dear-deer/og.jpg"}</script>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Yiyang Zhang <small>Interaction Design</small></a>
+      <nav class="primary" aria-label="Primary">
+        <ul>
+          <li><a href="../work.html" class="active" aria-current="true" data-i18n="nav.work">Work</a></li>
+          <li><a href="../about.html" data-i18n="nav.about">About</a></li>
+          <!-- <li><a href="../about.html#resume" data-i18n="nav.resume">Resume</a></li> -->
+          <li><a href="../music.html" data-i18n="nav.music">Beyond design</a></li>
+          <!-- <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li> -->
+        </ul>
+      </nav>
+      <div class="site-tools">
+        <select class="lang-sel" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="zh-CN">简中</option>
+          <option value="zh-TW">繁中</option>
+          <option value="ja">日本語</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+        </select>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <a class="back" href="../work.html" data-i18n="work.back">&larr; All work</a>
+
+    <div class="cs-latest">
+    <div class="project-hero">
+      <span class="eyebrow"><span data-lang="en">Music production · 2021 and 2026</span><span data-lang="zh">音乐制作 · 2021 与 2026</span><span data-lang="tw">音樂製作 · 2021 與 2026</span><span data-lang="ja">音楽制作 · 2021 年と 2026 年</span><span data-lang="fr">Production musicale · 2021 et 2026</span><span data-lang="de">Musikproduktion · 2021 und 2026</span></span>
+      <h1><span data-lang="en">Dear Deer: a sketch from 2021, finished and released five years later</span><span data-lang="zh">Dear Deer：2021 年的草稿，五年后完成并发行</span><span data-lang="tw">Dear Deer：2021 年的草稿，五年後完成並發行</span><span data-lang="ja">Dear Deer：2021 年のスケッチを、5 年後に完成させてリリース</span><span data-lang="fr">Dear Deer : une esquisse de 2021, terminée et publiée cinq ans plus tard</span><span data-lang="de">Dear Deer: eine Skizze von 2021, fünf Jahre später fertiggestellt und veröffentlicht</span></h1>
+      <p data-lang="en">Dear Deer started in January 2021 as a Logic Pro project with six instrument tracks. It was bounced into stems that February and then left alone. In February 2026 the project was reopened, rebuilt around those stems with new recordings and a full mix and master, and released on 12 February 2026. The page follows the project files from the first session to the final bounce.</p>
+      <p data-lang="zh">Dear Deer 始于 2021 年 1 月，当时是一个只有六条乐器轨的 Logic Pro 工程。同年 2 月导出了分轨，之后就一直放着。2026 年 2 月重新打开这个工程，以那些分轨为基础，加入新的录音，完成混音和母带，并在 2026 年 2 月 12 日发行。这一页按工程文件的顺序，从第一次打开写到最后一次导出。</p>
+      <p data-lang="tw">Dear Deer 始於 2021 年 1 月，當時是一個只有六條樂器軌的 Logic Pro 專案。同年 2 月匯出了分軌，之後就一直放著。2026 年 2 月重新打開這個專案，以那些分軌為基礎，加入新的錄音，完成混音和母帶，並在 2026 年 2 月 12 日發行。這一頁按專案檔案的順序，從第一次打開寫到最後一次匯出。</p>
+      <p data-lang="ja">Dear Deer は 2021 年 1 月、6 つの音源トラックだけの Logic Pro プロジェクトとして始まりました。同年 2 月にステムを書き出したあと、そのまま置かれていました。2026 年 2 月にプロジェクトを開き直し、そのステムを土台に新しい録音を加え、ミックスとマスタリングを仕上げて 2026 年 2 月 12 日にリリースしました。このページはプロジェクトファイルを順に追い、最初のセッションから最後の書き出しまでをたどります。</p>
+      <p data-lang="fr">Dear Deer commence en janvier 2021 comme un projet Logic Pro de six pistes d’instruments. Les stems sont exportés en février, puis le projet reste de côté. En février 2026, il est rouvert, reconstruit autour de ces stems avec de nouveaux enregistrements, un mixage et un mastering complets, puis publié le 12 février 2026. La page suit les fichiers du projet, de la première séance au dernier export.</p>
+      <p data-lang="de">Dear Deer beginnt im Januar 2021 als Logic-Pro-Projekt mit sechs Instrumentenspuren. Im Februar werden Stems exportiert, danach bleibt das Projekt liegen. Im Februar 2026 wird es wieder geöffnet, um diese Stems herum mit neuen Aufnahmen, vollständigem Mix und Mastering neu aufgebaut und am 12. Februar 2026 veröffentlicht. Die Seite folgt den Projektdateien von der ersten Sitzung bis zum letzten Bounce.</p>
+      <div class="meta">
+        <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">Writing, arrangement, mixing and mastering</span><span data-lang="zh">作曲、编曲、混音和母带</span><span data-lang="tw">作曲、編曲、混音和母帶</span><span data-lang="ja">作曲、編曲、ミックス、マスタリング</span><span data-lang="fr">Composition, arrangement, mixage et mastering</span><span data-lang="de">Komposition, Arrangement, Mix und Mastering</span></span>
+        <span><strong><span data-lang="en">Tools</span><span data-lang="zh">工具</span><span data-lang="tw">工具</span><span data-lang="ja">ツール</span><span data-lang="fr">Outils</span><span data-lang="de">Werkzeuge</span></strong> Logic Pro · Jup-8 V4 · Sausage Fattener · FabFilter Pro-Q 3 · Pro-L 2 · Mastering Assistant</span>
+        <span><strong><span data-lang="en">Timeline</span><span data-lang="zh">时间</span><span data-lang="tw">時間</span><span data-lang="ja">期間</span><span data-lang="fr">Durée</span><span data-lang="de">Zeitraum</span></strong> <span data-lang="en">Sketch: January to February 2021 · Finish: 8 to 12 February 2026</span><span data-lang="zh">草稿：2021 年 1 月至 2 月 · 完成：2026 年 2 月 8 日至 12 日</span><span data-lang="tw">草稿：2021 年 1 月至 2 月 · 完成：2026 年 2 月 8 日至 12 日</span><span data-lang="ja">スケッチ：2021 年 1〜2 月 · 完成：2026 年 2 月 8〜12 日</span><span data-lang="fr">Esquisse : janvier à février 2021 · Finition : 8 au 12 février 2026</span><span data-lang="de">Skizze: Januar bis Februar 2021 · Fertigstellung: 8. bis 12. Februar 2026</span></span>
+        <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">Released 12 February 2026 · 3:23 · 6 tracks grew to 21</span><span data-lang="zh">2026 年 2 月 12 日发行 · 3:23 · 从 6 轨扩展到 21 轨</span><span data-lang="tw">2026 年 2 月 12 日發行 · 3:23 · 從 6 軌擴展到 21 軌</span><span data-lang="ja">2026 年 2 月 12 日リリース · 3:23 · 6 トラックから 21 トラックへ</span><span data-lang="fr">Publié le 12 février 2026 · 3:23 · de 6 à 21 pistes</span><span data-lang="de">Veröffentlicht am 12. Februar 2026 · 3:23 · von 6 auf 21 Spuren</span></span>
+      </div>
+    </div>
+
+    <div class="dd-cover"><img src="dear-deer/cover-800.webp" width="800" height="800" alt="Dear Deer cover art: a girl in a red cape holds a fawn in a forest, with a burning cabin behind them" data-alt-zh="Dear Deer 封面：森林里，披红斗篷的女孩抱着一只小鹿，身后是一座着火的小木屋" data-alt-tw="Dear Deer 封面：森林裡，披紅斗篷的女孩抱著一隻小鹿，身後是一座著火的小木屋" data-alt-ja="Dear Deer のジャケット：森で赤いケープの少女が子鹿を抱き、背後で小屋が燃えている" data-alt-fr="Pochette de Dear Deer : une fille en cape rouge tient un faon dans une forêt, devant une cabane en feu" data-alt-de="Cover von Dear Deer: ein Mädchen im roten Umhang hält ein Rehkitz im Wald, dahinter brennt eine Hütte"><div>        <div class="dd-pair">
+          <figure class="dd-listen"><figcaption><span data-lang="en">2021 sketch, bars 38 to 52</span><span data-lang="zh">2021 年草稿，第 38 到 52 小节</span><span data-lang="tw">2021 年草稿，第 38 到 52 小節</span><span data-lang="ja">2021 年のスケッチ、38〜52 小節</span><span data-lang="fr">Esquisse 2021, mesures 38 à 52</span><span data-lang="de">Skizze 2021, Takte 38 bis 52</span></figcaption><audio controls preload="none" src="dear-deer/sketch-2021.m4a"></audio></figure>
+          <figure class="dd-listen"><figcaption><span data-lang="en">2026 master, the same bars</span><span data-lang="zh">2026 年母带，同样的小节</span><span data-lang="tw">2026 年母帶，同樣的小節</span><span data-lang="ja">2026 年のマスター、同じ小節</span><span data-lang="fr">Master 2026, les mêmes mesures</span><span data-lang="de">Master 2026, dieselben Takte</span></figcaption><audio controls preload="none" src="dear-deer/master-2026.m4a"></audio></figure>
+        </div><p class="dd-credit"><span data-lang="en">Cover art by </span><span data-lang="zh">封面插画：</span><span data-lang="tw">封面插畫：</span><span data-lang="ja">ジャケットイラスト：</span><span data-lang="fr">Illustration de pochette : </span><span data-lang="de">Cover-Illustration: </span><a href="https://tataqwq233.carrd.co" target="_blank" rel="noopener">TaTa (tataqwq233) ↗</a></p><p class="dd-credit"><a href="https://open.spotify.com/track/1x9cwZclgWFJTPFpwgvHFd" target="_blank" rel="noopener"><span data-lang="en">Full track on Spotify</span><span data-lang="zh">在 Spotify 听完整版</span><span data-lang="tw">在 Spotify 聽完整版</span><span data-lang="ja">Spotify でフル再生</span><span data-lang="fr">Le morceau complet sur Spotify</span><span data-lang="de">Ganzer Track auf Spotify</span> ↗</a></p></div></div>
+
+    <div class="cs">
+      <nav class="chapter-nav" aria-label="Chapters"><a href="#background"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></a><a href="#process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a><a href="#outcome"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></a></nav>
+      <div class="content">
+      <section class="chapter" id="background">
+        <h2 class="chapter-title"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></h2>
+        <p class="chapter-lede" data-lang="en">The 2021 project is a complete arrangement for synthesizers: MIDI only, with a single limiter on the output.</p>
+        <p class="chapter-lede" data-lang="zh">2021 年的工程已经是一首完整的合成器编曲：全是 MIDI，总输出上只有一个限制器。</p>
+        <p class="chapter-lede" data-lang="tw">2021 年的專案已經是一首完整的合成器編曲：全是 MIDI，總輸出上只有一個限制器。</p>
+        <p class="chapter-lede" data-lang="ja">2021 年のプロジェクトはシンセだけで完成した編曲です。中身は MIDI のみで、出力にはリミッターが 1 つだけ。</p>
+        <p class="chapter-lede" data-lang="fr">Le projet de 2021 est un arrangement complet pour synthétiseurs : uniquement du MIDI, avec un seul limiteur en sortie.</p>
+        <p class="chapter-lede" data-lang="de">Das Projekt von 2021 ist ein vollständiges Arrangement für Synthesizer: nur MIDI, mit einem einzigen Limiter auf der Summe.</p>
+        <h3><span data-lang="en">Six instrument tracks, one tempo, no audio</span><span data-lang="zh">六条乐器轨，一个速度，没有音频</span><span data-lang="tw">六條樂器軌，一個速度，沒有音訊</span><span data-lang="ja">音源トラック 6 本、テンポは 1 つ、オーディオはなし</span><span data-lang="fr">Six pistes d’instruments, un tempo, aucun audio</span><span data-lang="de">Sechs Instrumentenspuren, ein Tempo, kein Audio</span></h3>
+        <p data-lang="en">The project was created on 26 January 2021 at 116 BPM in 4/4 and 48 kHz. All six tracks are software instruments played from MIDI regions, using Logic patches such as Cobalt, Total Symmetry and A Prayer, with Arturia’s Jup-8 V4 on one of them. The arrangement runs to about 85 bars.</p>
+        <p data-lang="zh">工程创建于 2021 年 1 月 26 日，速度 116 BPM，4/4 拍，采样率 48 kHz。六条轨都是由 MIDI 片段驱动的软件乐器，用了 Logic 的 Cobalt、Total Symmetry、A Prayer 等音色，其中一条用的是 Arturia 的 Jup-8 V4。编曲长约 85 小节。</p>
+        <p data-lang="tw">專案建立於 2021 年 1 月 26 日，速度 116 BPM，4/4 拍，取樣率 48 kHz。六條軌都是由 MIDI 片段驅動的軟體樂器，用了 Logic 的 Cobalt、Total Symmetry、A Prayer 等音色，其中一條用的是 Arturia 的 Jup-8 V4。編曲長約 85 小節。</p>
+        <p data-lang="ja">プロジェクトは 2021 年 1 月 26 日に作成され、116 BPM、4/4 拍子、48 kHz です。6 トラックはすべて MIDI リージョンで鳴らすソフト音源で、Logic の Cobalt、Total Symmetry、A Prayer などの音色を使い、1 本は Arturia の Jup-8 V4 です。編曲は約 85 小節あります。</p>
+        <p data-lang="fr">Le projet est créé le 26 janvier 2021, à 116 BPM, en 4/4 et à 48 kHz. Les six pistes sont des instruments virtuels joués par des régions MIDI, avec des sons Logic comme Cobalt, Total Symmetry et A Prayer, et le Jup-8 V4 d’Arturia sur l’une d’elles. L’arrangement compte environ 85 mesures.</p>
+        <p data-lang="de">Das Projekt entsteht am 26. Januar 2021 mit 116 BPM, 4/4 und 48 kHz. Alle sechs Spuren sind Software-Instrumente aus MIDI-Regionen, mit Logic-Klängen wie Cobalt, Total Symmetry und A Prayer, auf einer davon Arturias Jup-8 V4. Das Arrangement umfasst etwa 85 Takte.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="dear-deer/logic-2021.webp" target="_blank" rel="noopener"><img src="dear-deer/logic-2021.webp" srcset="dear-deer/logic-2021-800w.webp 800w, dear-deer/logic-2021.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="542" loading="lazy" alt="The 2021 Logic arrangement with six green MIDI tracks around bar 41" data-alt-zh="2021 年的 Logic 编曲，第 41 小节附近的六条绿色 MIDI 轨" data-alt-tw="2021 年的 Logic 編曲，第 41 小節附近的六條綠色 MIDI 軌" data-alt-ja="2021 年の Logic の編曲。41 小節付近の緑の MIDI トラック 6 本" data-alt-fr="L’arrangement Logic de 2021, six pistes MIDI vertes autour de la mesure 41" data-alt-de="Das Logic-Arrangement von 2021, sechs grüne MIDI-Spuren um Takt 41"></a><figcaption><span data-lang="en">The project window as Logic saved it on 26 January 2021.</span><span data-lang="zh">2021 年 1 月 26 日 Logic 保存时的工程窗口。</span><span data-lang="tw">2021 年 1 月 26 日 Logic 儲存時的專案視窗。</span><span data-lang="ja">2021 年 1 月 26 日に Logic が保存したプロジェクト画面。</span><span data-lang="fr">La fenêtre du projet telle que Logic l’a enregistrée le 26 janvier 2021.</span><span data-lang="de">Das Projektfenster, wie Logic es am 26. Januar 2021 gespeichert hat.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">Stems were printed in February 2021, then the project waited</span><span data-lang="zh">2021 年 2 月导出分轨，之后工程就搁置了</span><span data-lang="tw">2021 年 2 月匯出分軌，之後專案就擱置了</span><span data-lang="ja">2021 年 2 月にステムを書き出し、そこで止まった</span><span data-lang="fr">Les stems sont exportés en février 2021, puis le projet attend</span><span data-lang="de">Im Februar 2021 werden Stems gedruckt, dann wartet das Projekt</span></h3>
+        <p data-lang="en">On 3 February 2021 the instruments were bounced to six stems, bass, drum, pad, pluck, pluck2 and vox, each exactly 3:23 long, together with two full-length bounces and a version with a vocal. The two full bounces are 16-bit files at about −11 LUFS. The project was last saved in October 2021.</p>
+        <p data-lang="zh">2021 年 2 月 3 日，乐器被导出成六条分轨：bass、drum、pad、pluck、pluck2 和 vox，每条都正好 3 分 23 秒；同时还导出了两个完整版和一个带人声的版本。两个完整版是 16 位文件，响度约 −11 LUFS。工程最后一次保存是在 2021 年 10 月。</p>
+        <p data-lang="tw">2021 年 2 月 3 日，樂器被匯出成六條分軌：bass、drum、pad、pluck、pluck2 和 vox，每條都正好 3 分 23 秒；同時還匯出了兩個完整版和一個帶人聲的版本。兩個完整版是 16 位元檔案，響度約 −11 LUFS。專案最後一次儲存是在 2021 年 10 月。</p>
+        <p data-lang="ja">2021 年 2 月 3 日、音源は bass、drum、pad、pluck、pluck2、vox の 6 本のステムに書き出されました。どれもちょうど 3 分 23 秒です。あわせてフル尺の書き出し 2 本とボーカル入りの版も作られました。フル尺の 2 本は 16 ビットで、ラウドネスは約 −11 LUFS。プロジェクトの最後の保存は 2021 年 10 月です。</p>
+        <p data-lang="fr">Le 3 février 2021, les instruments sont exportés en six stems, bass, drum, pad, pluck, pluck2 et vox, tous d’exactement 3 min 23, avec deux exports complets et une version chantée. Les deux exports complets sont en 16 bits, à environ −11 LUFS. Le projet est enregistré pour la dernière fois en octobre 2021.</p>
+        <p data-lang="de">Am 3. Februar 2021 werden die Instrumente in sechs Stems gebounct, bass, drum, pad, pluck, pluck2 und vox, jeder genau 3:23 lang, dazu zwei Bounces in voller Länge und eine Version mit Gesang. Die beiden vollen Bounces sind 16-Bit-Dateien bei etwa −11 LUFS. Zuletzt gespeichert wird das Projekt im Oktober 2021.</p>
+      </section>
+      <section class="chapter" id="process">
+        <h2 class="chapter-title"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></h2>
+        <p class="chapter-lede" data-lang="en">Five days in February 2026: copy the old project, rebuild it on its own stems, record, then bounce three times.</p>
+        <p class="chapter-lede" data-lang="zh">2026 年 2 月的五天：复制旧工程，用它自己的分轨重建，录音，然后导出三次。</p>
+        <p class="chapter-lede" data-lang="tw">2026 年 2 月的五天：複製舊專案，用它自己的分軌重建，錄音，然後匯出三次。</p>
+        <p class="chapter-lede" data-lang="ja">2026 年 2 月の 5 日間。古いプロジェクトを複製し、自分のステムで組み直し、録音して、3 回書き出しました。</p>
+        <p class="chapter-lede" data-lang="fr">Cinq jours en février 2026 : copier l’ancien projet, le reconstruire sur ses propres stems, enregistrer, puis exporter trois fois.</p>
+        <p class="chapter-lede" data-lang="de">Fünf Tage im Februar 2026: das alte Projekt kopieren, auf seinen eigenen Stems neu aufbauen, aufnehmen und dreimal bouncen.</p>
+        <div class="cs-flow">
+          <div class="node"><b><span data-lang="en">8 Feb</span><span data-lang="zh">2 月 8 日</span><span data-lang="tw">2 月 8 日</span><span data-lang="ja">2 月 8 日</span><span data-lang="fr">8 fév.</span><span data-lang="de">8. Feb.</span></b><span><span data-lang="en">Project copied, cover art file saved</span><span data-lang="zh">复制工程，保存封面文件</span><span data-lang="tw">複製專案，儲存封面檔案</span><span data-lang="ja">プロジェクトを複製、ジャケット画像を保存</span><span data-lang="fr">Projet copié, fichier de pochette enregistré</span><span data-lang="de">Projekt kopiert, Cover-Datei gespeichert</span></span></div>
+          <span class="arr" aria-hidden="true">→</span>
+          <div class="node"><b><span data-lang="en">10 Feb</span><span data-lang="zh">2 月 10 日</span><span data-lang="tw">2 月 10 日</span><span data-lang="ja">2 月 10 日</span><span data-lang="fr">10 fév.</span><span data-lang="de">10. Feb.</span></b><span><span data-lang="en">Rebuilt on the 2021 stems, new recording, first bounce</span><span data-lang="zh">用 2021 年分轨重建，新录音，第一次导出</span><span data-lang="tw">用 2021 年分軌重建，新錄音，第一次匯出</span><span data-lang="ja">2021 年のステムで再構築、新録音、1 回目の書き出し</span><span data-lang="fr">Reconstruit sur les stems de 2021, nouvel enregistrement, premier export</span><span data-lang="de">Auf den Stems von 2021 neu aufgebaut, neue Aufnahme, erster Bounce</span></span></div>
+          <span class="arr" aria-hidden="true">→</span>
+          <div class="node"><b><span data-lang="en">11 Feb</span><span data-lang="zh">2 月 11 日</span><span data-lang="tw">2 月 11 日</span><span data-lang="ja">2 月 11 日</span><span data-lang="fr">11 fév.</span><span data-lang="de">11. Feb.</span></b><span><span data-lang="en">Two more takes, second bounce</span><span data-lang="zh">再加两段录音，第二次导出</span><span data-lang="tw">再加兩段錄音，第二次匯出</span><span data-lang="ja">テイクを 2 本追加、2 回目の書き出し</span><span data-lang="fr">Deux prises de plus, deuxième export</span><span data-lang="de">Zwei weitere Takes, zweiter Bounce</span></span></div>
+          <span class="arr" aria-hidden="true">→</span>
+          <div class="node"><b><span data-lang="en">12 Feb</span><span data-lang="zh">2 月 12 日</span><span data-lang="tw">2 月 12 日</span><span data-lang="ja">2 月 12 日</span><span data-lang="fr">12 fév.</span><span data-lang="de">12. Feb.</span></b><span><span data-lang="en">Final master, release</span><span data-lang="zh">最终母带，发行</span><span data-lang="tw">最終母帶，發行</span><span data-lang="ja">最終マスター、リリース</span><span data-lang="fr">Master final, publication</span><span data-lang="de">Finaler Master, Veröffentlichung</span></span></div>
+        </div>
+        <h3><span data-lang="en">The old arrangement came back as audio, so it could be mixed</span><span data-lang="zh">旧编曲以音频的形式回来，这样才能混音</span><span data-lang="tw">舊編曲以音訊的形式回來，這樣才能混音</span><span data-lang="ja">古い編曲をオーディオとして戻し、ミックスできるようにした</span><span data-lang="fr">L’ancien arrangement revient en audio, pour pouvoir être mixé</span><span data-lang="de">Das alte Arrangement kommt als Audio zurück, damit es gemischt werden kann</span></h3>
+        <p data-lang="en">The 2021 project was first opened as a copy on 8 February. On 10 February a new session was built from the six 2021 stems and the two old full bounces, placed on audio tracks starting at bar 1. From then on the 2021 parts were edited as audio and processed one by one.</p>
+        <p data-lang="zh">2 月 8 日先以副本方式打开 2021 年的工程。2 月 10 日新建了一个工程，把 2021 年的六条分轨和两个旧完整版放到音频轨上，全部从第 1 小节开始。从这时起，2021 年的各个声部都作为音频来编辑，并逐条处理。</p>
+        <p data-lang="tw">2 月 8 日先以副本方式打開 2021 年的專案。2 月 10 日新建了一個專案，把 2021 年的六條分軌和兩個舊完整版放到音訊軌上，全部從第 1 小節開始。從這時起，2021 年的各個聲部都作為音訊來編輯，並逐條處理。</p>
+        <p data-lang="ja">2 月 8 日にまず 2021 年のプロジェクトを複製として開きました。2 月 10 日には新しいセッションを作り、2021 年の 6 本のステムと古いフル尺 2 本をオーディオトラックに置き、すべて 1 小節目から並べました。ここから 2021 年の各パートはオーディオとして編集され、1 本ずつ処理されました。</p>
+        <p data-lang="fr">Le projet de 2021 est d’abord ouvert en copie le 8 février. Le 10 février, une nouvelle séance est montée à partir des six stems de 2021 et des deux anciens exports complets, posés sur des pistes audio dès la mesure 1. Dès lors, les parties de 2021 sont éditées en audio et traitées une à une.</p>
+        <p data-lang="de">Das Projekt von 2021 wird am 8. Februar zuerst als Kopie geöffnet. Am 10. Februar entsteht eine neue Sitzung aus den sechs Stems von 2021 und den beiden alten vollen Bounces, auf Audiospuren ab Takt 1. Ab da werden die Stimmen von 2021 als Audio editiert und einzeln bearbeitet.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="dear-deer/logic-2026-sketch.webp" target="_blank" rel="noopener"><img src="dear-deer/logic-2026-sketch.webp" srcset="dear-deer/logic-2026-sketch-800w.webp 800w, dear-deer/logic-2026-sketch.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="551" loading="lazy" alt="The 2021 arrangement opened in 2026, six MIDI tracks across about 85 bars" data-alt-zh="2026 年打开的 2021 年编曲，六条 MIDI 轨，约 85 小节" data-alt-tw="2026 年打開的 2021 年編曲，六條 MIDI 軌，約 85 小節" data-alt-ja="2026 年に開いた 2021 年の編曲。MIDI トラック 6 本、約 85 小節" data-alt-fr="L’arrangement de 2021 ouvert en 2026, six pistes MIDI sur environ 85 mesures" data-alt-de="Das Arrangement von 2021, 2026 geöffnet, sechs MIDI-Spuren über etwa 85 Takte"></a><figcaption><span data-lang="en">The whole 2021 arrangement, opened again as a copy in February 2026.</span><span data-lang="zh">整首 2021 年的编曲，2026 年 2 月以副本重新打开。</span><span data-lang="tw">整首 2021 年的編曲，2026 年 2 月以副本重新打開。</span><span data-lang="ja">2021 年の編曲全体。2026 年 2 月に複製として開き直したもの。</span><span data-lang="fr">Tout l’arrangement de 2021, rouvert en copie en février 2026.</span><span data-lang="de">Das ganze Arrangement von 2021, im Februar 2026 als Kopie wieder geöffnet.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="dear-deer/logic-2026-final.webp" target="_blank" rel="noopener"><img src="dear-deer/logic-2026-final.webp" srcset="dear-deer/logic-2026-final-800w.webp 800w, dear-deer/logic-2026-final.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="936" loading="lazy" alt="The 2026 session: new vocal and recording tracks above blue audio stems named bass, drum, pad, pluck, pluck2 and vox" data-alt-zh="2026 年的工程：新的人声和录音轨在上，下面是名为 bass、drum、pad、pluck、pluck2、vox 的蓝色音频分轨" data-alt-tw="2026 年的專案：新的人聲和錄音軌在上，下面是名為 bass、drum、pad、pluck、pluck2、vox 的藍色音訊分軌" data-alt-ja="2026 年のセッション。上に新しいボーカルと録音のトラック、下に bass、drum、pad、pluck、pluck2、vox の青いオーディオステム" data-alt-fr="La séance 2026 : nouvelles pistes de voix et d’enregistrement au-dessus des stems audio bleus bass, drum, pad, pluck, pluck2 et vox" data-alt-de="Die Sitzung 2026: neue Gesangs- und Aufnahmespuren über den blauen Audio-Stems bass, drum, pad, pluck, pluck2 und vox"></a><figcaption><span data-lang="en">The final session on 12 February 2026: 21 tracks, with the 2021 stems in blue and the old full bounces at the bottom.</span><span data-lang="zh">2026 年 2 月 12 日的最终工程：21 条轨，蓝色的是 2021 年的分轨，最下面是旧的完整版。</span><span data-lang="tw">2026 年 2 月 12 日的最終專案：21 條軌，藍色的是 2021 年的分軌，最下面是舊的完整版。</span><span data-lang="ja">2026 年 2 月 12 日の最終セッション。21 トラックで、青が 2021 年のステム、いちばん下が古いフル尺。</span><span data-lang="fr">La séance finale du 12 février 2026 : 21 pistes, les stems de 2021 en bleu et les anciens exports complets en bas.</span><span data-lang="de">Die finale Sitzung am 12. Februar 2026: 21 Spuren, die Stems von 2021 in Blau, unten die alten vollen Bounces.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">A new recording was cut into five takes, and two were left out</span><span data-lang="zh">新录音被剪成五段，其中两段没用</span><span data-lang="tw">新錄音被剪成五段，其中兩段沒用</span><span data-lang="ja">新しい録音を 5 テイクに切り分け、2 本は使わなかった</span><span data-lang="fr">Un nouvel enregistrement est découpé en cinq prises, dont deux restent de côté</span><span data-lang="de">Eine neue Aufnahme wird in fünf Takes geschnitten, zwei bleiben draußen</span></h3>
+        <p data-lang="en">A 24-second recording dated 10 February was imported that afternoon and cut into takes, two on 10 February and two more on 11 February. Two of them stay unused in the final project, next to a file simply named “do not use”. Two vocal instrument tracks using Logic’s Dance Vocal patch sit above it.</p>
+        <p data-lang="zh">一段标着 2 月 10 日、长 24 秒的录音当天下午被导入，并剪成几段：10 日两段，11 日又加了两段。最终工程里有两段没有用上，旁边还有一个文件干脆叫“不要用”。录音轨上方是两条用了 Logic“舞曲人声”音色的人声乐器轨。</p>
+        <p data-lang="tw">一段標著 2 月 10 日、長 24 秒的錄音當天下午被匯入，並剪成幾段：10 日兩段，11 日又加了兩段。最終專案裡有兩段沒有用上，旁邊還有一個檔案乾脆叫「不要用」。錄音軌上方是兩條用了 Logic「舞曲人聲」音色的人聲樂器軌。</p>
+        <p data-lang="ja">2 月 10 日付けの 24 秒の録音をその日の午後に取り込み、テイクに分けました。10 日に 2 本、11 日にさらに 2 本です。最終プロジェクトでは 2 本が未使用のまま残り、その横には「使わない」という名前のファイルもあります。録音の上には、Logic の Dance Vocal 音色を使うボーカル音源トラックが 2 本あります。</p>
+        <p data-lang="fr">Un enregistrement de 24 secondes daté du 10 février est importé l’après-midi même et découpé en prises, deux le 10 février et deux autres le 11. Deux d’entre elles restent inutilisées dans le projet final, à côté d’un fichier simplement nommé « à ne pas utiliser ». Au-dessus, deux pistes d’instrument vocal utilisent le son Dance Vocal de Logic.</p>
+        <p data-lang="de">Eine 24 Sekunden lange Aufnahme vom 10. Februar wird am selben Nachmittag importiert und in Takes geschnitten, zwei am 10. und zwei weitere am 11. Februar. Zwei davon bleiben im finalen Projekt ungenutzt, neben einer Datei namens „nicht verwenden“. Darüber liegen zwei Vocal-Instrumentenspuren mit Logics Dance-Vocal-Klang.</p>
+        <h3><span data-lang="en">Bass and master bus took most of the processing</span><span data-lang="zh">处理主要集中在贝斯和总线上</span><span data-lang="tw">處理主要集中在貝斯和總線上</span><span data-lang="ja">処理の大半はベースとマスターバス</span><span data-lang="fr">La basse et le bus master reçoivent l’essentiel du traitement</span><span data-lang="de">Bass und Summe bekommen die meiste Bearbeitung</span></h3>
+        <p data-lang="en">The bass stem runs through Sausage Fattener, Logic’s SubBass and FabFilter Pro-Q 3. The stereo output carries Logic’s Mastering Assistant, Pro-Q 3 and the Pro-L 2 limiter.</p>
+        <p data-lang="zh">bass 分轨依次经过 Sausage Fattener、Logic 的 SubBass 和 FabFilter Pro-Q 3。总输出上挂着 Logic 的母带助理、Pro-Q 3 和 Pro-L 2 限制器。</p>
+        <p data-lang="tw">bass 分軌依次經過 Sausage Fattener、Logic 的 SubBass 和 FabFilter Pro-Q 3。總輸出上掛著 Logic 的母帶助理、Pro-Q 3 和 Pro-L 2 限制器。</p>
+        <p data-lang="ja">bass のステムは Sausage Fattener、Logic の SubBass、FabFilter Pro-Q 3 を通ります。ステレオアウトには Logic の Mastering Assistant、Pro-Q 3、リミッターの Pro-L 2 が入っています。</p>
+        <p data-lang="fr">La stem de basse passe par Sausage Fattener, le SubBass de Logic et FabFilter Pro-Q 3. La sortie stéréo porte le Mastering Assistant de Logic, Pro-Q 3 et le limiteur Pro-L 2.</p>
+        <p data-lang="de">Der Bass-Stem läuft durch Sausage Fattener, Logics SubBass und FabFilter Pro-Q 3. Auf der Stereosumme liegen Logics Mastering Assistant, Pro-Q 3 und der Limiter Pro-L 2.</p>
+        <h3><span data-lang="en">The first master was the loudest; the next two gave some range back</span><span data-lang="zh">第一版母带最响，后两版把一些动态还了回来</span><span data-lang="tw">第一版母帶最響，後兩版把一些動態還了回來</span><span data-lang="ja">最初のマスターがいちばん大きく、あとの 2 回で幅を少し戻した</span><span data-lang="fr">Le premier master est le plus fort ; les deux suivants rendent de l’amplitude</span><span data-lang="de">Der erste Master ist der lauteste; die nächsten beiden geben etwas Spielraum zurück</span></h3>
+        <p data-lang="en">Three bounces were made in three days. The first, on 10 February, is the loudest and the most compressed. The final version on 12 February sits between the two earlier ones and returns to the full 3:23 of the 2021 stems.</p>
+        <p data-lang="zh">三天里导出了三次。2 月 10 日的第一版最响，也压得最紧。2 月 12 日的最终版介于前两版之间，长度也回到了 2021 年分轨的完整 3 分 23 秒。</p>
+        <p data-lang="tw">三天裡匯出了三次。2 月 10 日的第一版最響，也壓得最緊。2 月 12 日的最終版介於前兩版之間，長度也回到了 2021 年分軌的完整 3 分 23 秒。</p>
+        <p data-lang="ja">3 日間で 3 回書き出しました。2 月 10 日の 1 回目がいちばん大きく、圧縮も強めです。2 月 12 日の最終版は前の 2 本の中間にあり、長さも 2021 年のステムどおり 3 分 23 秒に戻っています。</p>
+        <p data-lang="fr">Trois exports en trois jours. Le premier, le 10 février, est le plus fort et le plus compressé. La version finale du 12 février se place entre les deux précédentes et retrouve les 3 min 23 complètes des stems de 2021.</p>
+        <p data-lang="de">Drei Bounces in drei Tagen. Der erste am 10. Februar ist der lauteste und am stärksten komprimiert. Die finale Fassung vom 12. Februar liegt zwischen den beiden früheren und hat wieder die vollen 3:23 der Stems von 2021.</p>
+        <div class="cs-table">
+          <table>
+            <thead><tr><th><span data-lang="en">Bounce</span><span data-lang="zh">版本</span><span data-lang="tw">版本</span><span data-lang="ja">書き出し</span><span data-lang="fr">Export</span><span data-lang="de">Bounce</span></th><th><span data-lang="en">Format</span><span data-lang="zh">格式</span><span data-lang="tw">格式</span><span data-lang="ja">形式</span><span data-lang="fr">Format</span><span data-lang="de">Format</span></th><th><span data-lang="en">Loudness</span><span data-lang="zh">响度</span><span data-lang="tw">響度</span><span data-lang="ja">ラウドネス</span><span data-lang="fr">Volume</span><span data-lang="de">Lautheit</span></th><th><span data-lang="en">Range</span><span data-lang="zh">动态范围</span><span data-lang="tw">動態範圍</span><span data-lang="ja">レンジ</span><span data-lang="fr">Plage</span><span data-lang="de">Spanne</span></th></tr></thead>
+            <tbody>
+              <tr><td class="k"><span data-lang="en">2021 sketch</span><span data-lang="zh">2021 年草稿</span><span data-lang="tw">2021 年草稿</span><span data-lang="ja">2021 年のスケッチ</span><span data-lang="fr">Esquisse 2021</span><span data-lang="de">Skizze 2021</span></td><td><span data-lang="en">16-bit, 48 kHz, 3:23</span><span data-lang="zh">16 位，48 kHz，3:23</span><span data-lang="tw">16 位元，48 kHz，3:23</span><span data-lang="ja">16 ビット、48 kHz、3:23</span><span data-lang="fr">16 bits, 48 kHz, 3:23</span><span data-lang="de">16 Bit, 48 kHz, 3:23</span></td><td><span data-lang="en">−11.0 LUFS</span><span data-lang="zh">−11.0 LUFS</span><span data-lang="tw">−11.0 LUFS</span><span data-lang="ja">−11.0 LUFS</span><span data-lang="fr">−11,0 LUFS</span><span data-lang="de">−11,0 LUFS</span></td><td><span data-lang="en">6.1 LU</span><span data-lang="zh">6.1 LU</span><span data-lang="tw">6.1 LU</span><span data-lang="ja">6.1 LU</span><span data-lang="fr">6,1 LU</span><span data-lang="de">6,1 LU</span></td></tr>
+              <tr><td class="k"><span data-lang="en">10 Feb 2026</span><span data-lang="zh">2026 年 2 月 10 日</span><span data-lang="tw">2026 年 2 月 10 日</span><span data-lang="ja">2026 年 2 月 10 日</span><span data-lang="fr">10 fév. 2026</span><span data-lang="de">10. Feb. 2026</span></td><td><span data-lang="en">24-bit, 96 kHz, 3:20</span><span data-lang="zh">24 位，96 kHz，3:20</span><span data-lang="tw">24 位元，96 kHz，3:20</span><span data-lang="ja">24 ビット、96 kHz、3:20</span><span data-lang="fr">24 bits, 96 kHz, 3:20</span><span data-lang="de">24 Bit, 96 kHz, 3:20</span></td><td><span data-lang="en">−8.5 LUFS</span><span data-lang="zh">−8.5 LUFS</span><span data-lang="tw">−8.5 LUFS</span><span data-lang="ja">−8.5 LUFS</span><span data-lang="fr">−8,5 LUFS</span><span data-lang="de">−8,5 LUFS</span></td><td><span data-lang="en">2.9 LU</span><span data-lang="zh">2.9 LU</span><span data-lang="tw">2.9 LU</span><span data-lang="ja">2.9 LU</span><span data-lang="fr">2,9 LU</span><span data-lang="de">2,9 LU</span></td></tr>
+              <tr><td class="k"><span data-lang="en">11 Feb 2026</span><span data-lang="zh">2026 年 2 月 11 日</span><span data-lang="tw">2026 年 2 月 11 日</span><span data-lang="ja">2026 年 2 月 11 日</span><span data-lang="fr">11 fév. 2026</span><span data-lang="de">11. Feb. 2026</span></td><td><span data-lang="en">24-bit, 48 kHz, 3:19</span><span data-lang="zh">24 位，48 kHz，3:19</span><span data-lang="tw">24 位元，48 kHz，3:19</span><span data-lang="ja">24 ビット、48 kHz、3:19</span><span data-lang="fr">24 bits, 48 kHz, 3:19</span><span data-lang="de">24 Bit, 48 kHz, 3:19</span></td><td><span data-lang="en">−9.3 LUFS</span><span data-lang="zh">−9.3 LUFS</span><span data-lang="tw">−9.3 LUFS</span><span data-lang="ja">−9.3 LUFS</span><span data-lang="fr">−9,3 LUFS</span><span data-lang="de">−9,3 LUFS</span></td><td><span data-lang="en">3.7 LU</span><span data-lang="zh">3.7 LU</span><span data-lang="tw">3.7 LU</span><span data-lang="ja">3.7 LU</span><span data-lang="fr">3,7 LU</span><span data-lang="de">3,7 LU</span></td></tr>
+              <tr><td class="k"><span data-lang="en">12 Feb 2026, final</span><span data-lang="zh">2026 年 2 月 12 日，最终版</span><span data-lang="tw">2026 年 2 月 12 日，最終版</span><span data-lang="ja">2026 年 2 月 12 日、最終版</span><span data-lang="fr">12 fév. 2026, final</span><span data-lang="de">12. Feb. 2026, final</span></td><td><span data-lang="en">24-bit, 96 kHz, 3:23</span><span data-lang="zh">24 位，96 kHz，3:23</span><span data-lang="tw">24 位元，96 kHz，3:23</span><span data-lang="ja">24 ビット、96 kHz、3:23</span><span data-lang="fr">24 bits, 96 kHz, 3:23</span><span data-lang="de">24 Bit, 96 kHz, 3:23</span></td><td><span data-lang="en">−8.9 LUFS</span><span data-lang="zh">−8.9 LUFS</span><span data-lang="tw">−8.9 LUFS</span><span data-lang="ja">−8.9 LUFS</span><span data-lang="fr">−8,9 LUFS</span><span data-lang="de">−8,9 LUFS</span></td><td><span data-lang="en">3.5 LU</span><span data-lang="zh">3.5 LU</span><span data-lang="tw">3.5 LU</span><span data-lang="ja">3.5 LU</span><span data-lang="fr">3,5 LU</span><span data-lang="de">3,5 LU</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="chapter" id="outcome">
+        <h2 class="chapter-title"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></h2>
+        <p class="chapter-lede" data-lang="en">Released on 12 February 2026, the track now opens the site: it plays in the music player and scores the showreel.</p>
+        <p class="chapter-lede" data-lang="zh">这首歌在 2026 年 2 月 12 日发行，现在是整个网站的开场：右下角的音乐播放器放的是它，混剪的配乐也是它。</p>
+        <p class="chapter-lede" data-lang="tw">這首歌在 2026 年 2 月 12 日發行，現在是整個網站的開場：右下角的音樂播放器放的是它，混剪的配樂也是它。</p>
+        <p class="chapter-lede" data-lang="ja">2026 年 2 月 12 日にリリースされ、今はサイトの顔になっています。右下のミュージックプレーヤーで流れ、ショーリールの音楽にも使われています。</p>
+        <p class="chapter-lede" data-lang="fr">Publié le 12 février 2026, le morceau ouvre désormais le site : il joue dans le lecteur de musique et accompagne la bande démo.</p>
+        <p class="chapter-lede" data-lang="de">Am 12. Februar 2026 veröffentlicht, eröffnet der Track jetzt die Website: Er läuft im Musikplayer und unterlegt das Showreel.</p>
+        <h3><span data-lang="en">The same bars, five years apart</span><span data-lang="zh">同样的小节，相隔五年</span><span data-lang="tw">同樣的小節，相隔五年</span><span data-lang="ja">同じ小節、5 年の隔たり</span><span data-lang="fr">Les mêmes mesures, à cinq ans d’écart</span><span data-lang="de">Dieselben Takte, fünf Jahre auseinander</span></h3>
+        <p data-lang="en">The two clips next to the cover both start at bar 38 and line up within a fifth of a second. What changes between them is the 2026 work: the new parts, the mix and the master.</p>
+        <p data-lang="zh">封面旁的两段都从第 38 小节开始，前后误差不到 0.2 秒。两段之间的变化来自 2026 年的工作：新加的声部、混音和母带。</p>
+        <p data-lang="tw">封面旁的兩段都從第 38 小節開始，前後誤差不到 0.2 秒。兩段之間的變化來自 2026 年的工作：新加的聲部、混音和母帶。</p>
+        <p data-lang="ja">ジャケット横の 2 つのクリップはどちらも 38 小節目から始まり、ずれは 0.2 秒未満です。違いは 2026 年の作業、つまり新しいパート、ミックス、マスタリングによるものです。</p>
+        <p data-lang="fr">Les deux extraits à côté de la pochette commencent à la mesure 38 et s’alignent à un cinquième de seconde près. Ce qui change entre eux vient du travail de 2026 : les nouvelles parties, le mixage et le mastering.</p>
+        <p data-lang="de">Die beiden Ausschnitte neben dem Cover beginnen bei Takt 38 und liegen weniger als eine Fünftelsekunde auseinander. Was sich ändert, kommt aus der Arbeit von 2026: neue Stimmen, Mix und Master.</p>
+        <figure class="dd-wave">
+          <div class="dd-wave-row"><span><span data-lang="en">2021 sketch</span><span data-lang="zh">2021 年草稿</span><span data-lang="tw">2021 年草稿</span><span data-lang="ja">2021 年のスケッチ</span><span data-lang="fr">Esquisse 2021</span><span data-lang="de">Skizze 2021</span></span><svg viewBox="0 0 480 76" preserveAspectRatio="none" aria-hidden="true"><path d="M1 34.4V41.6M3 31.6V44.4M5 31.6V44.4M7 33.5V42.5M9 31.8V44.2M11 30.6V45.4M13 31.3V44.7M15 30.0V46.0M17 29.8V46.2M19 28.5V47.5M21 24.7V51.3M23 25.8V50.2M25 26.8V49.2M27 25.1V50.9M29 26.2V49.8M31 26.1V49.9M33 25.9V50.1M35 26.0V50.0M37 24.8V51.2M39 25.7V50.3M41 25.4V50.6M43 24.6V51.4M45 26.3V49.7M47 25.8V50.2M49 26.4V49.6M51 26.1V49.9M53 26.5V49.5M55 25.7V50.3M57 26.1V49.9M59 25.1V50.9M61 24.3V51.7M63 24.3V51.7M65 24.5V51.5M67 25.0V51.0M69 24.8V51.2M71 24.6V51.4M73 25.3V50.7M75 24.3V51.7M77 24.8V51.2M79 25.9V50.1M81 23.9V52.1M83 24.6V51.4M85 25.4V50.6M87 24.5V51.5M89 25.4V50.6M91 24.8V51.2M93 23.9V52.1M95 24.6V51.4M97 24.7V51.3M99 18.2V57.8M101 22.7V53.3M103 17.9V58.1M105 21.4V54.6M107 16.1V59.9M109 17.6V58.4M111 20.7V55.3M113 17.2V58.8M115 17.9V58.1M117 15.1V60.9M119 19.7V56.3M121 21.3V54.7M123 15.7V60.3M125 22.6V53.4M127 16.6V59.4M129 15.5V60.5M131 21.9V54.1M133 16.2V59.8M135 18.8V57.2M137 19.8V56.2M139 29.5V46.5M141 30.8V45.2M143 23.7V52.3M145 23.2V52.8M147 24.1V51.9M149 25.1V50.9M151 24.2V51.8M153 24.4V51.6M155 24.7V51.3M157 24.2V51.8M159 22.5V53.5M161 23.5V52.5M163 24.0V52.0M165 23.2V52.8M167 25.3V50.7M169 23.7V52.3M171 23.7V52.3M173 23.8V52.2M175 23.1V52.9M177 23.7V52.3M179 23.5V52.5M181 20.5V55.5M183 19.4V56.6M185 21.1V54.9M187 14.9V61.1M189 21.9V54.1M191 15.6V60.4M193 16.4V59.6M195 21.1V54.9M197 17.0V59.0M199 18.6V57.4M201 15.4V60.6M203 19.4V56.6M205 18.1V57.9M207 18.0V58.0M209 20.5V55.5M211 15.7V60.3M213 16.6V59.4M215 17.1V58.9M217 16.5V59.5M219 16.4V59.6M221 15.9V60.1M223 20.2V55.8M225 16.4V59.6M227 19.2V56.8M229 17.3V58.7M231 15.5V60.5M233 19.6V56.4M235 15.6V60.4M237 17.1V58.9M239 16.2V59.8M241 15.1V60.9M243 20.4V55.6M245 16.4V59.6M247 19.2V56.8M249 15.2V60.8M251 16.7V59.3M253 18.2V57.8M255 16.3V59.7M257 18.5V57.5M259 16.9V59.1M261 22.7V53.3M263 21.6V54.4M265 22.5V53.5M267 21.6V54.4M269 19.7V56.3M271 21.0V55.0M273 22.6V53.4M275 22.7V53.3M277 20.3V55.7M279 18.8V57.2M281 21.8V54.2M283 22.6V53.4M285 24.3V51.7M287 21.1V54.9M289 18.7V57.3M291 21.7V54.3M293 23.5V52.5M295 21.8V54.2M297 20.5V55.5M299 18.4V57.6M301 21.5V54.5M303 22.8V53.2M305 24.7V51.3M307 21.3V54.7M309 21.6V54.4M311 22.3V53.7M313 22.7V53.3M315 18.9V57.1M317 19.4V56.6M319 22.7V53.3M321 22.6V53.4M323 22.5V53.5M325 23.8V52.2M327 22.6V53.4M329 23.1V52.9M331 22.4V53.6M333 22.3V53.7M335 23.1V52.9M337 21.6V54.4M339 25.9V50.1M341 29.2V46.8M343 23.7V52.3M345 24.4V51.6M347 24.0V52.0M349 22.0V54.0M351 25.2V50.8M353 19.3V56.7M355 21.3V54.7M357 21.9V54.1M359 20.5V55.5M361 22.3V53.7M363 19.6V56.4M365 24.8V51.2M367 21.3V54.7M369 23.9V52.1M371 23.4V52.6M373 19.3V56.7M375 23.3V52.7M377 20.7V55.3M379 20.7V55.3M381 21.3V54.7M383 18.7V57.3M385 25.1V50.9M387 19.3V56.7M389 24.1V51.9M391 20.2V55.8M393 18.4V57.6M395 23.0V53.0M397 18.3V57.7M399 20.9V55.1M401 19.0V57.0M403 26.2V49.8M405 27.2V48.8M407 25.6V50.4M409 25.1V50.9M411 24.9V51.1M413 26.3V49.7M415 26.4V49.6M417 24.6V51.4M419 26.2V49.8M421 21.2V54.8M423 18.2V57.8M425 22.4V53.6M427 14.5V61.5M429 21.2V54.8M431 13.3V62.7M433 17.1V58.9M435 19.5V56.5M437 15.3V60.7M439 18.3V57.7M441 15.7V60.3M443 17.7V58.3M445 17.9V58.1M447 18.0V58.0M449 19.9V56.1M451 15.0V61.0M453 16.8V59.2M455 17.4V58.6M457 17.7V58.3M459 17.7V58.3M461 22.4V53.6M463 30.6V45.4M465 33.8V42.2M467 34.6V41.4M469 36.1V39.9M471 36.6V39.4M473 37.2V38.8M475 37.4V38.6M477 37.4V38.6M479 37.4V38.6" stroke="currentColor" stroke-width="1.3"/></svg></div>
+          <div class="dd-wave-row dd-new"><span><span data-lang="en">2026 master</span><span data-lang="zh">2026 年母带</span><span data-lang="tw">2026 年母帶</span><span data-lang="ja">2026 年のマスター</span><span data-lang="fr">Master 2026</span><span data-lang="de">Master 2026</span></span><svg viewBox="0 0 480 76" preserveAspectRatio="none" aria-hidden="true"><path d="M1 32.8V43.2M3 27.6V48.4M5 26.8V49.2M7 26.7V49.3M9 26.0V50.0M11 27.5V48.5M13 25.7V50.3M15 24.5V51.5M17 27.3V48.7M19 26.2V49.8M21 10.5V65.5M23 8.2V67.8M25 10.0V66.0M27 9.1V66.9M29 13.4V62.6M31 14.8V61.2M33 14.0V62.0M35 13.1V62.9M37 12.0V64.0M39 11.2V64.8M41 13.8V62.2M43 11.5V64.5M45 12.0V64.0M47 13.0V63.0M49 9.6V66.4M51 11.4V64.6M53 16.7V59.3M55 14.3V61.7M57 13.1V62.9M59 14.8V61.2M61 10.6V65.4M63 8.5V67.5M65 11.1V64.9M67 11.1V64.9M69 10.8V65.2M71 12.8V63.2M73 12.3V63.7M75 13.9V62.1M77 13.4V62.6M79 9.4V66.6M81 12.1V63.9M83 8.9V67.1M85 12.6V63.4M87 12.9V63.1M89 12.1V63.9M91 11.7V64.3M93 11.6V64.4M95 10.7V65.3M97 12.0V64.0M99 9.7V66.3M101 6.3V69.7M103 10.6V65.4M105 10.9V65.1M107 11.3V64.7M109 7.6V68.4M111 5.9V70.1M113 7.4V68.6M115 8.6V67.4M117 6.2V69.8M119 10.0V66.0M121 13.1V62.9M123 6.9V69.1M125 9.9V66.1M127 7.0V69.0M129 7.2V68.8M131 10.0V66.0M133 7.9V68.1M135 7.4V68.6M137 11.6V64.4M139 25.2V50.8M141 27.3V48.7M143 13.5V62.5M145 6.5V69.5M147 7.5V68.5M149 11.7V64.3M151 9.5V66.5M153 12.3V63.7M155 9.0V67.0M157 11.3V64.7M159 13.6V62.4M161 12.2V63.8M163 10.0V66.0M165 10.6V65.4M167 8.5V67.5M169 12.2V63.8M171 9.7V66.3M173 11.2V64.8M175 11.6V64.4M177 12.0V64.0M179 8.6V67.4M181 9.2V66.8M183 8.7V67.3M185 6.0V70.0M187 7.8V68.2M189 5.8V70.2M191 6.4V69.6M193 7.7V68.3M195 8.8V67.2M197 8.9V67.1M199 8.8V67.2M201 6.7V69.3M203 5.6V70.4M205 9.6V66.4M207 7.0V69.0M209 7.2V68.8M211 7.1V68.9M213 10.1V65.9M215 11.5V64.5M217 7.7V68.3M219 6.9V69.1M221 8.4V67.6M223 8.2V67.8M225 4.0V72.0M227 10.3V65.7M229 4.0V72.0M231 7.7V68.3M233 9.1V66.9M235 7.6V68.4M237 11.8V64.2M239 7.3V68.7M241 7.1V68.9M243 10.1V65.9M245 8.4V67.6M247 8.6V67.4M249 8.9V67.1M251 6.9V69.1M253 5.0V71.0M255 10.7V65.3M257 8.5V67.5M259 8.4V67.6M261 10.1V65.9M263 10.2V65.8M265 10.7V65.3M267 12.4V63.6M269 13.6V62.4M271 9.9V66.1M273 10.8V65.2M275 11.3V64.7M277 10.7V65.3M279 11.5V64.5M281 11.9V64.1M283 12.0V64.0M285 10.5V65.5M287 7.6V68.4M289 11.2V64.8M291 13.6V62.4M293 10.8V65.2M295 9.9V66.1M297 7.7V68.3M299 9.0V67.0M301 12.2V63.8M303 6.7V69.3M305 11.2V64.8M307 8.2V67.8M309 10.2V65.8M311 11.4V64.6M313 11.7V64.3M315 11.8V64.2M317 10.7V65.3M319 10.0V66.0M321 8.1V67.9M323 11.8V64.2M325 10.9V65.1M327 8.9V67.1M329 14.7V61.3M331 9.4V66.6M333 12.5V63.5M335 14.6V61.4M337 11.4V64.6M339 19.9V56.1M341 26.8V49.2M343 23.8V52.2M345 19.8V56.2M347 20.9V55.1M349 15.8V60.2M351 23.7V52.3M353 15.4V60.6M355 17.8V58.2M357 21.7V54.3M359 15.7V60.3M361 18.1V57.9M363 14.7V61.3M365 20.6V55.4M367 20.6V55.4M369 18.4V57.6M371 21.7V54.3M373 15.7V60.3M375 16.8V59.2M377 18.1V57.9M379 15.9V60.1M381 16.6V59.4M383 14.5V61.5M385 20.6V55.4M387 16.0V60.0M389 18.7V57.3M391 17.5V58.5M393 14.4V61.6M395 17.1V58.9M397 15.1V60.9M399 15.7V60.3M401 16.1V59.9M403 20.1V55.9M405 20.8V55.2M407 22.7V53.3M409 23.3V52.7M411 23.0V53.0M413 23.2V52.8M415 23.8V52.2M417 22.1V53.9M419 22.1V53.9M421 19.9V56.1M423 6.3V69.7M425 6.0V70.0M427 5.0V71.0M429 6.7V69.3M431 7.8V68.2M433 6.3V69.7M435 9.4V66.6M437 9.0V67.0M439 4.8V71.2M441 6.5V69.5M443 10.7V65.3M445 9.4V66.6M447 7.5V68.5M449 8.7V67.3M451 4.8V71.2M453 8.3V67.7M455 13.2V62.8M457 8.0V68.0M459 9.3V66.7M461 13.4V62.6M463 25.2V50.8M465 28.5V47.5M467 31.1V44.9M469 32.6V43.4M471 35.0V41.0M473 35.6V40.4M475 36.7V39.3M477 36.9V39.1M479 37.3V38.7" stroke="currentColor" stroke-width="1.3"/></svg></div>
+          <figcaption><span data-lang="en">Loudness over the full 3:23, both drawn on the same scale. The master keeps the shape of the sketch and fills in the quiet stretches.</span><span data-lang="zh">完整 3 分 23 秒的响度变化，两条用同一比例绘制。母带保留了草稿的起伏，把安静的段落填满了。</span><span data-lang="tw">完整 3 分 23 秒的響度變化，兩條用同一比例繪製。母帶保留了草稿的起伏，把安靜的段落填滿了。</span><span data-lang="ja">3 分 23 秒全体の音量の推移を同じ縮尺で描いたもの。マスターはスケッチの起伏を保ったまま、静かな部分を埋めています。</span><span data-lang="fr">Le volume sur les 3 min 23 complètes, à la même échelle. Le master garde la forme de l’esquisse et remplit les passages calmes.</span><span data-lang="de">Lautheit über die ganzen 3:23, beide im selben Maßstab. Der Master behält die Form der Skizze und füllt die leisen Stellen.</span></figcaption>
+        </figure>
+        <h3><span data-lang="en">Credits</span><span data-lang="zh">致谢</span><span data-lang="tw">致謝</span><span data-lang="ja">クレジット</span><span data-lang="fr">Crédits</span><span data-lang="de">Credits</span></h3>
+        <p data-lang="en">Cover art by TaTa (tataqwq233). Dates, tracks and plug-ins come from the Logic project files and their saved window images; loudness was measured from the bounced files with the EBU R128 meter in FFmpeg.</p>
+        <p data-lang="zh">封面插画：塔塔（tataqwq233）。日期、轨道和插件信息来自 Logic 工程文件和它们保存的窗口截图；响度用 FFmpeg 的 EBU R128 表从导出文件测得。</p>
+        <p data-lang="tw">封面插畫：塔塔（tataqwq233）。日期、軌道和外掛資訊來自 Logic 專案檔案和它們儲存的視窗截圖；響度用 FFmpeg 的 EBU R128 表從匯出檔案測得。</p>
+        <p data-lang="ja">ジャケットイラスト：TaTa（tataqwq233）。日付、トラック、プラグインは Logic のプロジェクトファイルと保存されたウインドウ画像から、ラウドネスは書き出したファイルを FFmpeg の EBU R128 メーターで測ったものです。</p>
+        <p data-lang="fr">Illustration de pochette : TaTa (tataqwq233). Les dates, pistes et plug-ins viennent des fichiers du projet Logic et de leurs captures de fenêtre ; le volume est mesuré sur les exports avec le compteur EBU R128 de FFmpeg.</p>
+        <p data-lang="de">Cover-Illustration: TaTa (tataqwq233). Daten, Spuren und Plug-ins stammen aus den Logic-Projektdateien und ihren gespeicherten Fensterbildern; die Lautheit wurde an den Bounces mit dem EBU-R128-Meter von FFmpeg gemessen.</p>
+      </section>
+      </div>
+    </div>
+    </div>
+
+    <aside class="end-cta">
+      <p><span data-lang="en">Want to talk about this project?</span><span data-lang="zh">想聊聊这个项目？</span><span data-lang="tw">想聊聊這個專案？</span><span data-lang="ja">このプロジェクトについて話しませんか？</span><span data-lang="fr">Envie d’en parler ?</span><span data-lang="de">Möchten Sie darüber sprechen?</span></p>
+      <a class="end-cta-main" href="mailto:antirender3@gmail.com"><span data-lang="en">Email me</span><span data-lang="zh">发邮件</span><span data-lang="tw">寄信</span><span data-lang="ja">メールする</span><span data-lang="fr">M’écrire</span><span data-lang="de">Schreiben Sie mir</span></a>
+      <a class="end-cta-alt" href="../about.html#resume"><span data-lang="en">Resume</span><span data-lang="zh">简历</span><span data-lang="tw">履歷</span><span data-lang="ja">履歴書</span><span data-lang="fr">CV</span><span data-lang="de">Lebenslauf</span></a>
+    </aside>
+
+    <nav class="pager" aria-label="Case studies">
+      <a class="prev" href="compositing.html"><small><span data-lang="en">&larr; Previous</span><span data-lang="zh">&larr; 上一篇</span><span data-lang="tw">&larr; 上一篇</span><span data-lang="ja">&larr; 前へ</span><span data-lang="fr">&larr; Précédent</span><span data-lang="de">&larr; Zurück</span></small><b>Compositing in Nuke</b></a>
+      <a class="next" href="three-briefs.html"><small><span data-lang="en">Next &rarr;</span><span data-lang="zh">下一篇 &rarr;</span><span data-lang="tw">下一篇 &rarr;</span><span data-lang="ja">次へ &rarr;</span><span data-lang="fr">Suivant &rarr;</span><span data-lang="de">Weiter &rarr;</span></small><b>Three Briefs</b></a>
+    </nav>
+    <a class="pager-all" href="../work.html" data-i18n="work.back">&larr; All work</a>
+  </div>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>&copy; Yiyang Zhang</span>
+      <a href="mailto:antirender3@gmail.com">antirender3@gmail.com</a>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">苏ICP备2024103495号</a>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  var sel = document.getElementById('ver');
+  if (!sel) return;
+  var link = document.getElementById('openLink');
+  var box = document.getElementById('previewBox');
+  var TXT = {
+    en: { open: 'Open ↗', live: 'Live preview · {v}' },
+    zh: { open: '打开 ↗', live: '实时预览 · {v}' },
+    tw: { open: '開啟 ↗', live: '即時預覽 · {v}' },
+    ja: { open: '開く ↗', live: 'ライブプレビュー · {v}' },
+    fr: { open: 'Ouvrir ↗', live: 'Aperçu en direct · {v}' },
+    de: { open: 'Öffnen ↗', live: 'Live-Vorschau · {v}' }
+  };
+  function lang() { var l = document.documentElement.getAttribute('lang'); return l === 'zh-Hans' ? 'zh' : l === 'zh-Hant' ? 'tw' : TXT[l] ? l : 'en'; }
+  function render(load) {
+    var o = sel.options[sel.selectedIndex], t = TXT[lang()];
+    link.href = sel.value; link.textContent = t.open;
+    box.querySelector('.preview-label').textContent = t.live.replace('{v}', o.textContent);
+    if (load) box.querySelector('iframe').src = sel.value;
+  }
+  sel.addEventListener('change', function () { render(true); });
+  window.demoRefresh = function () { render(false); };
+})();
+
+/* ===== Theme Toggle ===== */
+(function(){
+  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
+  function apply(t){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';try{localStorage.setItem(KEY,t);}catch(_){}}
+  var s;try{s=localStorage.getItem(KEY);}catch(_){}
+  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
+  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
+})();
+/* ===== i18n ===== */
+var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
+function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('[data-alt-zh]').forEach(function(el){var a=el.tagName==='IMG'?'alt':'aria-label';if(!el.hasAttribute('data-alt-en'))el.setAttribute('data-alt-en',el.getAttribute(a));el.setAttribute(a,(ak&&el.getAttribute('data-alt-'+ak))||el.getAttribute('data-alt-en'));});document.querySelectorAll('[data-t-zh]').forEach(function(el){if(!el.hasAttribute('data-t-en'))el.setAttribute('data-t-en',el.textContent);el.textContent=(ak&&el.getAttribute('data-t-'+ak))||el.getAttribute('data-t-en');});if(window.demoRefresh)window.demoRefresh();try{localStorage.setItem('siteLang',l);}catch(_){}}
+document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
+try{var _sl=localStorage.getItem('siteLang');if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
+  </script>
+<script src="../assets/chapter-nav.js"></script>
+<script>/* one clip at a time */document.addEventListener("play",function(e){document.querySelectorAll(".dd-listen audio").forEach(function(a){if(a!==e.target)a.pause();});},true);</script>
+<script src="../assets/theme-fade.js"></script>
+</body>
+</html>
