@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Weather Advisor · Real Feel | Yiyang Zhang</title>
+  <meta name="description" content="Weather Advisor · Real Feel, DESN 31927 Project 1: live Open-Meteo data turned into a felt temperature with heat index and wind chill, explained in plain language. Nine versions, graded 90%."/>
+  <link rel="canonical" href="https://antirender.github.io/work/weather-advisor.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="Yiyang Zhang"/>
+  <meta property="og:title" content="Weather Advisor · Real Feel | Yiyang Zhang"/>
+  <meta property="og:description" content="Weather Advisor · Real Feel, DESN 31927 Project 1: live Open-Meteo data turned into a felt temperature with heat index and wind chill, explained in plain language. Nine versions, graded 90%."/>
+  <meta property="og:url" content="https://antirender.github.io/work/weather-advisor.html"/>
+  <meta property="og:image" content="https://antirender.github.io/work/weather-advisor/og.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="../favicon.ico"/>
+  <link rel="preload" href="../assets/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/inter/inter.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
+    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
+    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
+    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
+    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
+    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
+    html:not([lang="de"]) [data-lang="de"]{display:none!important}
+    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
+    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
+  </style>
+  <style>
+    /* Latest version: four chapters */
+    .cs-latest .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:560px){.cs-latest .project-hero .meta{grid-template-columns:1fr}}
+    .content ol.parts{margin:1rem 0 1.5rem}
+    .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.content ol.parts.parts--three,.content ol.parts.parts--two{grid-template-columns:1fr}}
+    .cs-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem;align-items:start}
+    .cs-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cs-figs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .cs-figs--narrow{max-width:560px}
+    .cs-figs--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
+    @media(max-width:640px){.cs-figs--2{grid-template-columns:1fr}.cs-figs--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .cs-fig{margin:0}
+    .cs-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
+    .cs-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
+    .cs-table{margin:1rem 0 1.5rem}
+    .cs-table table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+    .cs-table th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
+    .cs-table td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
+    .cs-table td.k{font-weight:750;color:var(--ink);white-space:nowrap}
+    @media(max-width:640px){
+      .cs-table table,.cs-table tbody,.cs-table tr,.cs-table td{display:block;width:auto}
+      .cs-table thead{display:none}
+      .cs-table tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
+      .cs-table td{border:0;padding:.2rem 0}
+    }
+    .content blockquote.cs-quote{margin:1rem 0 1.25rem;padding:.8rem 1rem;border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);font-size:.98rem;line-height:1.55}
+    .content blockquote.cs-quote p{margin:0}
+    .cs-flow{display:flex;gap:.4rem;align-items:stretch;margin:1rem 0 1.5rem}
+    .cs-flow .node{flex:1 1 0;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.65rem .7rem;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;line-height:1.45;color:var(--sub)}
+    .cs-flow .node b{color:var(--ink);font-size:.95rem}
+    .cs-flow .arr{align-self:center;flex:0 0 auto;font-size:1.1rem;font-weight:700;color:var(--muted)}
+    @media(max-width:760px){.cs-flow{flex-direction:column}.cs-flow .arr{transform:rotate(90deg);line-height:1}}
+    .cs-vers{list-style:none;padding:0;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+    .content ol.cs-vers li{margin:0;max-width:none;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem}
+    .cs-vers b{color:var(--ink);font-size:.98rem}
+    .cs-vers .why{font-size:.9rem;color:var(--sub);line-height:1.5}
+    .cs-latest .links{margin-top:0}
+    .content .cs-note{font-size:.82rem;color:var(--muted);line-height:1.5}
+    .content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
+    .content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Yiyang Zhang <small>Interaction Design</small></a>
+      <nav class="primary" aria-label="Primary">
+        <ul>
+          <li><a href="../work.html" class="active" data-i18n="nav.work">Work</a></li>
+          <li><a href="../about.html" data-i18n="nav.about">About</a></li>
+          <!-- <li><a href="../about.html#resume" data-i18n="nav.resume">Resume</a></li> -->
+          <li><a href="../music.html" data-i18n="nav.music">Beyond design</a></li>
+          <!-- <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li> -->
+        </ul>
+      </nav>
+      <div class="site-tools">
+        <select class="lang-sel" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="zh-CN">简中</option>
+          <option value="zh-TW">繁中</option>
+          <option value="ja">日本語</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+        </select>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <a class="back" href="../work.html" data-i18n="work.back">&larr; All work</a>
+
+    <div class="cs-latest">
+    <div class="project-hero">
+      <span class="eyebrow"><span data-lang="en">System design · Front-end · 2025</span><span data-lang="zh">系统设计 · 前端 · 2025</span><span data-lang="tw">系統設計 · 前端 · 2025</span><span data-lang="ja">システムデザイン · フロントエンド · 2025</span><span data-lang="fr">Conception de systèmes · Front-end · 2025</span><span data-lang="de">Systemdesign · Frontend · 2025</span></span>
+      <h1><span data-lang="en">Weather Advisor · Real Feel: live weather that explains how it actually feels</span><span data-lang="zh">Weather Advisor · Real Feel：解释天气“实际感觉如何”的实时天气网站</span><span data-lang="tw">Weather Advisor · Real Feel：解釋天氣「實際感覺如何」的即時天氣網站</span><span data-lang="ja">Weather Advisor · Real Feel：天気が実際にどう感じられるかを説明するライブ天気サイト</span><span data-lang="fr">Weather Advisor · Real Feel : une météo en direct qui explique la température ressentie</span><span data-lang="de">Weather Advisor · Real Feel: Live-Wetter, das erklärt, wie es sich tatsächlich anfühlt</span></h1>
+      <p data-lang="en">Project 1 of DESN 31927 System Design, Fall 2025, asked for a website that fetches, transforms and presents data from a third-party API. Weather Advisor takes live Open-Meteo data for any city, works out the real feel temperature with a heat index and wind chill fallback, and explains in plain language why the air feels warmer or colder than the thermometer says. It went through nine versions and one pivot, and was graded 90%.</p>
+      <p data-lang="zh">2025 年秋季课程 DESN 31927 System Design 的项目一，要求做一个从第三方 API 获取、转换并呈现数据的网站。Weather Advisor 读取任意城市的 Open-Meteo 实时数据，用酷热指数和风寒指数作为后备算出体感温度，再用平实的语言解释为什么体感比温度计显示的更热或更冷。项目经历了九个版本和一次方向调整，成绩 90%。</p>
+      <p data-lang="tw">2025 年秋季課程 DESN 31927 System Design 的專案一，要求做一個從第三方 API 取得、轉換並呈現資料的網站。Weather Advisor 讀取任意城市的 Open-Meteo 即時資料，用酷熱指數和風寒指數作為備援算出體感溫度，再用平實的語言解釋為什麼體感比溫度計顯示的更熱或更冷。專案經歷了九個版本和一次方向調整，成績 90%。</p>
+      <p data-lang="ja">2025 年秋学期の授業 DESN 31927 System Design のプロジェクト 1 は、サードパーティの API からデータを取得し、変換して見せるウェブサイトを作る課題でした。Weather Advisor はどの都市でも Open-Meteo のライブデータを読み込み、暑さ指数と風冷指数を予備の計算に使って体感温度を出し、温度計より暑く、または寒く感じる理由をわかりやすい言葉で説明します。9 つのバージョンと 1 回の方向転換を経て、評価は 90% でした。</p>
+      <p data-lang="fr">Le projet 1 de DESN 31927 System Design, automne 2025, demandait un site qui récupère, transforme et présente les données d’une API tierce. Weather Advisor lit les données Open-Meteo en direct pour n’importe quelle ville, calcule la température ressentie avec l’indice de chaleur et le refroidissement éolien en secours, et explique simplement pourquoi l’air semble plus chaud ou plus froid que le thermomètre. Le projet a connu neuf versions et un changement de cap, et a obtenu 90 %.</p>
+      <p data-lang="de">Projekt 1 von DESN 31927 System Design, Herbst 2025, verlangte eine Website, die Daten einer Drittanbieter-API abruft, umwandelt und darstellt. Weather Advisor liest Live-Daten von Open-Meteo für jede Stadt, berechnet die gefühlte Temperatur mit Hitzeindex und Windchill als Rückfall und erklärt in klaren Worten, warum sich die Luft wärmer oder kälter anfühlt, als das Thermometer zeigt. Das Projekt durchlief neun Versionen und einen Kurswechsel und wurde mit 90 % bewertet.</p>
+      <div class="meta">
+        <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">Solo: research, system design, front-end, visual design</span><span data-lang="zh">独立完成：研究、系统设计、前端、视觉设计</span><span data-lang="tw">獨立完成：研究、系統設計、前端、視覺設計</span><span data-lang="ja">単独：リサーチ、システムデザイン、フロントエンド、ビジュアルデザイン</span><span data-lang="fr">Seul : recherche, conception du système, front-end, design visuel</span><span data-lang="de">Allein: Recherche, Systemdesign, Frontend, visuelles Design</span></span>
+        <span><strong><span data-lang="en">Tools</span><span data-lang="zh">工具</span><span data-lang="tw">工具</span><span data-lang="ja">ツール</span><span data-lang="fr">Outils</span><span data-lang="de">Werkzeuge</span></strong> HTML · CSS · JavaScript · Open-Meteo API · Canvas · Font Awesome</span>
+        <span><strong><span data-lang="en">Course</span><span data-lang="zh">课程</span><span data-lang="tw">課程</span><span data-lang="ja">授業</span><span data-lang="fr">Cours</span><span data-lang="de">Kurs</span></strong> <span data-lang="en">DESN 31927 System Design: Databases and Dynamic Data, Sheridan College, Fall 2025</span><span data-lang="zh">DESN 31927 System Design: Databases and Dynamic Data，谢尔丹学院，2025 年秋季</span><span data-lang="tw">DESN 31927 System Design: Databases and Dynamic Data，謝爾丹學院，2025 年秋季</span><span data-lang="ja">DESN 31927 System Design: Databases and Dynamic Data、シェリダン・カレッジ、2025 年秋学期</span><span data-lang="fr">DESN 31927 System Design: Databases and Dynamic Data, Sheridan College, automne 2025</span><span data-lang="de">DESN 31927 System Design: Databases and Dynamic Data, Sheridan College, Herbst 2025</span></span>
+        <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">Graded 90% · 9 versions · about 156 hours</span><span data-lang="zh">成绩 90% · 9 个版本 · 约 156 小时</span><span data-lang="tw">成績 90% · 9 個版本 · 約 156 小時</span><span data-lang="ja">評価 90% · 9 バージョン · 約 156 時間</span><span data-lang="fr">Note 90 % · 9 versions · environ 156 heures</span><span data-lang="de">Bewertet mit 90 % · 9 Versionen · rund 156 Stunden</span></span>
+      </div>
+    </div>
+
+    <img class="cover-img" src="weather-advisor/cover.webp" width="1600" height="750" alt="The final Real Feel card for Toronto: feels like −3.7°C against an actual 1°C, with four gauges" data-alt-zh="多伦多的最终版 Real Feel 卡片：体感 −3.7°C，实际 1°C，下方是四个仪表" data-alt-tw="多倫多的最終版 Real Feel 卡片：體感 −3.7°C，實際 1°C，下方是四個儀表" data-alt-ja="トロントの最終版 Real Feel カード。体感 −3.7°C、実際は 1°C、4 つのゲージつき" data-alt-fr="La carte Real Feel finale pour Toronto : ressenti −3,7 °C pour 1 °C réel, avec quatre jauges" data-alt-de="Die finale Real-Feel-Karte für Toronto: gefühlt −3,7 °C bei tatsächlich 1 °C, mit vier Anzeigen">
+
+    <div class="cs">
+      <nav class="chapter-nav" aria-label="Chapters"><a href="#background"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></a><a href="#research"><span data-lang="en">Research</span><span data-lang="zh">研究</span><span data-lang="tw">研究</span><span data-lang="ja">リサーチ</span><span data-lang="fr">Recherche</span><span data-lang="de">Recherche</span></a><a href="#process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a><a href="#outcome"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></a></nav>
+      <div class="content">
+      <section class="chapter" id="background">
+        <h2 class="chapter-title"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></h2>
+        <p class="chapter-lede" data-lang="en">Weather apps report numbers, and people decide what to wear by how the air feels. The project closes that gap with live data.</p>
+        <p class="chapter-lede" data-lang="zh">天气应用报的是数字，人们却按空气的感觉决定穿什么。这个项目用实时数据弥合这道差距。</p>
+        <p class="chapter-lede" data-lang="tw">天氣應用報的是數字，人們卻按空氣的感覺決定穿什麼。這個專案用即時資料彌合這道差距。</p>
+        <p class="chapter-lede" data-lang="ja">天気アプリは数字を伝え、人は空気の感じ方で服を決めます。このプロジェクトは、その差をライブデータで埋めます。</p>
+        <p class="chapter-lede" data-lang="fr">Les applications météo donnent des chiffres, et l’on s’habille selon la sensation de l’air. Le projet comble cet écart avec des données en direct.</p>
+        <p class="chapter-lede" data-lang="de">Wetter-Apps melden Zahlen, und Menschen ziehen sich danach an, wie sich die Luft anfühlt. Das Projekt schließt diese Lücke mit Live-Daten.</p>
+        <h3><span data-lang="en">The brief: a site that fetches, transforms and presents third-party data</span><span data-lang="zh">题目：做一个获取、转换并呈现第三方数据的网站</span><span data-lang="tw">題目：做一個取得、轉換並呈現第三方資料的網站</span><span data-lang="ja">課題：サードパーティのデータを取得し、変換して見せるサイト</span><span data-lang="fr">Le sujet : un site qui récupère, transforme et présente des données tierces</span><span data-lang="de">Die Aufgabe: eine Website, die Drittanbieterdaten abruft, umwandelt und darstellt</span></h3>
+        <p data-lang="en">Project 1 asked for an interactive website built on a third-party API, with a clear purpose and audience, a rationale and scope supported by a UML use case diagram, and full documentation of AI prompts and sources. It was worth 30% of the course.</p>
+        <p data-lang="zh">项目一要求基于第三方 API 做一个交互网站：目的和受众要明确，要有设计理由和范围说明，并用 UML 用例图支撑，还要完整记录 AI 提示词和资料来源。这个项目占课程成绩的 30%。</p>
+        <p data-lang="tw">專案一要求以第三方 API 做一個互動網站：目的和受眾要明確，要有設計理由和範圍說明，並用 UML 使用案例圖支撐，還要完整記錄 AI 提示詞和資料來源。這個專案佔課程成績的 30%。</p>
+        <p data-lang="ja">プロジェクト 1 は、サードパーティの API を使ったインタラクティブなウェブサイトを作る課題です。目的と読み手をはっきりさせ、UML のユースケース図で裏づけた根拠と範囲を示し、AI へのプロンプトと出典をすべて記録します。授業の成績の 30% を占めました。</p>
+        <p data-lang="fr">Le projet 1 demandait un site interactif construit sur une API tierce, avec un but et un public clairs, une justification et un périmètre appuyés par un diagramme de cas d’utilisation UML, et une documentation complète des prompts d’IA et des sources. Il comptait pour 30 % du cours.</p>
+        <p data-lang="de">Projekt 1 verlangte eine interaktive Website auf Basis einer Drittanbieter-API, mit klarem Zweck und Publikum, einer Begründung und einem Umfang, gestützt durch ein UML-Anwendungsfalldiagramm, und vollständiger Dokumentation von KI-Prompts und Quellen. Es zählte 30 % des Kurses.</p>
+        <h3><span data-lang="en">The problem: the thermometer and the body disagree</span><span data-lang="zh">问题：温度计和身体感受对不上</span><span data-lang="tw">問題：溫度計和身體感受對不上</span><span data-lang="ja">課題：温度計と体の感じ方が食い違う</span><span data-lang="fr">Le problème : le thermomètre et le corps ne sont pas d’accord</span><span data-lang="de">Das Problem: Thermometer und Körper sind sich nicht einig</span></h3>
+        <p data-lang="en">Conventional weather apps give temperature, humidity and wind speed, and leave the reader to work out what they mean together. A reported 30°C can feel hotter in humid air, and 5°C can feel colder in wind, so the measured number and the felt comfort drift apart.</p>
+        <p data-lang="zh">常见的天气应用给出温度、湿度和风速，却让读者自己去琢磨它们合在一起意味着什么。报出来的 30°C 在潮湿的空气里会更热，5°C 在风里会更冷，测量值和身体感受就这样拉开了距离。</p>
+        <p data-lang="tw">常見的天氣應用給出溫度、濕度和風速，卻讓讀者自己去琢磨它們合在一起意味著什麼。報出來的 30°C 在潮濕的空氣裡會更熱，5°C 在風裡會更冷，測量值和身體感受就這樣拉開了距離。</p>
+        <p data-lang="ja">一般的な天気アプリは気温、湿度、風速を示しますが、それらを合わせて何を意味するかは読み手に任されています。30°C でも湿った空気ではもっと暑く、5°C でも風があればもっと寒く感じるので、測った数字と体感の快適さがずれていきます。</p>
+        <p data-lang="fr">Les applications météo classiques donnent température, humidité et vent, et laissent le lecteur deviner ce que cela signifie ensemble. 30 °C peuvent sembler plus chauds dans un air humide, et 5 °C plus froids dans le vent : la mesure et le confort ressenti s’éloignent.</p>
+        <p data-lang="de">Übliche Wetter-Apps zeigen Temperatur, Luftfeuchtigkeit und Wind und überlassen es den Lesenden, was das zusammen bedeutet. 30 °C können sich in feuchter Luft heißer anfühlen und 5 °C im Wind kälter, so driften Messwert und gefühlter Komfort auseinander.</p>
+        <h3><span data-lang="en">The reader checks the weather just before leaving home</span><span data-lang="zh">读者在出门前一刻查看天气</span><span data-lang="tw">讀者在出門前一刻查看天氣</span><span data-lang="ja">読み手は、家を出る直前に天気を確かめる</span><span data-lang="fr">Le lecteur consulte la météo juste avant de sortir</span><span data-lang="de">Die Lesenden schauen kurz vor dem Losgehen aufs Wetter</span></h3>
+        <p data-lang="en">The use case centres on a 23 year old office worker who cycles to work and wants to know how today will feel before deciding on a jacket or sunscreen. The site has one job: answer that question at a glance, and give the reasons when asked.</p>
+        <p data-lang="zh">用例围绕一位 23 岁、每天骑车上班的上班族展开：出门前想知道今天的天气感觉如何，再决定要不要带外套、涂防晒。网站只做一件事：一眼回答这个问题，需要时再给出原因。</p>
+        <p data-lang="tw">使用案例圍繞一位 23 歲、每天騎車上班的上班族展開：出門前想知道今天的天氣感覺如何，再決定要不要帶外套、擦防曬。網站只做一件事：一眼回答這個問題，需要時再給出原因。</p>
+        <p data-lang="ja">ユースケースの中心は、自転車で通勤する 23 歳の会社員です。上着や日焼け止めを決める前に、今日の天気がどう感じられるかを知りたい。サイトの役目は 1 つだけで、その問いにひと目で答え、求められれば理由を示すことです。</p>
+        <p data-lang="fr">Le cas d’usage porte sur une employée de bureau de 23 ans qui va au travail à vélo et veut savoir quel temps il fera ressentir avant de choisir une veste ou de la crème solaire. Le site n’a qu’une tâche : répondre d’un coup d’œil, et donner les raisons sur demande.</p>
+        <p data-lang="de">Der Anwendungsfall dreht sich um eine 23-jährige Büroangestellte, die mit dem Rad zur Arbeit fährt und vor der Wahl von Jacke oder Sonnencreme wissen will, wie sich der Tag anfühlt. Die Website hat eine Aufgabe: diese Frage auf einen Blick beantworten und auf Wunsch die Gründe nennen.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="weather-advisor/usecase.webp" target="_blank" rel="noopener"><img src="weather-advisor/usecase.webp" width="1330" height="750" loading="lazy" alt="Use case diagram: discover, input a location, read the real feel and gauges, learn more, then decide and act" data-alt-zh="用例图：打开网站、输入位置、读取体感温度和仪表、了解更多，然后做决定并行动" data-alt-tw="使用案例圖：打開網站、輸入位置、讀取體感溫度和儀表、了解更多，然後做決定並行動" data-alt-ja="ユースケース図：サイトを開き、場所を入力し、体感温度とゲージを読み、詳しく知り、判断して行動する" data-alt-fr="Diagramme de cas d’utilisation : découvrir, saisir un lieu, lire le ressenti et les jauges, en savoir plus, puis décider et agir" data-alt-de="Anwendungsfalldiagramm: entdecken, Ort eingeben, gefühlte Temperatur und Anzeigen lesen, mehr erfahren, dann entscheiden und handeln"></a><figcaption><span data-lang="en">The use case: from opening the site to bringing a jacket or wearing sunscreen.</span><span data-lang="zh">用例：从打开网站，到带上外套或涂上防晒。</span><span data-lang="tw">使用案例：從打開網站，到帶上外套或擦上防曬。</span><span data-lang="ja">ユースケース：サイトを開いてから、上着を持つか日焼け止めを塗るまで。</span><span data-lang="fr">Le cas d’usage : de l’ouverture du site à la veste ou la crème solaire.</span><span data-lang="de">Der Anwendungsfall: vom Öffnen der Website bis zur Jacke oder Sonnencreme.</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="chapter" id="research">
+        <h2 class="chapter-title"><span data-lang="en">Research</span><span data-lang="zh">研究</span><span data-lang="tw">研究</span><span data-lang="ja">リサーチ</span><span data-lang="fr">Recherche</span><span data-lang="de">Recherche</span></h2>
+        <p class="chapter-lede" data-lang="en">Research covered four weather APIs, the fields the chosen one returns, and the formulas behind felt temperature.</p>
+        <p class="chapter-lede" data-lang="zh">研究覆盖了四个天气 API、选定 API 返回的字段，以及体感温度背后的公式。</p>
+        <p class="chapter-lede" data-lang="tw">研究涵蓋了四個天氣 API、選定 API 回傳的欄位，以及體感溫度背後的公式。</p>
+        <p class="chapter-lede" data-lang="ja">調べたのは、4 つの天気 API、選んだ API が返す項目、そして体感温度を支える式です。</p>
+        <p class="chapter-lede" data-lang="fr">La recherche a porté sur quatre API météo, les champs renvoyés par celle retenue, et les formules du ressenti.</p>
+        <p class="chapter-lede" data-lang="de">Die Recherche umfasste vier Wetter-APIs, die Felder der gewählten API und die Formeln hinter der gefühlten Temperatur.</p>
+        <h3><span data-lang="en">Four weather APIs were compared, and Open-Meteo was chosen</span><span data-lang="zh">比较了四个天气 API，最后选用 Open-Meteo</span><span data-lang="tw">比較了四個天氣 API，最後選用 Open-Meteo</span><span data-lang="ja">4 つの天気 API を比べ、Open-Meteo を選んだ</span><span data-lang="fr">Quatre API météo comparées, Open-Meteo retenue</span><span data-lang="de">Vier Wetter-APIs verglichen, Open-Meteo gewählt</span></h3>
+        <p data-lang="en">The comparison weighed access, documentation and fit for a course project. Open-Meteo needs no key, so the site works for anyone without an authentication step.</p>
+        <p data-lang="zh">比较的标准是访问门槛、文档清晰度和是否适合课程项目。Open-Meteo 不需要密钥，任何人打开网站都不用经过认证这一步。</p>
+        <p data-lang="tw">比較的標準是存取門檻、文件清晰度和是否適合課程專案。Open-Meteo 不需要金鑰，任何人打開網站都不用經過驗證這一步。</p>
+        <p data-lang="ja">比較の基準は、使いやすさ、ドキュメントのわかりやすさ、授業のプロジェクトへの合い方です。Open-Meteo はキーが要らないので、誰が開いても認証の手順なしで動きます。</p>
+        <p data-lang="fr">La comparaison a pesé l’accès, la documentation et l’adéquation à un projet de cours. Open-Meteo ne demande pas de clé : le site fonctionne pour tous, sans étape d’authentification.</p>
+        <p data-lang="de">Der Vergleich wog Zugang, Dokumentation und Eignung für ein Kursprojekt ab. Open-Meteo braucht keinen Schlüssel, die Website funktioniert also für alle ohne Authentifizierung.</p>
+        <div class="cs-table">
+          <table>
+            <thead><tr><th><span data-lang="en">API</span><span data-lang="zh">API</span><span data-lang="tw">API</span><span data-lang="ja">API</span><span data-lang="fr">API</span><span data-lang="de">API</span></th><th><span data-lang="en">Strength</span><span data-lang="zh">优点</span><span data-lang="tw">優點</span><span data-lang="ja">長所</span><span data-lang="fr">Atout</span><span data-lang="de">Stärke</span></th><th><span data-lang="en">Drawback</span><span data-lang="zh">缺点</span><span data-lang="tw">缺點</span><span data-lang="ja">短所</span><span data-lang="fr">Limite</span><span data-lang="de">Nachteil</span></th></tr></thead>
+            <tbody>
+              <tr><td class="k"><span data-lang="en">OpenWeather</span><span data-lang="zh">OpenWeather</span><span data-lang="tw">OpenWeather</span><span data-lang="ja">OpenWeather</span><span data-lang="fr">OpenWeather</span><span data-lang="de">OpenWeather</span></td><td><span data-lang="en">Comprehensive and reliable</span><span data-lang="zh">全面、可靠</span><span data-lang="tw">全面、可靠</span><span data-lang="ja">網羅的で信頼できる</span><span data-lang="fr">Complète et fiable</span><span data-lang="de">Umfassend und zuverlässig</span></td><td><span data-lang="en">Needs an API key, strict free limits</span><span data-lang="zh">需要 API 密钥，免费额度很紧</span><span data-lang="tw">需要 API 金鑰，免費額度很緊</span><span data-lang="ja">API キーが必要で、無料枠が厳しい</span><span data-lang="fr">Clé d’API requise, limites gratuites strictes</span><span data-lang="de">API-Schlüssel nötig, enge Gratis-Limits</span></td></tr>
+              <tr><td class="k"><span data-lang="en">WeatherAPI</span><span data-lang="zh">WeatherAPI</span><span data-lang="tw">WeatherAPI</span><span data-lang="ja">WeatherAPI</span><span data-lang="fr">WeatherAPI</span><span data-lang="de">WeatherAPI</span></td><td><span data-lang="en">Rich data, including astronomy and history</span><span data-lang="zh">数据丰富，含天文和历史数据</span><span data-lang="tw">資料豐富，含天文和歷史資料</span><span data-lang="ja">天文や過去のデータまで豊富</span><span data-lang="fr">Données riches, astronomie et historique compris</span><span data-lang="de">Reiche Daten, inklusive Astronomie und Verlauf</span></td><td><span data-lang="en">Too complex for this scope</span><span data-lang="zh">对这个项目来说太复杂</span><span data-lang="tw">對這個專案來說太複雜</span><span data-lang="ja">このプロジェクトには複雑すぎる</span><span data-lang="fr">Trop complexe pour ce périmètre</span><span data-lang="de">Zu komplex für diesen Umfang</span></td></tr>
+              <tr><td class="k"><span data-lang="en">Visual Crossing</span><span data-lang="zh">Visual Crossing</span><span data-lang="tw">Visual Crossing</span><span data-lang="ja">Visual Crossing</span><span data-lang="fr">Visual Crossing</span><span data-lang="de">Visual Crossing</span></td><td><span data-lang="en">Rich data, including astronomy and history</span><span data-lang="zh">数据丰富，含天文和历史数据</span><span data-lang="tw">資料豐富，含天文和歷史資料</span><span data-lang="ja">天文や過去のデータまで豊富</span><span data-lang="fr">Données riches, astronomie et historique compris</span><span data-lang="de">Reiche Daten, inklusive Astronomie und Verlauf</span></td><td><span data-lang="en">Paid</span><span data-lang="zh">收费</span><span data-lang="tw">收費</span><span data-lang="ja">有料</span><span data-lang="fr">Payante</span><span data-lang="de">Kostenpflichtig</span></td></tr>
+              <tr><td class="k"><span data-lang="en">Open-Meteo</span><span data-lang="zh">Open-Meteo</span><span data-lang="tw">Open-Meteo</span><span data-lang="ja">Open-Meteo</span><span data-lang="fr">Open-Meteo</span><span data-lang="de">Open-Meteo</span></td><td><span data-lang="en">Free, open, no key, lightweight; geocoding and forecast in one service</span><span data-lang="zh">免费、开放、无需密钥、轻量；地理编码和天气预报在同一个服务里</span><span data-lang="tw">免費、開放、無需金鑰、輕量；地理編碼和天氣預報在同一個服務裡</span><span data-lang="ja">無料、オープン、キー不要、軽量。ジオコーディングと予報が 1 つのサービスにそろう</span><span data-lang="fr">Gratuite, ouverte, sans clé, légère ; géocodage et prévisions dans un même service</span><span data-lang="de">Kostenlos, offen, ohne Schlüssel, leicht; Geocoding und Vorhersage in einem Dienst</span></td><td><span data-lang="en">Chosen</span><span data-lang="zh">选用</span><span data-lang="tw">選用</span><span data-lang="ja">採用</span><span data-lang="fr">Retenue</span><span data-lang="de">Gewählt</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3><span data-lang="en">Two endpoints and five live fields cover the whole use case</span><span data-lang="zh">两个接口、五个实时字段，覆盖了整个用例</span><span data-lang="tw">兩個端點、五個即時欄位，涵蓋了整個使用案例</span><span data-lang="ja">2 つのエンドポイントと 5 つのライブ項目で、ユースケース全体をまかなう</span><span data-lang="fr">Deux points d’accès et cinq champs en direct couvrent tout le cas d’usage</span><span data-lang="de">Zwei Endpunkte und fünf Live-Felder decken den ganzen Anwendungsfall ab</span></h3>
+        <p data-lang="en">The geocoding endpoint turns a city name into latitude and longitude. The forecast endpoint then returns temperature_2m, apparent_temperature, relative_humidity_2m, wind_speed_10m and uv_index for the current hour. Query parameters set wind speed in km/h to match the formulas, and timezone=auto to match the reader’s local time.</p>
+        <p data-lang="zh">地理编码接口把城市名转换成经纬度，天气预报接口再返回当前时刻的 temperature_2m、apparent_temperature、relative_humidity_2m、wind_speed_10m 和 uv_index。查询参数把风速单位设为 km/h，与公式一致；timezone=auto 让时间对上读者所在地。</p>
+        <p data-lang="tw">地理編碼端點把城市名轉換成經緯度，天氣預報端點再回傳當前時刻的 temperature_2m、apparent_temperature、relative_humidity_2m、wind_speed_10m 和 uv_index。查詢參數把風速單位設為 km/h，與公式一致；timezone=auto 讓時間對上讀者所在地。</p>
+        <p data-lang="ja">ジオコーディングのエンドポイントが都市名を緯度と経度に変え、予報のエンドポイントが現在の temperature_2m、apparent_temperature、relative_humidity_2m、wind_speed_10m、uv_index を返します。クエリパラメータで風速を式に合わせて km/h にし、timezone=auto で読み手の現地時刻に合わせています。</p>
+        <p data-lang="fr">Le point d’accès de géocodage transforme un nom de ville en latitude et longitude. Celui des prévisions renvoie ensuite temperature_2m, apparent_temperature, relative_humidity_2m, wind_speed_10m et uv_index pour l’heure en cours. Les paramètres fixent le vent en km/h, comme les formules, et timezone=auto pour l’heure locale du lecteur.</p>
+        <p data-lang="de">Der Geocoding-Endpunkt macht aus einem Städtenamen Breiten- und Längengrad. Der Vorhersage-Endpunkt liefert dann temperature_2m, apparent_temperature, relative_humidity_2m, wind_speed_10m und uv_index für die aktuelle Stunde. Abfrageparameter setzen den Wind passend zu den Formeln auf km/h und timezone=auto auf die Ortszeit.</p>
+        <h3><span data-lang="en">Two published formulas back up the API’s felt temperature</span><span data-lang="zh">两条公开发表的公式，为 API 的体感温度做后备</span><span data-lang="tw">兩條公開發表的公式，為 API 的體感溫度做備援</span><span data-lang="ja">公開された 2 つの式が、API の体感温度を補う</span><span data-lang="fr">Deux formules publiées doublent la température ressentie de l’API</span><span data-lang="de">Zwei veröffentlichte Formeln sichern die gefühlte Temperatur der API ab</span></h3>
+        <p data-lang="en">The heat index follows the National Weather Service regression (Rothfusz, 1990) and applies at 27°C or above with humidity of at least 40%. Wind chill follows the Environment and Climate Change Canada index and applies at 10°C or below with wind of at least 17 km/h. Both are coded in Celsius and km/h, and a chip on the card names the method behind each reading.</p>
+        <p data-lang="zh">酷热指数采用美国国家气象局的回归公式（Rothfusz，1990），在 27°C 及以上、湿度不低于 40% 时使用。风寒指数采用加拿大环境与气候变化部的指数，在 10°C 及以下、风速不低于 17 km/h 时使用。两条公式都按摄氏度和 km/h 编写，卡片上的标签会写明每个读数用的是哪种方法。</p>
+        <p data-lang="tw">酷熱指數採用美國國家氣象局的迴歸公式（Rothfusz，1990），在 27°C 及以上、濕度不低於 40% 時使用。風寒指數採用加拿大環境與氣候變遷部的指數，在 10°C 及以下、風速不低於 17 km/h 時使用。兩條公式都按攝氏度和 km/h 編寫，卡片上的標籤會寫明每個讀數用的是哪種方法。</p>
+        <p data-lang="ja">暑さ指数は米国国立気象局の回帰式（Rothfusz、1990）に基づき、27°C 以上かつ湿度 40% 以上で使います。風冷指数はカナダ環境・気候変動省の指数に基づき、10°C 以下かつ風速 17 km/h 以上で使います。どちらも摂氏と km/h で書き、カードのチップに各数値の計算方法を表示します。</p>
+        <p data-lang="fr">L’indice de chaleur suit la régression du National Weather Service (Rothfusz, 1990) et s’applique dès 27 °C avec au moins 40 % d’humidité. Le refroidissement éolien suit l’indice d’Environnement et Changement climatique Canada et s’applique à 10 °C ou moins avec un vent d’au moins 17 km/h. Les deux sont codés en °C et km/h, et une pastille sur la carte nomme la méthode de chaque valeur.</p>
+        <p data-lang="de">Der Hitzeindex folgt der Regression des National Weather Service (Rothfusz, 1990) und gilt ab 27 °C bei mindestens 40 % Luftfeuchtigkeit. Der Windchill folgt dem Index von Environment and Climate Change Canada und gilt bei 10 °C oder weniger und mindestens 17 km/h Wind. Beide sind in Celsius und km/h programmiert, und ein Chip auf der Karte nennt die Methode hinter jedem Wert.</p>
+      </section>
+      <section class="chapter" id="process">
+        <h2 class="chapter-title"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></h2>
+        <p class="chapter-lede" data-lang="en">Nine versions moved from a busy dashboard to a single focused card. The turning point came at V5.</p>
+        <p class="chapter-lede" data-lang="zh">九个版本，从拥挤的仪表盘走到一张聚焦的卡片，转折点在 V5。</p>
+        <p class="chapter-lede" data-lang="tw">九個版本，從擁擠的儀表板走到一張聚焦的卡片，轉折點在 V5。</p>
+        <p class="chapter-lede" data-lang="ja">9 つのバージョンで、混み合ったダッシュボードから 1 枚のカードへ移りました。転機は V5 です。</p>
+        <p class="chapter-lede" data-lang="fr">Neuf versions, d’un tableau de bord chargé à une carte unique. Le tournant a eu lieu à la V5.</p>
+        <p class="chapter-lede" data-lang="de">Neun Versionen führten von einem vollen Dashboard zu einer fokussierten Karte. Der Wendepunkt kam mit V5.</p>
+        <h3><span data-lang="en">V1 to V4 grew into a crowded outfit and safety dashboard</span><span data-lang="zh">V1 到 V4 长成了一个拥挤的穿搭与安全仪表盘</span><span data-lang="tw">V1 到 V4 長成了一個擁擠的穿搭與安全儀表板</span><span data-lang="ja">V1 から V4 は、詰め込みすぎの服装と安全のダッシュボードになった</span><span data-lang="fr">De la V1 à la V4, un tableau de bord tenue et sécurité trop chargé</span><span data-lang="de">V1 bis V4 wuchsen zu einem vollen Dashboard für Kleidung und Sicherheit</span></h3>
+        <p data-lang="en">The first versions followed a broader idea: current conditions, a 6 hour outlook, a Chart.js forecast, rule-based outfit and safety advice, hourly details, favourites saved in localStorage, and weather alerts. V2 geocoded through OpenStreetMap Nominatim. V3 and V4 put Open-Meteo geocoding first and pulled alerts from Visual Crossing, with a plain “No active weather alerts” message when nothing came back.</p>
+        <p data-lang="zh">最早的几个版本走的是更大的思路：当前天气、未来 6 小时概况、Chart.js 预报图、基于规则的穿搭与安全建议、逐小时详情、存在 localStorage 里的收藏，以及天气预警。V2 用 OpenStreetMap Nominatim 做地理编码；V3 和 V4 改为优先使用 Open-Meteo 地理编码，预警从 Visual Crossing 获取，没有结果时直接显示“No active weather alerts”。</p>
+        <p data-lang="tw">最早的幾個版本走的是更大的思路：當前天氣、未來 6 小時概況、Chart.js 預報圖、基於規則的穿搭與安全建議、逐小時詳情、存在 localStorage 裡的收藏，以及天氣預警。V2 用 OpenStreetMap Nominatim 做地理編碼；V3 和 V4 改為優先使用 Open-Meteo 地理編碼，預警從 Visual Crossing 取得，沒有結果時直接顯示「No active weather alerts」。</p>
+        <p data-lang="ja">最初のバージョンは、もっと広いアイデアに沿っていました。現在の天気、6 時間の見通し、Chart.js の予報グラフ、ルールにもとづく服装と安全のアドバイス、時間ごとの詳細、localStorage に保存するお気に入り、気象警報です。V2 は OpenStreetMap Nominatim でジオコーディングし、V3 と V4 は Open-Meteo のジオコーディングを優先して、警報を Visual Crossing から取り、何もないときは「No active weather alerts」とそのまま表示しました。</p>
+        <p data-lang="fr">Les premières versions suivaient une idée plus large : conditions actuelles, perspective sur 6 heures, prévision Chart.js, conseils de tenue et de sécurité à base de règles, détail horaire, favoris dans localStorage et alertes météo. La V2 géocodait via OpenStreetMap Nominatim. Les V3 et V4 ont placé le géocodage Open-Meteo en premier et tiré les alertes de Visual Crossing, avec un simple « No active weather alerts » quand rien ne revenait.</p>
+        <p data-lang="de">Die ersten Versionen folgten einer breiteren Idee: aktuelle Lage, 6-Stunden-Ausblick, Chart.js-Vorhersage, regelbasierte Kleidungs- und Sicherheitstipps, stündliche Details, Favoriten in localStorage und Wetterwarnungen. V2 nutzte OpenStreetMap Nominatim für das Geocoding. V3 und V4 stellten Open-Meteo-Geocoding an die erste Stelle und holten Warnungen von Visual Crossing, mit einem schlichten „No active weather alerts“, wenn nichts kam.</p>
+        <div class="cs-figs cs-figs--narrow">
+          <figure class="cs-fig"><a href="weather-advisor/v4.webp" target="_blank" rel="noopener"><img src="weather-advisor/v4.webp" width="1200" height="1054" loading="lazy" alt="Version 4: current conditions, outfit and safety advice, favourites, alerts and an about panel" data-alt-zh="第 4 版：当前天气、穿搭与安全建议、收藏、预警和说明栏" data-alt-tw="第 4 版：當前天氣、穿搭與安全建議、收藏、預警和說明欄" data-alt-ja="バージョン 4：現在の天気、服装と安全のアドバイス、お気に入り、警報、説明パネル" data-alt-fr="Version 4 : conditions actuelles, conseils de tenue et de sécurité, favoris, alertes et panneau d’information" data-alt-de="Version 4: aktuelle Lage, Kleidungs- und Sicherheitstipps, Favoriten, Warnungen und Infobereich"></a><figcaption><span data-lang="en">V4: the dashboard, with favourites and alerts in the sidebar.</span><span data-lang="zh">V4：仪表盘版本，收藏和预警在侧栏。</span><span data-lang="tw">V4：儀表板版本，收藏和預警在側欄。</span><span data-lang="ja">V4：サイドバーにお気に入りと警報を置いたダッシュボード。</span><span data-lang="fr">V4 : le tableau de bord, favoris et alertes dans la colonne.</span><span data-lang="de">V4: das Dashboard mit Favoriten und Warnungen in der Seitenleiste.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">V5 cut everything except the real feel</span><span data-lang="zh">V5 砍掉了体感温度以外的所有内容</span><span data-lang="tw">V5 砍掉了體感溫度以外的所有內容</span><span data-lang="ja">V5 で、体感温度以外をすべて削った</span><span data-lang="fr">La V5 a tout retiré sauf le ressenti</span><span data-lang="de">V5 strich alles außer der gefühlten Temperatur</span></h3>
+        <p data-lang="en">V5 started over as “Real Weather”: one card with the felt temperature, the actual temperature, the difference between them, and the method behind the number. The process deck describes the step as deleting every item that got in the way and remaking the real temperature widget. From here on, every version refined that one card.</p>
+        <p data-lang="zh">V5 以“Real Weather”为名重新开始：一张卡片，放体感温度、实际温度、两者的差值，以及这个数字背后的计算方法。过程文档把这一步描述为删掉所有干扰项，重做体感温度组件。从这里起，后面每个版本都在打磨这一张卡片。</p>
+        <p data-lang="tw">V5 以「Real Weather」為名重新開始：一張卡片，放體感溫度、實際溫度、兩者的差值，以及這個數字背後的計算方法。過程文件把這一步描述為刪掉所有干擾項，重做體感溫度元件。從這裡起，後面每個版本都在打磨這一張卡片。</p>
+        <p data-lang="ja">V5 は「Real Weather」として作り直しました。体感温度、実際の気温、その差、数字の裏にある計算方法を 1 枚のカードに載せます。プロセス資料では、この段階を邪魔になる要素をすべて消し、体感温度のウィジェットを作り直したと説明しています。ここから先は、どのバージョンもこの 1 枚を磨いていきました。</p>
+        <p data-lang="fr">La V5 est repartie de zéro sous le nom « Real Weather » : une carte avec la température ressentie, la température réelle, l’écart et la méthode derrière le chiffre. Le dossier de processus décrit l’étape comme la suppression de tout ce qui gênait et la refonte du widget de température ressentie. Ensuite, chaque version a affiné cette seule carte.</p>
+        <p data-lang="de">V5 begann neu als „Real Weather“: eine Karte mit gefühlter Temperatur, tatsächlicher Temperatur, der Differenz und der Methode hinter der Zahl. Das Prozessdokument beschreibt den Schritt als Löschen aller störenden Elemente und Neubau des Widgets für die gefühlte Temperatur. Danach verfeinerte jede Version diese eine Karte.</p>
+        <h3><span data-lang="en">V6 to the final added gauges, explanations and a dark theme</span><span data-lang="zh">V6 到最终版，加入了仪表、解释和深色主题</span><span data-lang="tw">V6 到最終版，加入了儀表、解釋和深色主題</span><span data-lang="ja">V6 から最終版で、ゲージ、説明、ダークテーマを加えた</span><span data-lang="fr">De la V6 à la version finale : jauges, explications et thème sombre</span><span data-lang="de">V6 bis Endfassung: Anzeigen, Erklärungen und ein dunkles Theme</span></h3>
+        <ol class="cs-vers">
+          <li><b><span data-lang="en">V6: gauges and a Learn more dialog</span><span data-lang="zh">V6：仪表和“了解更多”对话框</span><span data-lang="tw">V6：儀表和「了解更多」對話框</span><span data-lang="ja">V6：ゲージと Learn more のダイアログ</span><span data-lang="fr">V6 : jauges et fenêtre « En savoir plus »</span><span data-lang="de">V6: Anzeigen und ein Learn-more-Dialog</span></b><span class="why"><span data-lang="en">Four half-circle canvas gauges for temperature, humidity, wind and UV, Font Awesome icons, a dialog on weather factors, and a combined effect line.</span><span data-lang="zh">为温度、湿度、风和紫外线画了四个半圆形 canvas 仪表，加上 Font Awesome 图标、讲解天气因素的对话框，以及一行“综合影响”说明。</span><span data-lang="tw">為溫度、濕度、風和紫外線畫了四個半圓形 canvas 儀表，加上 Font Awesome 圖示、講解天氣因素的對話框，以及一行「綜合影響」說明。</span><span data-lang="ja">気温、湿度、風、UV の半円形の canvas ゲージ 4 つ、Font Awesome のアイコン、天気の要因を説明するダイアログ、そして総合的な影響を示す 1 行。</span><span data-lang="fr">Quatre jauges demi-cercle en canvas pour température, humidité, vent et UV, des icônes Font Awesome, une fenêtre sur les facteurs météo, et une ligne d’effet combiné.</span><span data-lang="de">Vier halbrunde Canvas-Anzeigen für Temperatur, Luftfeuchtigkeit, Wind und UV, Font-Awesome-Icons, ein Dialog zu Wetterfaktoren und eine Zeile zur kombinierten Wirkung.</span></span></li>
+          <li><b><span data-lang="en">V7 and V8: tuning</span><span data-lang="zh">V7 与 V8：细调</span><span data-lang="tw">V7 與 V8：細調</span><span data-lang="ja">V7 と V8：調整</span><span data-lang="fr">V7 et V8 : réglages</span><span data-lang="de">V7 und V8: Feinschliff</span></b><span class="why"><span data-lang="en">Smoother gauge drawing, and a method chip with a tooltip that names the formula in use.</span><span data-lang="zh">仪表绘制更顺滑，方法标签加上了提示，写明当前用的是哪条公式。</span><span data-lang="tw">儀表繪製更順暢，方法標籤加上了提示，寫明目前用的是哪條公式。</span><span data-lang="ja">ゲージの描画をなめらかにし、使っている式を示すツールチップつきのメソッドチップを追加。</span><span data-lang="fr">Des jauges plus fluides, et une pastille de méthode avec une infobulle qui nomme la formule utilisée.</span><span data-lang="de">Flüssigere Anzeigen und ein Methoden-Chip mit Tooltip, der die verwendete Formel nennt.</span></span></li>
+          <li><b><span data-lang="en">V9 and final: citations and themes</span><span data-lang="zh">V9 与最终版：引用与主题</span><span data-lang="tw">V9 與最終版：引用與主題</span><span data-lang="ja">V9 と最終版：出典とテーマ</span><span data-lang="fr">V9 et version finale : citations et thèmes</span><span data-lang="de">V9 und Endfassung: Quellen und Themes</span></b><span class="why"><span data-lang="en">AI-assisted parts marked in comments with links to the chats, sources cited in the code, and a dark theme that redraws the gauges with the right text colour.</span><span data-lang="zh">借助 AI 的部分在注释里标明并附上对话链接，代码里注明资料来源；深色主题切换时会用正确的文字颜色重绘仪表。</span><span data-lang="tw">借助 AI 的部分在註解裡標明並附上對話連結，程式碼裡註明資料來源；深色主題切換時會用正確的文字顏色重繪儀表。</span><span data-lang="ja">AI の助けを借りた部分をコメントで示してチャットへのリンクを付け、コードに出典を記し、ダークテーマではゲージを正しい文字色で描き直す。</span><span data-lang="fr">Les parties aidées par l’IA signalées en commentaire avec le lien vers la conversation, les sources citées dans le code, et un thème sombre qui redessine les jauges avec la bonne couleur de texte.</span><span data-lang="de">KI-gestützte Teile in Kommentaren mit Link zum Chat markiert, Quellen im Code zitiert und ein dunkles Theme, das die Anzeigen mit der richtigen Textfarbe neu zeichnet.</span></span></li>
+        </ol>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="weather-advisor/iterations.webp" target="_blank" rel="noopener"><img src="weather-advisor/iterations.webp" width="1060" height="410" loading="lazy" alt="Thumbnails of the nine versions, from the dashboard to the focused card" data-alt-zh="九个版本的缩略图，从仪表盘到聚焦的单张卡片" data-alt-tw="九個版本的縮圖，從儀表板到聚焦的單張卡片" data-alt-ja="9 つのバージョンのサムネイル。ダッシュボードから 1 枚のカードへ" data-alt-fr="Vignettes des neuf versions, du tableau de bord à la carte unique" data-alt-de="Vorschaubilder der neun Versionen, vom Dashboard zur fokussierten Karte"></a><figcaption><span data-lang="en">The nine iterations as shown in the process deck.</span><span data-lang="zh">过程文档里的九次迭代。</span><span data-lang="tw">過程文件裡的九次迭代。</span><span data-lang="ja">プロセス資料に載せた 9 回の反復。</span><span data-lang="fr">Les neuf itérations, telles que présentées dans le dossier.</span><span data-lang="de">Die neun Iterationen, wie im Prozessdokument gezeigt.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">One pipeline runs from a city name to a written explanation</span><span data-lang="zh">一条流水线，从城市名一路走到文字解释</span><span data-lang="tw">一條管線，從城市名一路走到文字解釋</span><span data-lang="ja">都市名から説明文まで、1 本のパイプラインで動く</span><span data-lang="fr">Un seul pipeline, du nom de ville à l’explication écrite</span><span data-lang="de">Eine Pipeline führt vom Städtenamen zur geschriebenen Erklärung</span></h3>
+        <p data-lang="en">Input comes from the search box or the browser’s geolocation. geocode() finds the coordinates, fetchCurrent() requests the five fields, the JSON is normalised into one object, computeRealFeel() picks the API value or a formula, and explainRealFeel() writes a headline and colour-coded bullets. A missing city, a denied location or a failed request each shows its own message in the summary.</p>
+        <p data-lang="zh">输入来自搜索框或浏览器定位。geocode() 查出坐标，fetchCurrent() 请求五个字段，JSON 被整理成一个对象，computeRealFeel() 选用 API 的数值或公式结果，explainRealFeel() 写出一句总结和按颜色区分的要点。找不到城市、定位被拒绝、请求失败，都会在总结栏里显示各自的提示。</p>
+        <p data-lang="tw">輸入來自搜尋框或瀏覽器定位。geocode() 查出座標，fetchCurrent() 請求五個欄位，JSON 被整理成一個物件，computeRealFeel() 選用 API 的數值或公式結果，explainRealFeel() 寫出一句總結和按顏色區分的要點。找不到城市、定位被拒絕、請求失敗，都會在總結欄裡顯示各自的提示。</p>
+        <p data-lang="ja">入力は検索ボックスかブラウザの位置情報です。geocode() が座標を探し、fetchCurrent() が 5 つの項目を要求し、JSON を 1 つのオブジェクトに整え、computeRealFeel() が API の値か式の結果を選び、explainRealFeel() が見出しと色分けした箇条書きを書きます。都市が見つからない、位置情報が拒否された、通信に失敗した、どの場合もサマリー欄にそれぞれのメッセージが出ます。</p>
+        <p data-lang="fr">L’entrée vient du champ de recherche ou de la géolocalisation du navigateur. geocode() trouve les coordonnées, fetchCurrent() demande les cinq champs, le JSON est normalisé en un objet, computeRealFeel() choisit la valeur de l’API ou une formule, et explainRealFeel() rédige un titre et des points colorés. Ville introuvable, localisation refusée ou requête échouée : chaque cas affiche son propre message.</p>
+        <p data-lang="de">Die Eingabe kommt aus dem Suchfeld oder der Geolocation des Browsers. geocode() findet die Koordinaten, fetchCurrent() fragt die fünf Felder ab, das JSON wird zu einem Objekt normalisiert, computeRealFeel() wählt den API-Wert oder eine Formel, und explainRealFeel() schreibt eine Überschrift und farbcodierte Punkte. Unbekannte Stadt, verweigerter Standort oder fehlgeschlagene Anfrage zeigen je eine eigene Meldung.</p>
+        <div class="cs-figs cs-figs--2">
+          <figure class="cs-fig"><a href="weather-advisor/scope.webp" target="_blank" rel="noopener"><img src="weather-advisor/scope.webp" width="1240" height="480" loading="lazy" alt="System scope: input, processing pipeline and output" data-alt-zh="系统范围：输入、处理流水线和输出" data-alt-tw="系統範圍：輸入、處理管線和輸出" data-alt-ja="システムの範囲：入力、処理パイプライン、出力" data-alt-fr="Périmètre du système : entrée, pipeline de traitement et sortie" data-alt-de="Systemumfang: Eingabe, Verarbeitungspipeline und Ausgabe"></a><figcaption><span data-lang="en">System scope.</span><span data-lang="zh">系统范围。</span><span data-lang="tw">系統範圍。</span><span data-lang="ja">システムの範囲。</span><span data-lang="fr">Périmètre du système.</span><span data-lang="de">Systemumfang.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="weather-advisor/flow.webp" target="_blank" rel="noopener"><img src="weather-advisor/flow.webp" width="1280" height="510" loading="lazy" alt="Interaction flow in six steps, from the search to the optional dialog and theme switch" data-alt-zh="六步交互流程：从搜索到可选的对话框和主题切换" data-alt-tw="六步互動流程：從搜尋到可選的對話框和主題切換" data-alt-ja="検索から、任意のダイアログとテーマ切り替えまでの 6 段階のインタラクションフロー" data-alt-fr="Le parcours en six étapes, de la recherche à la fenêtre et au changement de thème" data-alt-de="Interaktionsablauf in sechs Schritten, von der Suche bis zu Dialog und Theme-Wechsel"></a><figcaption><span data-lang="en">Interaction flow.</span><span data-lang="zh">交互流程。</span><span data-lang="tw">互動流程。</span><span data-lang="ja">インタラクションフロー。</span><span data-lang="fr">Parcours d’interaction.</span><span data-lang="de">Interaktionsablauf.</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="chapter" id="outcome">
+        <h2 class="chapter-title"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></h2>
+        <p class="chapter-lede" data-lang="en">One card answers one question, with the reasons one tap away.</p>
+        <p class="chapter-lede" data-lang="zh">一张卡片回答一个问题，原因只差一次点击。</p>
+        <p class="chapter-lede" data-lang="tw">一張卡片回答一個問題，原因只差一次點擊。</p>
+        <p class="chapter-lede" data-lang="ja">1 枚のカードが 1 つの問いに答え、理由はワンタップ先にあります。</p>
+        <p class="chapter-lede" data-lang="fr">Une carte répond à une question, et les raisons sont à un clic.</p>
+        <p class="chapter-lede" data-lang="de">Eine Karte beantwortet eine Frage, die Gründe sind einen Klick entfernt.</p>
+        <h3><span data-lang="en">The final card shows the felt temperature, the gap, and why</span><span data-lang="zh">最终的卡片展示体感温度、差值和原因</span><span data-lang="tw">最終的卡片展示體感溫度、差值和原因</span><span data-lang="ja">最終のカードは、体感温度、その差、そして理由を示す</span><span data-lang="fr">La carte finale montre le ressenti, l’écart, et pourquoi</span><span data-lang="de">Die finale Karte zeigt die gefühlte Temperatur, die Differenz und den Grund</span></h3>
+        <p data-lang="en">The felt value sits in large red type, with the actual temperature and the difference beneath it. Four stat tiles and four gauges share one colour code: red for temperature, blue for humidity, green for wind, orange for UV. Below, a summary says how close the two readings are, and each bullet explains one factor in the same colour.</p>
+        <p data-lang="zh">体感数值用大号红字显示，下面是实际温度和两者的差值。四个数据块和四个仪表用同一套颜色：红色是温度，蓝色是湿度，绿色是风，橙色是紫外线。再往下，一句总结说明两个读数相差多少，每条要点用对应的颜色解释一个因素。</p>
+        <p data-lang="tw">體感數值用大號紅字顯示，下面是實際溫度和兩者的差值。四個資料塊和四個儀表用同一套顏色：紅色是溫度，藍色是濕度，綠色是風，橙色是紫外線。再往下，一句總結說明兩個讀數相差多少，每條要點用對應的顏色解釋一個因素。</p>
+        <p data-lang="ja">体感の数値を大きな赤い文字で示し、その下に実際の気温と差を置きます。4 つのタイルと 4 つのゲージは同じ色分けで、赤が気温、青が湿度、緑が風、オレンジが UV です。その下のサマリーが 2 つの数値の近さを伝え、箇条書きが同じ色で要因を 1 つずつ説明します。</p>
+        <p data-lang="fr">La valeur ressentie s’affiche en grand en rouge, avec la température réelle et l’écart en dessous. Quatre tuiles et quatre jauges partagent un code couleur : rouge pour la température, bleu pour l’humidité, vert pour le vent, orange pour les UV. Plus bas, un résumé dit à quel point les deux valeurs sont proches, et chaque point explique un facteur dans sa couleur.</p>
+        <p data-lang="de">Der gefühlte Wert steht groß in Rot, darunter die tatsächliche Temperatur und die Differenz. Vier Kacheln und vier Anzeigen teilen einen Farbcode: Rot für Temperatur, Blau für Luftfeuchtigkeit, Grün für Wind, Orange für UV. Darunter sagt eine Zusammenfassung, wie nah die beiden Werte liegen, und jeder Punkt erklärt einen Faktor in seiner Farbe.</p>
+        <div class="cs-figs cs-figs--narrow">
+          <figure class="cs-fig"><a href="weather-advisor/final.webp" target="_blank" rel="noopener"><img src="weather-advisor/final.webp" width="1000" height="940" loading="lazy" alt="The final Real Feel card with stat tiles, gauges, summary and colour-coded explanations" data-alt-zh="最终版 Real Feel 卡片：数据块、仪表、总结和按颜色区分的解释" data-alt-tw="最終版 Real Feel 卡片：資料塊、儀表、總結和按顏色區分的解釋" data-alt-ja="最終版の Real Feel カード。タイル、ゲージ、サマリー、色分けした説明" data-alt-fr="La carte Real Feel finale : tuiles, jauges, résumé et explications colorées" data-alt-de="Die finale Real-Feel-Karte mit Kacheln, Anzeigen, Zusammenfassung und farbcodierten Erklärungen"></a><figcaption><span data-lang="en">The final build with live data for Toronto.</span><span data-lang="zh">最终版，显示多伦多的实时数据。</span><span data-lang="tw">最終版，顯示多倫多的即時資料。</span><span data-lang="ja">トロントのライブデータを表示した最終版。</span><span data-lang="fr">La version finale avec les données en direct de Toronto.</span><span data-lang="de">Die Endfassung mit Live-Daten für Toronto.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">Every version can be opened in the frame below</span><span data-lang="zh">每个版本都可以在下方的框里打开</span><span data-lang="tw">每個版本都可以在下方的框裡打開</span><span data-lang="ja">どのバージョンも、下の枠で開ける</span><span data-lang="fr">Chaque version s’ouvre dans le cadre ci-dessous</span><span data-lang="de">Jede Version lässt sich im Rahmen unten öffnen</span></h3>
+        <p data-lang="en">The site loads Toronto on start. Search any city, or switch versions to compare the dashboard with the final card.</p>
+        <p data-lang="zh">网站打开时默认加载多伦多。可以搜索任意城市，或切换版本，对比仪表盘版本和最终的卡片。</p>
+        <p data-lang="tw">網站打開時預設載入多倫多。可以搜尋任意城市，或切換版本，對比儀表板版本和最終的卡片。</p>
+        <p data-lang="ja">起動時はトロントを読み込みます。好きな都市を検索するか、バージョンを切り替えてダッシュボードと最終のカードを比べられます。</p>
+        <p data-lang="fr">Le site charge Toronto au démarrage. Cherchez une ville, ou changez de version pour comparer le tableau de bord et la carte finale.</p>
+        <p data-lang="de">Die Website lädt beim Start Toronto. Suchen Sie eine Stadt oder wechseln Sie die Version, um Dashboard und finale Karte zu vergleichen.</p>
+        <div class="version-bar">
+          <label for="ver"><span data-lang="en">Version:</span><span data-lang="zh">版本：</span><span data-lang="tw">版本：</span><span data-lang="ja">バージョン：</span><span data-lang="fr">Version :</span><span data-lang="de">Version:</span></label>
+          <select id="ver">
+            <option value="../DESN31927P1V2/index.html" data-short="Final" selected data-t-zh="最终版" data-t-tw="最終版" data-t-ja="最終版" data-t-fr="Version finale" data-t-de="Endfassung">Final</option>
+            <option value="../DESN31927P1/DESN31927P1V9/index.html" data-short="V9" data-t-zh="V9" data-t-tw="V9" data-t-ja="V9" data-t-fr="V9" data-t-de="V9">V9</option>
+            <option value="../DESN31927P1/DESN31927P1V6/index.html" data-short="V6" data-t-zh="V6：仪表" data-t-tw="V6：儀表" data-t-ja="V6：ゲージ" data-t-fr="V6 : jauges" data-t-de="V6: Anzeigen">V6: gauges</option>
+            <option value="../DESN31927P1/DESN31927P1V5/index.html" data-short="V5" data-t-zh="V5：第一张 Real Weather 卡片" data-t-tw="V5：第一張 Real Weather 卡片" data-t-ja="V5：最初の Real Weather カード" data-t-fr="V5 : première carte Real Weather" data-t-de="V5: erste Real-Weather-Karte">V5: first Real Weather card</option>
+            <option value="../DESN31927P1/DESN31927P1V4/index.html" data-short="V4" data-t-zh="V4：穿搭与安全仪表盘" data-t-tw="V4：穿搭與安全儀表板" data-t-ja="V4：服装と安全のダッシュボード" data-t-fr="V4 : tableau de bord tenue et sécurité" data-t-de="V4: Dashboard für Kleidung und Sicherheit">V4: outfit and safety dashboard</option>
+            <option value="../DESN31927P1/DESN31927P1V1/index.html" data-short="V1" data-t-zh="V1" data-t-tw="V1" data-t-ja="V1" data-t-fr="V1" data-t-de="V1">V1</option>
+          </select>
+          <a class="btn" id="openLink" href="../DESN31927P1V2/index.html" target="_blank" rel="noopener">Open ↗</a>
+        </div>
+        <div class="preview" id="previewBox">
+          <iframe src="../DESN31927P1V2/index.html" loading="lazy" title="Weather Advisor preview" sandbox="allow-same-origin allow-scripts"></iframe>
+          <div class="preview-label">Live preview · Final</div>
+        </div>
+        <h3><span data-lang="en">Graded 90%, with full marks for technical adaptation</span><span data-lang="zh">成绩 90%，技术改编一项拿到满分</span><span data-lang="tw">成績 90%，技術改編一項拿到滿分</span><span data-lang="ja">評価は 90%。技術的な応用は満点</span><span data-lang="fr">Note de 90 %, avec la note maximale en adaptation technique</span><span data-lang="de">Bewertet mit 90 %, volle Punktzahl in der technischen Umsetzung</span></h3>
+        <p data-lang="en">The overall feedback called it a creative and fruitful project with many valuable learning moments. The rubric notes below are paraphrased from the course feedback.</p>
+        <p data-lang="zh">总体评语认为这是一个有创意、收获丰富、学习时刻很多的项目。下表的评语转述自课程反馈。</p>
+        <p data-lang="tw">總體評語認為這是一個有創意、收穫豐富、學習時刻很多的專案。下表的評語轉述自課程回饋。</p>
+        <p data-lang="ja">総評では、学びの多い、創造的で実りあるプロジェクトと評されました。下の評価は授業のフィードバックを要約したものです。</p>
+        <p data-lang="fr">Le retour global parle d’un projet créatif et fructueux, riche en apprentissages. Les remarques ci-dessous résument les retours du cours.</p>
+        <p data-lang="de">Das Gesamtfeedback nannte es ein kreatives, ertragreiches Projekt mit vielen wertvollen Lernmomenten. Die Anmerkungen unten fassen das Kursfeedback zusammen.</p>
+        <div class="cs-table">
+          <table>
+            <thead><tr><th><span data-lang="en">Criterion</span><span data-lang="zh">评分项</span><span data-lang="tw">評分項</span><span data-lang="ja">評価項目</span><span data-lang="fr">Critère</span><span data-lang="de">Kriterium</span></th><th><span data-lang="en">Score</span><span data-lang="zh">得分</span><span data-lang="tw">得分</span><span data-lang="ja">点数</span><span data-lang="fr">Note</span><span data-lang="de">Punkte</span></th><th><span data-lang="en">Feedback</span><span data-lang="zh">评语</span><span data-lang="tw">評語</span><span data-lang="ja">コメント</span><span data-lang="fr">Retour</span><span data-lang="de">Rückmeldung</span></th></tr></thead>
+            <tbody>
+              <tr><td class="k"><span data-lang="en">API research</span><span data-lang="zh">API 研究</span><span data-lang="tw">API 研究</span><span data-lang="ja">API の調査</span><span data-lang="fr">Recherche d’API</span><span data-lang="de">API-Recherche</span></td><td><span data-lang="en">12 / 15</span><span data-lang="zh">12 / 15</span><span data-lang="tw">12 / 15</span><span data-lang="ja">12 / 15</span><span data-lang="fr">12 / 15</span><span data-lang="de">12 / 15</span></td><td><span data-lang="en">Several APIs explored effectively; more testing would show more skill.</span><span data-lang="zh">有效地探索了多个 API；多做一些测试能更好地展示能力。</span><span data-lang="tw">有效地探索了多個 API；多做一些測試能更好地展示能力。</span><span data-lang="ja">複数の API を効果的に調べた。もっとテストすれば力をより示せる。</span><span data-lang="fr">Plusieurs API bien explorées ; davantage de tests montreraient plus de savoir-faire.</span><span data-lang="de">Mehrere APIs gut erkundet; mehr Tests würden mehr Können zeigen.</span></td></tr>
+              <tr><td class="k"><span data-lang="en">Use case and scope</span><span data-lang="zh">用例与范围</span><span data-lang="tw">使用案例與範圍</span><span data-lang="ja">ユースケースと範囲</span><span data-lang="fr">Cas d’usage et périmètre</span><span data-lang="de">Anwendungsfall und Umfang</span></td><td><span data-lang="en">12 / 15</span><span data-lang="zh">12 / 15</span><span data-lang="tw">12 / 15</span><span data-lang="ja">12 / 15</span><span data-lang="fr">12 / 15</span><span data-lang="de">12 / 15</span></td><td><span data-lang="en">A strong dynamic data use case and many system diagrams; the use case diagram should follow UML notation.</span><span data-lang="zh">动态数据用例清晰有力，系统图也很多；用例图应该遵循 UML 规范。</span><span data-lang="tw">動態資料使用案例清晰有力，系統圖也很多；使用案例圖應該遵循 UML 規範。</span><span data-lang="ja">動的データのユースケースは明確で、システム図も多い。ユースケース図は UML の記法に従うべき。</span><span data-lang="fr">Un cas d’usage solide et de nombreux schémas ; le diagramme de cas d’utilisation devrait suivre la notation UML.</span><span data-lang="de">Ein starker Anwendungsfall und viele Systemdiagramme; das Anwendungsfalldiagramm sollte der UML-Notation folgen.</span></td></tr>
+              <tr><td class="k"><span data-lang="en">Technical adaptation</span><span data-lang="zh">技术改编</span><span data-lang="tw">技術改編</span><span data-lang="ja">技術的な応用</span><span data-lang="fr">Adaptation technique</span><span data-lang="de">Technische Umsetzung</span></td><td><span data-lang="en">15 / 15</span><span data-lang="zh">15 / 15</span><span data-lang="tw">15 / 15</span><span data-lang="ja">15 / 15</span><span data-lang="fr">15 / 15</span><span data-lang="de">15 / 15</span></td><td><span data-lang="en">Strong technical growth and thoughtful use of AI; computing the real feel is interesting, and the formulas’ origin and validity should be shown to build trust.</span><span data-lang="zh">技术成长明显，AI 用得有思考；自己计算体感温度的做法很有意思，应当说明公式的来源和有效性，以建立信任。</span><span data-lang="tw">技術成長明顯，AI 用得有思考；自己計算體感溫度的做法很有意思，應當說明公式的來源和有效性，以建立信任。</span><span data-lang="ja">技術的な成長が大きく、AI の使い方もよく考えられている。体感温度を自分で計算するのは興味深く、信頼のために式の出どころと妥当性を示すべき。</span><span data-lang="fr">Une nette progression technique et un usage réfléchi de l’IA ; calculer le ressenti est intéressant, et il faudrait montrer l’origine et la validité des formules pour inspirer confiance.</span><span data-lang="de">Deutliches technisches Wachstum und durchdachter KI-Einsatz; die gefühlte Temperatur selbst zu berechnen ist interessant, Herkunft und Gültigkeit der Formeln sollten gezeigt werden, um Vertrauen zu schaffen.</span></td></tr>
+              <tr><td class="k"><span data-lang="en">UX and UI</span><span data-lang="zh">UX 与 UI</span><span data-lang="tw">UX 與 UI</span><span data-lang="ja">UX と UI</span><span data-lang="fr">UX et UI</span><span data-lang="de">UX und UI</span></td><td><span data-lang="en">13 / 15</span><span data-lang="zh">13 / 15</span><span data-lang="tw">13 / 15</span><span data-lang="ja">13 / 15</span><span data-lang="fr">13 / 15</span><span data-lang="de">13 / 15</span></td><td><span data-lang="en">An engaging, cohesive interface; good use of colour and gauges to highlight the factors.</span><span data-lang="zh">界面吸引人、整体统一；用颜色和仪表突出各个因素，用得好。</span><span data-lang="tw">介面吸引人、整體統一；用顏色和儀表突顯各個因素，用得好。</span><span data-lang="ja">魅力的でまとまりのあるインターフェース。色とゲージで要因を際立たせている。</span><span data-lang="fr">Une interface engageante et cohérente ; bon usage de la couleur et des jauges pour faire ressortir les facteurs.</span><span data-lang="de">Eine ansprechende, stimmige Oberfläche; Farbe und Anzeigen heben die Faktoren gut hervor.</span></td></tr>
+              <tr><td class="k"><span data-lang="en">Process, check-ins, show and tell</span><span data-lang="zh">过程、进度交流、课堂分享</span><span data-lang="tw">過程、進度交流、課堂分享</span><span data-lang="ja">プロセス、進捗共有、ショーアンドテル</span><span data-lang="fr">Processus, points d’étape, présentations</span><span data-lang="de">Prozess, Check-ins, Show and Tell</span></td><td><span data-lang="en">29 / 30</span><span data-lang="zh">29 / 30</span><span data-lang="tw">29 / 30</span><span data-lang="ja">29 / 30</span><span data-lang="fr">29 / 30</span><span data-lang="de">29 / 30</span></td><td><span data-lang="en">Regular progress sharing, generous peer support, and a clear, reflective process record.</span><span data-lang="zh">经常分享进度，乐于帮助同学，过程记录清楚且有反思。</span><span data-lang="tw">經常分享進度，樂於幫助同學，過程紀錄清楚且有反思。</span><span data-lang="ja">進捗をこまめに共有し、仲間を手厚く支え、プロセスの記録も明快で振り返りがある。</span><span data-lang="fr">Un partage régulier, une aide généreuse aux pairs, et un journal de processus clair et réflexif.</span><span data-lang="de">Regelmäßiges Teilen des Fortschritts, großzügige Hilfe für andere und ein klarer, reflektierter Prozessbericht.</span></td></tr>
+              <tr><td class="k"><span data-lang="en">AI use and citations</span><span data-lang="zh">AI 使用与引用</span><span data-lang="tw">AI 使用與引用</span><span data-lang="ja">AI の使用と出典</span><span data-lang="fr">Usage de l’IA et citations</span><span data-lang="de">KI-Nutzung und Quellen</span></td><td><span data-lang="en">9 / 10</span><span data-lang="zh">9 / 10</span><span data-lang="tw">9 / 10</span><span data-lang="ja">9 / 10</span><span data-lang="fr">9 / 10</span><span data-lang="de">9 / 10</span></td><td><span data-lang="en">AI use documented thoroughly and transparently.</span><span data-lang="zh">AI 的使用记录详尽、透明。</span><span data-lang="tw">AI 的使用紀錄詳盡、透明。</span><span data-lang="ja">AI の使用を詳しく、透明に記録している。</span><span data-lang="fr">Usage de l’IA documenté de façon complète et transparente.</span><span data-lang="de">KI-Nutzung gründlich und transparent dokumentiert.</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3><span data-lang="en">AI helped with four parts, and each one is cited</span><span data-lang="zh">AI 参与了四个部分，每一处都注明了出处</span><span data-lang="tw">AI 參與了四個部分，每一處都註明了出處</span><span data-lang="ja">AI は 4 つの部分を手伝い、どれも出典を示している</span><span data-lang="fr">L’IA a aidé sur quatre parties, toutes citées</span><span data-lang="de">KI half bei vier Teilen, und jeder ist zitiert</span></h3>
+        <p data-lang="en">ChatGPT helped redraw the gauges when the theme changes, write the text of the weather factors dialog, refine the humidity explanations, and structure the search handler. Each use is marked in the code with a comment and a link to the chat, and listed in the AI section of the process deck.</p>
+        <p data-lang="zh">ChatGPT 协助了四处：主题切换时重绘仪表、编写天气因素对话框的文字、改进湿度解释，以及整理搜索处理函数的结构。每一处都在代码注释里标明并附上对话链接，也列在过程文档的 AI 部分。</p>
+        <p data-lang="tw">ChatGPT 協助了四處：主題切換時重繪儀表、撰寫天氣因素對話框的文字、改進濕度解釋，以及整理搜尋處理函式的結構。每一處都在程式碼註解裡標明並附上對話連結，也列在過程文件的 AI 部分。</p>
+        <p data-lang="ja">ChatGPT が手伝ったのは 4 か所です。テーマ切り替え時のゲージの再描画、天気の要因ダイアログの文章、湿度の説明の改善、検索ハンドラーの構成です。どれもコードのコメントにチャットへのリンクつきで示し、プロセス資料の AI の章にも載せています。</p>
+        <p data-lang="fr">ChatGPT a aidé à redessiner les jauges au changement de thème, à rédiger le texte de la fenêtre sur les facteurs météo, à affiner les explications sur l’humidité et à structurer la fonction de recherche. Chaque usage est signalé dans le code par un commentaire et un lien vers la conversation, et listé dans la section IA du dossier.</p>
+        <p data-lang="de">ChatGPT half, die Anzeigen beim Theme-Wechsel neu zu zeichnen, den Text des Dialogs zu Wetterfaktoren zu schreiben, die Erklärungen zur Luftfeuchtigkeit zu verfeinern und die Suchfunktion zu strukturieren. Jeder Einsatz ist im Code mit Kommentar und Link zum Chat markiert und im KI-Teil des Prozessdokuments aufgeführt.</p>
+        <h3><span data-lang="en">Next: show where the formulas come from, and draw the use case in UML</span><span data-lang="zh">下一步：说明公式的来源，并用 UML 画用例图</span><span data-lang="tw">下一步：說明公式的來源，並用 UML 畫使用案例圖</span><span data-lang="ja">次は、式の出どころを示し、ユースケースを UML で描く</span><span data-lang="fr">Ensuite : montrer d’où viennent les formules, et dessiner le cas d’usage en UML</span><span data-lang="de">Als Nächstes: die Herkunft der Formeln zeigen und den Anwendungsfall in UML zeichnen</span></h3>
+        <p data-lang="en">The feedback asked for the origin and validity of the formulas to be shown on the site, so readers can trust the number, and for the use case to follow UML notation. The early process notes also list a °C and °F setting, an option to start from the current location, and an English and Chinese switch.</p>
+        <p data-lang="zh">反馈希望在网站上说明公式的来源和有效性，让读者信任这个数字，并让用例图遵循 UML 规范。早期的过程笔记还列出了 °C 和 °F 切换、默认从当前位置开始的选项，以及中英文切换。</p>
+        <p data-lang="tw">回饋希望在網站上說明公式的來源和有效性，讓讀者信任這個數字，並讓使用案例圖遵循 UML 規範。早期的過程筆記還列出了 °C 和 °F 切換、預設從目前位置開始的選項，以及中英文切換。</p>
+        <p data-lang="ja">フィードバックでは、読み手が数字を信頼できるよう式の出どころと妥当性をサイトに示すこと、ユースケースを UML の記法で描くことが求められました。初期のプロセスメモには、°C と °F の切り替え、現在地から始める設定、英語と中国語の切り替えも挙がっています。</p>
+        <p data-lang="fr">Les retours demandaient de montrer sur le site l’origine et la validité des formules, pour que le lecteur puisse se fier au chiffre, et de suivre la notation UML pour le cas d’usage. Les premières notes de processus prévoient aussi un réglage °C ou °F, une option pour partir de la position actuelle, et un choix anglais ou chinois.</p>
+        <p data-lang="de">Das Feedback verlangte, Herkunft und Gültigkeit der Formeln auf der Website zu zeigen, damit Lesende der Zahl vertrauen, und den Anwendungsfall in UML-Notation. Die frühen Prozessnotizen nennen außerdem eine °C/°F-Einstellung, einen Start am aktuellen Standort und einen Wechsel zwischen Englisch und Chinesisch.</p>
+        <h3><span data-lang="en">Every version stays online</span><span data-lang="zh">每个版本都保留在线</span><span data-lang="tw">每個版本都保留在線</span><span data-lang="ja">すべてのバージョンを公開したまま残している</span><span data-lang="fr">Chaque version reste en ligne</span><span data-lang="de">Jede Version bleibt online</span></h3>
+        <ul class="links">
+          <li><a href="../DESN31927P1V2/index.html" target="_blank" rel="noopener"><span data-lang="en">Final</span><span data-lang="zh">最终版</span><span data-lang="tw">最終版</span><span data-lang="ja">最終版</span><span data-lang="fr">Version finale</span><span data-lang="de">Endfassung</span> ↗</a></li>
+          <li><a href="../DESN31927P1/DESN31927P1V1/index.html" target="_blank" rel="noopener"><span data-lang="en">V1</span><span data-lang="zh">V1</span><span data-lang="tw">V1</span><span data-lang="ja">V1</span><span data-lang="fr">V1</span><span data-lang="de">V1</span> ↗</a></li>
+          <li><a href="../DESN31927P1/DESN31927P1V2/index.html" target="_blank" rel="noopener"><span data-lang="en">V2</span><span data-lang="zh">V2</span><span data-lang="tw">V2</span><span data-lang="ja">V2</span><span data-lang="fr">V2</span><span data-lang="de">V2</span> ↗</a></li>
+          <li><a href="../DESN31927P1/DESN31927P1V3/index.html" target="_blank" rel="noopener"><span data-lang="en">V3</span><span data-lang="zh">V3</span><span data-lang="tw">V3</span><span data-lang="ja">V3</span><span data-lang="fr">V3</span><span data-lang="de">V3</span> ↗</a></li>
+          <li><a href="../DESN31927P1/DESN31927P1V4/index.html" target="_blank" rel="noopener"><span data-lang="en">V4</span><span data-lang="zh">V4</span><span data-lang="tw">V4</span><span data-lang="ja">V4</span><span data-lang="fr">V4</span><span data-lang="de">V4</span> ↗</a></li>
+          <li><a href="../DESN31927P1/DESN31927P1V5/index.html" target="_blank" rel="noopener"><span data-lang="en">V5</span><span data-lang="zh">V5</span><span data-lang="tw">V5</span><span data-lang="ja">V5</span><span data-lang="fr">V5</span><span data-lang="de">V5</span> ↗</a></li>
+          <li><a href="../DESN31927P1/DESN31927P1V6/index.html" target="_blank" rel="noopener"><span data-lang="en">V6</span><span data-lang="zh">V6</span><span data-lang="tw">V6</span><span data-lang="ja">V6</span><span data-lang="fr">V6</span><span data-lang="de">V6</span> ↗</a></li>
+          <li><a href="../DESN31927P1/DESN31927P1V7/index.html" target="_blank" rel="noopener"><span data-lang="en">V7</span><span data-lang="zh">V7</span><span data-lang="tw">V7</span><span data-lang="ja">V7</span><span data-lang="fr">V7</span><span data-lang="de">V7</span> ↗</a></li>
+          <li><a href="../DESN31927P1/DESN31927P1V8/index.html" target="_blank" rel="noopener"><span data-lang="en">V8</span><span data-lang="zh">V8</span><span data-lang="tw">V8</span><span data-lang="ja">V8</span><span data-lang="fr">V8</span><span data-lang="de">V8</span> ↗</a></li>
+          <li><a href="../DESN31927P1/DESN31927P1V9/index.html" target="_blank" rel="noopener"><span data-lang="en">V9</span><span data-lang="zh">V9</span><span data-lang="tw">V9</span><span data-lang="ja">V9</span><span data-lang="fr">V9</span><span data-lang="de">V9</span> ↗</a></li>
+        </ul>
+        <p class="cs-note" data-lang="en">Data from Open-Meteo. Heat index after Rothfusz (1990), National Weather Service; wind chill after Environment and Climate Change Canada (2018). Code sources and AI chats are cited in the code and the process deck.</p>
+        <p class="cs-note" data-lang="zh">数据来自 Open-Meteo。酷热指数参照美国国家气象局 Rothfusz（1990）；风寒指数参照加拿大环境与气候变化部（2018）。代码来源和 AI 对话都在代码和过程文档中注明。</p>
+        <p class="cs-note" data-lang="tw">資料來自 Open-Meteo。酷熱指數參照美國國家氣象局 Rothfusz（1990）；風寒指數參照加拿大環境與氣候變遷部（2018）。程式碼來源和 AI 對話都在程式碼和過程文件中註明。</p>
+        <p class="cs-note" data-lang="ja">データは Open-Meteo。暑さ指数は米国国立気象局の Rothfusz（1990）、風冷指数はカナダ環境・気候変動省（2018）に基づきます。コードの出典と AI とのチャットは、コードとプロセス資料に記しています。</p>
+        <p class="cs-note" data-lang="fr">Données Open-Meteo. Indice de chaleur d’après Rothfusz (1990), National Weather Service ; refroidissement éolien d’après Environnement et Changement climatique Canada (2018). Les sources du code et les conversations avec l’IA sont citées dans le code et le dossier.</p>
+        <p class="cs-note" data-lang="de">Daten von Open-Meteo. Hitzeindex nach Rothfusz (1990), National Weather Service; Windchill nach Environment and Climate Change Canada (2018). Code-Quellen und KI-Chats sind im Code und im Prozessdokument zitiert.</p>
+      </section>
+      </div>
+    </div>
+    </div>
+
+    <aside class="end-cta">
+      <p><span data-lang="en">Want to talk about this project?</span><span data-lang="zh">想聊聊这个项目？</span><span data-lang="tw">想聊聊這個專案？</span><span data-lang="ja">このプロジェクトについて話しませんか？</span><span data-lang="fr">Envie d’en parler ?</span><span data-lang="de">Möchten Sie darüber sprechen?</span></p>
+      <a class="end-cta-main" href="mailto:antirender3@gmail.com"><span data-lang="en">Email me</span><span data-lang="zh">发邮件</span><span data-lang="tw">寄信</span><span data-lang="ja">メールする</span><span data-lang="fr">M’écrire</span><span data-lang="de">Schreiben Sie mir</span></a>
+      <a class="end-cta-alt" href="../about.html#resume"><span data-lang="en">Resume</span><span data-lang="zh">简历</span><span data-lang="tw">履歷</span><span data-lang="ja">履歴書</span><span data-lang="fr">CV</span><span data-lang="de">Lebenslauf</span></a>
+    </aside>
+
+    <nav class="pager" aria-label="Case studies">
+      <a class="prev" href="moodpeek.html"><small><span data-lang="en">&larr; Previous</span><span data-lang="zh">&larr; 上一篇</span><span data-lang="tw">&larr; 上一篇</span><span data-lang="ja">&larr; 前へ</span><span data-lang="fr">&larr; Précédent</span><span data-lang="de">&larr; Zurück</span></small><b>MoodPeek</b></a>
+      <a class="next" href="quickpick.html"><small><span data-lang="en">Next &rarr;</span><span data-lang="zh">下一篇 &rarr;</span><span data-lang="tw">下一篇 &rarr;</span><span data-lang="ja">次へ &rarr;</span><span data-lang="fr">Suivant &rarr;</span><span data-lang="de">Weiter &rarr;</span></small><b>QuickPick</b></a>
+    </nav>
+    <a class="pager-all" href="../work.html" data-i18n="work.back">&larr; All work</a>
+  </div>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>&copy; Yiyang Zhang</span>
+      <a href="mailto:antirender3@gmail.com">antirender3@gmail.com</a>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">苏ICP备2024103495号</a>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  var sel = document.getElementById('ver');
+  if (!sel) return;
+  var link = document.getElementById('openLink');
+  var box = document.getElementById('previewBox');
+  var TXT = {
+    en: { open: 'Open ↗', live: 'Live preview · {v}' },
+    zh: { open: '打开 ↗', live: '实时预览 · {v}' },
+    tw: { open: '開啟 ↗', live: '即時預覽 · {v}' },
+    ja: { open: '開く ↗', live: 'ライブプレビュー · {v}' },
+    fr: { open: 'Ouvrir ↗', live: 'Aperçu en direct · {v}' },
+    de: { open: 'Öffnen ↗', live: 'Live-Vorschau · {v}' }
+  };
+  function lang() { var l = document.documentElement.getAttribute('lang'); return l === 'zh-Hans' ? 'zh' : l === 'zh-Hant' ? 'tw' : TXT[l] ? l : 'en'; }
+  function render(load) {
+    var o = sel.options[sel.selectedIndex], t = TXT[lang()];
+    link.href = sel.value; link.textContent = t.open;
+    box.querySelector('.preview-label').textContent = t.live.replace('{v}', o.textContent);
+    if (load) box.querySelector('iframe').src = sel.value;
+  }
+  sel.addEventListener('change', function () { render(true); });
+  window.demoRefresh = function () { render(false); };
+})();
+
+/* ===== Theme Toggle ===== */
+(function(){
+  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
+  function apply(t){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';try{localStorage.setItem(KEY,t);}catch(_){}}
+  var s;try{s=localStorage.getItem(KEY);}catch(_){}
+  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
+  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
+})();
+/* ===== i18n ===== */
+var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
+function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('[data-alt-zh]').forEach(function(el){var a=el.tagName==='IMG'?'alt':'aria-label';if(!el.hasAttribute('data-alt-en'))el.setAttribute('data-alt-en',el.getAttribute(a));el.setAttribute(a,(ak&&el.getAttribute('data-alt-'+ak))||el.getAttribute('data-alt-en'));});document.querySelectorAll('[data-t-zh]').forEach(function(el){if(!el.hasAttribute('data-t-en'))el.setAttribute('data-t-en',el.textContent);el.textContent=(ak&&el.getAttribute('data-t-'+ak))||el.getAttribute('data-t-en');});if(window.demoRefresh)window.demoRefresh();try{localStorage.setItem('siteLang',l);}catch(_){}}
+document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
+try{var _sl=localStorage.getItem('siteLang');if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
+  </script>
+<script src="../assets/chapter-nav.js"></script>
+<script src="../assets/theme-fade.js"></script>
+</body>
+</html>

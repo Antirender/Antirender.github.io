@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Smart Sleep Tracker | Yiyang Zhang</title>
+  <meta name="description" content="Smart Sleep Tracker, DESN 18654 Project 2: a one-page tool built on 90 minute sleep cycles, with bed and wake-up times, sleep debt, a work hour planner, a chronotype hint and a breathing timer. Sketches, wireframes and four coded versions."/>
+  <link rel="canonical" href="https://antirender.github.io/work/sleep-tracker.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="Yiyang Zhang"/>
+  <meta property="og:title" content="Smart Sleep Tracker | Yiyang Zhang"/>
+  <meta property="og:description" content="Smart Sleep Tracker, DESN 18654 Project 2: a one-page tool built on 90 minute sleep cycles, with bed and wake-up times, sleep debt, a work hour planner, a chronotype hint and a breathing timer. Sketches, wireframes and four coded versions."/>
+  <meta property="og:url" content="https://antirender.github.io/work/sleep-tracker.html"/>
+  <meta property="og:image" content="https://antirender.github.io/work/sleep-tracker/og.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="../favicon.ico"/>
+  <link rel="preload" href="../assets/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/inter/inter.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
+    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
+    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
+    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
+    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
+    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
+    html:not([lang="de"]) [data-lang="de"]{display:none!important}
+    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
+    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
+  </style>
+  <style>
+    /* Latest version: four chapters */
+    .cs-latest .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:560px){.cs-latest .project-hero .meta{grid-template-columns:1fr}}
+    .content ol.parts{margin:1rem 0 1.5rem}
+    .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.content ol.parts.parts--three,.content ol.parts.parts--two{grid-template-columns:1fr}}
+    .cs-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem;align-items:start}
+    .cs-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cs-figs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .cs-figs--narrow{max-width:560px}
+    .cs-figs--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
+    @media(max-width:640px){.cs-figs--2{grid-template-columns:1fr}.cs-figs--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .cs-fig{margin:0}
+    .cs-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
+    .cs-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
+    .cs-table{margin:1rem 0 1.5rem}
+    .cs-table table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+    .cs-table th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
+    .cs-table td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
+    .cs-table td.k{font-weight:750;color:var(--ink);white-space:nowrap}
+    @media(max-width:640px){
+      .cs-table table,.cs-table tbody,.cs-table tr,.cs-table td{display:block;width:auto}
+      .cs-table thead{display:none}
+      .cs-table tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
+      .cs-table td{border:0;padding:.2rem 0}
+    }
+    .content blockquote.cs-quote{margin:1rem 0 1.25rem;padding:.8rem 1rem;border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);font-size:.98rem;line-height:1.55}
+    .content blockquote.cs-quote p{margin:0}
+    .cs-flow{display:flex;gap:.4rem;align-items:stretch;margin:1rem 0 1.5rem}
+    .cs-flow .node{flex:1 1 0;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.65rem .7rem;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;line-height:1.45;color:var(--sub)}
+    .cs-flow .node b{color:var(--ink);font-size:.95rem}
+    .cs-flow .arr{align-self:center;flex:0 0 auto;font-size:1.1rem;font-weight:700;color:var(--muted)}
+    @media(max-width:760px){.cs-flow{flex-direction:column}.cs-flow .arr{transform:rotate(90deg);line-height:1}}
+    .cs-vers{list-style:none;padding:0;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+    .content ol.cs-vers li{margin:0;max-width:none;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem}
+    .cs-vers b{color:var(--ink);font-size:.98rem}
+    .cs-vers .why{font-size:.9rem;color:var(--sub);line-height:1.5}
+    .cs-latest .links{margin-top:0}
+    .content .cs-note{font-size:.82rem;color:var(--muted);line-height:1.5}
+    .content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
+    .content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Yiyang Zhang <small>Interaction Design</small></a>
+      <nav class="primary" aria-label="Primary">
+        <ul>
+          <li><a href="../work.html" class="active" data-i18n="nav.work">Work</a></li>
+          <li><a href="../about.html" data-i18n="nav.about">About</a></li>
+          <!-- <li><a href="../about.html#resume" data-i18n="nav.resume">Resume</a></li> -->
+          <li><a href="../music.html" data-i18n="nav.music">Beyond design</a></li>
+          <!-- <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li> -->
+        </ul>
+      </nav>
+      <div class="site-tools">
+        <select class="lang-sel" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="zh-CN">简中</option>
+          <option value="zh-TW">繁中</option>
+          <option value="ja">日本語</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+        </select>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <a class="back" href="../work.html" data-i18n="work.back">&larr; All work</a>
+
+    <div class="cs-latest">
+    <div class="project-hero">
+      <span class="eyebrow"><span data-lang="en">Interaction design · Front-end · 2025</span><span data-lang="zh">交互设计 · 前端 · 2025</span><span data-lang="tw">互動設計 · 前端 · 2025</span><span data-lang="ja">インタラクションデザイン · フロントエンド · 2025</span><span data-lang="fr">Design d’interaction · Front-end · 2025</span><span data-lang="de">Interaktionsdesign · Frontend · 2025</span></span>
+      <h1><span data-lang="en">Smart Sleep Tracker: sleep cycles, sleep debt and a wind-down timer on one page</span><span data-lang="zh">Smart Sleep Tracker：睡眠周期、睡眠债和睡前放松计时，都在同一页</span><span data-lang="tw">Smart Sleep Tracker：睡眠週期、睡眠債和睡前放鬆計時，都在同一頁</span><span data-lang="ja">Smart Sleep Tracker：睡眠サイクル、睡眠負債、寝る前のリラックスタイマーを 1 ページに</span><span data-lang="fr">Smart Sleep Tracker : cycles de sommeil, dette de sommeil et minuteur de détente sur une page</span><span data-lang="de">Smart Sleep Tracker: Schlafzyklen, Schlafschuld und ein Entspannungs-Timer auf einer Seite</span></h1>
+      <p data-lang="en">Project 2 of DESN 18654 Interaction Design: Behaviours, Winter 2025. A one-page web tool built on 90 minute sleep cycles: it suggests bed and wake-up times, adds up weekly sleep debt, plans a bedtime from work hours, gives a quick chronotype reading, and runs a 15 minute guided breathing timer. It went from paper sketches to wireframes to four coded versions.</p>
+      <p data-lang="zh">2025 年冬季课程 DESN 18654 Interaction Design: Behaviours 的项目二。这是一个以 90 分钟睡眠周期为基础的单页网页工具：建议上床和起床时间，累计每周的睡眠债，按上班时间推算就寝时间，快速判断睡眠类型，并提供 15 分钟的引导呼吸计时。项目从纸面草图走到线框图，再到四个编码版本。</p>
+      <p data-lang="tw">2025 年冬季課程 DESN 18654 Interaction Design: Behaviours 的專案二。這是一個以 90 分鐘睡眠週期為基礎的單頁網頁工具：建議上床和起床時間，累計每週的睡眠債，按上班時間推算就寢時間，快速判斷睡眠類型，並提供 15 分鐘的引導呼吸計時。專案從紙面草圖走到線框圖，再到四個程式版本。</p>
+      <p data-lang="ja">2025 年冬学期の授業 DESN 18654 Interaction Design: Behaviours のプロジェクト 2 です。90 分の睡眠サイクルにもとづく 1 ページのウェブツールで、寝る時間と起きる時間を提案し、週の睡眠負債を足し合わせ、勤務時間から就寝時刻を計画し、クロノタイプを手早く示し、15 分の呼吸ガイドのタイマーを動かします。紙のスケッチからワイヤーフレーム、そして 4 つのコーディング版へと進みました。</p>
+      <p data-lang="fr">Projet 2 de DESN 18654 Interaction Design: Behaviours, hiver 2025. Un outil web d’une page fondé sur des cycles de sommeil de 90 minutes : il propose des heures de coucher et de lever, additionne la dette de sommeil de la semaine, planifie le coucher selon les heures de travail, donne une lecture rapide du chronotype et lance un minuteur de respiration guidée de 15 minutes. Il est passé de croquis papier à des maquettes fil de fer, puis à quatre versions codées.</p>
+      <p data-lang="de">Projekt 2 von DESN 18654 Interaction Design: Behaviours, Winter 2025. Ein einseitiges Web-Tool auf Basis von 90-minütigen Schlafzyklen: Es schlägt Schlafens- und Aufstehzeiten vor, summiert die wöchentliche Schlafschuld, plant die Schlafenszeit nach den Arbeitszeiten, gibt eine schnelle Chronotyp-Einschätzung und startet einen 15-minütigen Atem-Timer. Es ging von Papierskizzen über Wireframes zu vier programmierten Versionen.</p>
+      <div class="meta">
+        <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">Solo: personas, sketches, wireframes, front-end</span><span data-lang="zh">独立完成：用户画像、草图、线框图、前端</span><span data-lang="tw">獨立完成：使用者輪廓、草圖、線框圖、前端</span><span data-lang="ja">単独：ペルソナ、スケッチ、ワイヤーフレーム、フロントエンド</span><span data-lang="fr">Seul : personas, croquis, maquettes, front-end</span><span data-lang="de">Allein: Personas, Skizzen, Wireframes, Frontend</span></span>
+        <span><strong><span data-lang="en">Tools</span><span data-lang="zh">工具</span><span data-lang="tw">工具</span><span data-lang="ja">ツール</span><span data-lang="fr">Outils</span><span data-lang="de">Werkzeuge</span></strong> HTML · CSS · JavaScript · Figma · Unsplash API · Font Awesome</span>
+        <span><strong><span data-lang="en">Course</span><span data-lang="zh">课程</span><span data-lang="tw">課程</span><span data-lang="ja">授業</span><span data-lang="fr">Cours</span><span data-lang="de">Kurs</span></strong> <span data-lang="en">DESN 18654 Interaction Design: Behaviours, Sheridan College, Winter 2025</span><span data-lang="zh">DESN 18654 Interaction Design: Behaviours，谢尔丹学院，2025 年冬季</span><span data-lang="tw">DESN 18654 Interaction Design: Behaviours，謝爾丹學院，2025 年冬季</span><span data-lang="ja">DESN 18654 Interaction Design: Behaviours、シェリダン・カレッジ、2025 年冬学期</span><span data-lang="fr">DESN 18654 Interaction Design: Behaviours, Sheridan College, hiver 2025</span><span data-lang="de">DESN 18654 Interaction Design: Behaviours, Sheridan College, Winter 2025</span></span>
+        <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">5 tools on one page · 4 coded versions</span><span data-lang="zh">一页 5 个工具 · 4 个编码版本</span><span data-lang="tw">一頁 5 個工具 · 4 個程式版本</span><span data-lang="ja">1 ページに 5 つのツール · コーディング版 4 つ</span><span data-lang="fr">5 outils sur une page · 4 versions codées</span><span data-lang="de">5 Werkzeuge auf einer Seite · 4 programmierte Versionen</span></span>
+      </div>
+    </div>
+
+    <img class="cover-img" src="sleep-tracker/cover.webp" width="1600" height="750" alt="The final Smart Sleep Tracker over a night sky, with the About card and the tool cards" data-alt-zh="最终版 Smart Sleep Tracker，夜空背景上是说明卡片和各个工具卡片" data-alt-tw="最終版 Smart Sleep Tracker，夜空背景上是說明卡片和各個工具卡片" data-alt-ja="夜空を背景にした最終版の Smart Sleep Tracker。説明カードとツールのカード" data-alt-fr="Le Smart Sleep Tracker final sur un ciel nocturne, avec la carte de présentation et les cartes d’outils" data-alt-de="Der finale Smart Sleep Tracker vor einem Nachthimmel mit Info-Karte und Werkzeugkarten">
+
+    <div class="cs">
+      <nav class="chapter-nav" aria-label="Chapters"><a href="#background"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></a><a href="#research"><span data-lang="en">Research</span><span data-lang="zh">研究</span><span data-lang="tw">研究</span><span data-lang="ja">リサーチ</span><span data-lang="fr">Recherche</span><span data-lang="de">Recherche</span></a><a href="#process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a><a href="#outcome"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></a></nav>
+      <div class="content">
+      <section class="chapter" id="background">
+        <h2 class="chapter-title"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></h2>
+        <p class="chapter-lede" data-lang="en">Sleep advice is general. People need times that fit their own day.</p>
+        <p class="chapter-lede" data-lang="zh">睡眠建议往往很笼统，人们需要的是适合自己一天安排的时间。</p>
+        <p class="chapter-lede" data-lang="tw">睡眠建議往往很籠統，人們需要的是適合自己一天安排的時間。</p>
+        <p class="chapter-lede" data-lang="ja">睡眠のアドバイスは一般論になりがちで、人に必要なのは自分の一日に合った時刻です。</p>
+        <p class="chapter-lede" data-lang="fr">Les conseils sur le sommeil restent généraux. Il faut des heures adaptées à sa propre journée.</p>
+        <p class="chapter-lede" data-lang="de">Schlaftipps sind allgemein. Menschen brauchen Zeiten, die zu ihrem eigenen Tag passen.</p>
+        <h3><span data-lang="en">Two personas lose sleep for different reasons</span><span data-lang="zh">两个用户画像，各有缺觉的原因</span><span data-lang="tw">兩個使用者輪廓，各有缺覺的原因</span><span data-lang="ja">2 人のペルソナは、それぞれ違う理由で睡眠を失っている</span><span data-lang="fr">Deux personas perdent le sommeil pour des raisons différentes</span><span data-lang="de">Zwei Personas verlieren aus unterschiedlichen Gründen Schlaf</span></h3>
+        <ol class="parts parts--two">
+          <li><b><span data-lang="en">Lisa, 28, software engineer</span><span data-lang="zh">Lisa，28 岁，软件工程师</span><span data-lang="tw">Lisa，28 歲，軟體工程師</span><span data-lang="ja">Lisa、28 歳、ソフトウェアエンジニア</span><span data-lang="fr">Lisa, 28 ans, ingénieure logicielle</span><span data-lang="de">Lisa, 28, Softwareentwicklerin</span></b><span class="pd"><span data-lang="en">Works long hours at a high-pressure tech company and often stays up late on projects. Generic sleep apps never fit her. She wants science-backed bed and wake-up times, an easy way to track sleep debt, and a bedtime that keeps sleep out of working hours.</span><span data-lang="zh">在节奏快、压力大的科技公司长时间工作，常常为项目熬夜。通用的睡眠应用总是不合用。她想要有科学依据的上床和起床时间、方便追踪睡眠债的方法，以及一个不会让睡眠挤进工作时间的就寝时间。</span><span data-lang="tw">在節奏快、壓力大的科技公司長時間工作，常常為專案熬夜。通用的睡眠應用總是不合用。她想要有科學依據的上床和起床時間、方便追蹤睡眠債的方法，以及一個不會讓睡眠擠進工作時間的就寢時間。</span><span data-lang="ja">ストレスの多いテック企業で長時間働き、プロジェクトでよく夜更かしをします。一般的な睡眠アプリは合いません。科学的な根拠のある就寝と起床の時刻、睡眠負債を手軽に記録する方法、そして睡眠が勤務時間に食い込まない就寝時刻を求めています。</span><span data-lang="fr">Elle travaille tard dans une entreprise tech sous pression et veille souvent sur ses projets. Les applis de sommeil génériques ne lui conviennent pas. Elle veut des heures de coucher et de lever fondées sur la science, un suivi simple de sa dette de sommeil, et un coucher qui protège ses heures de travail.</span><span data-lang="de">Sie arbeitet lange in einer stressigen Tech-Firma und bleibt oft für Projekte wach. Allgemeine Schlaf-Apps passen nicht zu ihr. Sie will wissenschaftlich begründete Schlafens- und Aufstehzeiten, eine einfache Übersicht über ihre Schlafschuld und eine Schlafenszeit, die die Arbeitszeit schützt.</span></span></li>
+          <li><b><span data-lang="en">Daniel, 21, university student</span><span data-lang="zh">Daniel，21 岁，大学生</span><span data-lang="tw">Daniel，21 歲，大學生</span><span data-lang="ja">Daniel、21 歳、大学生</span><span data-lang="fr">Daniel, 21 ans, étudiant</span><span data-lang="de">Daniel, 21, Student</span></b><span class="pd"><span data-lang="en">Stays up gaming or watching videos and keeps missing morning classes, even after trying alarms at different times. He wants wake-up times that fit an irregular schedule without giving up his evenings. In his scenario, after a 2 AM night he checks the best wake-up time and sees how much sleep he owes.</span><span data-lang="zh">常常熬夜打游戏或看视频，早课一再错过，换过好几个闹钟时间也没用。他想要适合不规律作息的起床时间，又不想放弃晚上的自由时间。在他的场景里，熬到凌晨 2 点后，他查看最佳起床时间，也看到自己欠下了多少睡眠。</span><span data-lang="tw">常常熬夜打遊戲或看影片，早課一再錯過，換過好幾個鬧鐘時間也沒用。他想要適合不規律作息的起床時間，又不想放棄晚上的自由時間。在他的情境裡，熬到凌晨 2 點後，他查看最佳起床時間，也看到自己欠下了多少睡眠。</span><span data-lang="ja">ゲームや動画で夜更かしをして、目覚ましの時刻をいろいろ変えても朝の授業に遅れ続けています。夜の時間をあきらめずに、不規則な生活に合う起床時刻を知りたい。シナリオでは、午前 2 時まで起きていた後に最適な起床時刻を確かめ、どれだけ睡眠が足りないかを知ります。</span><span data-lang="fr">Il veille à jouer ou à regarder des vidéos et rate ses cours du matin, malgré des réveils à différentes heures. Il veut des heures de lever adaptées à un rythme irrégulier sans renoncer à ses soirées. Dans son scénario, après une nuit jusqu’à 2 h, il cherche la meilleure heure de lever et voit combien de sommeil il doit.</span><span data-lang="de">Er bleibt beim Zocken oder Videoschauen lange wach und verpasst ständig Morgenvorlesungen, trotz Weckern zu verschiedenen Zeiten. Er will Aufstehzeiten für einen unregelmäßigen Alltag, ohne seine Abende aufzugeben. In seinem Szenario prüft er nach einer Nacht bis 2 Uhr die beste Aufstehzeit und sieht, wie viel Schlaf ihm fehlt.</span></span></li>
+        </ol>
+        <div class="cs-figs cs-figs--2 cs-figs--narrow">
+          <figure class="cs-fig"><a href="sleep-tracker/persona-lisa.webp" target="_blank" rel="noopener"><img src="sleep-tracker/persona-lisa.webp" width="999" height="1511" loading="lazy" alt="Persona sheet for Lisa with behaviours, goals, motivation and scenario" data-alt-zh="Lisa 的用户画像：行为、目标、动机和场景" data-alt-tw="Lisa 的使用者輪廓：行為、目標、動機和情境" data-alt-ja="Lisa のペルソナシート。行動、目標、動機、シナリオ" data-alt-fr="Fiche persona de Lisa : comportements, objectifs, motivation et scénario" data-alt-de="Persona-Blatt für Lisa mit Verhalten, Zielen, Motivation und Szenario"></a><figcaption><span data-lang="en">Lisa.</span><span data-lang="zh">Lisa。</span><span data-lang="tw">Lisa。</span><span data-lang="ja">Lisa。</span><span data-lang="fr">Lisa.</span><span data-lang="de">Lisa.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="sleep-tracker/persona-daniel.webp" target="_blank" rel="noopener"><img src="sleep-tracker/persona-daniel.webp" width="999" height="1511" loading="lazy" alt="Persona sheet for Daniel with behaviours, goals, motivation and scenario" data-alt-zh="Daniel 的用户画像：行为、目标、动机和场景" data-alt-tw="Daniel 的使用者輪廓：行為、目標、動機和情境" data-alt-ja="Daniel のペルソナシート。行動、目標、動機、シナリオ" data-alt-fr="Fiche persona de Daniel : comportements, objectifs, motivation et scénario" data-alt-de="Persona-Blatt für Daniel mit Verhalten, Zielen, Motivation und Szenario"></a><figcaption><span data-lang="en">Daniel.</span><span data-lang="zh">Daniel。</span><span data-lang="tw">Daniel。</span><span data-lang="ja">Daniel。</span><span data-lang="fr">Daniel.</span><span data-lang="de">Daniel.</span></figcaption></figure>
+        </div>
+        <p class="cs-note" data-lang="en">Portraits from ThisPersonDoesNotExist, as cited in the project.</p>
+        <p class="cs-note" data-lang="zh">人像来自 ThisPersonDoesNotExist，项目中已注明出处。</p>
+        <p class="cs-note" data-lang="tw">人像來自 ThisPersonDoesNotExist，專案中已註明出處。</p>
+        <p class="cs-note" data-lang="ja">肖像は ThisPersonDoesNotExist のもので、プロジェクト内で出典を示しています。</p>
+        <p class="cs-note" data-lang="fr">Portraits issus de ThisPersonDoesNotExist, cités dans le projet.</p>
+        <p class="cs-note" data-lang="de">Porträts von ThisPersonDoesNotExist, im Projekt zitiert.</p>
+        <h3><span data-lang="en">One page answers their questions with five tools</span><span data-lang="zh">一个页面，用五个工具回答他们的问题</span><span data-lang="tw">一個頁面，用五個工具回答他們的問題</span><span data-lang="ja">1 ページの 5 つのツールが、2 人の問いに答える</span><span data-lang="fr">Une page répond à leurs questions avec cinq outils</span><span data-lang="de">Eine Seite beantwortet ihre Fragen mit fünf Werkzeugen</span></h3>
+        <p data-lang="en">The project brief describes a site that helps people plan sleep around scientific sleep cycles, track lost sleep and get recovery suggestions. Each tool maps to a persona question: when to sleep or wake, how much sleep is owed, when to go to bed before work, and how to calm down before sleep.</p>
+        <p data-lang="zh">项目说明里描述的是一个帮助人们按科学的睡眠周期安排作息、追踪缺失的睡眠并获得恢复建议的网站。每个工具都对应一个用户画像里的问题：什么时候睡、什么时候起，欠了多少觉，上班前几点该睡，睡前怎么放松。</p>
+        <p data-lang="tw">專案說明裡描述的是一個幫助人們按科學的睡眠週期安排作息、追蹤缺失的睡眠並獲得恢復建議的網站。每個工具都對應一個使用者輪廓裡的問題：什麼時候睡、什麼時候起，欠了多少覺，上班前幾點該睡，睡前怎麼放鬆。</p>
+        <p data-lang="ja">プロジェクトの説明にあるのは、科学的な睡眠サイクルに沿って眠りを計画し、失った睡眠を記録して回復の提案を受けられるサイトです。どのツールもペルソナの問いに対応します。いつ寝ていつ起きるか、どれだけ睡眠が足りないか、仕事の前に何時に寝るか、寝る前にどう落ち着くか。</p>
+        <p data-lang="fr">Le dossier décrit un site qui aide à planifier son sommeil selon des cycles scientifiques, à suivre le sommeil perdu et à recevoir des conseils de récupération. Chaque outil répond à une question des personas : quand dormir ou se lever, combien de sommeil est dû, quand se coucher avant le travail, et comment se calmer avant de dormir.</p>
+        <p data-lang="de">Die Projektbeschreibung nennt eine Website, die hilft, Schlaf nach wissenschaftlichen Schlafzyklen zu planen, verlorenen Schlaf zu erfassen und Erholungstipps zu bekommen. Jedes Werkzeug beantwortet eine Persona-Frage: wann schlafen oder aufstehen, wie viel Schlaf fehlt, wann vor der Arbeit ins Bett, und wie vor dem Schlafen zur Ruhe kommen.</p>
+        <ol class="parts parts--two">
+          <li><b><span data-lang="en">Sleep calculator</span><span data-lang="zh">睡眠计算器</span><span data-lang="tw">睡眠計算器</span><span data-lang="ja">睡眠計算機</span><span data-lang="fr">Calculateur de sommeil</span><span data-lang="de">Schlafrechner</span></b><span class="pd"><span data-lang="en">Enter a wake-up time or a bedtime and get four suggestions, built from whole 90 minute cycles.</span><span data-lang="zh">输入起床时间或上床时间，得到四个以完整 90 分钟周期推算的建议时间。</span><span data-lang="tw">輸入起床時間或上床時間，得到四個以完整 90 分鐘週期推算的建議時間。</span><span data-lang="ja">起床か就寝の時刻を入れると、90 分のサイクル単位で計算した 4 つの時刻を提案する。</span><span data-lang="fr">Saisir une heure de lever ou de coucher et obtenir quatre suggestions, en cycles entiers de 90 minutes.</span><span data-lang="de">Aufsteh- oder Schlafenszeit eingeben und vier Vorschläge aus ganzen 90-Minuten-Zyklen bekommen.</span></span></li>
+          <li><b><span data-lang="en">Sleep debt tracker</span><span data-lang="zh">睡眠债追踪</span><span data-lang="tw">睡眠債追蹤</span><span data-lang="ja">睡眠負債トラッカー</span><span data-lang="fr">Suivi de la dette de sommeil</span><span data-lang="de">Schlafschuld-Tracker</span></b><span class="pd"><span data-lang="en">Add the hours lost each night; a bar fills toward a weekly ceiling of 60 hours.</span><span data-lang="zh">把每晚少睡的小时数加进去，进度条朝每周 60 小时的上限填充。</span><span data-lang="tw">把每晚少睡的小時數加進去，進度條朝每週 60 小時的上限填充。</span><span data-lang="ja">毎晩失った時間を足していくと、週 60 時間を上限にバーが伸びる。</span><span data-lang="fr">Ajouter les heures perdues chaque nuit ; une barre se remplit jusqu’à un plafond de 60 heures par semaine.</span><span data-lang="de">Jede Nacht die fehlenden Stunden addieren; ein Balken füllt sich bis zu einer Wochengrenze von 60 Stunden.</span></span></li>
+          <li><b><span data-lang="en">Work hour planner</span><span data-lang="zh">按上班时间规划</span><span data-lang="tw">按上班時間規劃</span><span data-lang="ja">勤務時間プランナー</span><span data-lang="fr">Planificateur selon le travail</span><span data-lang="de">Planer nach Arbeitszeit</span></b><span class="pd"><span data-lang="en">Enter work hours and get a bedtime nine hours before the start of work.</span><span data-lang="zh">输入上班时间，得到上班前九小时的就寝时间。</span><span data-lang="tw">輸入上班時間，得到上班前九小時的就寢時間。</span><span data-lang="ja">勤務時間を入れると、始業の 9 時間前の就寝時刻を出す。</span><span data-lang="fr">Saisir ses heures de travail et obtenir un coucher neuf heures avant le début.</span><span data-lang="de">Arbeitszeiten eingeben und eine Schlafenszeit neun Stunden vor Arbeitsbeginn bekommen.</span></span></li>
+          <li><b><span data-lang="en">Chronotype and relaxation</span><span data-lang="zh">睡眠类型与放松</span><span data-lang="tw">睡眠類型與放鬆</span><span data-lang="ja">クロノタイプとリラックス</span><span data-lang="fr">Chronotype et détente</span><span data-lang="de">Chronotyp und Entspannung</span></b><span class="pd"><span data-lang="en">A quick read on whether the user is an early bird or a night owl, and a 15 minute breathing timer with a pulsing circle.</span><span data-lang="zh">快速判断用户是早起型还是夜猫子，再配一个带脉动圆圈的 15 分钟呼吸计时器。</span><span data-lang="tw">快速判斷使用者是早起型還是夜貓子，再配一個帶脈動圓圈的 15 分鐘呼吸計時器。</span><span data-lang="ja">朝型か夜型かを手早く示し、脈打つ円つきの 15 分の呼吸タイマーを動かす。</span><span data-lang="fr">Une lecture rapide, lève-tôt ou couche-tard, et un minuteur de respiration de 15 minutes avec un cercle qui pulse.</span><span data-lang="de">Eine schnelle Einschätzung, Frühaufsteher oder Nachteule, und ein 15-Minuten-Atem-Timer mit pulsierendem Kreis.</span></span></li>
+        </ol>
+      </section>
+      <section class="chapter" id="research">
+        <h2 class="chapter-title"><span data-lang="en">Research</span><span data-lang="zh">研究</span><span data-lang="tw">研究</span><span data-lang="ja">リサーチ</span><span data-lang="fr">Recherche</span><span data-lang="de">Recherche</span></h2>
+        <p class="chapter-lede" data-lang="en">Research came from the personas, the 90 minute cycle the calculator is built on, and the course’s sketching, wireframing and style activities.</p>
+        <p class="chapter-lede" data-lang="zh">研究来自用户画像、计算器所依据的 90 分钟周期，以及课程里的草图、线框和风格练习。</p>
+        <p class="chapter-lede" data-lang="tw">研究來自使用者輪廓、計算器所依據的 90 分鐘週期，以及課程裡的草圖、線框和風格練習。</p>
+        <p class="chapter-lede" data-lang="ja">リサーチの土台は、ペルソナ、計算機の前提である 90 分のサイクル、そして授業のスケッチ、ワイヤーフレーム、スタイルの演習です。</p>
+        <p class="chapter-lede" data-lang="fr">La recherche s’appuie sur les personas, le cycle de 90 minutes du calculateur, et les exercices de croquis, de maquettes et de style du cours.</p>
+        <p class="chapter-lede" data-lang="de">Die Recherche stützt sich auf die Personas, den 90-Minuten-Zyklus des Rechners und die Übungen zu Skizzen, Wireframes und Stil im Kurs.</p>
+        <h3><span data-lang="en">A night’s sleep runs in cycles of about 90 minutes</span><span data-lang="zh">一晚的睡眠以约 90 分钟为一个周期</span><span data-lang="tw">一晚的睡眠以約 90 分鐘為一個週期</span><span data-lang="ja">一晩の睡眠は、約 90 分のサイクルで進む</span><span data-lang="fr">Une nuit de sommeil avance par cycles d’environ 90 minutes</span><span data-lang="de">Eine Nacht Schlaf verläuft in Zyklen von etwa 90 Minuten</span></h3>
+        <p data-lang="en">The site’s About text sets the rule: the calculator works with average 90 minute sleep cycles and offers several options. It also tells the reader that the average person takes about 15 minutes to fall asleep, so the suggested times include that buffer.</p>
+        <p data-lang="zh">网站的说明文字定下了规则：计算器按平均 90 分钟的睡眠周期计算，并给出几个选项。它也告诉读者，一般人大约需要 15 分钟入睡，所以建议时间里留出了这段缓冲。</p>
+        <p data-lang="tw">網站的說明文字定下了規則：計算器按平均 90 分鐘的睡眠週期計算，並給出幾個選項。它也告訴讀者，一般人大約需要 15 分鐘入睡，所以建議時間裡留出了這段緩衝。</p>
+        <p data-lang="ja">サイトの説明文がルールを示しています。計算機は平均 90 分の睡眠サイクルで計算し、いくつかの選択肢を出します。人は寝つくまでに平均 15 分ほどかかることも伝え、提案する時刻にその余裕を含めています。</p>
+        <p data-lang="fr">Le texte de présentation fixe la règle : le calculateur travaille avec des cycles moyens de 90 minutes et propose plusieurs options. Il indique aussi qu’il faut en moyenne 15 minutes pour s’endormir, et les heures suggérées en tiennent compte.</p>
+        <p data-lang="de">Der Info-Text legt die Regel fest: Der Rechner arbeitet mit durchschnittlichen 90-Minuten-Zyklen und bietet mehrere Optionen. Er erklärt auch, dass man im Schnitt etwa 15 Minuten zum Einschlafen braucht, und die Vorschläge berücksichtigen diesen Puffer.</p>
+        <h3><span data-lang="en">Paper sketches put everything on one screen with four tabs</span><span data-lang="zh">纸面草图把所有内容放在一屏，配四个标签</span><span data-lang="tw">紙面草圖把所有內容放在一屏，配四個標籤</span><span data-lang="ja">紙のスケッチで、すべてを 4 つのタブつきの 1 画面にまとめた</span><span data-lang="fr">Les croquis papier mettaient tout sur un écran à quatre onglets</span><span data-lang="de">Papierskizzen brachten alles auf einen Bildschirm mit vier Tabs</span></h3>
+        <p data-lang="en">The first sketches show tabs for Sleep Debt, Work, Profile and Relax, a large time picker, and two actions: go to bed now, or calculate a wake-up time. The second sketch moves the times into a row and gives each tool its own box.</p>
+        <p data-lang="zh">最早的草图有“睡眠债”“工作”“档案”“放松”四个标签、一个大大的时间选择器，以及两个操作：现在就去睡，或计算起床时间。第二张草图把时间排成一行，给每个工具各自的方框。</p>
+        <p data-lang="tw">最早的草圖有「睡眠債」「工作」「檔案」「放鬆」四個標籤、一個大大的時間選擇器，以及兩個操作：現在就去睡，或計算起床時間。第二張草圖把時間排成一行，給每個工具各自的方框。</p>
+        <p data-lang="ja">最初のスケッチには、Sleep Debt、Work、Profile、Relax の 4 つのタブ、大きな時刻の選択欄、そして「今すぐ寝る」と「起床時刻を計算する」の 2 つの操作があります。2 枚目では時刻を 1 列に並べ、ツールごとに枠を分けました。</p>
+        <p data-lang="fr">Les premiers croquis montrent des onglets Sleep Debt, Work, Profile et Relax, un grand sélecteur d’heure et deux actions : se coucher maintenant ou calculer une heure de lever. Le second aligne les heures et donne à chaque outil sa propre case.</p>
+        <p data-lang="de">Die ersten Skizzen zeigen Tabs für Sleep Debt, Work, Profile und Relax, eine große Zeitauswahl und zwei Aktionen: jetzt schlafen gehen oder eine Aufstehzeit berechnen. Die zweite Skizze reiht die Zeiten auf und gibt jedem Werkzeug ein eigenes Feld.</p>
+        <div class="cs-figs cs-figs--2">
+          <figure class="cs-fig"><a href="sleep-tracker/sketch-1.webp" target="_blank" rel="noopener"><img src="sleep-tracker/sketch-1.webp" width="860" height="697" loading="lazy" alt="First paper sketch with four tabs, a time picker and two buttons" data-alt-zh="第一张纸面草图：四个标签、时间选择器和两个按钮" data-alt-tw="第一張紙面草圖：四個標籤、時間選擇器和兩個按鈕" data-alt-ja="最初の紙のスケッチ。4 つのタブ、時刻の選択欄、2 つのボタン" data-alt-fr="Premier croquis : quatre onglets, un sélecteur d’heure et deux boutons" data-alt-de="Erste Papierskizze mit vier Tabs, Zeitauswahl und zwei Buttons"></a><figcaption><span data-lang="en">Sketch 1.</span><span data-lang="zh">草图 1。</span><span data-lang="tw">草圖 1。</span><span data-lang="ja">スケッチ 1。</span><span data-lang="fr">Croquis 1.</span><span data-lang="de">Skizze 1.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="sleep-tracker/sketch-2.webp" target="_blank" rel="noopener"><img src="sleep-tracker/sketch-2.webp" width="860" height="697" loading="lazy" alt="Second paper sketch with a row of times and a box for each tool" data-alt-zh="第二张纸面草图：一排时间，每个工具一个方框" data-alt-tw="第二張紙面草圖：一排時間，每個工具一個方框" data-alt-ja="2 枚目の紙のスケッチ。時刻の列とツールごとの枠" data-alt-fr="Second croquis : une rangée d’heures et une case par outil" data-alt-de="Zweite Papierskizze mit einer Zeitreihe und einem Feld pro Werkzeug"></a><figcaption><span data-lang="en">Sketch 2.</span><span data-lang="zh">草图 2。</span><span data-lang="tw">草圖 2。</span><span data-lang="ja">スケッチ 2。</span><span data-lang="fr">Croquis 2.</span><span data-lang="de">Skizze 2.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">Low-fidelity wireframes settled a grid of cards</span><span data-lang="zh">低保真线框图定下了卡片网格</span><span data-lang="tw">低保真線框圖定下了卡片網格</span><span data-lang="ja">ローファイのワイヤーフレームで、カードのグリッドが決まった</span><span data-lang="fr">Des maquettes basse fidélité ont fixé une grille de cartes</span><span data-lang="de">Low-Fidelity-Wireframes legten ein Kartenraster fest</span></h3>
+        <p data-lang="en">The Figma wireframes lay every tool out as a grey card on one screen: suggested times across the top, debt, work hours and profile below, and relaxation and an About card at the bottom.</p>
+        <p data-lang="zh">Figma 线框图把每个工具都画成同一屏上的灰色卡片：建议时间排在顶部，睡眠债、上班时间和档案在下面，放松和“关于”卡片在最底部。</p>
+        <p data-lang="tw">Figma 線框圖把每個工具都畫成同一屏上的灰色卡片：建議時間排在頂部，睡眠債、上班時間和檔案在下面，放鬆和「關於」卡片在最底部。</p>
+        <p data-lang="ja">Figma のワイヤーフレームでは、すべてのツールを 1 画面のグレーのカードとして並べました。提案する時刻が上、睡眠負債、勤務時間、プロフィールがその下、リラックスと About のカードがいちばん下です。</p>
+        <p data-lang="fr">Les maquettes Figma posent chaque outil en carte grise sur un même écran : heures suggérées en haut, dette, horaires et profil en dessous, détente et carte de présentation en bas.</p>
+        <p data-lang="de">Die Figma-Wireframes legen jedes Werkzeug als graue Karte auf einen Bildschirm: vorgeschlagene Zeiten oben, Schuld, Arbeitszeiten und Profil darunter, Entspannung und eine Info-Karte unten.</p>
+        <div class="cs-figs cs-figs--2">
+          <figure class="cs-fig"><a href="sleep-tracker/wire-1.webp" target="_blank" rel="noopener"><img src="sleep-tracker/wire-1.webp" width="1000" height="687" loading="lazy" alt="Grey wireframe with times on top and tool cards below" data-alt-zh="灰色线框图：顶部是时间，下面是工具卡片" data-alt-tw="灰色線框圖：頂部是時間，下面是工具卡片" data-alt-ja="グレーのワイヤーフレーム。上に時刻、下にツールのカード" data-alt-fr="Maquette grise : heures en haut, cartes d’outils en dessous" data-alt-de="Graues Wireframe mit Zeiten oben und Werkzeugkarten darunter"></a><figcaption><span data-lang="en">Wireframe A.</span><span data-lang="zh">线框图 A。</span><span data-lang="tw">線框圖 A。</span><span data-lang="ja">ワイヤーフレーム A。</span><span data-lang="fr">Maquette A.</span><span data-lang="de">Wireframe A.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="sleep-tracker/wire-3.webp" target="_blank" rel="noopener"><img src="sleep-tracker/wire-3.webp" width="1000" height="687" loading="lazy" alt="Grey wireframe variant with a theme toggle and a fuller grid" data-alt-zh="灰色线框图变体：加了主题切换，网格更完整" data-alt-tw="灰色線框圖變體：加了主題切換，網格更完整" data-alt-ja="テーマ切り替えのある、より埋まったグリッドのグレーのワイヤーフレーム" data-alt-fr="Variante grise avec bouton de thème et grille plus complète" data-alt-de="Graue Wireframe-Variante mit Theme-Schalter und vollerem Raster"></a><figcaption><span data-lang="en">Wireframe B.</span><span data-lang="zh">线框图 B。</span><span data-lang="tw">線框圖 B。</span><span data-lang="ja">ワイヤーフレーム B。</span><span data-lang="fr">Maquette B.</span><span data-lang="de">Wireframe B.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">A style tile fixed the dark violet look</span><span data-lang="zh">风格板定下了深色加紫色的视觉</span><span data-lang="tw">風格板定下了深色加紫色的視覺</span><span data-lang="ja">スタイルタイルで、暗い地にバイオレットの見た目が決まった</span><span data-lang="fr">Une planche de style a fixé l’allure sombre et violette</span><span data-lang="de">Eine Style Tile legte den dunklen, violetten Look fest</span></h3>
+        <p data-lang="en">The style tile pairs the palette from the course’s colour exercise with dark surfaces, violet buttons and four icons: a clock, a person, a lotus and a moon.</p>
+        <p data-lang="zh">风格板把课程配色练习里的色板，配上深色底面、紫色按钮和四个图标：时钟、人像、莲花和月亮。</p>
+        <p data-lang="tw">風格板把課程配色練習裡的色票，配上深色底面、紫色按鈕和四個圖示：時鐘、人像、蓮花和月亮。</p>
+        <p data-lang="ja">スタイルタイルは、授業のカラー演習のパレットに、暗い面、バイオレットのボタン、4 つのアイコン（時計、人、蓮、月）を組み合わせています。</p>
+        <p data-lang="fr">La planche associe la palette de l’exercice de couleur du cours à des surfaces sombres, des boutons violets et quatre icônes : une horloge, une personne, un lotus et une lune.</p>
+        <p data-lang="de">Die Style Tile kombiniert die Palette aus der Farbübung des Kurses mit dunklen Flächen, violetten Buttons und vier Icons: Uhr, Person, Lotus und Mond.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="sleep-tracker/style-tile.webp" target="_blank" rel="noopener"><img src="sleep-tracker/style-tile.webp" width="1400" height="787" loading="lazy" alt="Style tile with colours, imagery, buttons and four icons" data-alt-zh="风格板：颜色、图像、按钮和四个图标" data-alt-tw="風格板：顏色、圖像、按鈕和四個圖示" data-alt-ja="スタイルタイル。色、画像、ボタン、4 つのアイコン" data-alt-fr="Planche de style : couleurs, images, boutons et quatre icônes" data-alt-de="Style Tile mit Farben, Bildwelt, Buttons und vier Icons"></a><figcaption><span data-lang="en">The style tile.</span><span data-lang="zh">风格板。</span><span data-lang="tw">風格板。</span><span data-lang="ja">スタイルタイル。</span><span data-lang="fr">La planche de style.</span><span data-lang="de">Die Style Tile.</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="chapter" id="process">
+        <h2 class="chapter-title"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></h2>
+        <p class="chapter-lede" data-lang="en">Four coded versions turned the wireframe into a night sky interface, then fixed the maths.</p>
+        <p class="chapter-lede" data-lang="zh">四个编码版本把线框图变成夜空风格的界面，然后修正了计算。</p>
+        <p class="chapter-lede" data-lang="tw">四個程式版本把線框圖變成夜空風格的介面，然後修正了計算。</p>
+        <p class="chapter-lede" data-lang="ja">4 つのコーディング版で、ワイヤーフレームを夜空のインターフェースにし、そのあと計算を直しました。</p>
+        <p class="chapter-lede" data-lang="fr">Quatre versions codées ont transformé la maquette en interface de ciel nocturne, puis corrigé les calculs.</p>
+        <p class="chapter-lede" data-lang="de">Vier programmierte Versionen machten aus dem Wireframe eine Nachthimmel-Oberfläche und korrigierten dann die Rechnung.</p>
+        <h3><span data-lang="en">Four coded versions, from dashboard to explained tools</span><span data-lang="zh">四个编码版本，从仪表盘走到带说明的工具</span><span data-lang="tw">四個程式版本，從儀表板走到帶說明的工具</span><span data-lang="ja">4 つのコーディング版で、ダッシュボードから説明つきのツールへ</span><span data-lang="fr">Quatre versions codées, du tableau de bord aux outils expliqués</span><span data-lang="de">Vier programmierte Versionen, vom Dashboard zu erklärten Werkzeugen</span></h3>
+        <ol class="cs-vers">
+          <li><b><span data-lang="en">V4: the wireframe in code</span><span data-lang="zh">V4：把线框图写成代码</span><span data-lang="tw">V4：把線框圖寫成程式</span><span data-lang="ja">V4：ワイヤーフレームをコードに</span><span data-lang="fr">V4 : la maquette en code</span><span data-lang="de">V4: das Wireframe als Code</span></b><span class="why"><span data-lang="en">All five tools in one dark dashboard over a night sky photo from the Unsplash API, a breathing circle, and a light and dark toggle.</span><span data-lang="zh">五个工具全部放进一个深色仪表盘，背景是来自 Unsplash API 的夜空照片，加上呼吸圆圈和深浅主题切换。</span><span data-lang="tw">五個工具全部放進一個深色儀表板，背景是來自 Unsplash API 的夜空照片，加上呼吸圓圈和深淺主題切換。</span><span data-lang="ja">5 つのツールすべてを、Unsplash API の夜空の写真を背景にした暗いダッシュボードに入れ、呼吸の円とライトとダークの切り替えを付けた。</span><span data-lang="fr">Les cinq outils dans un tableau de bord sombre, sur une photo de ciel nocturne de l’API Unsplash, avec un cercle de respiration et un bouton clair ou sombre.</span><span data-lang="de">Alle fünf Werkzeuge in einem dunklen Dashboard über einem Nachthimmel-Foto aus der Unsplash-API, mit Atemkreis und Hell-Dunkel-Schalter.</span></span></li>
+          <li><b><span data-lang="en">V5: an About card</span><span data-lang="zh">V5：加入“关于”卡片</span><span data-lang="tw">V5：加入「關於」卡片</span><span data-lang="ja">V5：About のカード</span><span data-lang="fr">V5 : une carte de présentation</span><span data-lang="de">V5: eine Info-Karte</span></b><span class="why"><span data-lang="en">An About This Website card and a tidier grid. This was the version submitted on 3 March.</span><span data-lang="zh">加入“About This Website”卡片，网格更整齐。这是 3 月 3 日提交的版本。</span><span data-lang="tw">加入「About This Website」卡片，網格更整齊。這是 3 月 3 日提交的版本。</span><span data-lang="ja">About This Website のカードを加え、グリッドを整えた。3 月 3 日に提出した版。</span><span data-lang="fr">Une carte About This Website et une grille plus nette. C’est la version rendue le 3 mars.</span><span data-lang="de">Eine Karte „About This Website“ und ein aufgeräumteres Raster. Diese Version wurde am 3. März abgegeben.</span></span></li>
+          <li><b><span data-lang="en">V6: a greyscale pass</span><span data-lang="zh">V6：灰度检查</span><span data-lang="tw">V6：灰階檢查</span><span data-lang="ja">V6：グレースケールでの確認</span><span data-lang="fr">V6 : un passage en gris</span><span data-lang="de">V6: ein Graustufen-Durchgang</span></b><span class="why"><span data-lang="en">The same layout in light grey cards with square corners and no icons, to judge the structure without colour.</span><span data-lang="zh">同样的版面换成浅灰卡片、直角、不用图标，在没有颜色的情况下检查结构。</span><span data-lang="tw">同樣的版面換成淺灰卡片、直角、不用圖示，在沒有顏色的情況下檢查結構。</span><span data-lang="ja">同じレイアウトを、角の小さい薄いグレーのカードとアイコンなしで組み、色なしで構造を確かめた。</span><span data-lang="fr">La même mise en page en cartes gris clair, angles droits et sans icônes, pour juger la structure sans la couleur.</span><span data-lang="de">Dasselbe Layout in hellgrauen Karten mit eckigen Ecken und ohne Icons, um die Struktur ohne Farbe zu prüfen.</span></span></li>
+          <li><b><span data-lang="en">V7: the calculator rebuilt</span><span data-lang="zh">V7：重做计算器</span><span data-lang="tw">V7：重做計算器</span><span data-lang="ja">V7：計算機を作り直す</span><span data-lang="fr">V7 : le calculateur refait</span><span data-lang="de">V7: der Rechner neu gebaut</span></b><span class="why"><span data-lang="en">Whole 90 minute cycles, four suggested times with the best two highlighted, an explanation inside every tool, a two-column layout, and a Back button on the results. This was the version submitted on 8 March.</span><span data-lang="zh">改用完整的 90 分钟周期，给出四个建议时间并突出最好的两个，每个工具里都加了说明，改成两栏布局，结果页加了返回按钮。这是 3 月 8 日提交的版本。</span><span data-lang="tw">改用完整的 90 分鐘週期，給出四個建議時間並突顯最好的兩個，每個工具裡都加了說明，改成兩欄佈局，結果頁加了返回按鈕。這是 3 月 8 日提交的版本。</span><span data-lang="ja">90 分のサイクル単位にし、提案を 4 つにして上位 2 つを強調し、すべてのツールに説明を入れ、2 段組みにし、結果に戻るボタンを付けた。3 月 8 日に提出した版。</span><span data-lang="fr">Des cycles entiers de 90 minutes, quatre heures suggérées dont les deux meilleures en évidence, une explication dans chaque outil, une mise en page sur deux colonnes et un bouton retour sur les résultats. C’est la version rendue le 8 mars.</span><span data-lang="de">Ganze 90-Minuten-Zyklen, vier Vorschläge mit den besten zwei hervorgehoben, eine Erklärung in jedem Werkzeug, ein zweispaltiges Layout und ein Zurück-Button bei den Ergebnissen. Diese Version wurde am 8. März abgegeben.</span></span></li>
+        </ol>
+        <div class="cs-figs cs-figs--2">
+          <figure class="cs-fig"><a href="sleep-tracker/v4.webp" target="_blank" rel="noopener"><img src="sleep-tracker/v4.webp" width="1120" height="711" loading="lazy" alt="Version 4: a dark dashboard with five suggested times, debt, work hours, profile and a breathing circle" data-alt-zh="第 4 版：深色仪表盘，五个建议时间、睡眠债、上班时间、档案和呼吸圆圈" data-alt-tw="第 4 版：深色儀表板，五個建議時間、睡眠債、上班時間、檔案和呼吸圓圈" data-alt-ja="バージョン 4：5 つの提案時刻、睡眠負債、勤務時間、プロフィール、呼吸の円がある暗いダッシュボード" data-alt-fr="Version 4 : tableau de bord sombre, cinq heures suggérées, dette, horaires, profil et cercle de respiration" data-alt-de="Version 4: dunkles Dashboard mit fünf Zeitvorschlägen, Schuld, Arbeitszeiten, Profil und Atemkreis"></a><figcaption><span data-lang="en">V4.</span><span data-lang="zh">V4。</span><span data-lang="tw">V4。</span><span data-lang="ja">V4。</span><span data-lang="fr">V4.</span><span data-lang="de">V4.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="sleep-tracker/v5.webp" target="_blank" rel="noopener"><img src="sleep-tracker/v5.webp" width="1144" height="699" loading="lazy" alt="Version 5: the same dashboard over a mountain night sky, with an About card" data-alt-zh="第 5 版：同样的仪表盘，背景换成山间夜空，加了“关于”卡片" data-alt-tw="第 5 版：同樣的儀表板，背景換成山間夜空，加了「關於」卡片" data-alt-ja="バージョン 5：山の夜空を背景にした同じダッシュボードに、About のカード" data-alt-fr="Version 5 : le même tableau de bord sur un ciel de montagne, avec une carte de présentation" data-alt-de="Version 5: dasselbe Dashboard vor einem Bergnachthimmel, mit Info-Karte"></a><figcaption><span data-lang="en">V5.</span><span data-lang="zh">V5。</span><span data-lang="tw">V5。</span><span data-lang="ja">V5。</span><span data-lang="fr">V5.</span><span data-lang="de">V5.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">V7 replaced uneven cycle values with whole cycles</span><span data-lang="zh">V7 把不规则的周期数值换成了完整周期</span><span data-lang="tw">V7 把不規則的週期數值換成了完整週期</span><span data-lang="ja">V7 で、半端なサイクルの値を整数のサイクルに置き換えた</span><span data-lang="fr">La V7 a remplacé des valeurs de cycle irrégulières par des cycles entiers</span><span data-lang="de">V7 ersetzte ungleichmäßige Zykluswerte durch ganze Zyklen</span></h3>
+        <p data-lang="en">Up to V6 the calculator multiplied 90 minutes by values such as 5.5, 5.1 and 4.76 and added an hour, which produced five times with no clear logic. V7 counts four to seven whole cycles, allows 15 minutes to fall asleep, lists four times, and labels the first one BEST.</p>
+        <p data-lang="zh">到 V6 为止，计算器用 90 分钟乘以 5.5、5.1、4.76 这样的数值再加一小时，算出五个看不出规律的时间。V7 改为计算四到七个完整周期，留出 15 分钟入睡时间，列出四个时间，并把第一个标为 BEST。</p>
+        <p data-lang="tw">到 V6 為止，計算器用 90 分鐘乘以 5.5、5.1、4.76 這樣的數值再加一小時，算出五個看不出規律的時間。V7 改為計算四到七個完整週期，留出 15 分鐘入睡時間，列出四個時間，並把第一個標為 BEST。</p>
+        <p data-lang="ja">V6 までの計算機は、90 分に 5.5、5.1、4.76 といった値を掛けて 1 時間を足していたため、筋の通らない 5 つの時刻が出ていました。V7 では 4 から 7 の整数のサイクルで数え、寝つくまでの 15 分を見込み、4 つの時刻を並べて最初の 1 つに BEST と付けます。</p>
+        <p data-lang="fr">Jusqu’à la V6, le calculateur multipliait 90 minutes par des valeurs comme 5,5, 5,1 ou 4,76 et ajoutait une heure, ce qui donnait cinq heures sans logique claire. La V7 compte de quatre à sept cycles entiers, prévoit 15 minutes d’endormissement, liste quatre heures et marque la première BEST.</p>
+        <p data-lang="de">Bis V6 multiplizierte der Rechner 90 Minuten mit Werten wie 5,5, 5,1 und 4,76 und addierte eine Stunde, was fünf Zeiten ohne klare Logik ergab. V7 zählt vier bis sieben ganze Zyklen, plant 15 Minuten zum Einschlafen ein, listet vier Zeiten und markiert die erste als BEST.</p>
+        <h3><span data-lang="en">Code sources are marked block by block</span><span data-lang="zh">代码来源逐段标明</span><span data-lang="tw">程式碼來源逐段標明</span><span data-lang="ja">コードの出典をブロックごとに示した</span><span data-lang="fr">Les sources du code sont signalées bloc par bloc</span><span data-lang="de">Code-Quellen sind Block für Block markiert</span></h3>
+        <p data-lang="en">Comments in the JavaScript mark which blocks come from MDN, the weekly class tutorials and other Sheridan courses. The submission also cites the Unsplash API for the night sky backgrounds and ThisPersonDoesNotExist for the persona portraits.</p>
+        <p data-lang="zh">JavaScript 的注释标明了哪些代码段来自 MDN、课程的每周教程以及谢尔丹的其他课程。提交文档还注明了夜空背景来自 Unsplash API，用户画像的人像来自 ThisPersonDoesNotExist。</p>
+        <p data-lang="tw">JavaScript 的註解標明了哪些程式段來自 MDN、課程的每週教學以及謝爾丹的其他課程。提交文件還註明了夜空背景來自 Unsplash API，使用者輪廓的人像來自 ThisPersonDoesNotExist。</p>
+        <p data-lang="ja">JavaScript のコメントで、どのブロックが MDN、毎週の授業のチュートリアル、シェリダンのほかの授業から来たかを示しています。提出資料では、夜空の背景に Unsplash API、ペルソナの肖像に ThisPersonDoesNotExist の出典も記しています。</p>
+        <p data-lang="fr">Des commentaires dans le JavaScript indiquent quels blocs viennent de MDN, des tutoriels hebdomadaires et d’autres cours de Sheridan. Le rendu cite aussi l’API Unsplash pour les ciels nocturnes et ThisPersonDoesNotExist pour les portraits.</p>
+        <p data-lang="de">Kommentare im JavaScript markieren, welche Blöcke von MDN, aus den wöchentlichen Tutorials und aus anderen Sheridan-Kursen stammen. Die Abgabe zitiert außerdem die Unsplash-API für die Nachthimmel und ThisPersonDoesNotExist für die Persona-Porträts.</p>
+      </section>
+      <section class="chapter" id="outcome">
+        <h2 class="chapter-title"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></h2>
+        <p class="chapter-lede" data-lang="en">Five small tools that answer the questions the personas asked.</p>
+        <p class="chapter-lede" data-lang="zh">五个小工具，回答用户画像提出的问题。</p>
+        <p class="chapter-lede" data-lang="tw">五個小工具，回答使用者輪廓提出的問題。</p>
+        <p class="chapter-lede" data-lang="ja">ペルソナの問いに答える、5 つの小さなツール。</p>
+        <p class="chapter-lede" data-lang="fr">Cinq petits outils qui répondent aux questions des personas.</p>
+        <p class="chapter-lede" data-lang="de">Fünf kleine Werkzeuge, die die Fragen der Personas beantworten.</p>
+        <h3><span data-lang="en">The final page: every sleep tool on one screen</span><span data-lang="zh">最终页面：所有睡眠工具都在一屏上</span><span data-lang="tw">最終頁面：所有睡眠工具都在一屏上</span><span data-lang="ja">最終のページ：睡眠のツールがすべて 1 画面に</span><span data-lang="fr">La page finale : tous les outils de sommeil sur un écran</span><span data-lang="de">Die finale Seite: alle Schlafwerkzeuge auf einem Bildschirm</span></h3>
+        <p data-lang="en">An About card opens the page. The calculator switches between wake-up and bedtime mode and lists four times; the work planner suggests a bedtime nine hours before work starts; the debt bar fills toward 60 hours a week; the profile card reads the current hour as a quick chronotype hint; and the relax card runs a 15 minute timer beside a circle that breathes on a four second rhythm.</p>
+        <p data-lang="zh">页面以“关于”卡片开头。计算器可以在起床和就寝两种模式之间切换，列出四个时间；上班规划器给出上班前九小时的就寝时间；睡眠债进度条朝每周 60 小时填充；档案卡片读取当前时刻，作为睡眠类型的快速提示；放松卡片运行 15 分钟计时，旁边的圆圈以四秒的节奏呼吸。</p>
+        <p data-lang="tw">頁面以「關於」卡片開頭。計算器可以在起床和就寢兩種模式之間切換，列出四個時間；上班規劃器給出上班前九小時的就寢時間；睡眠債進度條朝每週 60 小時填充；檔案卡片讀取目前時刻，作為睡眠類型的快速提示；放鬆卡片運行 15 分鐘計時，旁邊的圓圈以四秒的節奏呼吸。</p>
+        <p data-lang="ja">ページは About のカードで始まります。計算機は起床と就寝のモードを切り替えて 4 つの時刻を並べ、勤務プランナーは始業の 9 時間前の就寝時刻を示し、負債のバーは週 60 時間に向けて伸び、プロフィールのカードは今の時刻からクロノタイプの手がかりを出し、リラックスのカードは 4 秒のリズムで呼吸する円の横で 15 分のタイマーを動かします。</p>
+        <p data-lang="fr">Une carte de présentation ouvre la page. Le calculateur passe du mode lever au mode coucher et liste quatre heures ; le planificateur propose un coucher neuf heures avant le travail ; la barre de dette se remplit jusqu’à 60 heures par semaine ; la carte profil lit l’heure actuelle comme indice rapide de chronotype ; la carte détente lance un minuteur de 15 minutes à côté d’un cercle qui respire sur un rythme de quatre secondes.</p>
+        <p data-lang="de">Eine Info-Karte eröffnet die Seite. Der Rechner wechselt zwischen Aufsteh- und Schlafmodus und listet vier Zeiten; der Arbeitsplaner schlägt eine Schlafenszeit neun Stunden vor Arbeitsbeginn vor; der Schuldbalken füllt sich bis 60 Stunden pro Woche; die Profilkarte liest die aktuelle Stunde als schnellen Chronotyp-Hinweis; und die Entspannungskarte startet einen 15-Minuten-Timer neben einem Kreis, der im Vier-Sekunden-Takt atmet.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="sleep-tracker/v7.webp" target="_blank" rel="noopener"><img src="sleep-tracker/v7.webp" width="1390" height="634" loading="lazy" alt="Final version: About card, calculator, work planner, debt, profile and relax cards" data-alt-zh="最终版：关于卡片、计算器、上班规划、睡眠债、档案和放松卡片" data-alt-tw="最終版：關於卡片、計算器、上班規劃、睡眠債、檔案和放鬆卡片" data-alt-ja="最終版：About、計算機、勤務プランナー、負債、プロフィール、リラックスのカード" data-alt-fr="Version finale : présentation, calculateur, planificateur, dette, profil et détente" data-alt-de="Endfassung: Info-Karte, Rechner, Arbeitsplaner, Schuld, Profil und Entspannung"></a><figcaption><span data-lang="en">V7, the full page.</span><span data-lang="zh">V7，完整页面。</span><span data-lang="tw">V7，完整頁面。</span><span data-lang="ja">V7、ページ全体。</span><span data-lang="fr">V7, la page entière.</span><span data-lang="de">V7, die ganze Seite.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="sleep-tracker/v7-results.webp" target="_blank" rel="noopener"><img src="sleep-tracker/v7-results.webp" width="1400" height="650" loading="lazy" alt="Final version showing calculated bedtimes with BEST marked and the work planner result" data-alt-zh="最终版：算出的就寝时间标出 BEST，以及上班规划的结果" data-alt-tw="最終版：算出的就寢時間標出 BEST，以及上班規劃的結果" data-alt-ja="最終版。BEST の印がついた就寝時刻と、勤務プランナーの結果" data-alt-fr="Version finale : heures de coucher calculées avec BEST, et résultat du planificateur" data-alt-de="Endfassung mit berechneten Schlafenszeiten samt BEST und dem Ergebnis des Arbeitsplaners"></a><figcaption><span data-lang="en">V7 with results: four bedtimes, the best one marked.</span><span data-lang="zh">V7 的结果：四个就寝时间，最好的一个已标出。</span><span data-lang="tw">V7 的結果：四個就寢時間，最好的一個已標出。</span><span data-lang="ja">V7 の結果：4 つの就寝時刻と、印のついた最適なもの。</span><span data-lang="fr">V7 avec résultats : quatre heures de coucher, la meilleure marquée.</span><span data-lang="de">V7 mit Ergebnissen: vier Schlafenszeiten, die beste markiert.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">Every version can be opened in the frame below</span><span data-lang="zh">每个版本都可以在下方的框里打开</span><span data-lang="tw">每個版本都可以在下方的框裡打開</span><span data-lang="ja">どのバージョンも、下の枠で開ける</span><span data-lang="fr">Chaque version s’ouvre dans le cadre ci-dessous</span><span data-lang="de">Jede Version lässt sich im Rahmen unten öffnen</span></h3>
+        <p data-lang="en">Enter a time in the calculator to see the suggestions, or switch versions to compare the first dashboard with the final page.</p>
+        <p data-lang="zh">在计算器里输入一个时间看看建议，或切换版本，对比第一个仪表盘和最终页面。</p>
+        <p data-lang="tw">在計算器裡輸入一個時間看看建議，或切換版本，對比第一個儀表板和最終頁面。</p>
+        <p data-lang="ja">計算機に時刻を入れて提案を見るか、バージョンを切り替えて最初のダッシュボードと最終のページを比べられます。</p>
+        <p data-lang="fr">Saisissez une heure dans le calculateur pour voir les suggestions, ou changez de version pour comparer le premier tableau de bord et la page finale.</p>
+        <p data-lang="de">Eine Zeit in den Rechner eingeben, um die Vorschläge zu sehen, oder die Version wechseln, um das erste Dashboard mit der finalen Seite zu vergleichen.</p>
+        <div class="version-bar">
+          <label for="ver"><span data-lang="en">Version:</span><span data-lang="zh">版本：</span><span data-lang="tw">版本：</span><span data-lang="ja">バージョン：</span><span data-lang="fr">Version :</span><span data-lang="de">Version:</span></label>
+          <select id="ver">
+            <option value="../DESN18654V7/index.html" data-short="V7" selected data-t-zh="V7：最终版" data-t-tw="V7：最終版" data-t-ja="V7：最終版" data-t-fr="V7 : version finale" data-t-de="V7: Endfassung">V7: final</option>
+            <option value="../DESN18654V6/index.html" data-short="V6" data-t-zh="V6：灰度检查" data-t-tw="V6：灰階檢查" data-t-ja="V6：グレースケール" data-t-fr="V6 : passage en gris" data-t-de="V6: Graustufen">V6: greyscale pass</option>
+            <option value="../DESN18654V5/index.html" data-short="V5" data-t-zh="V5：第一次提交" data-t-tw="V5：第一次提交" data-t-ja="V5：最初の提出" data-t-fr="V5 : premier rendu" data-t-de="V5: erste Abgabe">V5: first submission</option>
+            <option value="../DESN18654V4/index.html" data-short="V4" data-t-zh="V4：第一个编码版本" data-t-tw="V4：第一個程式版本" data-t-ja="V4：最初のコーディング版" data-t-fr="V4 : première version codée" data-t-de="V4: erste programmierte Version">V4: first coded version</option>
+          </select>
+          <a class="btn" id="openLink" href="../DESN18654V7/index.html" target="_blank" rel="noopener">Open ↗</a>
+        </div>
+        <div class="preview" id="previewBox">
+          <iframe src="../DESN18654V7/index.html" loading="lazy" title="Smart Sleep Tracker preview" sandbox="allow-same-origin allow-scripts"></iframe>
+          <div class="preview-label">Live preview · V7: final</div>
+        </div>
+        <h3><span data-lang="en">Three lessons from building it</span><span data-lang="zh">做这个项目得到的三条经验</span><span data-lang="tw">做這個專案得到的三條經驗</span><span data-lang="ja">作ってみて得た 3 つのこと</span><span data-lang="fr">Trois leçons tirées de sa construction</span><span data-lang="de">Drei Lehren aus dem Bau</span></h3>
+        <ol class="parts parts--three">
+          <li><b><span data-lang="en">Sketch, wireframe, then code</span><span data-lang="zh">先草图，再线框，最后写代码</span><span data-lang="tw">先草圖，再線框，最後寫程式</span><span data-lang="ja">スケッチ、ワイヤーフレーム、そしてコード</span><span data-lang="fr">Croquis, maquette, puis code</span><span data-lang="de">Skizze, Wireframe, dann Code</span></b><span class="pd"><span data-lang="en">The card grid in the final page is the grid from the wireframes.</span><span data-lang="zh">最终页面的卡片网格，就是线框图里定下的网格。</span><span data-lang="tw">最終頁面的卡片網格，就是線框圖裡定下的網格。</span><span data-lang="ja">最終ページのカードのグリッドは、ワイヤーフレームで決めたグリッドそのもの。</span><span data-lang="fr">La grille de cartes finale est celle des maquettes.</span><span data-lang="de">Das Kartenraster der finalen Seite ist das Raster aus den Wireframes.</span></span></li>
+          <li><b><span data-lang="en">Explain each tool where it is used</span><span data-lang="zh">在用的地方解释每个工具</span><span data-lang="tw">在用的地方解釋每個工具</span><span data-lang="ja">使う場所で、ツールを説明する</span><span data-lang="fr">Expliquer chaque outil là où il sert</span><span data-lang="de">Jedes Werkzeug dort erklären, wo es benutzt wird</span></b><span class="pd"><span data-lang="en">V7 added a short instruction inside every card, so the reader knows what each input does before pressing a button.</span><span data-lang="zh">V7 在每张卡片里加了简短说明，读者按按钮之前就知道每个输入是做什么的。</span><span data-lang="tw">V7 在每張卡片裡加了簡短說明，讀者按按鈕之前就知道每個輸入是做什麼的。</span><span data-lang="ja">V7 ですべてのカードに短い説明を入れ、ボタンを押す前に入力の意味がわかるようにした。</span><span data-lang="fr">La V7 a ajouté une courte consigne dans chaque carte : on sait à quoi sert chaque champ avant d’appuyer.</span><span data-lang="de">V7 fügte in jede Karte eine kurze Anleitung ein, damit man vor dem Klick weiß, was jede Eingabe tut.</span></span></li>
+          <li><b><span data-lang="en">Check the numbers</span><span data-lang="zh">检查数字</span><span data-lang="tw">檢查數字</span><span data-lang="ja">数字を確かめる</span><span data-lang="fr">Vérifier les chiffres</span><span data-lang="de">Die Zahlen prüfen</span></b><span class="pd"><span data-lang="en">Replacing the uneven cycle values made the suggested times follow one clear rule.</span><span data-lang="zh">换掉不规则的周期数值之后，建议时间就遵循同一条清楚的规则。</span><span data-lang="tw">換掉不規則的週期數值之後，建議時間就遵循同一條清楚的規則。</span><span data-lang="ja">半端なサイクルの値をやめたことで、提案する時刻が 1 つの明快なルールに従うようになった。</span><span data-lang="fr">En remplaçant les valeurs irrégulières, les heures suggérées suivent une seule règle claire.</span><span data-lang="de">Mit dem Ersatz der ungleichmäßigen Werte folgen die Vorschläge einer klaren Regel.</span></span></li>
+        </ol>
+        <h3><span data-lang="en">Every version stays online</span><span data-lang="zh">每个版本都保留在线</span><span data-lang="tw">每個版本都保留在線</span><span data-lang="ja">すべてのバージョンを公開したまま残している</span><span data-lang="fr">Chaque version reste en ligne</span><span data-lang="de">Jede Version bleibt online</span></h3>
+        <ul class="links">
+          <li><a href="../DESN18654V7/index.html" target="_blank" rel="noopener"><span data-lang="en">V7: final</span><span data-lang="zh">V7：最终版</span><span data-lang="tw">V7：最終版</span><span data-lang="ja">V7：最終版</span><span data-lang="fr">V7 : version finale</span><span data-lang="de">V7: Endfassung</span> ↗</a></li>
+          <li><a href="../DESN18654V6/index.html" target="_blank" rel="noopener"><span data-lang="en">V6</span><span data-lang="zh">V6</span><span data-lang="tw">V6</span><span data-lang="ja">V6</span><span data-lang="fr">V6</span><span data-lang="de">V6</span> ↗</a></li>
+          <li><a href="../DESN18654V5/index.html" target="_blank" rel="noopener"><span data-lang="en">V5</span><span data-lang="zh">V5</span><span data-lang="tw">V5</span><span data-lang="ja">V5</span><span data-lang="fr">V5</span><span data-lang="de">V5</span> ↗</a></li>
+          <li><a href="../DESN18654V4/index.html" target="_blank" rel="noopener"><span data-lang="en">V4</span><span data-lang="zh">V4</span><span data-lang="tw">V4</span><span data-lang="ja">V4</span><span data-lang="fr">V4</span><span data-lang="de">V4</span> ↗</a></li>
+        </ul>
+        <p class="cs-note" data-lang="en">Background photos from the Unsplash API (Unsplash, 2025). Persona portraits from ThisPersonDoesNotExist (2025). Code sources from MDN and the weekly tutorials by S. Mark, Sheridan College (2021), are marked in the code.</p>
+        <p class="cs-note" data-lang="zh">背景照片来自 Unsplash API（Unsplash，2025）。用户画像的人像来自 ThisPersonDoesNotExist（2025）。来自 MDN 和谢尔丹学院 S. Mark 每周教程（2021）的代码都在代码里标明。</p>
+        <p class="cs-note" data-lang="tw">背景照片來自 Unsplash API（Unsplash，2025）。使用者輪廓的人像來自 ThisPersonDoesNotExist（2025）。來自 MDN 和謝爾丹學院 S. Mark 每週教學（2021）的程式碼都在程式碼裡標明。</p>
+        <p class="cs-note" data-lang="ja">背景の写真は Unsplash API（Unsplash、2025）。ペルソナの肖像は ThisPersonDoesNotExist（2025）。MDN と、シェリダン・カレッジの S. Mark による毎週のチュートリアル（2021）から来たコードは、コード内に示しています。</p>
+        <p class="cs-note" data-lang="fr">Photos de fond de l’API Unsplash (Unsplash, 2025). Portraits des personas de ThisPersonDoesNotExist (2025). Le code issu de MDN et des tutoriels hebdomadaires de S. Mark, Sheridan College (2021), est signalé dans le code.</p>
+        <p class="cs-note" data-lang="de">Hintergrundfotos aus der Unsplash-API (Unsplash, 2025). Persona-Porträts von ThisPersonDoesNotExist (2025). Code aus MDN und den wöchentlichen Tutorials von S. Mark, Sheridan College (2021), ist im Code markiert.</p>
+      </section>
+      </div>
+    </div>
+    </div>
+
+    <aside class="end-cta">
+      <p><span data-lang="en">Want to talk about this project?</span><span data-lang="zh">想聊聊这个项目？</span><span data-lang="tw">想聊聊這個專案？</span><span data-lang="ja">このプロジェクトについて話しませんか？</span><span data-lang="fr">Envie d’en parler ?</span><span data-lang="de">Möchten Sie darüber sprechen?</span></p>
+      <a class="end-cta-main" href="mailto:antirender3@gmail.com"><span data-lang="en">Email me</span><span data-lang="zh">发邮件</span><span data-lang="tw">寄信</span><span data-lang="ja">メールする</span><span data-lang="fr">M’écrire</span><span data-lang="de">Schreiben Sie mir</span></a>
+      <a class="end-cta-alt" href="../about.html#resume"><span data-lang="en">Resume</span><span data-lang="zh">简历</span><span data-lang="tw">履歷</span><span data-lang="ja">履歴書</span><span data-lang="fr">CV</span><span data-lang="de">Lebenslauf</span></a>
+    </aside>
+
+    <nav class="pager" aria-label="Case studies">
+      <a class="prev" href="quickpick.html"><small><span data-lang="en">&larr; Previous</span><span data-lang="zh">&larr; 上一篇</span><span data-lang="tw">&larr; 上一篇</span><span data-lang="ja">&larr; 前へ</span><span data-lang="fr">&larr; Précédent</span><span data-lang="de">&larr; Zurück</span></small><b>QuickPick</b></a>
+      <a class="next" href="typography.html"><small><span data-lang="en">Next &rarr;</span><span data-lang="zh">下一篇 &rarr;</span><span data-lang="tw">下一篇 &rarr;</span><span data-lang="ja">次へ &rarr;</span><span data-lang="fr">Suivant &rarr;</span><span data-lang="de">Weiter &rarr;</span></small><b>Type Studies</b></a>
+    </nav>
+    <a class="pager-all" href="../work.html" data-i18n="work.back">&larr; All work</a>
+  </div>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>&copy; Yiyang Zhang</span>
+      <a href="mailto:antirender3@gmail.com">antirender3@gmail.com</a>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">苏ICP备2024103495号</a>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  var sel = document.getElementById('ver');
+  if (!sel) return;
+  var link = document.getElementById('openLink');
+  var box = document.getElementById('previewBox');
+  var TXT = {
+    en: { open: 'Open ↗', live: 'Live preview · {v}' },
+    zh: { open: '打开 ↗', live: '实时预览 · {v}' },
+    tw: { open: '開啟 ↗', live: '即時預覽 · {v}' },
+    ja: { open: '開く ↗', live: 'ライブプレビュー · {v}' },
+    fr: { open: 'Ouvrir ↗', live: 'Aperçu en direct · {v}' },
+    de: { open: 'Öffnen ↗', live: 'Live-Vorschau · {v}' }
+  };
+  function lang() { var l = document.documentElement.getAttribute('lang'); return l === 'zh-Hans' ? 'zh' : l === 'zh-Hant' ? 'tw' : TXT[l] ? l : 'en'; }
+  function render(load) {
+    var o = sel.options[sel.selectedIndex], t = TXT[lang()];
+    link.href = sel.value; link.textContent = t.open;
+    box.querySelector('.preview-label').textContent = t.live.replace('{v}', o.textContent);
+    if (load) box.querySelector('iframe').src = sel.value;
+  }
+  sel.addEventListener('change', function () { render(true); });
+  window.demoRefresh = function () { render(false); };
+})();
+
+/* ===== Theme Toggle ===== */
+(function(){
+  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
+  function apply(t){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';try{localStorage.setItem(KEY,t);}catch(_){}}
+  var s;try{s=localStorage.getItem(KEY);}catch(_){}
+  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
+  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
+})();
+/* ===== i18n ===== */
+var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
+function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('[data-alt-zh]').forEach(function(el){var a=el.tagName==='IMG'?'alt':'aria-label';if(!el.hasAttribute('data-alt-en'))el.setAttribute('data-alt-en',el.getAttribute(a));el.setAttribute(a,(ak&&el.getAttribute('data-alt-'+ak))||el.getAttribute('data-alt-en'));});document.querySelectorAll('[data-t-zh]').forEach(function(el){if(!el.hasAttribute('data-t-en'))el.setAttribute('data-t-en',el.textContent);el.textContent=(ak&&el.getAttribute('data-t-'+ak))||el.getAttribute('data-t-en');});if(window.demoRefresh)window.demoRefresh();try{localStorage.setItem('siteLang',l);}catch(_){}}
+document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
+try{var _sl=localStorage.getItem('siteLang');if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
+  </script>
+<script src="../assets/chapter-nav.js"></script>
+<script src="../assets/theme-fade.js"></script>
+</body>
+</html>

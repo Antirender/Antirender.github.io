@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>QuickPick | Yiyang Zhang</title>
+  <meta name="description" content="QuickPick, DESN 18654 Project 1: one tap picks what to eat, drink or do, with a live Unsplash photo. Personas, empathy map, user flow, three versions, hand-coded with no AI."/>
+  <link rel="canonical" href="https://antirender.github.io/work/quickpick.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="Yiyang Zhang"/>
+  <meta property="og:title" content="QuickPick | Yiyang Zhang"/>
+  <meta property="og:description" content="QuickPick, DESN 18654 Project 1: one tap picks what to eat, drink or do, with a live Unsplash photo. Personas, empathy map, user flow, three versions, hand-coded with no AI."/>
+  <meta property="og:url" content="https://antirender.github.io/work/quickpick.html"/>
+  <meta property="og:image" content="https://antirender.github.io/work/quickpick/og.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="../favicon.ico"/>
+  <link rel="preload" href="../assets/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/inter/inter.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
+    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
+    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
+    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
+    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
+    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
+    html:not([lang="de"]) [data-lang="de"]{display:none!important}
+    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
+    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
+  </style>
+  <style>
+    /* Latest version: four chapters */
+    .cs-latest .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:560px){.cs-latest .project-hero .meta{grid-template-columns:1fr}}
+    .content ol.parts{margin:1rem 0 1.5rem}
+    .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.content ol.parts.parts--three,.content ol.parts.parts--two{grid-template-columns:1fr}}
+    .cs-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem;align-items:start}
+    .cs-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cs-figs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .cs-figs--narrow{max-width:560px}
+    .cs-figs--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
+    @media(max-width:640px){.cs-figs--2{grid-template-columns:1fr}.cs-figs--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .cs-fig{margin:0}
+    .cs-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
+    .cs-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
+    .cs-table{margin:1rem 0 1.5rem}
+    .cs-table table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+    .cs-table th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
+    .cs-table td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
+    .cs-table td.k{font-weight:750;color:var(--ink);white-space:nowrap}
+    @media(max-width:640px){
+      .cs-table table,.cs-table tbody,.cs-table tr,.cs-table td{display:block;width:auto}
+      .cs-table thead{display:none}
+      .cs-table tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
+      .cs-table td{border:0;padding:.2rem 0}
+    }
+    .content blockquote.cs-quote{margin:1rem 0 1.25rem;padding:.8rem 1rem;border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);font-size:.98rem;line-height:1.55}
+    .content blockquote.cs-quote p{margin:0}
+    .cs-flow{display:flex;gap:.4rem;align-items:stretch;margin:1rem 0 1.5rem}
+    .cs-flow .node{flex:1 1 0;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.65rem .7rem;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;line-height:1.45;color:var(--sub)}
+    .cs-flow .node b{color:var(--ink);font-size:.95rem}
+    .cs-flow .arr{align-self:center;flex:0 0 auto;font-size:1.1rem;font-weight:700;color:var(--muted)}
+    @media(max-width:760px){.cs-flow{flex-direction:column}.cs-flow .arr{transform:rotate(90deg);line-height:1}}
+    .cs-vers{list-style:none;padding:0;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+    .content ol.cs-vers li{margin:0;max-width:none;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem}
+    .cs-vers b{color:var(--ink);font-size:.98rem}
+    .cs-vers .why{font-size:.9rem;color:var(--sub);line-height:1.5}
+    .cs-latest .links{margin-top:0}
+    .content .cs-note{font-size:.82rem;color:var(--muted);line-height:1.5}
+    .content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
+    .content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Yiyang Zhang <small>Interaction Design</small></a>
+      <nav class="primary" aria-label="Primary">
+        <ul>
+          <li><a href="../work.html" class="active" data-i18n="nav.work">Work</a></li>
+          <li><a href="../about.html" data-i18n="nav.about">About</a></li>
+          <!-- <li><a href="../about.html#resume" data-i18n="nav.resume">Resume</a></li> -->
+          <li><a href="../music.html" data-i18n="nav.music">Beyond design</a></li>
+          <!-- <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li> -->
+        </ul>
+      </nav>
+      <div class="site-tools">
+        <select class="lang-sel" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="zh-CN">简中</option>
+          <option value="zh-TW">繁中</option>
+          <option value="ja">日本語</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+        </select>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <a class="back" href="../work.html" data-i18n="work.back">&larr; All work</a>
+
+    <div class="cs-latest">
+    <div class="project-hero">
+      <span class="eyebrow"><span data-lang="en">Interaction design · Front-end · 2025</span><span data-lang="zh">交互设计 · 前端 · 2025</span><span data-lang="tw">互動設計 · 前端 · 2025</span><span data-lang="ja">インタラクションデザイン · フロントエンド · 2025</span><span data-lang="fr">Design d’interaction · Front-end · 2025</span><span data-lang="de">Interaktionsdesign · Frontend · 2025</span></span>
+      <h1><span data-lang="en">QuickPick: one tap picks what to eat, drink or do</span><span data-lang="zh">QuickPick：点一下，替你决定吃什么、喝什么、玩什么</span><span data-lang="tw">QuickPick：點一下，替你決定吃什麼、喝什麼、玩什麼</span><span data-lang="ja">QuickPick：ワンタップで、食べるもの、飲むもの、することを選ぶ</span><span data-lang="fr">QuickPick : un toucher choisit quoi manger, boire ou faire</span><span data-lang="de">QuickPick: ein Tippen entscheidet, was man isst, trinkt oder unternimmt</span></h1>
+      <p data-lang="en">Project 1 of DESN 18654 Interaction Design: Behaviours, Winter 2025. QuickPick settles small everyday choices: tap Food, Drink, Dessert or Entertainment, and it picks one option at random and shows it with a photo from the Unsplash API. Every line of the code is written by hand, with no AI.</p>
+      <p data-lang="zh">2025 年冬季课程 DESN 18654 Interaction Design: Behaviours 的项目一。QuickPick 帮人解决日常的小选择：点“食物”“饮品”“甜点”或“娱乐”，它会随机选出一项，并配上一张来自 Unsplash API 的照片。每一行代码都是手写的，零 AI。</p>
+      <p data-lang="tw">2025 年冬季課程 DESN 18654 Interaction Design: Behaviours 的專案一。QuickPick 幫人解決日常的小選擇：點「食物」「飲品」「甜點」或「娛樂」，它會隨機選出一項，並配上一張來自 Unsplash API 的照片。每一行程式碼都是手寫的，零 AI。</p>
+      <p data-lang="ja">2025 年冬学期の授業 DESN 18654 Interaction Design: Behaviours のプロジェクト 1 です。QuickPick は日々の小さな選択を引き受けます。Food、Drink、Dessert、Entertainment のどれかをタップすると、ランダムに 1 つを選び、Unsplash API の写真と一緒に見せます。コードは 1 行残らず手書きで、AI は使っていません。</p>
+      <p data-lang="fr">Projet 1 de DESN 18654 Interaction Design: Behaviours, hiver 2025. QuickPick tranche les petits choix du quotidien : touchez Food, Drink, Dessert ou Entertainment, et l’app choisit une option au hasard et l’illustre d’une photo de l’API Unsplash. Chaque ligne de code est écrite à la main, sans IA.</p>
+      <p data-lang="de">Projekt 1 von DESN 18654 Interaction Design: Behaviours, Winter 2025. QuickPick nimmt kleine Alltagsentscheidungen ab: Food, Drink, Dessert oder Entertainment antippen, und die App wählt zufällig eine Option und zeigt sie mit einem Foto aus der Unsplash-API. Jede Codezeile ist von Hand geschrieben, ohne KI.</p>
+      <div class="meta">
+        <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">Solo: research, personas, interaction design, front-end</span><span data-lang="zh">独立完成：研究、用户画像、交互设计、前端</span><span data-lang="tw">獨立完成：研究、使用者輪廓、互動設計、前端</span><span data-lang="ja">単独：リサーチ、ペルソナ、インタラクションデザイン、フロントエンド</span><span data-lang="fr">Seul : recherche, personas, design d’interaction, front-end</span><span data-lang="de">Allein: Recherche, Personas, Interaktionsdesign, Frontend</span></span>
+        <span><strong><span data-lang="en">Tools</span><span data-lang="zh">工具</span><span data-lang="tw">工具</span><span data-lang="ja">ツール</span><span data-lang="fr">Outils</span><span data-lang="de">Werkzeuge</span></strong> HTML · CSS · JavaScript · Unsplash API · Figma</span>
+        <span><strong><span data-lang="en">Course</span><span data-lang="zh">课程</span><span data-lang="tw">課程</span><span data-lang="ja">授業</span><span data-lang="fr">Cours</span><span data-lang="de">Kurs</span></strong> <span data-lang="en">DESN 18654 Interaction Design: Behaviours, Sheridan College, Winter 2025</span><span data-lang="zh">DESN 18654 Interaction Design: Behaviours，谢尔丹学院，2025 年冬季</span><span data-lang="tw">DESN 18654 Interaction Design: Behaviours，謝爾丹學院，2025 年冬季</span><span data-lang="ja">DESN 18654 Interaction Design: Behaviours、シェリダン・カレッジ、2025 年冬学期</span><span data-lang="fr">DESN 18654 Interaction Design: Behaviours, Sheridan College, hiver 2025</span><span data-lang="de">DESN 18654 Interaction Design: Behaviours, Sheridan College, Winter 2025</span></span>
+        <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">3 versions · hand-coded, no AI</span><span data-lang="zh">3 个版本 · 全部手写，零 AI</span><span data-lang="tw">3 個版本 · 全部手寫，零 AI</span><span data-lang="ja">3 バージョン · 手書きのコード、AI 不使用</span><span data-lang="fr">3 versions · codé à la main, sans IA</span><span data-lang="de">3 Versionen · von Hand programmiert, ohne KI</span></span>
+      </div>
+    </div>
+
+    <img class="cover-img" src="quickpick/cover.webp" width="1600" height="750" alt="QuickPick on a phone showing a burger, and on desktop showing tea" data-alt-zh="手机上的 QuickPick 选出了汉堡，桌面版选出了茶" data-alt-tw="手機上的 QuickPick 選出了漢堡，桌面版選出了茶" data-alt-ja="スマートフォンの QuickPick はハンバーガー、デスクトップは紅茶を選んでいる" data-alt-fr="QuickPick sur téléphone avec un burger, et sur ordinateur avec du thé" data-alt-de="QuickPick auf dem Handy mit einem Burger und am Desktop mit Tee">
+
+    <div class="cs">
+      <nav class="chapter-nav" aria-label="Chapters"><a href="#background"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></a><a href="#research"><span data-lang="en">Research</span><span data-lang="zh">研究</span><span data-lang="tw">研究</span><span data-lang="ja">リサーチ</span><span data-lang="fr">Recherche</span><span data-lang="de">Recherche</span></a><a href="#process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a><a href="#outcome"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></a></nav>
+      <div class="content">
+      <section class="chapter" id="background">
+        <h2 class="chapter-title"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></h2>
+        <p class="chapter-lede" data-lang="en">Small choices take longer than they should, especially in a group. QuickPick turns them into one tap.</p>
+        <p class="chapter-lede" data-lang="zh">小选择总是比该花的时间更长，尤其是一群人一起的时候。QuickPick 把它们变成点一下的事。</p>
+        <p class="chapter-lede" data-lang="tw">小選擇總是比該花的時間更長，尤其是一群人一起的時候。QuickPick 把它們變成點一下的事。</p>
+        <p class="chapter-lede" data-lang="ja">小さな選択は、特に何人かでいると、必要以上に時間がかかります。QuickPick はそれをワンタップにします。</p>
+        <p class="chapter-lede" data-lang="fr">Les petits choix prennent plus de temps qu’ils ne devraient, surtout en groupe. QuickPick les ramène à un toucher.</p>
+        <p class="chapter-lede" data-lang="de">Kleine Entscheidungen dauern länger als nötig, besonders in der Gruppe. QuickPick macht daraus ein Tippen.</p>
+        <h3><span data-lang="en">Small choices stall groups and couples</span><span data-lang="zh">小小的选择，常常让朋友和情侣卡住</span><span data-lang="tw">小小的選擇，常常讓朋友和情侶卡住</span><span data-lang="ja">小さな選択が、友人やカップルを足止めする</span><span data-lang="fr">Les petits choix bloquent groupes et couples</span><span data-lang="de">Kleine Entscheidungen bremsen Gruppen und Paare</span></h3>
+        <p data-lang="en">The reality check behind the project starts from a common problem: many people struggle with everyday choices such as what to eat, drink or do. QuickPick answers with quick random suggestions, which cut overthinking and stress and turn an ordinary task into something fun.</p>
+        <p data-lang="zh">项目的可行性检查从一个常见的问题出发：很多人在吃什么、喝什么、做什么这类日常选择上犹豫不决。QuickPick 用快速的随机建议来回应，减少过度思考和压力，把平常的小事变得有趣。</p>
+        <p data-lang="tw">專案的可行性檢查從一個常見的問題出發：很多人在吃什麼、喝什麼、做什麼這類日常選擇上猶豫不決。QuickPick 用快速的隨機建議來回應，減少過度思考和壓力，把平常的小事變得有趣。</p>
+        <p data-lang="ja">プロジェクトのリアリティチェックは、よくある問題から出発します。何を食べるか、飲むか、何をするかといった日々の選択に迷う人は多い。QuickPick はすばやいランダムな提案で応え、考えすぎとストレスを減らし、ありふれた用事を楽しいものに変えます。</p>
+        <p data-lang="fr">Le test de réalité du projet part d’un problème courant : beaucoup de gens peinent à choisir quoi manger, boire ou faire. QuickPick y répond par des suggestions rapides et aléatoires, qui réduisent la réflexion excessive et le stress et rendent la tâche ordinaire amusante.</p>
+        <p data-lang="de">Der Realitätscheck des Projekts beginnt bei einem verbreiteten Problem: Viele tun sich schwer mit Alltagsfragen wie Essen, Trinken oder Unternehmungen. QuickPick antwortet mit schnellen Zufallsvorschlägen, die Grübeln und Stress verringern und eine gewöhnliche Aufgabe zum Spaß machen.</p>
+        <h3><span data-lang="en">Two personas: an organiser and a trend seeker</span><span data-lang="zh">两个用户画像：拍板的人和追潮流的人</span><span data-lang="tw">兩個使用者輪廓：拍板的人和追潮流的人</span><span data-lang="ja">2 人のペルソナ：まとめ役と、流行を追う人</span><span data-lang="fr">Deux personas : un organisateur et une chercheuse de tendances</span><span data-lang="de">Zwei Personas: ein Organisator und eine Trendsucherin</span></h3>
+        <ol class="parts parts--two">
+          <li><b><span data-lang="en">Gus, 30, software engineer</span><span data-lang="zh">Gus，30 岁，软件工程师</span><span data-lang="tw">Gus，30 歲，軟體工程師</span><span data-lang="ja">Gus、30 歳、ソフトウェアエンジニア</span><span data-lang="fr">Gus, 30 ans, ingénieur logiciel</span><span data-lang="de">Gus, 30, Softwareentwickler</span></b><span class="pd"><span data-lang="en">Usually decides for his friend group and likes tools that make choices logical. He wants a fair tiebreaker so he and his girlfriend stop debating date night. In his scenario he taps Entertainment and gets Bowling.</span><span data-lang="zh">朋友聚会通常由他拍板，喜欢让选择变得有条理的工具。他想要一个公平的裁判，好让他和女朋友不再为约会去哪争论。在他的场景里，他点了“娱乐”，得到“打保龄球”。</span><span data-lang="tw">朋友聚會通常由他拍板，喜歡讓選擇變得有條理的工具。他想要一個公平的裁判，好讓他和女朋友不再為約會去哪爭論。在他的情境裡，他點了「娛樂」，得到「打保齡球」。</span><span data-lang="ja">友人グループではたいてい彼が決め役で、選択を筋道立ててくれる道具を好みます。デートの行き先で恋人と議論しなくて済むよう、公平な決め手を求めています。シナリオでは Entertainment をタップし、Bowling が出ます。</span><span data-lang="fr">C’est souvent lui qui décide pour son groupe, et il aime les outils qui rendent le choix logique. Il veut un arbitre équitable pour arrêter de débattre des sorties avec sa copine. Dans son scénario, il touche Entertainment et obtient Bowling.</span><span data-lang="de">Er entscheidet meist für seine Freundesgruppe und mag Werkzeuge, die Entscheidungen logisch machen. Er will einen fairen Schiedsrichter, damit er und seine Freundin nicht mehr über den Date-Abend streiten. In seinem Szenario tippt er auf Entertainment und bekommt Bowling.</span></span></li>
+          <li><b><span data-lang="en">Abby, 24, marketing coordinator</span><span data-lang="zh">Abby，24 岁，市场协调员</span><span data-lang="tw">Abby，24 歲，行銷協調員</span><span data-lang="ja">Abby、24 歳、マーケティングコーディネーター</span><span data-lang="fr">Abby, 24 ans, coordinatrice marketing</span><span data-lang="de">Abby, 24, Marketingkoordinatorin</span></b><span class="pd"><span data-lang="en">Busy, social, and stressed by too many options. She wants trendy places to share on Instagram without decision fatigue. In her scenario her friends are stuck on dinner, she taps Food and gets Sushi.</span><span data-lang="zh">生活忙碌、社交活跃，选项一多就有压力。她想找到能发到 Instagram 的潮流去处，又不想被选择累垮。在她的场景里，朋友们定不下晚饭吃什么，她点了“食物”，得到“寿司”。</span><span data-lang="tw">生活忙碌、社交活躍，選項一多就有壓力。她想找到能發到 Instagram 的潮流去處，又不想被選擇累垮。在她的情境裡，朋友們定不下晚餐吃什麼，她點了「食物」，得到「壽司」。</span><span data-lang="ja">忙しく社交的で、選択肢が多いとストレスを感じます。Instagram に載せられる流行りの場所を、決め疲れせずに見つけたい。シナリオでは、夕食が決まらない友人たちを前に Food をタップし、Sushi が出ます。</span><span data-lang="fr">Occupée, sociable, et stressée par trop d’options. Elle veut des lieux tendance à partager sur Instagram sans fatigue décisionnelle. Dans son scénario, ses amis bloquent sur le dîner : elle touche Food et obtient Sushi.</span><span data-lang="de">Beschäftigt, gesellig und gestresst von zu vielen Optionen. Sie will angesagte Orte für Instagram finden, ohne Entscheidungsmüdigkeit. In ihrem Szenario kommen ihre Freunde beim Abendessen nicht weiter, sie tippt auf Food und bekommt Sushi.</span></span></li>
+        </ol>
+        <div class="cs-figs cs-figs--2 cs-figs--narrow">
+          <figure class="cs-fig"><a href="quickpick/persona-gus.webp" target="_blank" rel="noopener"><img src="quickpick/persona-gus.webp" width="900" height="1360" loading="lazy" alt="Persona sheet for Gus with behaviours, goals, motivation and scenario" data-alt-zh="Gus 的用户画像：行为、目标、动机和场景" data-alt-tw="Gus 的使用者輪廓：行為、目標、動機和情境" data-alt-ja="Gus のペルソナシート。行動、目標、動機、シナリオ" data-alt-fr="Fiche persona de Gus : comportements, objectifs, motivation et scénario" data-alt-de="Persona-Blatt für Gus mit Verhalten, Zielen, Motivation und Szenario"></a><figcaption><span data-lang="en">Gus.</span><span data-lang="zh">Gus。</span><span data-lang="tw">Gus。</span><span data-lang="ja">Gus。</span><span data-lang="fr">Gus.</span><span data-lang="de">Gus.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="quickpick/persona-abby.webp" target="_blank" rel="noopener"><img src="quickpick/persona-abby.webp" width="900" height="1360" loading="lazy" alt="Persona sheet for Abby with behaviours, goals, motivation and scenario" data-alt-zh="Abby 的用户画像：行为、目标、动机和场景" data-alt-tw="Abby 的使用者輪廓：行為、目標、動機和情境" data-alt-ja="Abby のペルソナシート。行動、目標、動機、シナリオ" data-alt-fr="Fiche persona d’Abby : comportements, objectifs, motivation et scénario" data-alt-de="Persona-Blatt für Abby mit Verhalten, Zielen, Motivation und Szenario"></a><figcaption><span data-lang="en">Abby.</span><span data-lang="zh">Abby。</span><span data-lang="tw">Abby。</span><span data-lang="ja">Abby。</span><span data-lang="fr">Abby.</span><span data-lang="de">Abby.</span></figcaption></figure>
+        </div>
+        <p class="cs-note" data-lang="en">Portraits from ThisPersonDoesNotExist, as cited in the project.</p>
+        <p class="cs-note" data-lang="zh">人像来自 ThisPersonDoesNotExist，项目中已注明出处。</p>
+        <p class="cs-note" data-lang="tw">人像來自 ThisPersonDoesNotExist，專案中已註明出處。</p>
+        <p class="cs-note" data-lang="ja">肖像は ThisPersonDoesNotExist のもので、プロジェクト内で出典を示しています。</p>
+        <p class="cs-note" data-lang="fr">Portraits issus de ThisPersonDoesNotExist, cités dans le projet.</p>
+        <p class="cs-note" data-lang="de">Porträts von ThisPersonDoesNotExist, im Projekt zitiert.</p>
+        <h3><span data-lang="en">A one-feature app: four categories and one random pick</span><span data-lang="zh">只做一个功能：四个类别，随机选一项</span><span data-lang="tw">只做一個功能：四個類別，隨機選一項</span><span data-lang="ja">機能は 1 つ：4 つのカテゴリーから、ランダムに 1 つ</span><span data-lang="fr">Une app à une seule fonction : quatre catégories, un tirage au hasard</span><span data-lang="de">Eine App mit einer Funktion: vier Kategorien, eine Zufallswahl</span></h3>
+        <p data-lang="en">The ideation breakout settled on a random chooser for food, drinks and entertainment. A user selects a category, the app picks from a predefined list and reveals the result with an animation, which shortens decision time and adds a little surprise.</p>
+        <p data-lang="zh">构思练习最后定下了一个食物、饮品和娱乐的随机选择器。用户选一个类别，应用从预设列表里挑出一项，再用动画揭晓结果，缩短做决定的时间，也多了一点惊喜。</p>
+        <p data-lang="tw">構思練習最後定下了一個食物、飲品和娛樂的隨機選擇器。使用者選一個類別，應用從預設清單裡挑出一項，再用動畫揭曉結果，縮短做決定的時間，也多了一點驚喜。</p>
+        <p data-lang="ja">アイデア出しのワークで、食べ物、飲み物、娯楽のランダムな選び手に決まりました。カテゴリーを選ぶと、アプリが決められたリストから 1 つを選び、アニメーションで結果を見せます。決めるまでの時間が短くなり、ちょっとした驚きも加わります。</p>
+        <p data-lang="fr">L’atelier d’idéation a retenu un sélecteur aléatoire pour la nourriture, les boissons et les sorties. On choisit une catégorie, l’app tire dans une liste prédéfinie et révèle le résultat avec une animation : la décision va plus vite, avec un peu de surprise.</p>
+        <p data-lang="de">Das Ideation-Breakout entschied sich für einen Zufallswähler für Essen, Getränke und Unterhaltung. Man wählt eine Kategorie, die App zieht aus einer festen Liste und zeigt das Ergebnis mit einer Animation, das verkürzt die Entscheidung und bringt etwas Überraschung.</p>
+      </section>
+      <section class="chapter" id="research">
+        <h2 class="chapter-title"><span data-lang="en">Research</span><span data-lang="zh">研究</span><span data-lang="tw">研究</span><span data-lang="ja">リサーチ</span><span data-lang="fr">Recherche</span><span data-lang="de">Recherche</span></h2>
+        <p class="chapter-lede" data-lang="en">Class activities shaped the app: an empathy map, a user flow, a reality check and a colour exercise.</p>
+        <p class="chapter-lede" data-lang="zh">课堂活动塑造了这个应用：同理心地图、用户流程、可行性检查和配色练习。</p>
+        <p class="chapter-lede" data-lang="tw">課堂活動塑造了這個應用：同理心地圖、使用者流程、可行性檢查和配色練習。</p>
+        <p class="chapter-lede" data-lang="ja">授業のワークがアプリを形づくりました。共感マップ、ユーザーフロー、リアリティチェック、カラーの演習です。</p>
+        <p class="chapter-lede" data-lang="fr">Les activités du cours ont façonné l’app : carte d’empathie, parcours utilisateur, test de réalité et exercice de couleur.</p>
+        <p class="chapter-lede" data-lang="de">Kursübungen formten die App: Empathy Map, User Flow, Realitätscheck und Farbübung.</p>
+        <h3><span data-lang="en">The empathy map: frustrated before, relieved after</span><span data-lang="zh">同理心地图：用之前烦躁，用之后轻松</span><span data-lang="tw">同理心地圖：用之前煩躁，用之後輕鬆</span><span data-lang="ja">共感マップ：使う前はいら立ち、使った後はほっとする</span><span data-lang="fr">La carte d’empathie : frustré avant, soulagé après</span><span data-lang="de">Die Empathy Map: vorher frustriert, danach erleichtert</span></h3>
+        <p data-lang="en">The user thinks “I want something new and fun, but I don’t know what” and feels overwhelmed by too many choices. They open the app when undecided or bored, pick a category, watch the reveal, then try the suggestion or roll again. Afterwards they feel relieved and curious, and say things like “I’m so indecisive today, let’s just use this app.”</p>
+        <p data-lang="zh">用户心里想的是“我想要点新鲜好玩的，但不知道是什么”，面对太多选择会不知所措。拿不定主意或无聊时，他们打开应用，选一个类别，看着结果揭晓，然后照着建议去做或再抽一次。用完之后感到轻松又好奇，会说“我今天太纠结了，就用这个应用吧”。</p>
+        <p data-lang="tw">使用者心裡想的是「我想要點新鮮好玩的，但不知道是什麼」，面對太多選擇會不知所措。拿不定主意或無聊時，他們打開應用，選一個類別，看著結果揭曉，然後照著建議去做或再抽一次。用完之後感到輕鬆又好奇，會說「我今天太糾結了，就用這個應用吧」。</p>
+        <p data-lang="ja">ユーザーは「何か新しくて楽しいことがしたいけど、何かわからない」と考え、選択肢の多さに圧倒されています。迷ったときや退屈なときにアプリを開き、カテゴリーを選び、結果が出るのを見て、提案を試すかもう一度引きます。使った後はほっとして好奇心がわき、「今日は本当に決められない、このアプリに任せよう」と口にします。</p>
+        <p data-lang="fr">L’utilisateur pense « je veux quelque chose de nouveau et d’amusant, mais je ne sais pas quoi » et se sent dépassé par trop de choix. Il ouvre l’app quand il hésite ou s’ennuie, choisit une catégorie, regarde la révélation, puis essaie la suggestion ou relance. Ensuite il se sent soulagé et curieux, et dit « je suis tellement indécis aujourd’hui, utilisons l’app ».</p>
+        <p data-lang="de">Die Person denkt „Ich will etwas Neues und Lustiges, weiß aber nicht was“ und fühlt sich von zu vielen Optionen überwältigt. Unentschlossen oder gelangweilt öffnet sie die App, wählt eine Kategorie, schaut der Auflösung zu und probiert den Vorschlag oder würfelt neu. Danach ist sie erleichtert und neugierig und sagt etwa „Ich bin heute so unentschlossen, nehmen wir einfach die App.“</p>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="quickpick/empathy.webp" target="_blank" rel="noopener"><img src="quickpick/empathy.webp" width="1400" height="787" loading="lazy" alt="Empathy map with thinks, feels, does and says" data-alt-zh="同理心地图：想、感受、做、说" data-alt-tw="同理心地圖：想、感受、做、說" data-alt-ja="共感マップ：考える、感じる、行う、言う" data-alt-fr="Carte d’empathie : pense, ressent, fait, dit" data-alt-de="Empathy Map mit Denken, Fühlen, Tun und Sagen"></a><figcaption><span data-lang="en">The empathy map.</span><span data-lang="zh">同理心地图。</span><span data-lang="tw">同理心地圖。</span><span data-lang="ja">共感マップ。</span><span data-lang="fr">La carte d’empathie.</span><span data-lang="de">Die Empathy Map.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">The user flow: open, tap a category, see a name and a photo</span><span data-lang="zh">用户流程：打开、点类别、看到名称和照片</span><span data-lang="tw">使用者流程：打開、點類別、看到名稱和照片</span><span data-lang="ja">ユーザーフロー：開く、カテゴリーをタップ、名前と写真を見る</span><span data-lang="fr">Le parcours : ouvrir, toucher une catégorie, voir un nom et une photo</span><span data-lang="de">Der User Flow: öffnen, Kategorie antippen, Name und Foto sehen</span></h3>
+        <p data-lang="en">A mini persona, Kyra, 20, an accounting student who works part time, wants a trendy dessert spot after her shift. Her flow: open the app, see four category buttons, tap Dessert, let the app pick an item at random, and read its name under a preview photo in the result box.</p>
+        <p data-lang="zh">迷你用户画像 Kyra，20 岁，会计专业学生，课余打工，下班后想找一家潮流甜品店。她的流程是：打开应用，看到四个类别按钮，点“甜点”，让应用随机选出一项，然后在结果框里看到预览照片和名称。</p>
+        <p data-lang="tw">迷你使用者輪廓 Kyra，20 歲，會計系學生，課餘打工，下班後想找一家潮流甜品店。她的流程是：打開應用，看到四個類別按鈕，點「甜點」，讓應用隨機選出一項，然後在結果框裡看到預覽照片和名稱。</p>
+        <p data-lang="ja">ミニペルソナの Kyra は 20 歳、アルバイトをしている会計学の学生で、シフトの後に流行りのデザートの店を探しています。彼女のフローは、アプリを開き、4 つのカテゴリーボタンを見て、Dessert をタップし、アプリにランダムに選ばせ、結果ボックスのプレビュー写真の下で名前を読む、という流れです。</p>
+        <p data-lang="fr">Une mini-persona, Kyra, 20 ans, étudiante en comptabilité qui travaille à temps partiel, cherche un lieu de desserts tendance après son service. Son parcours : ouvrir l’app, voir quatre boutons, toucher Dessert, laisser l’app tirer un élément, et lire son nom sous la photo dans l’encadré de résultat.</p>
+        <p data-lang="de">Eine Mini-Persona, Kyra, 20, Buchhaltungsstudentin mit Teilzeitjob, sucht nach ihrer Schicht einen angesagten Dessertladen. Ihr Ablauf: App öffnen, vier Kategorie-Buttons sehen, Dessert antippen, die App zufällig wählen lassen und den Namen unter einem Vorschaufoto im Ergebnisfeld lesen.</p>
+        <div class="cs-figs cs-figs--narrow">
+          <figure class="cs-fig"><a href="quickpick/userflow.webp" target="_blank" rel="noopener"><img src="quickpick/userflow.webp" width="1300" height="1585" loading="lazy" alt="User flow for Kyra from opening the app to closing it" data-alt-zh="Kyra 的用户流程：从打开应用到关闭" data-alt-tw="Kyra 的使用者流程：從打開應用到關閉" data-alt-ja="Kyra のユーザーフロー。アプリを開いてから閉じるまで" data-alt-fr="Parcours de Kyra, de l’ouverture à la fermeture de l’app" data-alt-de="User Flow von Kyra, vom Öffnen bis zum Schließen der App"></a><figcaption><span data-lang="en">The user flow.</span><span data-lang="zh">用户流程。</span><span data-lang="tw">使用者流程。</span><span data-lang="ja">ユーザーフロー。</span><span data-lang="fr">Le parcours.</span><span data-lang="de">Der User Flow.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">The reality check: HTML, CSS and JavaScript are enough</span><span data-lang="zh">可行性检查：HTML、CSS 和 JavaScript 就够了</span><span data-lang="tw">可行性檢查：HTML、CSS 和 JavaScript 就夠了</span><span data-lang="ja">リアリティチェック：HTML、CSS、JavaScript で足りる</span><span data-lang="fr">Le test de réalité : HTML, CSS et JavaScript suffisent</span><span data-lang="de">Der Realitätscheck: HTML, CSS und JavaScript reichen</span></h3>
+        <p data-lang="en">The check rated the idea as wanted, buildable and within reach: HTML for the category buttons, CSS for styling and reveal animations, JavaScript for the random pick and the result. It also set a three-step build plan: a one-click randomiser for one category, then basic animations, then final tweaks.</p>
+        <p data-lang="zh">这项检查认为这个想法有人需要、做得出来、也在能力范围内：HTML 负责类别按钮，CSS 负责样式和揭晓动画，JavaScript 负责随机选择和显示结果。它还定了三步搭建计划：先做一个类别的一键随机器，再加基础动画，最后收尾调整。</p>
+        <p data-lang="tw">這項檢查認為這個想法有人需要、做得出來、也在能力範圍內：HTML 負責類別按鈕，CSS 負責樣式和揭曉動畫，JavaScript 負責隨機選擇和顯示結果。它還定了三步搭建計畫：先做一個類別的一鍵隨機器，再加基礎動畫，最後收尾調整。</p>
+        <p data-lang="ja">このチェックでは、アイデアは求められていて、作れて、手の届く範囲だと評価しました。HTML がカテゴリーボタン、CSS がスタイルと結果のアニメーション、JavaScript がランダムな選択と結果の表示を担います。さらに 3 段階の計画を立てました。1 つのカテゴリーのワンクリック抽選、次に基本のアニメーション、最後に仕上げです。</p>
+        <p data-lang="fr">Le test a jugé l’idée souhaitée, faisable et à portée : HTML pour les boutons, CSS pour le style et les animations de révélation, JavaScript pour le tirage et le résultat. Il a aussi fixé un plan en trois étapes : un tirage en un clic pour une catégorie, puis des animations de base, puis les derniers réglages.</p>
+        <p data-lang="de">Der Check bewertete die Idee als gewünscht, machbar und erreichbar: HTML für die Kategorie-Buttons, CSS für Stil und Auflösungsanimationen, JavaScript für die Zufallswahl und das Ergebnis. Er legte auch einen Plan in drei Schritten fest: ein Ein-Klick-Zufallswähler für eine Kategorie, dann einfache Animationen, dann der letzte Schliff.</p>
+        <h3><span data-lang="en">The colour exercise produced the five colours of the final app</span><span data-lang="zh">配色练习得出了最终应用的五种颜色</span><span data-lang="tw">配色練習得出了最終應用的五種顏色</span><span data-lang="ja">カラーの演習から、最終版の 5 色が生まれた</span><span data-lang="fr">L’exercice de couleur a donné les cinq couleurs de l’app finale</span><span data-lang="de">Die Farbübung lieferte die fünf Farben der finalen App</span></h3>
+        <p data-lang="en">The palette from the colour exercise is violet #7c3aed, deep violet #5b21b6, slate #1e293b, lavender #cccdec and off-white #f8fafc. The final stylesheet uses all five: violet buttons, a lavender result card, slate text on an off-white page.</p>
+        <p data-lang="zh">配色练习得出的色板是紫色 #7c3aed、深紫 #5b21b6、石板灰 #1e293b、薰衣草紫 #cccdec 和米白 #f8fafc。最终的样式表五种都用上了：紫色按钮、薰衣草紫的结果卡片、米白页面上的石板灰文字。</p>
+        <p data-lang="tw">配色練習得出的色票是紫色 #7c3aed、深紫 #5b21b6、石板灰 #1e293b、薰衣草紫 #cccdec 和米白 #f8fafc。最終的樣式表五種都用上了：紫色按鈕、薰衣草紫的結果卡片、米白頁面上的石板灰文字。</p>
+        <p data-lang="ja">カラーの演習で決めたパレットは、バイオレット #7c3aed、ディープバイオレット #5b21b6、スレート #1e293b、ラベンダー #cccdec、オフホワイト #f8fafc です。最終のスタイルシートは 5 色すべてを使っています。バイオレットのボタン、ラベンダーの結果カード、オフホワイトの地にスレートの文字です。</p>
+        <p data-lang="fr">La palette de l’exercice de couleur : violet #7c3aed, violet profond #5b21b6, ardoise #1e293b, lavande #cccdec et blanc cassé #f8fafc. La feuille de style finale utilise les cinq : boutons violets, carte de résultat lavande, texte ardoise sur fond blanc cassé.</p>
+        <p data-lang="de">Die Palette aus der Farbübung: Violett #7c3aed, Tiefviolett #5b21b6, Schiefer #1e293b, Lavendel #cccdec und gebrochenes Weiß #f8fafc. Das finale Stylesheet nutzt alle fünf: violette Buttons, eine lavendelfarbene Ergebniskarte, Schiefertext auf gebrochenem Weiß.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="quickpick/colour.webp" target="_blank" rel="noopener"><img src="quickpick/colour.webp" width="1400" height="787" loading="lazy" alt="Colour exercise: a colour wheel and the five chosen swatches with hex and RGB values" data-alt-zh="配色练习：色环和选出的五个色块，附十六进制和 RGB 数值" data-alt-tw="配色練習：色環和選出的五個色塊，附十六進位和 RGB 數值" data-alt-ja="カラーの演習。色相環と、16 進数と RGB 値つきの 5 つの色見本" data-alt-fr="Exercice de couleur : roue chromatique et cinq nuances choisies avec valeurs hex et RGB" data-alt-de="Farbübung: Farbkreis und die fünf gewählten Farbfelder mit Hex- und RGB-Werten"></a><figcaption><span data-lang="en">The colour exercise.</span><span data-lang="zh">配色练习。</span><span data-lang="tw">配色練習。</span><span data-lang="ja">カラーの演習。</span><span data-lang="fr">L’exercice de couleur.</span><span data-lang="de">Die Farbübung.</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="chapter" id="process">
+        <h2 class="chapter-title"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></h2>
+        <p class="chapter-lede" data-lang="en">Three versions, each adding one layer: the pick, then the feel, then live photos.</p>
+        <p class="chapter-lede" data-lang="zh">三个版本，每次加一层：先是随机选择，再是手感，最后是实时照片。</p>
+        <p class="chapter-lede" data-lang="tw">三個版本，每次加一層：先是隨機選擇，再是手感，最後是即時照片。</p>
+        <p class="chapter-lede" data-lang="ja">3 つのバージョンで 1 層ずつ加えました。まず抽選、次に手ざわり、最後にライブの写真です。</p>
+        <p class="chapter-lede" data-lang="fr">Trois versions, chacune ajoutant une couche : le tirage, puis la sensation, puis les photos en direct.</p>
+        <p class="chapter-lede" data-lang="de">Drei Versionen, jede mit einer Schicht mehr: erst die Wahl, dann das Gefühl, dann Live-Fotos.</p>
+        <h3><span data-lang="en">Three versions followed the three-step plan</span><span data-lang="zh">三个版本，正好对应三步计划</span><span data-lang="tw">三個版本，正好對應三步計畫</span><span data-lang="ja">3 つのバージョンが、3 段階の計画どおりに進んだ</span><span data-lang="fr">Trois versions ont suivi le plan en trois étapes</span><span data-lang="de">Drei Versionen folgten dem Plan in drei Schritten</span></h3>
+        <ol class="cs-vers">
+          <li><b><span data-lang="en">V1: a working randomiser</span><span data-lang="zh">V1：能用的随机器</span><span data-lang="tw">V1：能用的隨機器</span><span data-lang="ja">V1：動く抽選機</span><span data-lang="fr">V1 : un tirage qui fonctionne</span><span data-lang="de">V1: ein funktionierender Zufallswähler</span></b><span class="why"><span data-lang="en">Four category buttons, six options in each, and Math.random picking one. A plain white card; the photo paths pointed to images that were not yet in the folder, so only the name showed.</span><span data-lang="zh">四个类别按钮，每个类别六个选项，用 Math.random 选出一项。白色的朴素卡片；照片路径指向的图片还没放进文件夹，所以只显示了名称。</span><span data-lang="tw">四個類別按鈕，每個類別六個選項，用 Math.random 選出一項。白色的樸素卡片；照片路徑指向的圖片還沒放進資料夾，所以只顯示了名稱。</span><span data-lang="ja">4 つのカテゴリーボタンにそれぞれ 6 つの選択肢があり、Math.random で 1 つを選ぶ。白い素朴なカードで、写真のパスが指す画像がまだフォルダーになかったため、名前だけが表示された。</span><span data-lang="fr">Quatre boutons, six options chacun, et Math.random qui en choisit une. Une carte blanche toute simple ; les chemins des photos pointaient vers des images pas encore dans le dossier, seul le nom s’affichait.</span><span data-lang="de">Vier Kategorie-Buttons mit je sechs Optionen, und Math.random wählt eine. Eine schlichte weiße Karte; die Bildpfade zeigten auf Bilder, die noch nicht im Ordner lagen, daher erschien nur der Name.</span></span></li>
+          <li><b><span data-lang="en">V2: photos, emoji and a loading state</span><span data-lang="zh">V2：照片、表情符号和加载状态</span><span data-lang="tw">V2：照片、表情符號和載入狀態</span><span data-lang="ja">V2：写真、絵文字、読み込み中の表示</span><span data-lang="fr">V2 : photos, emoji et état de chargement</span><span data-lang="de">V2: Fotos, Emoji und ein Ladezustand</span></b><span class="why"><span data-lang="en">Twenty-four local photos, an emoji for each item, a two-column button grid, a Try Again button, and a loading animation with flashing dots.</span><span data-lang="zh">24 张本地照片，每个选项配一个表情符号，两栏按钮网格，“再试一次”按钮，以及闪烁圆点的加载动画。</span><span data-lang="tw">24 張本機照片，每個選項配一個表情符號，兩欄按鈕網格，「再試一次」按鈕，以及閃爍圓點的載入動畫。</span><span data-lang="ja">ローカルの写真 24 枚、項目ごとの絵文字、2 列のボタングリッド、Try Again ボタン、点滅するドットの読み込みアニメーション。</span><span data-lang="fr">Vingt-quatre photos locales, un emoji par élément, une grille de boutons sur deux colonnes, un bouton Try Again et une animation de chargement à points clignotants.</span><span data-lang="de">Vierundzwanzig lokale Fotos, ein Emoji pro Option, ein zweispaltiges Button-Raster, ein Try-Again-Button und eine Ladeanimation mit blinkenden Punkten.</span></span></li>
+          <li><b><span data-lang="en">V3: live photos from Unsplash</span><span data-lang="zh">V3：来自 Unsplash 的实时照片</span><span data-lang="tw">V3：來自 Unsplash 的即時照片</span><span data-lang="ja">V3：Unsplash のライブ写真</span><span data-lang="fr">V3 : photos Unsplash en direct</span><span data-lang="de">V3: Live-Fotos von Unsplash</span></b><span class="why"><span data-lang="en">Each pick sends its search term to the Unsplash random photo endpoint for a landscape image, with a fallback image URL if the request fails. A 10 second animated gradient sits behind the card, and the grid drops to one column on phones.</span><span data-lang="zh">每次选出的项目都把搜索词发给 Unsplash 的随机照片接口，取一张横幅照片；请求失败时改用备用图片地址。卡片背后是 10 秒循环的渐变动画，手机上按钮网格变成单栏。</span><span data-lang="tw">每次選出的項目都把搜尋詞發給 Unsplash 的隨機照片端點，取一張橫幅照片；請求失敗時改用備用圖片位址。卡片背後是 10 秒循環的漸層動畫，手機上按鈕網格變成單欄。</span><span data-lang="ja">選ばれた項目の検索語を Unsplash のランダム写真のエンドポイントに送り、横長の写真を取る。失敗したときは予備の画像 URL を使う。カードの後ろには 10 秒で巡るグラデーションのアニメーションがあり、スマートフォンではグリッドが 1 列になる。</span><span data-lang="fr">Chaque tirage envoie son mot-clé au point d’accès de photo aléatoire d’Unsplash pour une image paysage, avec une URL de secours si la requête échoue. Un dégradé animé de 10 secondes passe derrière la carte, et la grille passe à une colonne sur téléphone.</span><span data-lang="de">Jede Wahl schickt ihren Suchbegriff an den Zufallsfoto-Endpunkt von Unsplash und holt ein Querformat, mit einer Ersatz-URL, falls die Anfrage scheitert. Hinter der Karte läuft ein animierter Verlauf über 10 Sekunden, und auf Handys wird das Raster einspaltig.</span></span></li>
+        </ol>
+        <div class="cs-figs cs-figs--2">
+          <figure class="cs-fig"><a href="quickpick/v1.webp" target="_blank" rel="noopener"><img src="quickpick/v1.webp" width="1250" height="545" loading="lazy" alt="Version 1: plain white cards with four purple buttons and a result showing only the name" data-alt-zh="第 1 版：白色卡片、四个紫色按钮，结果只显示名称" data-alt-tw="第 1 版：白色卡片、四個紫色按鈕，結果只顯示名稱" data-alt-ja="バージョン 1：白いカードと 4 つの紫のボタン。結果は名前だけ" data-alt-fr="Version 1 : cartes blanches, quatre boutons violets, résultat limité au nom" data-alt-de="Version 1: weiße Karten mit vier violetten Buttons und einem Ergebnis nur mit Namen"></a><figcaption><span data-lang="en">V1: the randomiser works; the photo does not load yet.</span><span data-lang="zh">V1：随机选择可用，照片还加载不出来。</span><span data-lang="tw">V1：隨機選擇可用，照片還載入不出來。</span><span data-lang="ja">V1：抽選は動くが、写真はまだ読み込まれない。</span><span data-lang="fr">V1 : le tirage marche, la photo ne charge pas encore.</span><span data-lang="de">V1: Die Zufallswahl funktioniert, das Foto lädt noch nicht.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="quickpick/v2.webp" target="_blank" rel="noopener"><img src="quickpick/v2.webp" width="1230" height="673" loading="lazy" alt="Version 2: a result card with an emoji label and the loading state with flashing dots" data-alt-zh="第 2 版：带表情符号的结果卡片，以及闪烁圆点的加载状态" data-alt-tw="第 2 版：帶表情符號的結果卡片，以及閃爍圓點的載入狀態" data-alt-ja="バージョン 2：絵文字つきの結果カードと、点滅ドットの読み込み表示" data-alt-fr="Version 2 : carte de résultat avec emoji et état de chargement à points" data-alt-de="Version 2: Ergebniskarte mit Emoji und Ladezustand mit blinkenden Punkten"></a><figcaption><span data-lang="en">V2: emoji labels and a loading state.</span><span data-lang="zh">V2：表情符号标签和加载状态。</span><span data-lang="tw">V2：表情符號標籤和載入狀態。</span><span data-lang="ja">V2：絵文字のラベルと読み込み表示。</span><span data-lang="fr">V2 : emoji et état de chargement.</span><span data-lang="de">V2: Emoji-Beschriftung und Ladezustand.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">The demo key allows 50 requests an hour, so each tap makes exactly one</span><span data-lang="zh">Demo 密钥每小时只有 50 次请求，所以每次点击只发一次</span><span data-lang="tw">Demo 金鑰每小時只有 50 次請求，所以每次點擊只發一次</span><span data-lang="ja">デモキーは 1 時間に 50 リクエストまで。だから 1 回のタップで 1 回だけ</span><span data-lang="fr">La clé de démo permet 50 requêtes par heure : chaque toucher en fait une seule</span><span data-lang="de">Der Demo-Schlüssel erlaubt 50 Anfragen pro Stunde, also genau eine pro Tippen</span></h3>
+        <p data-lang="en">Unsplash demo access is limited to 50 requests per hour, as the submission notes. The code sends one request per pick and keeps the loading state on screen until the photo has loaded, then reveals the emoji and the name together.</p>
+        <p data-lang="zh">正如提交文档里注明的，Unsplash 的 demo 权限每小时只有 50 次请求。代码每次选择只发一次请求，照片加载完成之前一直显示加载状态，加载完再同时揭晓表情符号和名称。</p>
+        <p data-lang="tw">正如提交文件裡註明的，Unsplash 的 demo 權限每小時只有 50 次請求。程式碼每次選擇只發一次請求，照片載入完成之前一直顯示載入狀態，載入完再同時揭曉表情符號和名稱。</p>
+        <p data-lang="ja">提出資料にあるとおり、Unsplash のデモアクセスは 1 時間に 50 リクエストまでです。コードは 1 回の選択につき 1 回だけリクエストを送り、写真が読み込まれるまで読み込み表示を出し続け、読み込まれたら絵文字と名前を一緒に見せます。</p>
+        <p data-lang="fr">Comme l’indique le rendu, l’accès de démo d’Unsplash est limité à 50 requêtes par heure. Le code envoie une requête par tirage et garde l’état de chargement jusqu’à l’arrivée de la photo, puis révèle l’emoji et le nom ensemble.</p>
+        <p data-lang="de">Wie die Abgabe vermerkt, ist der Demo-Zugang von Unsplash auf 50 Anfragen pro Stunde begrenzt. Der Code sendet eine Anfrage pro Wahl und zeigt den Ladezustand, bis das Foto geladen ist, dann erscheinen Emoji und Name zusammen.</p>
+        <h3><span data-lang="en">Every line was written by hand</span><span data-lang="zh">每一行代码都是手写的</span><span data-lang="tw">每一行程式碼都是手寫的</span><span data-lang="ja">コードは 1 行残らず手書き</span><span data-lang="fr">Chaque ligne écrite à la main</span><span data-lang="de">Jede Zeile von Hand geschrieben</span></h3>
+        <p data-lang="en">The code is written by hand, with no AI. Two short blocks are marked in comments with their sources: the fetch call from the Unsplash documentation, and the random pick from the weekly class tutorials.</p>
+        <p data-lang="zh">代码全部手写，零 AI。只有两小段在注释里标明了来源：fetch 调用来自 Unsplash 官方文档，随机选择来自课程每周的教程。</p>
+        <p data-lang="tw">程式碼全部手寫，零 AI。只有兩小段在註解裡標明了來源：fetch 呼叫來自 Unsplash 官方文件，隨機選擇來自課程每週的教學。</p>
+        <p data-lang="ja">コードはすべて手書きで、AI は使っていません。出典をコメントで示した短いブロックが 2 つあり、fetch の呼び出しは Unsplash のドキュメントから、ランダムな選択は毎週の授業のチュートリアルからです。</p>
+        <p data-lang="fr">Le code est écrit à la main, sans IA. Deux courts blocs sont signalés en commentaire avec leur source : l’appel fetch, tiré de la documentation Unsplash, et le tirage aléatoire, tiré des tutoriels hebdomadaires du cours.</p>
+        <p data-lang="de">Der Code ist von Hand geschrieben, ohne KI. Zwei kurze Blöcke sind in Kommentaren mit Quelle markiert: der fetch-Aufruf aus der Unsplash-Dokumentation und die Zufallswahl aus den wöchentlichen Kurs-Tutorials.</p>
+      </section>
+      <section class="chapter" id="outcome">
+        <h2 class="chapter-title"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></h2>
+        <p class="chapter-lede" data-lang="en">A small app that does one thing quickly.</p>
+        <p class="chapter-lede" data-lang="zh">一个小应用，把一件事做得又快又好。</p>
+        <p class="chapter-lede" data-lang="tw">一個小應用，把一件事做得又快又好。</p>
+        <p class="chapter-lede" data-lang="ja">1 つのことを素早くこなす、小さなアプリ。</p>
+        <p class="chapter-lede" data-lang="fr">Une petite app qui fait une seule chose, vite.</p>
+        <p class="chapter-lede" data-lang="de">Eine kleine App, die eine Sache schnell erledigt.</p>
+        <h3><span data-lang="en">The final app: tap, wait a moment, get an answer with a photo</span><span data-lang="zh">最终版：点一下，稍等片刻，得到带照片的答案</span><span data-lang="tw">最終版：點一下，稍等片刻，得到帶照片的答案</span><span data-lang="ja">最終版：タップして少し待つと、写真つきの答えが出る</span><span data-lang="fr">L’app finale : toucher, patienter un instant, obtenir une réponse illustrée</span><span data-lang="de">Die finale App: tippen, kurz warten, eine Antwort mit Foto bekommen</span></h3>
+        <p data-lang="en">On desktop the four categories sit in a two by two grid; on phones they stack. The result card shows the photo, the emoji and the name, and Try Again rolls again in the same category.</p>
+        <p data-lang="zh">桌面上四个类别排成两行两列，手机上则竖向排列。结果卡片显示照片、表情符号和名称，“再试一次”会在同一类别里重新抽。</p>
+        <p data-lang="tw">桌面上四個類別排成兩行兩列，手機上則縱向排列。結果卡片顯示照片、表情符號和名稱，「再試一次」會在同一類別裡重新抽。</p>
+        <p data-lang="ja">デスクトップでは 4 つのカテゴリーが 2 × 2 のグリッドに並び、スマートフォンでは縦に積まれます。結果カードには写真、絵文字、名前が出て、Try Again で同じカテゴリーからもう一度引けます。</p>
+        <p data-lang="fr">Sur ordinateur, les quatre catégories forment une grille de deux sur deux ; sur téléphone, elles s’empilent. La carte de résultat montre la photo, l’emoji et le nom, et Try Again relance dans la même catégorie.</p>
+        <p data-lang="de">Am Desktop stehen die vier Kategorien in einem Raster von zwei mal zwei, auf dem Handy untereinander. Die Ergebniskarte zeigt Foto, Emoji und Namen, und Try Again würfelt in derselben Kategorie neu.</p>
+        <div class="cs-figs cs-figs--3">
+          <figure class="cs-fig"><a href="quickpick/v3-phone.webp" target="_blank" rel="noopener"><img src="quickpick/v3-phone.webp" width="472" height="712" loading="lazy" alt="The final app on a phone with stacked buttons and a burger" data-alt-zh="手机上的最终版：竖排按钮，选出汉堡" data-alt-tw="手機上的最終版：直排按鈕，選出漢堡" data-alt-ja="スマートフォンの最終版。縦に並んだボタンとハンバーガー" data-alt-fr="L’app finale sur téléphone : boutons empilés et burger" data-alt-de="Die finale App auf dem Handy mit gestapelten Buttons und einem Burger"></a><figcaption><span data-lang="en">Phone.</span><span data-lang="zh">手机。</span><span data-lang="tw">手機。</span><span data-lang="ja">スマートフォン。</span><span data-lang="fr">Téléphone.</span><span data-lang="de">Handy.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="quickpick/v3-desktop.webp" target="_blank" rel="noopener"><img src="quickpick/v3-desktop.webp" width="610" height="752" loading="lazy" alt="The final app on desktop with a two by two grid and tea" data-alt-zh="桌面上的最终版：两行两列，选出茶" data-alt-tw="桌面上的最終版：兩行兩列，選出茶" data-alt-ja="デスクトップの最終版。2 × 2 のグリッドと紅茶" data-alt-fr="L’app finale sur ordinateur : grille de deux sur deux et thé" data-alt-de="Die finale App am Desktop mit Raster und Tee"></a><figcaption><span data-lang="en">Desktop.</span><span data-lang="zh">桌面。</span><span data-lang="tw">桌面。</span><span data-lang="ja">デスクトップ。</span><span data-lang="fr">Ordinateur.</span><span data-lang="de">Desktop.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="quickpick/v3-gradient.webp" target="_blank" rel="noopener"><img src="quickpick/v3-gradient.webp" width="760" height="787" loading="lazy" alt="The final app over its animated gradient, showing ice cream" data-alt-zh="渐变动画背景上的最终版，选出冰淇淋" data-alt-tw="漸層動畫背景上的最終版，選出冰淇淋" data-alt-ja="グラデーションのアニメーションの上の最終版。アイスクリーム" data-alt-fr="L’app finale sur son dégradé animé, avec une glace" data-alt-de="Die finale App über dem animierten Verlauf mit Eis"></a><figcaption><span data-lang="en">The animated gradient.</span><span data-lang="zh">渐变动画背景。</span><span data-lang="tw">漸層動畫背景。</span><span data-lang="ja">グラデーションのアニメーション。</span><span data-lang="fr">Le dégradé animé.</span><span data-lang="de">Der animierte Verlauf.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">Every version can be opened in the frame below</span><span data-lang="zh">每个版本都可以在下方的框里打开</span><span data-lang="tw">每個版本都可以在下方的框裡打開</span><span data-lang="ja">どのバージョンも、下の枠で開ける</span><span data-lang="fr">Chaque version s’ouvre dans le cadre ci-dessous</span><span data-lang="de">Jede Version lässt sich im Rahmen unten öffnen</span></h3>
+        <p data-lang="en">Tap a category to try it. The final version loads live photos, so it can run out of requests within an hour.</p>
+        <p data-lang="zh">点一个类别试试。最终版会加载实时照片，一小时内请求次数可能会用完。</p>
+        <p data-lang="tw">點一個類別試試。最終版會載入即時照片，一小時內請求次數可能會用完。</p>
+        <p data-lang="ja">カテゴリーをタップして試せます。最終版はライブの写真を読み込むので、1 時間以内にリクエストの上限に達することがあります。</p>
+        <p data-lang="fr">Touchez une catégorie pour essayer. La version finale charge des photos en direct, elle peut donc épuiser ses requêtes dans l’heure.</p>
+        <p data-lang="de">Eine Kategorie antippen und ausprobieren. Die Endfassung lädt Live-Fotos und kann ihre Anfragen innerhalb einer Stunde aufbrauchen.</p>
+        <div class="version-bar">
+          <label for="ver"><span data-lang="en">Version:</span><span data-lang="zh">版本：</span><span data-lang="tw">版本：</span><span data-lang="ja">バージョン：</span><span data-lang="fr">Version :</span><span data-lang="de">Version:</span></label>
+          <select id="ver">
+            <option value="../DESN18654V3/index.html" data-short="V3" selected data-t-zh="V3：最终版" data-t-tw="V3：最終版" data-t-ja="V3：最終版" data-t-fr="V3 : version finale" data-t-de="V3: Endfassung">V3: final</option>
+            <option value="../DESN18654V2/index.html" data-short="V2" data-t-zh="V2：本地照片" data-t-tw="V2：本機照片" data-t-ja="V2：ローカルの写真" data-t-fr="V2 : photos locales" data-t-de="V2: lokale Fotos">V2: local photos</option>
+            <option value="../DESN18654V1/index.html" data-short="V1" data-t-zh="V1：第一个随机器" data-t-tw="V1：第一個隨機器" data-t-ja="V1：最初の抽選機" data-t-fr="V1 : premier tirage" data-t-de="V1: erster Zufallswähler">V1: first randomiser</option>
+          </select>
+          <a class="btn" id="openLink" href="../DESN18654V3/index.html" target="_blank" rel="noopener">Open ↗</a>
+        </div>
+        <div class="preview" id="previewBox">
+          <iframe src="../DESN18654V3/index.html" loading="lazy" title="QuickPick preview" sandbox="allow-same-origin allow-scripts"></iframe>
+          <div class="preview-label">Live preview · V3: final</div>
+        </div>
+        <h3><span data-lang="en">Three lessons from a small app</span><span data-lang="zh">一个小应用带来的三条经验</span><span data-lang="tw">一個小應用帶來的三條經驗</span><span data-lang="ja">小さなアプリから得た 3 つのこと</span><span data-lang="fr">Trois leçons d’une petite app</span><span data-lang="de">Drei Lehren aus einer kleinen App</span></h3>
+        <ol class="parts parts--three">
+          <li><b><span data-lang="en">Plan small, then build in steps</span><span data-lang="zh">先把计划做小，再一步步搭</span><span data-lang="tw">先把計畫做小，再一步步搭</span><span data-lang="ja">小さく計画し、段階的に作る</span><span data-lang="fr">Prévoir petit, puis construire par étapes</span><span data-lang="de">Klein planen, dann schrittweise bauen</span></b><span class="pd"><span data-lang="en">The three-step plan from the reality check became V1, V2 and V3.</span><span data-lang="zh">可行性检查里的三步计划，正好变成了 V1、V2 和 V3。</span><span data-lang="tw">可行性檢查裡的三步計畫，正好變成了 V1、V2 和 V3。</span><span data-lang="ja">リアリティチェックの 3 段階の計画が、そのまま V1、V2、V3 になった。</span><span data-lang="fr">Le plan en trois étapes du test de réalité est devenu V1, V2 et V3.</span><span data-lang="de">Der Drei-Schritte-Plan aus dem Realitätscheck wurde zu V1, V2 und V3.</span></span></li>
+          <li><b><span data-lang="en">Answer every tap</span><span data-lang="zh">每次点击都有回应</span><span data-lang="tw">每次點擊都有回應</span><span data-lang="ja">どのタップにも応える</span><span data-lang="fr">Répondre à chaque toucher</span><span data-lang="de">Jedes Tippen beantworten</span></b><span class="pd"><span data-lang="en">A loading state covers the wait for the API, so a tap always shows something at once.</span><span data-lang="zh">加载状态填补了等待 API 的时间，所以点一下马上就有反应。</span><span data-lang="tw">載入狀態填補了等待 API 的時間，所以點一下馬上就有反應。</span><span data-lang="ja">読み込み表示が API を待つ時間を埋めるので、タップするとすぐに何かが見える。</span><span data-lang="fr">Un état de chargement couvre l’attente de l’API : chaque toucher affiche aussitôt quelque chose.</span><span data-lang="de">Ein Ladezustand überbrückt das Warten auf die API, jedes Tippen zeigt sofort etwas.</span></span></li>
+          <li><b><span data-lang="en">Class exercises become the system</span><span data-lang="zh">课堂练习变成了设计系统</span><span data-lang="tw">課堂練習變成了設計系統</span><span data-lang="ja">授業の演習がデザインの仕組みになる</span><span data-lang="fr">Les exercices deviennent le système</span><span data-lang="de">Übungen werden zum System</span></b><span class="pd"><span data-lang="en">The palette from the colour exercise carried into the final CSS unchanged.</span><span data-lang="zh">配色练习的色板原封不动地用进了最终的 CSS。</span><span data-lang="tw">配色練習的色票原封不動地用進了最終的 CSS。</span><span data-lang="ja">カラーの演習のパレットが、そのまま最終の CSS に入った。</span><span data-lang="fr">La palette de l’exercice de couleur est passée telle quelle dans le CSS final.</span><span data-lang="de">Die Palette aus der Farbübung ging unverändert in das finale CSS ein.</span></span></li>
+        </ol>
+        <h3><span data-lang="en">Every version stays online</span><span data-lang="zh">每个版本都保留在线</span><span data-lang="tw">每個版本都保留在線</span><span data-lang="ja">すべてのバージョンを公開したまま残している</span><span data-lang="fr">Chaque version reste en ligne</span><span data-lang="de">Jede Version bleibt online</span></h3>
+        <ul class="links">
+          <li><a href="../DESN18654V3/index.html" target="_blank" rel="noopener"><span data-lang="en">V3: final</span><span data-lang="zh">V3：最终版</span><span data-lang="tw">V3：最終版</span><span data-lang="ja">V3：最終版</span><span data-lang="fr">V3 : version finale</span><span data-lang="de">V3: Endfassung</span> ↗</a></li>
+          <li><a href="../DESN18654V2/index.html" target="_blank" rel="noopener"><span data-lang="en">V2</span><span data-lang="zh">V2</span><span data-lang="tw">V2</span><span data-lang="ja">V2</span><span data-lang="fr">V2</span><span data-lang="de">V2</span> ↗</a></li>
+          <li><a href="../DESN18654V1/index.html" target="_blank" rel="noopener"><span data-lang="en">V1</span><span data-lang="zh">V1</span><span data-lang="tw">V1</span><span data-lang="ja">V1</span><span data-lang="fr">V1</span><span data-lang="de">V1</span> ↗</a></li>
+        </ul>
+        <p class="cs-note" data-lang="en">Photos from the Unsplash API (Unsplash, 2025). Persona portraits from ThisPersonDoesNotExist (2025). The random pick follows the weekly tutorials by S. Mark, Sheridan College (2021).</p>
+        <p class="cs-note" data-lang="zh">照片来自 Unsplash API（Unsplash，2025）。用户画像的人像来自 ThisPersonDoesNotExist（2025）。随机选择参照谢尔丹学院 S. Mark 的每周教程（2021）。</p>
+        <p class="cs-note" data-lang="tw">照片來自 Unsplash API（Unsplash，2025）。使用者輪廓的人像來自 ThisPersonDoesNotExist（2025）。隨機選擇參照謝爾丹學院 S. Mark 的每週教學（2021）。</p>
+        <p class="cs-note" data-lang="ja">写真は Unsplash API（Unsplash、2025）。ペルソナの肖像は ThisPersonDoesNotExist（2025）。ランダムな選択は、シェリダン・カレッジの S. Mark による毎週のチュートリアル（2021）に基づきます。</p>
+        <p class="cs-note" data-lang="fr">Photos de l’API Unsplash (Unsplash, 2025). Portraits des personas de ThisPersonDoesNotExist (2025). Le tirage aléatoire suit les tutoriels hebdomadaires de S. Mark, Sheridan College (2021).</p>
+        <p class="cs-note" data-lang="de">Fotos aus der Unsplash-API (Unsplash, 2025). Persona-Porträts von ThisPersonDoesNotExist (2025). Die Zufallswahl folgt den wöchentlichen Tutorials von S. Mark, Sheridan College (2021).</p>
+      </section>
+      </div>
+    </div>
+    </div>
+
+    <aside class="end-cta">
+      <p><span data-lang="en">Want to talk about this project?</span><span data-lang="zh">想聊聊这个项目？</span><span data-lang="tw">想聊聊這個專案？</span><span data-lang="ja">このプロジェクトについて話しませんか？</span><span data-lang="fr">Envie d’en parler ?</span><span data-lang="de">Möchten Sie darüber sprechen?</span></p>
+      <a class="end-cta-main" href="mailto:antirender3@gmail.com"><span data-lang="en">Email me</span><span data-lang="zh">发邮件</span><span data-lang="tw">寄信</span><span data-lang="ja">メールする</span><span data-lang="fr">M’écrire</span><span data-lang="de">Schreiben Sie mir</span></a>
+      <a class="end-cta-alt" href="../about.html#resume"><span data-lang="en">Resume</span><span data-lang="zh">简历</span><span data-lang="tw">履歷</span><span data-lang="ja">履歴書</span><span data-lang="fr">CV</span><span data-lang="de">Lebenslauf</span></a>
+    </aside>
+
+    <nav class="pager" aria-label="Case studies">
+      <a class="prev" href="weather-advisor.html"><small><span data-lang="en">&larr; Previous</span><span data-lang="zh">&larr; 上一篇</span><span data-lang="tw">&larr; 上一篇</span><span data-lang="ja">&larr; 前へ</span><span data-lang="fr">&larr; Précédent</span><span data-lang="de">&larr; Zurück</span></small><b>Weather Advisor · Real Feel</b></a>
+      <a class="next" href="sleep-tracker.html"><small><span data-lang="en">Next &rarr;</span><span data-lang="zh">下一篇 &rarr;</span><span data-lang="tw">下一篇 &rarr;</span><span data-lang="ja">次へ &rarr;</span><span data-lang="fr">Suivant &rarr;</span><span data-lang="de">Weiter &rarr;</span></small><b>Smart Sleep Tracker</b></a>
+    </nav>
+    <a class="pager-all" href="../work.html" data-i18n="work.back">&larr; All work</a>
+  </div>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>&copy; Yiyang Zhang</span>
+      <a href="mailto:antirender3@gmail.com">antirender3@gmail.com</a>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">苏ICP备2024103495号</a>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  var sel = document.getElementById('ver');
+  if (!sel) return;
+  var link = document.getElementById('openLink');
+  var box = document.getElementById('previewBox');
+  var TXT = {
+    en: { open: 'Open ↗', live: 'Live preview · {v}' },
+    zh: { open: '打开 ↗', live: '实时预览 · {v}' },
+    tw: { open: '開啟 ↗', live: '即時預覽 · {v}' },
+    ja: { open: '開く ↗', live: 'ライブプレビュー · {v}' },
+    fr: { open: 'Ouvrir ↗', live: 'Aperçu en direct · {v}' },
+    de: { open: 'Öffnen ↗', live: 'Live-Vorschau · {v}' }
+  };
+  function lang() { var l = document.documentElement.getAttribute('lang'); return l === 'zh-Hans' ? 'zh' : l === 'zh-Hant' ? 'tw' : TXT[l] ? l : 'en'; }
+  function render(load) {
+    var o = sel.options[sel.selectedIndex], t = TXT[lang()];
+    link.href = sel.value; link.textContent = t.open;
+    box.querySelector('.preview-label').textContent = t.live.replace('{v}', o.textContent);
+    if (load) box.querySelector('iframe').src = sel.value;
+  }
+  sel.addEventListener('change', function () { render(true); });
+  window.demoRefresh = function () { render(false); };
+})();
+
+/* ===== Theme Toggle ===== */
+(function(){
+  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
+  function apply(t){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';try{localStorage.setItem(KEY,t);}catch(_){}}
+  var s;try{s=localStorage.getItem(KEY);}catch(_){}
+  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
+  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
+})();
+/* ===== i18n ===== */
+var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
+function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('[data-alt-zh]').forEach(function(el){var a=el.tagName==='IMG'?'alt':'aria-label';if(!el.hasAttribute('data-alt-en'))el.setAttribute('data-alt-en',el.getAttribute(a));el.setAttribute(a,(ak&&el.getAttribute('data-alt-'+ak))||el.getAttribute('data-alt-en'));});document.querySelectorAll('[data-t-zh]').forEach(function(el){if(!el.hasAttribute('data-t-en'))el.setAttribute('data-t-en',el.textContent);el.textContent=(ak&&el.getAttribute('data-t-'+ak))||el.getAttribute('data-t-en');});if(window.demoRefresh)window.demoRefresh();try{localStorage.setItem('siteLang',l);}catch(_){}}
+document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
+try{var _sl=localStorage.getItem('siteLang');if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
+  </script>
+<script src="../assets/chapter-nav.js"></script>
+<script src="../assets/theme-fade.js"></script>
+</body>
+</html>
