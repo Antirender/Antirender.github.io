@@ -83,7 +83,9 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-embed]');
     if (!b) return;
-    var box = b.closest('.sp-facade'), f = document.createElement('iframe');
+    var box = b.closest('.sp-facade');
+    if (!box) return;
+    var f = document.createElement('iframe');
     f.className = 'spotify' + (box.classList.contains('sp-facade--artist') ? ' artist-embed' : '');
     f.src = b.getAttribute('data-embed');
     f.title = b.getAttribute('data-embed-title') || 'Spotify';

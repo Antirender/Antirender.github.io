@@ -16,6 +16,7 @@
   <meta property="og:image:height" content="630"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <link rel="icon" href="favicon.ico"/>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
   <link rel="preload" href="assets/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/inter/inter.css">
   <link rel="stylesheet" href="css/site.css">
@@ -38,6 +39,7 @@
 .alt-link{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.35rem;aspect-ratio:16/9;padding:1rem;border:1px solid var(--border);border-radius:12px;background:var(--card);color:inherit;text-decoration:none;font-weight:700;text-align:center;transition:border-color .2s}
 .alt-link small{font-weight:400;color:var(--muted)}
 .alt-link:hover{border-color:currentColor}
+.alt-link--row{aspect-ratio:auto;flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;margin-top:1rem;padding:.9rem 1.2rem;text-align:left}
 .pano-block{margin-top:1.4rem}
 .pano{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#0c1a2c}
 .pano canvas{display:block;width:100%;aspect-ratio:16/9;cursor:grab;touch-action:pan-y;outline:none}
@@ -126,7 +128,7 @@ html:has(.lightbox[open]){overflow:hidden}
       </div>
       <nav class="jump" aria-label="On this page"><a class="chip" href="#tracks" data-i18n="m.j1">Music</a><a class="chip" href="#modeling" data-i18n="m.j2">3D modeling</a><a class="chip" href="#compositing" data-i18n="m.j7">Compositing</a><a class="chip" href="#editing" data-i18n="m.j3">Video editing</a><a class="chip" href="#games" data-i18n="m.j5">Games</a><a class="chip" href="#aerial" data-i18n="m.j6">Aerial</a><a class="chip" href="#cosplay" data-i18n="m.j4">Cosplay</a></nav>
       <figure class="reel">
-        <video id="showreel" data-embed controls playsinline preload="none" poster="image/alter/showreel.webp" width="1280" height="720" src="image/alter/showreel.mp4"></video>
+        <video id="showreel" controls playsinline preload="none" poster="image/alter/showreel.webp" width="1280" height="720"><source src="image/alter/showreel-480.mp4" type="video/mp4" media="(max-width: 700px)"><source src="image/alter/showreel.mp4" type="video/mp4"></video>
         <figcaption data-i18n="m.reel">Showreel, 52 seconds: drone footage, compositing, animation and renders, cut to my track Dear Deer.</figcaption>
       </figure>
       <div class="stats">
@@ -253,6 +255,7 @@ html:has(.lightbox[open]){overflow:hidden}
         <figure><video controls playsinline preload="none" poster="image/alter/vfx-mountains.webp" width="1280" height="720" src="image/alter/vfx-mountains.mp4"></video><figcaption><span data-i18n="m.vx.c3">Mountains: four layers of a matte painting set on cards in 3D space and seen through a moving camera, so the cliff slides past the far peaks.</span></figcaption></figure>
         <figure><video controls playsinline preload="none" poster="image/alter/vfx-muzzle.webp" width="1280" height="720" src="image/alter/vfx-muzzle.mp4"></video><figcaption><span data-i18n="m.vx.c4">Muzzle flash: a flash element placed on the barrel in a night plate. Plate first, then the composite, both at half speed.</span></figcaption></figure>
       </div>
+      <a class="alt-link alt-link--row reveal" href="work/compositing.html"><span data-i18n="m.vx.cs">Read how these shots were built &rarr;</span><small data-i18n="m.vx.css">Tracking, grading, paint-outs and camera projection in Nuke</small></a>
     </div>
   </section>
 
@@ -264,12 +267,12 @@ html:has(.lightbox[open]){overflow:hidden}
         <p class="lede" data-i18n="m.ed.lede">I film, cut and post my own videos on Bilibili: more than 1,500 since 2021, over 1,200 hours in all and close to a million views. Most are long records of games, rides and trips; the series below show the range, and the hand-drawn animatic sits at the end.</p>
       </div>
       <ul class="row-list reveal">
-        <li><a class="row" href="https://space.bilibili.com/64731145/lists/9272538?type=season" target="_blank" rel="noopener"><span class="row-cat" data-i18n="m.ed.r1c">Renders and music · 4K 120 fps</span><span class="row-main"><span class="row-title" data-i18n="m.ed.r1t">Dance renders and music edits</span><p data-i18n="m.ed.r1p">Arknights: Endfield characters dancing at 4K and 120 fps, built on community motion and camera data credited in each video. Also a music video for my track “Ws7!jend;” and a side by side of one sample used in two games.</p></span><span class="row-side"><span class="year">2024</span><span>↗</span></span></a></li>
-        <li><a class="row" href="https://space.bilibili.com/64731145/lists/7046095?type=season" target="_blank" rel="noopener"><span class="row-cat" data-i18n="m.ed.r2c">Build log · 10 episodes</span><span class="row-main"><span class="row-title" data-i18n="m.ed.r2t">Building a solar station by hand</span><p data-i18n="m.ed.r2p">Day by day footage of the build behind the Solar + Storage case study: the site, the cabling, balancing BYD Blade cells and welding a battery rack rated for a tonne.</p></span><span class="row-side"><span class="year">2025</span><span>↗</span></span></a></li>
-        <li><a class="row" href="https://space.bilibili.com/64731145/lists/2475319?type=season" target="_blank" rel="noopener"><span class="row-cat" data-i18n="m.ed.r3c">Travel · 110+ videos</span><span class="row-main"><span class="row-title" data-i18n="m.ed.r3t">Trips and city walks</span><p data-i18n="m.ed.r3p">Caribbean waves at Varadero, Banff under snow, Rue Saint-Antoine in Montreal, the old walls of Ganzhou, the Sea to Sky Highway and a day at the Britannia Mine Museum.</p></span><span class="row-side"><span class="year">2024</span><span>↗</span></span></a></li>
-        <li><a class="row" href="https://space.bilibili.com/64731145/lists/5484715?type=season" target="_blank" rel="noopener"><span class="row-cat" data-i18n="m.ed.r4c">Kigurumi · 30+ clips</span><span class="row-main"><span class="row-title" data-i18n="m.ed.r4t">The character on camera</span><p data-i18n="m.ed.r4p">Short clips of the kigurumi character from the Cosplay section, in parks, at Bilibili World and on a mine tour. The most watched passed 135,000 views.</p></span><span class="row-side"><span class="year">2024</span><span>↗</span></span></a></li>
-        <li><a class="row" href="https://space.bilibili.com/64731145/lists/2185487?type=season" target="_blank" rel="noopener"><span class="row-cat" data-i18n="m.ed.r5c">Rides and flights · 200+ videos</span><span class="row-main"><span class="row-title" data-i18n="m.ed.r5t">On a bike and in the air</span><p data-i18n="m.ed.r5p">Close to two hundred first-person bike rides, plus drone footage: aerial passes over Duncan, thermal imaging from an M30 and my first FPV flights.</p></span><span class="row-side"><span class="year">2023</span><span>↗</span></span></a></li>
-        <li><a class="row" href="https://space.bilibili.com/64731145/lists/2064551?type=season" target="_blank" rel="noopener"><span class="row-cat" data-i18n="m.ed.r6c">Games · 800+ videos</span><span class="row-main"><span class="row-title" data-i18n="m.ed.r6t">Long sessions, tests and guides</span><p data-i18n="m.ed.r6p">Full sessions of Oxygen Not Included, Dota 2, World of Warships, Stardew Valley, CS2 and more, with build tests and how-tos along the way. A RimWorld video on why floors hurt the economy passed 13,000 views.</p></span><span class="row-side"><span class="year">2023</span><span>↗</span></span></a></li>
+        <li><a class="row row--thumb" href="https://space.bilibili.com/64731145/lists/9272538?type=season" target="_blank" rel="noopener"><span class="row-cat" data-i18n="m.ed.r1c">Renders and music · 4K 120 fps</span><span class="row-main"><span class="row-title" data-i18n="m.ed.r1t">Dance renders and music edits</span><p data-i18n="m.ed.r1p">Arknights: Endfield characters dancing at 4K and 120 fps, built on community motion and camera data credited in each video. Also a music video for my track “Ws7!jend;” and a side by side of one sample used in two games.</p></span><span class="row-thumb"><img src="image/alter/bili-r1.webp" alt="" width="168" height="105" loading="lazy"></span><span class="row-side"><span class="year">2024</span><span>↗</span></span></a></li>
+        <li><a class="row row--thumb" href="https://space.bilibili.com/64731145/lists/7046095?type=season" target="_blank" rel="noopener"><span class="row-cat" data-i18n="m.ed.r2c">Build log · 10 episodes</span><span class="row-main"><span class="row-title" data-i18n="m.ed.r2t">Building a solar station by hand</span><p data-i18n="m.ed.r2p">Day by day footage of the build behind the Solar + Storage case study: the site, the cabling, balancing BYD Blade cells and welding a battery rack rated for a tonne.</p></span><span class="row-thumb"><img src="image/alter/bili-r2.webp" alt="" width="168" height="105" loading="lazy"></span><span class="row-side"><span class="year">2025</span><span>↗</span></span></a></li>
+        <li><a class="row row--thumb" href="https://space.bilibili.com/64731145/lists/2475319?type=season" target="_blank" rel="noopener"><span class="row-cat" data-i18n="m.ed.r3c">Travel · 110+ videos</span><span class="row-main"><span class="row-title" data-i18n="m.ed.r3t">Trips and city walks</span><p data-i18n="m.ed.r3p">Caribbean waves at Varadero, Banff under snow, Rue Saint-Antoine in Montreal, the old walls of Ganzhou, the Sea to Sky Highway and a day at the Britannia Mine Museum.</p></span><span class="row-thumb"><img src="image/alter/bili-r3.webp" alt="" width="168" height="105" loading="lazy"></span><span class="row-side"><span class="year">2024</span><span>↗</span></span></a></li>
+        <li><a class="row row--thumb" href="https://space.bilibili.com/64731145/lists/5484715?type=season" target="_blank" rel="noopener"><span class="row-cat" data-i18n="m.ed.r4c">Kigurumi · 30+ clips</span><span class="row-main"><span class="row-title" data-i18n="m.ed.r4t">The character on camera</span><p data-i18n="m.ed.r4p">Short clips of the kigurumi character from the Cosplay section, in parks, at Bilibili World and on a mine tour. The most watched passed 135,000 views.</p></span><span class="row-thumb"><img src="image/alter/bili-r4.webp" alt="" width="168" height="105" loading="lazy"></span><span class="row-side"><span class="year">2024</span><span>↗</span></span></a></li>
+        <li><a class="row row--thumb" href="https://space.bilibili.com/64731145/lists/2185487?type=season" target="_blank" rel="noopener"><span class="row-cat" data-i18n="m.ed.r5c">Rides and flights · 200+ videos</span><span class="row-main"><span class="row-title" data-i18n="m.ed.r5t">On a bike and in the air</span><p data-i18n="m.ed.r5p">Close to two hundred first-person bike rides, plus drone footage: aerial passes over Duncan, thermal imaging from an M30 and my first FPV flights.</p></span><span class="row-thumb"><img src="image/alter/bili-r5.webp" alt="" width="168" height="105" loading="lazy"></span><span class="row-side"><span class="year">2023</span><span>↗</span></span></a></li>
+        <li><a class="row row--thumb" href="https://space.bilibili.com/64731145/lists/2064551?type=season" target="_blank" rel="noopener"><span class="row-cat" data-i18n="m.ed.r6c">Games · 800+ videos</span><span class="row-main"><span class="row-title" data-i18n="m.ed.r6t">Long sessions, tests and guides</span><p data-i18n="m.ed.r6p">Full sessions of Oxygen Not Included, Dota 2, World of Warships, Stardew Valley, CS2 and more, with build tests and how-tos along the way. A RimWorld video on why floors hurt the economy passed 13,000 views.</p></span><span class="row-thumb"><img src="image/alter/bili-r6.webp" alt="" width="168" height="105" loading="lazy"></span><span class="row-side"><span class="year">2023</span><span>↗</span></span></a></li>
       </ul>
       <div class="alt-grid alt-grid--2 reveal">
         <figure><video controls playsinline preload="none" poster="image/alter/animatic.webp" width="960" height="540" src="image/alter/animatic.mp4"></video><figcaption><span data-i18n="m.ed.c5">Hand-drawn animatic, 2022.</span></figcaption></figure>
@@ -519,7 +522,7 @@ en: {
 'm.vx.c1':'店面：把一张照片跟踪进门边的相框，并按原片调色；招牌上的印章和最后一个字母被擦除。先播原片，再播合成。',
 'm.vx.c2':'草地：把一张照片拆成三层景深并投射到卡片上，镜头移动时有真实的视差，一只乌鸦朝镜头飞来。',
 'm.vx.c3':'雪山：把一幅数字绘景的四个图层放到 3D 空间的卡片上，用移动的摄像机拍摄，悬崖从远处的山峰前滑过。',
-'m.vx.c4':'枪口火光：在夜景原片的枪口上合成火光素材。先播原片，再播合成，均为半速。',
+'m.vx.c4':'枪口火光：在夜景原片的枪口上合成火光素材。先播原片，再播合成，均为半速。','m.vx.cs':'看这些镜头是怎么做的 →','m.vx.css':'在 Nuke 里跟踪、调色、擦除和摄像机投射',
 'm.mo.c11':'Maya 动画练习：弹跳的球、一重一轻两个球、带尾巴的球，以及和球玩耍的台灯，2023 年。',
 'm.mo.a12':'夜晚的杂乱书桌渲染，由台灯和发光的显示器照亮',
 'm.mo.c12':'灯光：夜里杂乱的书桌，光来自台灯和显示器，2023 年。',
@@ -691,7 +694,7 @@ en: {
 'm.vx.c1':'店面：把一張照片追蹤進門邊的相框，並依原片調色；招牌上的印章和最後一個字母被擦除。先播原片，再播合成。',
 'm.vx.c2':'草地：把一張照片拆成三層景深並投射到卡片上，鏡頭移動時有真實的視差，一隻烏鴉朝鏡頭飛來。',
 'm.vx.c3':'雪山：把一幅數位繪景的四個圖層放到 3D 空間的卡片上，用移動的攝影機拍攝，懸崖從遠處的山峰前滑過。',
-'m.vx.c4':'槍口火光：在夜景原片的槍口上合成火光素材。先播原片，再播合成，皆為半速。',
+'m.vx.c4':'槍口火光：在夜景原片的槍口上合成火光素材。先播原片，再播合成，皆為半速。','m.vx.cs':'看這些鏡頭是怎麼做的 →','m.vx.css':'在 Nuke 裡追蹤、調色、擦除和攝影機投射',
 'm.mo.c11':'Maya 動畫練習：彈跳的球、一重一輕兩顆球、帶尾巴的球，以及和球玩耍的檯燈，2023 年。',
 'm.mo.a12':'夜晚的雜亂書桌渲染，由檯燈和發光的螢幕照亮',
 'm.mo.c12':'燈光：夜裡雜亂的書桌，光來自檯燈和螢幕，2023 年。',
@@ -863,7 +866,7 @@ ja: {
 'm.vx.c1':'店先：ドア横の額縁に写真をトラッキングで貼り込み、素材に合わせてグレーディング。看板のスタンプと最後の 1 文字は消しています。素材のあとに合成。',
 'm.vx.c2':'草原：写真を奥行き 3 層に分けてカードに投影。カメラが動くと本物の視差が生まれ、カラスがレンズに向かって飛んできます。',
 'm.vx.c3':'雪山：マットペイントの 4 レイヤーを 3D 空間のカードに置き、動くカメラで撮影。崖が遠くの峰の前を横切ります。',
-'m.vx.c4':'マズルフラッシュ：夜の素材の銃口に閃光素材を合成。素材のあとに合成、どちらも半分の速度です。',
+'m.vx.c4':'マズルフラッシュ：夜の素材の銃口に閃光素材を合成。素材のあとに合成、どちらも半分の速度です。','m.vx.cs':'ショットの作り方を読む →','m.vx.css':'Nuke でのトラッキング、グレーディング、ペイント、カメラプロジェクション',
 'm.mo.c11':'Maya のアニメーション課題：弾むボール、重いボールと軽いボール、しっぽのあるボール、ボールと遊ぶデスクランプ。2023 年。',
 'm.mo.a12':'デスクランプと光るモニターに照らされた、夜の散らかった机のレンダリング',
 'm.mo.c12':'ライティング：夜の散らかった机。光はランプとモニターから。2023 年。',
@@ -1035,7 +1038,7 @@ fr: {
 'm.vx.c1':'Devanture : une photo suivie dans le cadre à côté de la porte et étalonnée sur la plaque ; le tampon et la dernière lettre de l’enseigne sont effacés. D’abord la plaque, puis le composite.',
 'm.vx.c2':'Prairie : une photo découpée en trois plans de profondeur et projetée sur des cartes ; la caméra bouge avec une vraie parallaxe pendant qu’un corbeau vole vers l’objectif.',
 'm.vx.c3':'Montagnes : quatre calques d’un matte painting posés sur des cartes dans l’espace 3D et filmés par une caméra en mouvement ; la falaise glisse devant les sommets lointains.',
-'m.vx.c4':'Éclair de bouche : un élément de flash posé sur le canon dans une plaque de nuit. D’abord la plaque, puis le composite, les deux à mi-vitesse.',
+'m.vx.c4':'Éclair de bouche : un élément de flash posé sur le canon dans une plaque de nuit. D’abord la plaque, puis le composite, les deux à mi-vitesse.','m.vx.cs':'Voir comment ces plans sont construits →','m.vx.css':'Suivi, étalonnage, effacements et projection caméra dans Nuke',
 'm.mo.c11':'Exercices d’animation sous Maya : une balle qui rebondit, une balle lourde et une légère, une balle à queue et une lampe qui joue avec une balle, 2023.',
 'm.mo.a12':'Rendu de nuit d’un bureau encombré, éclairé par une lampe de bureau et un écran allumé',
 'm.mo.c12':'Éclairage : un bureau encombré la nuit, éclairé par la lampe et la lueur de l’écran, 2023.',
@@ -1207,7 +1210,7 @@ de: {
 'm.vx.c1':'Ladenfront: ein Foto in den Rahmen neben der Tür getrackt und farblich an die Plate angepasst; Stempel und letzter Buchstabe des Schilds sind wegretuschiert. Erst die Plate, dann das Composite.',
 'm.vx.c2':'Wiese: ein Foto in drei Tiefenebenen zerlegt und auf Karten projiziert; die Kamera bewegt sich mit echter Parallaxe, während eine Krähe auf das Objektiv zufliegt.',
 'm.vx.c3':'Berge: vier Ebenen eines Matte Paintings auf Karten im 3D-Raum, gefilmt mit bewegter Kamera; die Klippe gleitet vor den fernen Gipfeln vorbei.',
-'m.vx.c4':'Mündungsfeuer: ein Blitz-Element auf dem Lauf in einer Nachtaufnahme. Erst die Plate, dann das Composite, beide in halber Geschwindigkeit.',
+'m.vx.c4':'Mündungsfeuer: ein Blitz-Element auf dem Lauf in einer Nachtaufnahme. Erst die Plate, dann das Composite, beide in halber Geschwindigkeit.','m.vx.cs':'So entstanden diese Einstellungen →','m.vx.css':'Tracking, Grading, Retusche und Kameraprojektion in Nuke',
 'm.mo.c11':'Animationsübungen in Maya: ein springender Ball, ein schwerer und ein leichter Ball, ein Ball mit Schwanz und eine Lampe, die mit einem Ball spielt, 2023.',
 'm.mo.a12':'Nacht-Rendering eines vollen Schreibtischs, beleuchtet von einer Schreibtischlampe und einem leuchtenden Monitor',
 'm.mo.c12':'Licht: ein voller Schreibtisch bei Nacht, beleuchtet von der Lampe und dem Schein des Monitors, 2023.',

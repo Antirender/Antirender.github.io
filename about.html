@@ -16,6 +16,7 @@
   <meta property="og:image:height" content="630"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <link rel="icon" href="favicon.ico"/>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
   <link rel="preload" href="assets/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/inter/inter.css">
   <link rel="stylesheet" href="css/shared.css">
@@ -146,6 +147,7 @@
         <h2 data-i18n="nav.resume">Resume</h2>
         <div class="no-print resume-controls">
           <a class="btn" href="image/Yiyang-Zhang-Resume.pdf" download data-i18n="about.dlpdf">Download PDF</a>
+          <a class="btn btn-outline" href="image/Yiyang-Zhang-Portfolio.pdf" download data-i18n="about.pfpdf">Portfolio PDF</a>
           <button class="btn btn-outline" id="printResume" type="button" aria-label="Print or save resume as PDF" data-i18n="about.print">Print</button>
         </div>
       </div>
@@ -286,7 +288,7 @@ if(printBtn)printBtn.addEventListener('click',function(){window.print();});
 /* ===== i18n ===== */
 var T={
 en:{
-'about.dl':'Download resume (PDF)','about.email':'Email me','about.dlpdf':'Download PDF','about.print':'Print',
+'about.dl':'Download resume (PDF)','about.email':'Email me','about.dlpdf':'Download PDF','about.pfpdf':'Portfolio PDF','about.print':'Print',
 'nav.about':'About','nav.contact':'Contact','about.seeWork':'See my work \u2192','about.listen':'Music, 3D, games and more \u2192',
 'nav.work':'Work','nav.music':'Beyond design','nav.resume':'Resume',
 'about.back':'\u2190 Back to Portfolio',
@@ -306,7 +308,7 @@ en:{
 'about.contact':'Contact'
 },
 'zh-CN':{
-'about.dl':'\u4e0b\u8f7d\u7b80\u5386\uff08PDF\uff09','about.email':'\u53d1\u90ae\u4ef6\u7ed9\u6211','about.dlpdf':'\u4e0b\u8f7d PDF','about.print':'\u6253\u5370',
+'about.dl':'\u4e0b\u8f7d\u7b80\u5386\uff08PDF\uff09','about.email':'\u53d1\u90ae\u4ef6\u7ed9\u6211','about.dlpdf':'\u4e0b\u8f7d PDF','about.pfpdf':'\u4f5c\u54c1\u96c6 PDF','about.print':'\u6253\u5370',
 'nav.about':'关于','nav.contact':'联系','about.seeWork':'查看作品 \u2192','about.listen':'\u97f3\u4e50\u3001\u5efa\u6a21\u3001\u6e38\u620f\u7b49\u7b49 \u2192',
 'nav.work':'作品','nav.music':'设计之外','nav.resume':'简历',
 'about.back':'\u2190 \u8fd4\u56de\u4f5c\u54c1\u96c6',
@@ -326,7 +328,7 @@ en:{
 'about.contact':'\u8054\u7cfb\u65b9\u5f0f'
 },
 'zh-TW':{
-'about.dl':'\u4e0b\u8f09\u5c65\u6b77\uff08PDF\uff09','about.email':'\u5bc4\u4fe1\u7d66\u6211','about.dlpdf':'\u4e0b\u8f09 PDF','about.print':'\u5217\u5370',
+'about.dl':'\u4e0b\u8f09\u5c65\u6b77\uff08PDF\uff09','about.email':'\u5bc4\u4fe1\u7d66\u6211','about.dlpdf':'\u4e0b\u8f09 PDF','about.pfpdf':'\u4f5c\u54c1\u96c6 PDF','about.print':'\u5217\u5370',
 'nav.about':'關於','nav.contact':'聯絡','about.seeWork':'查看作品 \u2192','about.listen':'\u97f3\u6a02\u3001\u5efa\u6a21\u3001\u904a\u6232\u7b49\u7b49 \u2192',
 'nav.work':'作品','nav.music':'設計之外','nav.resume':'履歷',
 'about.back':'\u2190 \u8fd4\u56de\u4f5c\u54c1\u96c6',
@@ -346,7 +348,7 @@ en:{
 'about.contact':'\u806f\u7d61\u65b9\u5f0f'
 },
 ja:{
-'about.dl':'\u5c65\u6b74\u66f8\u3092\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\uff08PDF\uff09','about.email':'\u30e1\u30fc\u30eb\u3059\u308b','about.dlpdf':'PDF \u3092\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9','about.print':'\u5370\u5237',
+'about.dl':'\u5c65\u6b74\u66f8\u3092\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\uff08PDF\uff09','about.email':'\u30e1\u30fc\u30eb\u3059\u308b','about.dlpdf':'PDF \u3092\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9','about.pfpdf':'\u30dd\u30fc\u30c8\u30d5\u30a9\u30ea\u30aa PDF','about.print':'\u5370\u5237',
 'nav.about':'紹介','nav.contact':'連絡','about.seeWork':'作品を見る \u2192','about.listen':'\u97f3\u697d\u30013D\u3001\u30b2\u30fc\u30e0\u306a\u3069 \u2192',
 'nav.work':'作品','nav.music':'デザインの外','nav.resume':'履歴書',
 'about.back':'\u2190 \u30dd\u30fc\u30c8\u30d5\u30a9\u30ea\u30aa\u306b\u623b\u308b',
@@ -366,7 +368,7 @@ ja:{
 'about.contact':'\u9023\u7d61\u5148'
 },
 fr:{
-'about.dl':'T\u00e9l\u00e9charger le CV (PDF)','about.email':'M\u2019\u00e9crire','about.dlpdf':'T\u00e9l\u00e9charger le PDF','about.print':'Imprimer',
+'about.dl':'T\u00e9l\u00e9charger le CV (PDF)','about.email':'M\u2019\u00e9crire','about.dlpdf':'T\u00e9l\u00e9charger le PDF','about.pfpdf':'Portfolio PDF','about.print':'Imprimer',
 'nav.about':'À propos','nav.contact':'Contact','about.seeWork':'Voir mes travaux \u2192','about.listen':'Musique, 3D, jeux et plus \u2192',
 'nav.work':'Travaux','nav.music':'Hors design','nav.resume':'CV',
 'about.back':'\u2190 Retour au portfolio',
@@ -386,7 +388,7 @@ fr:{
 'about.contact':'Contact'
 },
 de:{
-'about.dl':'Lebenslauf herunterladen (PDF)','about.email':'E-Mail schreiben','about.dlpdf':'PDF herunterladen','about.print':'Drucken',
+'about.dl':'Lebenslauf herunterladen (PDF)','about.email':'E-Mail schreiben','about.dlpdf':'PDF herunterladen','about.pfpdf':'Portfolio als PDF','about.print':'Drucken',
 'nav.about':'Über mich','nav.contact':'Kontakt','about.seeWork':'Meine Arbeiten ansehen \u2192','about.listen':'Musik, 3D, Spiele und mehr \u2192',
 'nav.work':'Arbeiten',
 'nav.music':'Jenseits des Designs',

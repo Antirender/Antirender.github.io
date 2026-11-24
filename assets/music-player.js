@@ -205,6 +205,11 @@
   document.addEventListener('click', function (e) {
     if (!audio.paused && e.target.closest && e.target.closest('[data-embed]')) pause();
   }, true);
+  /* Same for a video with sound, such as the showreel. */
+  document.addEventListener('play', function (e) {
+    var v = e.target;
+    if (v !== audio && v.tagName === 'VIDEO' && !v.muted && !audio.paused) pause();
+  }, true);
 
   /* Only one tab plays at a time. */
   var channel = null;

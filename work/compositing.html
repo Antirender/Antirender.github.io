@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Compositing in Nuke | Yiyang Zhang</title>
+  <meta name="description" content="Six Nuke exercises, each adding one technique: a merged muzzle flash, a tracked insert, a colour match, paint-outs on held frames and two camera projections, ending in four finished shots."/>
+  <link rel="canonical" href="https://antirender.github.io/work/compositing.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="Yiyang Zhang"/>
+  <meta property="og:title" content="Compositing in Nuke | Yiyang Zhang"/>
+  <meta property="og:description" content="Six Nuke exercises, each adding one technique: a merged muzzle flash, a tracked insert, a colour match, paint-outs on held frames and two camera projections, ending in four finished shots."/>
+  <meta property="og:url" content="https://antirender.github.io/work/compositing.html"/>
+  <meta property="og:image" content="https://antirender.github.io/work/compositing/og.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="../favicon.ico"/>
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png"/>
+  <link rel="preload" href="../assets/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/inter/inter.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
+    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
+    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
+    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
+    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
+    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
+    html:not([lang="de"]) [data-lang="de"]{display:none!important}
+    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
+    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
+  </style>
+  <style>
+    /* Latest version: four chapters */
+    .cs-latest .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:560px){.cs-latest .project-hero .meta{grid-template-columns:1fr}}
+    .content ol.parts{margin:1rem 0 1.5rem}
+    .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.content ol.parts.parts--three,.content ol.parts.parts--two{grid-template-columns:1fr}}
+    .cs-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem;align-items:start}
+    .cs-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cs-figs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .cs-figs--narrow{max-width:560px}
+    .cs-figs--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
+    @media(max-width:640px){.cs-figs--2{grid-template-columns:1fr}.cs-figs--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .cs-fig{margin:0}
+    .cs-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
+    .cs-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
+    .cs-table{margin:1rem 0 1.5rem}
+    .cs-table table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+    .cs-table th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
+    .cs-table td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
+    .cs-table td.k{font-weight:750;color:var(--ink);white-space:nowrap}
+    @media(max-width:640px){
+      .cs-table table,.cs-table tbody,.cs-table tr,.cs-table td{display:block;width:auto}
+      .cs-table thead{display:none}
+      .cs-table tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
+      .cs-table td{border:0;padding:.2rem 0}
+    }
+    .content blockquote.cs-quote{margin:1rem 0 1.25rem;padding:.8rem 1rem;border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);font-size:.98rem;line-height:1.55}
+    .content blockquote.cs-quote p{margin:0}
+    .cs-flow{display:flex;gap:.4rem;align-items:stretch;margin:1rem 0 1.5rem}
+    .cs-flow .node{flex:1 1 0;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.65rem .7rem;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;line-height:1.45;color:var(--sub)}
+    .cs-flow .node b{color:var(--ink);font-size:.95rem}
+    .cs-flow .arr{align-self:center;flex:0 0 auto;font-size:1.1rem;font-weight:700;color:var(--muted)}
+    @media(max-width:760px){.cs-flow{flex-direction:column}.cs-flow .arr{transform:rotate(90deg);line-height:1}}
+    .cs-vers{list-style:none;padding:0;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+    .content ol.cs-vers li{margin:0;max-width:none;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem}
+    .cs-vers b{color:var(--ink);font-size:.98rem}
+    .cs-vers .why{font-size:.9rem;color:var(--sub);line-height:1.5}
+    .cs-latest .links{margin-top:0}
+    .content .cs-note{font-size:.82rem;color:var(--muted);line-height:1.5}
+    .content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
+    .content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}
+  </style>
+  <style>
+    .cs-cover{margin:1.5rem 0 2rem}
+    .cs-vid video{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#000}
+    .cs-cover .cs-vid figcaption{max-width:var(--measure)}
+  </style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Compositing in Nuke", "description": "Six Nuke exercises, each adding one technique: a merged muzzle flash, a tracked insert, a colour match, paint-outs on held frames and two camera projections, ending in four finished shots.", "url": "https://antirender.github.io/work/compositing.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/compositing/og.jpg"}</script>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Yiyang Zhang <small>Interaction Design</small></a>
+      <nav class="primary" aria-label="Primary">
+        <ul>
+          <li><a href="../work.html" class="active" aria-current="true" data-i18n="nav.work">Work</a></li>
+          <li><a href="../about.html" data-i18n="nav.about">About</a></li>
+          <!-- <li><a href="../about.html#resume" data-i18n="nav.resume">Resume</a></li> -->
+          <li><a href="../music.html" data-i18n="nav.music">Beyond design</a></li>
+          <!-- <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li> -->
+        </ul>
+      </nav>
+      <div class="site-tools">
+        <select class="lang-sel" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="zh-CN">简中</option>
+          <option value="zh-TW">繁中</option>
+          <option value="ja">日本語</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+        </select>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <a class="back" href="../work.html" data-i18n="work.back">&larr; All work</a>
+
+    <div class="cs-latest">
+    <div class="project-hero">
+      <span class="eyebrow"><span data-lang="en">Compositing · 2023</span><span data-lang="zh">合成 · 2023</span><span data-lang="tw">合成 · 2023</span><span data-lang="ja">コンポジット · 2023</span><span data-lang="fr">Compositing · 2023</span><span data-lang="de">Compositing · 2023</span></span>
+      <h1><span data-lang="en">Compositing in Nuke: six exercises, from a tracked insert to camera projection</span><span data-lang="zh">Nuke 合成：从跟踪贴图到摄像机投射的六个练习</span><span data-lang="tw">Nuke 合成：從追蹤貼圖到攝影機投射的六個練習</span><span data-lang="ja">Nuke でのコンポジット：トラッキング合成からカメラプロジェクションまでの 6 つの課題</span><span data-lang="fr">Compositing dans Nuke : six exercices, de l’incrustation suivie à la projection caméra</span><span data-lang="de">Compositing in Nuke: sechs Übungen, vom getrackten Einsatz bis zur Kameraprojektion</span></h1>
+      <p data-lang="en">Six short Nuke exercises from July 2023, each adding one technique to the one before: a muzzle flash merged onto a plate, a photo tracked into a moving shot, a colour match, a paint-out, and two camera projections that turn still images into moving shots. Four finished shots close the page, each with its raw plate first where there is one.</p>
+      <p data-lang="zh">2023 年 7 月完成的六个 Nuke 短练习，每个都在上一个的基础上加一种技术：把枪口火光合成到原片上、把照片跟踪进运动镜头、匹配颜色、擦除杂物，以及两个把静态图像变成运动镜头的摄像机投射。页面最后是四个成片，有原片的先播原片。</p>
+      <p data-lang="tw">2023 年 7 月完成的六個 Nuke 短練習，每個都在上一個的基礎上加一種技術：把槍口火光合成到原片上、把照片追蹤進運動鏡頭、匹配顏色、擦除雜物，以及兩個把靜態影像變成運動鏡頭的攝影機投射。頁面最後是四個成片，有原片的先播原片。</p>
+      <p data-lang="ja">2023 年 7 月の短い Nuke 課題 6 つで、それぞれ前の課題に 1 つの技法を加えます。素材へのマズルフラッシュの合成、動くショットへの写真のトラッキング、色合わせ、ペイントによる除去、そして静止画を動くショットに変える 2 つのカメラプロジェクション。最後に完成ショット 4 本を、元素材があるものは素材から順に載せています。</p>
+      <p data-lang="fr">Six courts exercices Nuke de juillet 2023, chacun ajoutant une technique au précédent : un éclair de bouche fusionné sur une plaque, une photo suivie dans un plan en mouvement, un raccord colorimétrique, un effacement, et deux projections caméra qui transforment des images fixes en plans animés. Quatre plans finis terminent la page, chacun précédé de sa plaque brute quand elle existe.</p>
+      <p data-lang="de">Sechs kurze Nuke-Übungen aus dem Juli 2023, jede mit einer Technik mehr als die vorige: ein Mündungsfeuer auf einer Plate, ein Foto, das in eine bewegte Einstellung getrackt wird, ein Farbabgleich, eine Retusche und zwei Kameraprojektionen, die Standbilder zu bewegten Einstellungen machen. Vier fertige Einstellungen schließen die Seite ab, jeweils mit der Rohplate zuerst, wo es eine gibt.</p>
+      <div class="meta">
+        <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">Solo compositing</span><span data-lang="zh">独立完成合成</span><span data-lang="tw">獨立完成合成</span><span data-lang="ja">単独でコンポジット</span><span data-lang="fr">Compositing en solo</span><span data-lang="de">Compositing allein</span></span>
+        <span><strong><span data-lang="en">Tools</span><span data-lang="zh">工具</span><span data-lang="tw">工具</span><span data-lang="ja">ツール</span><span data-lang="fr">Outils</span><span data-lang="de">Werkzeuge</span></strong> Nuke · Tracker · Grade · Roto · RotoPaint · Project3D · ScanlineRender</span>
+        <span><strong><span data-lang="en">Timeline</span><span data-lang="zh">时间</span><span data-lang="tw">時間</span><span data-lang="ja">期間</span><span data-lang="fr">Durée</span><span data-lang="de">Zeitraum</span></strong> <span data-lang="en">Four weeks, July 2023</span><span data-lang="zh">四周，2023 年 7 月</span><span data-lang="tw">四週，2023 年 7 月</span><span data-lang="ja">4 週間、2023 年 7 月</span><span data-lang="fr">Quatre semaines, juillet 2023</span><span data-lang="de">Vier Wochen, Juli 2023</span></span>
+        <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">6 Nuke scripts · 4 finished shots</span><span data-lang="zh">6 个 Nuke 工程 · 4 个成片</span><span data-lang="tw">6 個 Nuke 專案 · 4 個成片</span><span data-lang="ja">Nuke スクリプト 6 本 · 完成ショット 4 本</span><span data-lang="fr">6 scripts Nuke · 4 plans finis</span><span data-lang="de">6 Nuke-Skripte · 4 fertige Einstellungen</span></span>
+      </div>
+    </div>
+
+    <div class="cs-cover"><figure class="cs-fig cs-vid"><video muted loop autoplay playsinline preload="metadata" poster="../image/alter/vfx-meadow.webp" width="1280" height="720" src="../image/alter/vfx-meadow.mp4" aria-label="Meadow: a photo split into three depth layers and projected onto cards, so the camera drifts with real parallax while a crow flies in toward the lens."></video><figcaption><span data-lang="en">Meadow: a photo split into three depth layers and projected onto cards, so the camera drifts with real parallax while a crow flies in toward the lens.</span><span data-lang="zh">草地：把一张照片拆成三层景深并投射到卡片上，镜头移动时有真实的视差，一只乌鸦朝镜头飞来。</span><span data-lang="tw">草地：把一張照片拆成三層景深並投射到卡片上，鏡頭移動時有真實的視差，一隻烏鴉朝鏡頭飛來。</span><span data-lang="ja">草原：写真を奥行き 3 層に分けてカードに投影。カメラが動くと本物の視差が生まれ、カラスがレンズに向かって飛んできます。</span><span data-lang="fr">Prairie : une photo découpée en trois plans de profondeur et projetée sur des cartes ; la caméra bouge avec une vraie parallaxe pendant qu’un corbeau vole vers l’objectif.</span><span data-lang="de">Wiese: ein Foto in drei Tiefenebenen zerlegt und auf Karten projiziert; die Kamera bewegt sich mit echter Parallaxe, während eine Krähe auf das Objektiv zufliegt.</span></figcaption></figure></div>
+
+    <div class="cs">
+      <nav class="chapter-nav" aria-label="Chapters"><a href="#background"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></a><a href="#process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a><a href="#outcome"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></a></nav>
+      <div class="content">
+      <section class="chapter" id="background">
+        <h2 class="chapter-title"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></h2>
+        <p class="chapter-lede" data-lang="en">Compositing joins pieces filmed or painted apart into one shot that reads as a single photograph. The six exercises build that skill one tool at a time.</p>
+        <p class="chapter-lede" data-lang="zh">合成是把分开拍摄或绘制的元素拼成一个看起来像一次拍成的镜头。六个练习一次加一种工具，逐步练出这项能力。</p>
+        <p class="chapter-lede" data-lang="tw">合成是把分開拍攝或繪製的元素拼成一個看起來像一次拍成的鏡頭。六個練習一次加一種工具，逐步練出這項能力。</p>
+        <p class="chapter-lede" data-lang="ja">コンポジットは、別々に撮影・描画した要素を 1 枚の写真のように見える 1 ショットにまとめる作業です。6 つの課題は、道具を 1 つずつ増やしながらその力を積み上げます。</p>
+        <p class="chapter-lede" data-lang="fr">Le compositing assemble des éléments filmés ou peints séparément en un plan qui se lit comme une seule image. Les six exercices construisent ce savoir-faire un outil à la fois.</p>
+        <p class="chapter-lede" data-lang="de">Compositing fügt getrennt gefilmte oder gemalte Teile zu einer Einstellung zusammen, die wie ein einziges Bild wirkt. Die sechs Übungen bauen diese Fähigkeit Werkzeug für Werkzeug auf.</p>
+        <h3><span data-lang="en">Each exercise adds one step to the one before</span><span data-lang="zh">每个练习都比上一个多一步</span><span data-lang="tw">每個練習都比上一個多一步</span><span data-lang="ja">課題ごとに 1 ステップずつ増える</span><span data-lang="fr">Chaque exercice ajoute une étape au précédent</span><span data-lang="de">Jede Übung fügt der vorigen einen Schritt hinzu</span></h3>
+        <div class="cs-flow">
+          <div class="node"><b><span data-lang="en">Merge</span><span data-lang="zh">叠加</span><span data-lang="tw">疊加</span><span data-lang="ja">マージ</span><span data-lang="fr">Fusion</span><span data-lang="de">Merge</span></b><span><span data-lang="en">Muzzle flash on a night plate</span><span data-lang="zh">夜景原片上的枪口火光</span><span data-lang="tw">夜景原片上的槍口火光</span><span data-lang="ja">夜の素材にマズルフラッシュ</span><span data-lang="fr">Éclair sur une plaque de nuit</span><span data-lang="de">Mündungsfeuer auf Nachtplate</span></span></div>
+          <span class="arr" aria-hidden="true">→</span>
+          <div class="node"><b><span data-lang="en">Track</span><span data-lang="zh">跟踪</span><span data-lang="tw">追蹤</span><span data-lang="ja">トラッキング</span><span data-lang="fr">Suivi</span><span data-lang="de">Tracking</span></b><span><span data-lang="en">A photo follows the camera</span><span data-lang="zh">照片跟着镜头走</span><span data-lang="tw">照片跟著鏡頭走</span><span data-lang="ja">写真がカメラに追従</span><span data-lang="fr">Une photo suit la caméra</span><span data-lang="de">Ein Foto folgt der Kamera</span></span></div>
+          <span class="arr" aria-hidden="true">→</span>
+          <div class="node"><b><span data-lang="en">Grade</span><span data-lang="zh">调色</span><span data-lang="tw">調色</span><span data-lang="ja">グレーディング</span><span data-lang="fr">Étalonnage</span><span data-lang="de">Grading</span></b><span><span data-lang="en">The insert takes the plate’s light</span><span data-lang="zh">贴图匹配原片的光</span><span data-lang="tw">貼圖匹配原片的光</span><span data-lang="ja">素材の光に合わせる</span><span data-lang="fr">L’incrustation prend la lumière de la plaque</span><span data-lang="de">Der Einsatz übernimmt das Licht der Plate</span></span></div>
+          <span class="arr" aria-hidden="true">→</span>
+          <div class="node"><b><span data-lang="en">Paint</span><span data-lang="zh">擦除</span><span data-lang="tw">擦除</span><span data-lang="ja">ペイント</span><span data-lang="fr">Retouche</span><span data-lang="de">Retusche</span></b><span><span data-lang="en">Unwanted detail removed</span><span data-lang="zh">去掉多余的细节</span><span data-lang="tw">去掉多餘的細節</span><span data-lang="ja">不要な部分を消す</span><span data-lang="fr">Détails indésirables effacés</span><span data-lang="de">Störende Details entfernt</span></span></div>
+          <span class="arr" aria-hidden="true">→</span>
+          <div class="node"><b><span data-lang="en">Project</span><span data-lang="zh">投射</span><span data-lang="tw">投射</span><span data-lang="ja">プロジェクション</span><span data-lang="fr">Projection</span><span data-lang="de">Projektion</span></b><span><span data-lang="en">Stills become moving shots</span><span data-lang="zh">静态图变成运动镜头</span><span data-lang="tw">靜態圖變成運動鏡頭</span><span data-lang="ja">静止画が動くショットに</span><span data-lang="fr">Des images fixes deviennent des plans animés</span><span data-lang="de">Standbilder werden bewegte Einstellungen</span></span></div>
+        </div>
+        <div class="cs-table">
+          <table>
+            <thead><tr><th><span data-lang="en">Exercise</span><span data-lang="zh">练习</span><span data-lang="tw">練習</span><span data-lang="ja">課題</span><span data-lang="fr">Exercice</span><span data-lang="de">Übung</span></th><th><span data-lang="en">What it adds</span><span data-lang="zh">新增内容</span><span data-lang="tw">新增內容</span><span data-lang="ja">加わる内容</span><span data-lang="fr">Ce qu’il ajoute</span><span data-lang="de">Was hinzukommt</span></th><th><span data-lang="en">Length</span><span data-lang="zh">长度</span><span data-lang="tw">長度</span><span data-lang="ja">長さ</span><span data-lang="fr">Durée</span><span data-lang="de">Länge</span></th></tr></thead>
+            <tbody>
+              <tr><td class="k"><span data-lang="en">1 Muzzle flash</span><span data-lang="zh">1 枪口火光</span><span data-lang="tw">1 槍口火光</span><span data-lang="ja">1 マズルフラッシュ</span><span data-lang="fr">1 Éclair de bouche</span><span data-lang="de">1 Mündungsfeuer</span></td><td><span data-lang="en">A flash element merged and positioned on the barrel</span><span data-lang="zh">把火光素材叠加并对位到枪口</span><span data-lang="tw">把火光素材疊加並對位到槍口</span><span data-lang="ja">閃光素材をマージして銃口に配置</span><span data-lang="fr">Un élément de flash fusionné et placé sur le canon</span><span data-lang="de">Ein Blitz-Element, auf den Lauf gesetzt</span></td><td><span data-lang="en">20 frames, HD</span><span data-lang="zh">20 帧，HD</span><span data-lang="tw">20 格，HD</span><span data-lang="ja">20 フレーム、HD</span><span data-lang="fr">20 images, HD</span><span data-lang="de">20 Frames, HD</span></td></tr>
+              <tr><td class="k"><span data-lang="en">2 Tracking</span><span data-lang="zh">2 跟踪</span><span data-lang="tw">2 追蹤</span><span data-lang="ja">2 トラッキング</span><span data-lang="fr">2 Suivi</span><span data-lang="de">2 Tracking</span></td><td><span data-lang="en">Two trackers drive a photo through a street plate</span><span data-lang="zh">两个跟踪器带着照片穿过街景原片</span><span data-lang="tw">兩個追蹤器帶著照片穿過街景原片</span><span data-lang="ja">2 つのトラッカーで写真を街の素材に追従させる</span><span data-lang="fr">Deux trackers guident une photo dans une plaque de rue</span><span data-lang="de">Zwei Tracker führen ein Foto durch eine Straßenplate</span></td><td><span data-lang="en">150 frames, HD</span><span data-lang="zh">150 帧，HD</span><span data-lang="tw">150 格，HD</span><span data-lang="ja">150 フレーム、HD</span><span data-lang="fr">150 images, HD</span><span data-lang="de">150 Frames, HD</span></td></tr>
+              <tr><td class="k"><span data-lang="en">3 Colour match</span><span data-lang="zh">3 颜色匹配</span><span data-lang="tw">3 顏色匹配</span><span data-lang="ja">3 色合わせ</span><span data-lang="fr">3 Raccord couleur</span><span data-lang="de">3 Farbabgleich</span></td><td><span data-lang="en">Grade nodes match the insert to the wall around it</span><span data-lang="zh">用 Grade 节点让贴图和周围的墙面一致</span><span data-lang="tw">用 Grade 節點讓貼圖和周圍的牆面一致</span><span data-lang="ja">Grade ノードで素材を周りの壁に合わせる</span><span data-lang="fr">Des nœuds Grade accordent l’incrustation au mur</span><span data-lang="de">Grade-Nodes passen den Einsatz an die Wand an</span></td><td><span data-lang="en">150 frames, HD</span><span data-lang="zh">150 帧，HD</span><span data-lang="tw">150 格，HD</span><span data-lang="ja">150 フレーム、HD</span><span data-lang="fr">150 images, HD</span><span data-lang="de">150 Frames, HD</span></td></tr>
+              <tr><td class="k"><span data-lang="en">4 Cleanup</span><span data-lang="zh">4 清理</span><span data-lang="tw">4 清理</span><span data-lang="ja">4 クリーンアップ</span><span data-lang="fr">4 Nettoyage</span><span data-lang="de">4 Retusche</span></td><td><span data-lang="en">Paint-outs on held frames, carried by four trackers</span><span data-lang="zh">在定格帧上擦除，再由四个跟踪器带回镜头</span><span data-lang="tw">在定格影格上擦除，再由四個追蹤器帶回鏡頭</span><span data-lang="ja">静止フレームでペイントし、4 つのトラッカーで戻す</span><span data-lang="fr">Effacements sur images figées, portés par quatre trackers</span><span data-lang="de">Retusche auf gehaltenen Frames, mit vier Trackern zurückgeführt</span></td><td><span data-lang="en">150 frames, HD</span><span data-lang="zh">150 帧，HD</span><span data-lang="tw">150 格，HD</span><span data-lang="ja">150 フレーム、HD</span><span data-lang="fr">150 images, HD</span><span data-lang="de">150 Frames, HD</span></td></tr>
+              <tr><td class="k"><span data-lang="en">5 Projection: mountains</span><span data-lang="zh">5 投射：雪山</span><span data-lang="tw">5 投射：雪山</span><span data-lang="ja">5 プロジェクション：雪山</span><span data-lang="fr">5 Projection : montagnes</span><span data-lang="de">5 Projektion: Berge</span></td><td><span data-lang="en">Four painted layers on four cards</span><span data-lang="zh">四个绘景图层放在四张卡片上</span><span data-lang="tw">四個繪景圖層放在四張卡片上</span><span data-lang="ja">描かれた 4 レイヤーを 4 枚のカードに</span><span data-lang="fr">Quatre calques peints sur quatre cartes</span><span data-lang="de">Vier gemalte Ebenen auf vier Karten</span></td><td><span data-lang="en">101 frames, 720p</span><span data-lang="zh">101 帧，720p</span><span data-lang="tw">101 格，720p</span><span data-lang="ja">101 フレーム、720p</span><span data-lang="fr">101 images, 720p</span><span data-lang="de">101 Frames, 720p</span></td></tr>
+              <tr><td class="k"><span data-lang="en">6 Projection: meadow</span><span data-lang="zh">6 投射：草地</span><span data-lang="tw">6 投射：草地</span><span data-lang="ja">6 プロジェクション：草原</span><span data-lang="fr">6 Projection : prairie</span><span data-lang="de">6 Projektion: Wiese</span></td><td><span data-lang="en">One photo cut into three layers, plus a flying crow</span><span data-lang="zh">一张照片切成三层，再加一只飞鸟</span><span data-lang="tw">一張照片切成三層，再加一隻飛鳥</span><span data-lang="ja">1 枚の写真を 3 層に分け、飛ぶカラスを加える</span><span data-lang="fr">Une photo découpée en trois plans, plus un corbeau en vol</span><span data-lang="de">Ein Foto in drei Ebenen geteilt, dazu eine fliegende Krähe</span></td><td><span data-lang="en">107 frames, HD</span><span data-lang="zh">107 帧，HD</span><span data-lang="tw">107 格，HD</span><span data-lang="ja">107 フレーム、HD</span><span data-lang="fr">107 images, HD</span><span data-lang="de">107 Frames, HD</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="chapter" id="process">
+        <h2 class="chapter-title"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></h2>
+        <p class="chapter-lede" data-lang="en">Every shot follows the same order: match the camera, match the light, then remove what should not be there.</p>
+        <p class="chapter-lede" data-lang="zh">每个镜头都按同样的顺序：先对上镜头运动，再对上光线，最后去掉不该出现的东西。</p>
+        <p class="chapter-lede" data-lang="tw">每個鏡頭都按同樣的順序：先對上鏡頭運動，再對上光線，最後去掉不該出現的東西。</p>
+        <p class="chapter-lede" data-lang="ja">どのショットも同じ順序です。カメラを合わせ、光を合わせ、最後に要らないものを消します。</p>
+        <p class="chapter-lede" data-lang="fr">Chaque plan suit le même ordre : accorder la caméra, accorder la lumière, puis retirer ce qui ne doit pas y être.</p>
+        <p class="chapter-lede" data-lang="de">Jede Einstellung folgt derselben Reihenfolge: Kamera abgleichen, Licht abgleichen, dann entfernen, was nicht hineingehört.</p>
+        <h3><span data-lang="en">Two trackers lock a still photo to a moving camera</span><span data-lang="zh">两个跟踪器把静态照片锁在运动镜头上</span><span data-lang="tw">兩個追蹤器把靜態照片鎖在運動鏡頭上</span><span data-lang="ja">2 つのトラッカーで静止画を動くカメラに固定する</span><span data-lang="fr">Deux trackers fixent une photo sur une caméra en mouvement</span><span data-lang="de">Zwei Tracker binden ein Standfoto an eine bewegte Kamera</span></h3>
+        <p data-lang="en">In the tracking exercise a photo goes into the frame beside the door of a 150-frame street plate. Two Tracker nodes follow points in the plate, a Transform moves the photo with that data, and a Roto shape trims it to the frame, so it slides with the camera.</p>
+        <p data-lang="zh">在跟踪练习里，一张照片被放进 150 帧街景原片中门边的相框。两个 Tracker 节点跟踪原片里的点，Transform 用这些数据移动照片，Roto 形状把它裁进相框，照片就随镜头一起移动。</p>
+        <p data-lang="tw">在追蹤練習裡，一張照片被放進 150 格街景原片中門邊的相框。兩個 Tracker 節點追蹤原片裡的點，Transform 用這些資料移動照片，Roto 形狀把它裁進相框，照片就隨鏡頭一起移動。</p>
+        <p data-lang="ja">トラッキングの課題では、150 フレームの街の素材にあるドア横の額縁へ写真を入れます。2 つの Tracker ノードが素材の点を追い、Transform がそのデータで写真を動かし、Roto で額縁の形に切り抜くので、写真はカメラと一緒に動きます。</p>
+        <p data-lang="fr">Dans l’exercice de suivi, une photo entre dans le cadre à côté de la porte d’une plaque de rue de 150 images. Deux nœuds Tracker suivent des points de la plaque, un Transform déplace la photo avec ces données et une forme Roto la découpe au cadre : elle glisse avec la caméra.</p>
+        <p data-lang="de">In der Tracking-Übung kommt ein Foto in den Rahmen neben der Tür einer Straßenplate mit 150 Frames. Zwei Tracker-Nodes verfolgen Punkte in der Plate, ein Transform bewegt das Foto mit diesen Daten, und eine Roto-Form schneidet es auf den Rahmen zu, sodass es mit der Kamera gleitet.</p>
+        <h3><span data-lang="en">Grades give the insert the plate’s light</span><span data-lang="zh">调色让贴图拿到原片的光</span><span data-lang="tw">調色讓貼圖拿到原片的光</span><span data-lang="ja">グレーディングで素材の光を写真に与える</span><span data-lang="fr">L’étalonnage donne à l’incrustation la lumière de la plaque</span><span data-lang="de">Grading gibt dem Einsatz das Licht der Plate</span></h3>
+        <p data-lang="en">The next exercise reuses the same plate. Three Grade nodes bring the photo’s brightness and colour in line with the wall around it, so it stops looking pasted on.</p>
+        <p data-lang="zh">下一个练习沿用同一段原片。三个 Grade 节点让照片的亮度和颜色与周围墙面一致，看起来就不再像贴上去的。</p>
+        <p data-lang="tw">下一個練習沿用同一段原片。三個 Grade 節點讓照片的亮度和顏色與周圍牆面一致，看起來就不再像貼上去的。</p>
+        <p data-lang="ja">次の課題も同じ素材を使います。3 つの Grade ノードで写真の明るさと色を周りの壁にそろえ、貼り付けたように見えなくします。</p>
+        <p data-lang="fr">L’exercice suivant reprend la même plaque. Trois nœuds Grade alignent la luminosité et la couleur de la photo sur le mur qui l’entoure : elle ne paraît plus collée.</p>
+        <p data-lang="de">Die nächste Übung nutzt dieselbe Plate. Drei Grade-Nodes gleichen Helligkeit und Farbe des Fotos an die Wand an, sodass es nicht mehr aufgeklebt wirkt.</p>
+        <h3><span data-lang="en">Paint once on a held frame, then track the patch back in</span><span data-lang="zh">在定格帧上擦一次，再把补丁跟踪回镜头</span><span data-lang="tw">在定格影格上擦一次，再把補丁追蹤回鏡頭</span><span data-lang="ja">止めたフレームで 1 回ペイントし、パッチをトラッキングで戻す</span><span data-lang="fr">Peindre une fois sur une image figée, puis suivre le patch</span><span data-lang="de">Einmal auf einem gehaltenen Frame malen, dann den Patch zurücktracken</span></h3>
+        <p data-lang="en">In the cleanup exercise the stamp and the last letter of the sign come out. FrameHold nodes freeze single frames, RotoPaint removes the detail on those stills, and tracking data carries each patch through the shot. The script holds four Tracker and four Grade nodes, so every patch moves and matches in colour with the plate.</p>
+        <p data-lang="zh">在清理练习里，招牌上的印章和最后一个字母被擦掉。FrameHold 节点定住单帧，RotoPaint 在这些静帧上擦除细节，再用跟踪数据把每块补丁带过整个镜头。工程里有四个 Tracker 和四个 Grade 节点，每块补丁都跟着原片移动，颜色也一致。</p>
+        <p data-lang="tw">在清理練習裡，招牌上的印章和最後一個字母被擦掉。FrameHold 節點定住單格，RotoPaint 在這些靜格上擦除細節，再用追蹤資料把每塊補丁帶過整個鏡頭。專案裡有四個 Tracker 和四個 Grade 節點，每塊補丁都跟著原片移動，顏色也一致。</p>
+        <p data-lang="ja">クリーンアップの課題では、看板のスタンプと最後の 1 文字を消します。FrameHold ノードで 1 フレームを止め、その静止画上で RotoPaint で消し、トラッキングデータで各パッチをショット全体に運びます。スクリプトには Tracker と Grade が 4 つずつあり、どのパッチも素材と一緒に動き、色もそろいます。</p>
+        <p data-lang="fr">Dans l’exercice de nettoyage, le tampon et la dernière lettre de l’enseigne disparaissent. Des nœuds FrameHold figent une image, RotoPaint efface le détail sur ces images fixes et les données de suivi portent chaque patch sur tout le plan. Le script compte quatre Tracker et quatre Grade : chaque patch suit la plaque et garde sa couleur.</p>
+        <p data-lang="de">In der Retusche-Übung verschwinden Stempel und letzter Buchstabe des Schilds. FrameHold-Nodes halten einzelne Frames an, RotoPaint entfernt das Detail auf diesen Standbildern, und Tracking-Daten tragen jeden Patch durch die Einstellung. Das Skript enthält je vier Tracker- und Grade-Nodes, sodass jeder Patch mit der Plate mitläuft und farblich passt.</p>
+        <h3><span data-lang="en">Camera projection turns flat layers into a shot with depth</span><span data-lang="zh">摄像机投射把平面图层变成有纵深的镜头</span><span data-lang="tw">攝影機投射把平面圖層變成有縱深的鏡頭</span><span data-lang="ja">カメラプロジェクションで平面のレイヤーを奥行きのあるショットに</span><span data-lang="fr">La projection caméra transforme des calques plats en plan avec profondeur</span><span data-lang="de">Kameraprojektion macht aus flachen Ebenen eine Einstellung mit Tiefe</span></h3>
+        <p data-lang="en">The last two exercises leave the plate behind. In the mountain shot, four painted layers (far background, background, midground and foreground) are each projected through a camera onto their own card in 3D space. A second camera moves through the cards and ScanlineRender renders what it sees, so nearer layers slide past farther ones.</p>
+        <p data-lang="zh">最后两个练习不再用原片。雪山镜头里，四个绘景图层（远景、背景、中景、前景）各自通过一台摄像机投射到 3D 空间里自己的卡片上。第二台摄像机在卡片间移动，由 ScanlineRender 渲染它看到的画面，近的图层就会从远的图层前滑过。</p>
+        <p data-lang="tw">最後兩個練習不再用原片。雪山鏡頭裡，四個繪景圖層（遠景、背景、中景、前景）各自透過一台攝影機投射到 3D 空間裡自己的卡片上。第二台攝影機在卡片間移動，由 ScanlineRender 算繪它看到的畫面，近的圖層就會從遠的圖層前滑過。</p>
+        <p data-lang="ja">最後の 2 つの課題は素材を使いません。雪山のショットでは、描かれた 4 レイヤー（遠景、背景、中景、前景）をそれぞれカメラから 3D 空間の専用カードに投影します。2 台目のカメラがカードの間を動き、ScanlineRender がその視点をレンダリングするので、近いレイヤーが遠いレイヤーの前を横切ります。</p>
+        <p data-lang="fr">Les deux derniers exercices se passent de plaque. Dans le plan des montagnes, quatre calques peints (lointain, arrière-plan, plan moyen et premier plan) sont chacun projetés par une caméra sur leur propre carte dans l’espace 3D. Une seconde caméra se déplace entre les cartes et ScanlineRender rend ce qu’elle voit : les calques proches glissent devant les lointains.</p>
+        <p data-lang="de">Die letzten beiden Übungen kommen ohne Plate aus. In der Berg-Einstellung werden vier gemalte Ebenen (Fernhintergrund, Hintergrund, Mittelgrund, Vordergrund) jeweils über eine Kamera auf eine eigene Karte im 3D-Raum projiziert. Eine zweite Kamera bewegt sich durch die Karten, ScanlineRender rendert ihre Sicht, und nähere Ebenen gleiten vor fernere.</p>
+        <p data-lang="en">The meadow shot applies the same method to a single photograph. The photo is cut into three layers, back, middle and front, which go onto three cards, and a crow element flies in toward the lens.</p>
+        <p data-lang="zh">草地镜头把同样的方法用在一张照片上。照片被切成后、中、前三层，放到三张卡片上，再加入一只朝镜头飞来的乌鸦。</p>
+        <p data-lang="tw">草地鏡頭把同樣的方法用在一張照片上。照片被切成後、中、前三層，放到三張卡片上，再加入一隻朝鏡頭飛來的烏鴉。</p>
+        <p data-lang="ja">草原のショットは同じ方法を 1 枚の写真に使います。写真を奥・中・手前の 3 層に分けて 3 枚のカードに置き、レンズに向かって飛ぶカラスを加えます。</p>
+        <p data-lang="fr">Le plan de la prairie applique la même méthode à une seule photographie. Elle est découpée en trois plans, fond, milieu et avant, posés sur trois cartes, et un corbeau vole vers l’objectif.</p>
+        <p data-lang="de">Die Wiesen-Einstellung wendet dieselbe Methode auf ein einzelnes Foto an. Es wird in drei Ebenen geteilt, hinten, Mitte und vorne, die auf drei Karten liegen, und eine Krähe fliegt auf das Objektiv zu.</p>
+      </section>
+      <section class="chapter" id="outcome">
+        <h2 class="chapter-title"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></h2>
+        <p class="chapter-lede" data-lang="en">Four finished shots. Where there is a plate, each clip plays it first, then the composite.</p>
+        <p class="chapter-lede" data-lang="zh">四个成片。有原片的片段先播原片，再播合成。</p>
+        <p class="chapter-lede" data-lang="tw">四個成片。有原片的片段先播原片，再播合成。</p>
+        <p class="chapter-lede" data-lang="ja">完成ショット 4 本。元素材があるクリップは、素材のあとに合成が流れます。</p>
+        <p class="chapter-lede" data-lang="fr">Quatre plans finis. Quand il existe une plaque, le clip la montre d’abord, puis le composite.</p>
+        <p class="chapter-lede" data-lang="de">Vier fertige Einstellungen. Wo es eine Plate gibt, läuft sie zuerst, danach das Composite.</p>
+        <div class="cs-figs cs-figs--2">
+          <figure class="cs-fig cs-vid"><video controls playsinline preload="none" poster="../image/alter/vfx-storefront.webp" width="1280" height="720" src="../image/alter/vfx-storefront.mp4" aria-label="Storefront: a photo tracked into the frame beside the door and graded to the plate, with the stamp and the last letter of the sign painted out. Plate first, then the composite."></video><figcaption><span data-lang="en">Storefront: a photo tracked into the frame beside the door and graded to the plate, with the stamp and the last letter of the sign painted out. Plate first, then the composite.</span><span data-lang="zh">店面：把一张照片跟踪进门边的相框，并按原片调色；招牌上的印章和最后一个字母被擦除。先播原片，再播合成。</span><span data-lang="tw">店面：把一張照片追蹤進門邊的相框，並依原片調色；招牌上的印章和最後一個字母被擦除。先播原片，再播合成。</span><span data-lang="ja">店先：ドア横の額縁に写真をトラッキングで貼り込み、素材に合わせてグレーディング。看板のスタンプと最後の 1 文字は消しています。素材のあとに合成。</span><span data-lang="fr">Devanture : une photo suivie dans le cadre à côté de la porte et étalonnée sur la plaque ; le tampon et la dernière lettre de l’enseigne sont effacés. D’abord la plaque, puis le composite.</span><span data-lang="de">Ladenfront: ein Foto in den Rahmen neben der Tür getrackt und farblich an die Plate angepasst; Stempel und letzter Buchstabe des Schilds sind wegretuschiert. Erst die Plate, dann das Composite.</span></figcaption></figure>
+          <figure class="cs-fig cs-vid"><video controls playsinline preload="none" poster="../image/alter/vfx-meadow.webp" width="1280" height="720" src="../image/alter/vfx-meadow.mp4" aria-label="Meadow: a photo split into three depth layers and projected onto cards, so the camera drifts with real parallax while a crow flies in toward the lens."></video><figcaption><span data-lang="en">Meadow: a photo split into three depth layers and projected onto cards, so the camera drifts with real parallax while a crow flies in toward the lens.</span><span data-lang="zh">草地：把一张照片拆成三层景深并投射到卡片上，镜头移动时有真实的视差，一只乌鸦朝镜头飞来。</span><span data-lang="tw">草地：把一張照片拆成三層景深並投射到卡片上，鏡頭移動時有真實的視差，一隻烏鴉朝鏡頭飛來。</span><span data-lang="ja">草原：写真を奥行き 3 層に分けてカードに投影。カメラが動くと本物の視差が生まれ、カラスがレンズに向かって飛んできます。</span><span data-lang="fr">Prairie : une photo découpée en trois plans de profondeur et projetée sur des cartes ; la caméra bouge avec une vraie parallaxe pendant qu’un corbeau vole vers l’objectif.</span><span data-lang="de">Wiese: ein Foto in drei Tiefenebenen zerlegt und auf Karten projiziert; die Kamera bewegt sich mit echter Parallaxe, während eine Krähe auf das Objektiv zufliegt.</span></figcaption></figure>
+          <figure class="cs-fig cs-vid"><video controls playsinline preload="none" poster="../image/alter/vfx-mountains.webp" width="1280" height="720" src="../image/alter/vfx-mountains.mp4" aria-label="Mountains: four layers of a matte painting set on cards in 3D space and seen through a moving camera, so the cliff slides past the far peaks."></video><figcaption><span data-lang="en">Mountains: four layers of a matte painting set on cards in 3D space and seen through a moving camera, so the cliff slides past the far peaks.</span><span data-lang="zh">雪山：把一幅数字绘景的四个图层放到 3D 空间的卡片上，用移动的摄像机拍摄，悬崖从远处的山峰前滑过。</span><span data-lang="tw">雪山：把一幅數位繪景的四個圖層放到 3D 空間的卡片上，用移動的攝影機拍攝，懸崖從遠處的山峰前滑過。</span><span data-lang="ja">雪山：マットペイントの 4 レイヤーを 3D 空間のカードに置き、動くカメラで撮影。崖が遠くの峰の前を横切ります。</span><span data-lang="fr">Montagnes : quatre calques d’un matte painting posés sur des cartes dans l’espace 3D et filmés par une caméra en mouvement ; la falaise glisse devant les sommets lointains.</span><span data-lang="de">Berge: vier Ebenen eines Matte Paintings auf Karten im 3D-Raum, gefilmt mit bewegter Kamera; die Klippe gleitet vor den fernen Gipfeln vorbei.</span></figcaption></figure>
+          <figure class="cs-fig cs-vid"><video controls playsinline preload="none" poster="../image/alter/vfx-muzzle.webp" width="1280" height="720" src="../image/alter/vfx-muzzle.mp4" aria-label="Muzzle flash: a flash element placed on the barrel in a night plate. Plate first, then the composite, both at half speed."></video><figcaption><span data-lang="en">Muzzle flash: a flash element placed on the barrel in a night plate. Plate first, then the composite, both at half speed.</span><span data-lang="zh">枪口火光：在夜景原片的枪口上合成火光素材。先播原片，再播合成，均为半速。</span><span data-lang="tw">槍口火光：在夜景原片的槍口上合成火光素材。先播原片，再播合成，皆為半速。</span><span data-lang="ja">マズルフラッシュ：夜の素材の銃口に閃光素材を合成。素材のあとに合成、どちらも半分の速度です。</span><span data-lang="fr">Éclair de bouche : un élément de flash posé sur le canon dans une plaque de nuit. D’abord la plaque, puis le composite, les deux à mi-vitesse.</span><span data-lang="de">Mündungsfeuer: ein Blitz-Element auf dem Lauf in einer Nachtaufnahme. Erst die Plate, dann das Composite, beide in halber Geschwindigkeit.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">Credits</span><span data-lang="zh">致谢</span><span data-lang="tw">致謝</span><span data-lang="ja">クレジット</span><span data-lang="fr">Crédits</span><span data-lang="de">Credits</span></h3>
+        <p data-lang="en">The plates, the muzzle flash, the crow and the mountain layers are practice material supplied with the exercises. The meadow photo is by Joel Holland on Unsplash.</p>
+        <p data-lang="zh">原片、枪口火光、乌鸦和雪山图层是练习附带的素材。草地照片来自 Unsplash 上的 Joel Holland。</p>
+        <p data-lang="tw">原片、槍口火光、烏鴉和雪山圖層是練習附帶的素材。草地照片來自 Unsplash 上的 Joel Holland。</p>
+        <p data-lang="ja">素材映像、マズルフラッシュ、カラス、雪山のレイヤーは課題に付属する練習素材です。草原の写真は Unsplash の Joel Holland によるものです。</p>
+        <p data-lang="fr">Les plaques, l’éclair de bouche, le corbeau et les calques des montagnes sont du matériel d’exercice fourni. La photo de la prairie est de Joel Holland sur Unsplash.</p>
+        <p data-lang="de">Plates, Mündungsfeuer, Krähe und Bergebenen sind mitgeliefertes Übungsmaterial. Das Wiesenfoto stammt von Joel Holland auf Unsplash.</p>
+      </section>
+      </div>
+    </div>
+    </div>
+
+    <aside class="end-cta">
+      <p><span data-lang="en">Want to talk about this project?</span><span data-lang="zh">想聊聊这个项目？</span><span data-lang="tw">想聊聊這個專案？</span><span data-lang="ja">このプロジェクトについて話しませんか？</span><span data-lang="fr">Envie d’en parler ?</span><span data-lang="de">Möchten Sie darüber sprechen?</span></p>
+      <a class="end-cta-main" href="mailto:antirender3@gmail.com"><span data-lang="en">Email me</span><span data-lang="zh">发邮件</span><span data-lang="tw">寄信</span><span data-lang="ja">メールする</span><span data-lang="fr">M’écrire</span><span data-lang="de">Schreiben Sie mir</span></a>
+      <a class="end-cta-alt" href="../about.html#resume"><span data-lang="en">Resume</span><span data-lang="zh">简历</span><span data-lang="tw">履歷</span><span data-lang="ja">履歴書</span><span data-lang="fr">CV</span><span data-lang="de">Lebenslauf</span></a>
+    </aside>
+
+    <nav class="pager" aria-label="Case studies">
+      <a class="prev" href="visual-language.html"><small><span data-lang="en">&larr; Previous</span><span data-lang="zh">&larr; 上一篇</span><span data-lang="tw">&larr; 上一篇</span><span data-lang="ja">&larr; 前へ</span><span data-lang="fr">&larr; Précédent</span><span data-lang="de">&larr; Zurück</span></small><b>Design and Visual Language</b></a>
+      <a class="next" href="three-briefs.html"><small><span data-lang="en">Next &rarr;</span><span data-lang="zh">下一篇 &rarr;</span><span data-lang="tw">下一篇 &rarr;</span><span data-lang="ja">次へ &rarr;</span><span data-lang="fr">Suivant &rarr;</span><span data-lang="de">Weiter &rarr;</span></small><b>Three Briefs</b></a>
+    </nav>
+    <a class="pager-all" href="../work.html" data-i18n="work.back">&larr; All work</a>
+  </div>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>&copy; Yiyang Zhang</span>
+      <a href="mailto:antirender3@gmail.com">antirender3@gmail.com</a>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">苏ICP备2024103495号</a>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  var sel = document.getElementById('ver');
+  if (!sel) return;
+  var link = document.getElementById('openLink');
+  var box = document.getElementById('previewBox');
+  var TXT = {
+    en: { open: 'Open ↗', live: 'Live preview · {v}' },
+    zh: { open: '打开 ↗', live: '实时预览 · {v}' },
+    tw: { open: '開啟 ↗', live: '即時預覽 · {v}' },
+    ja: { open: '開く ↗', live: 'ライブプレビュー · {v}' },
+    fr: { open: 'Ouvrir ↗', live: 'Aperçu en direct · {v}' },
+    de: { open: 'Öffnen ↗', live: 'Live-Vorschau · {v}' }
+  };
+  function lang() { var l = document.documentElement.getAttribute('lang'); return l === 'zh-Hans' ? 'zh' : l === 'zh-Hant' ? 'tw' : TXT[l] ? l : 'en'; }
+  function render(load) {
+    var o = sel.options[sel.selectedIndex], t = TXT[lang()];
+    link.href = sel.value; link.textContent = t.open;
+    box.querySelector('.preview-label').textContent = t.live.replace('{v}', o.textContent);
+    if (load) box.querySelector('iframe').src = sel.value;
+  }
+  sel.addEventListener('change', function () { render(true); });
+  window.demoRefresh = function () { render(false); };
+})();
+
+/* ===== Theme Toggle ===== */
+(function(){
+  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
+  function apply(t){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';try{localStorage.setItem(KEY,t);}catch(_){}}
+  var s;try{s=localStorage.getItem(KEY);}catch(_){}
+  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
+  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
+})();
+/* ===== i18n ===== */
+var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
+function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('[data-alt-zh]').forEach(function(el){var a=el.tagName==='IMG'?'alt':'aria-label';if(!el.hasAttribute('data-alt-en'))el.setAttribute('data-alt-en',el.getAttribute(a));el.setAttribute(a,(ak&&el.getAttribute('data-alt-'+ak))||el.getAttribute('data-alt-en'));});document.querySelectorAll('[data-t-zh]').forEach(function(el){if(!el.hasAttribute('data-t-en'))el.setAttribute('data-t-en',el.textContent);el.textContent=(ak&&el.getAttribute('data-t-'+ak))||el.getAttribute('data-t-en');});if(window.demoRefresh)window.demoRefresh();try{localStorage.setItem('siteLang',l);}catch(_){}}
+document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
+try{var _sl=localStorage.getItem('siteLang');if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
+  </script>
+<script src="../assets/chapter-nav.js"></script>
+<script src="../assets/theme-fade.js"></script>
+</body>
+</html>
