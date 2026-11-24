@@ -27,6 +27,7 @@
     .empty-note{color:var(--muted);font-size:.9rem;padding:1rem 0}
     .jump{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.4rem}
     .jump .chip{text-decoration:none}
+.reel{margin:2rem 0 0}.reel video{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--border);background:#000}.reel figcaption{margin-top:.55rem;font-size:.86rem;color:var(--muted)}
     .alt-grid{display:grid;gap:clamp(14px,2vw,22px);align-items:start;margin-top:1.4rem}
     .alt-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}
     .alt-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -124,6 +125,10 @@ html:has(.lightbox[open]){overflow:hidden}
         <a class="btn btn-outline" href="https://music.163.com/#/artist?id=33136081" target="_blank" rel="noopener" data-i18n="m.open163">NetEase Cloud Music ↗</a>
       </div>
       <nav class="jump" aria-label="On this page"><a class="chip" href="#tracks" data-i18n="m.j1">Music</a><a class="chip" href="#modeling" data-i18n="m.j2">3D modeling</a><a class="chip" href="#compositing" data-i18n="m.j7">Compositing</a><a class="chip" href="#editing" data-i18n="m.j3">Video editing</a><a class="chip" href="#games" data-i18n="m.j5">Games</a><a class="chip" href="#aerial" data-i18n="m.j6">Aerial</a><a class="chip" href="#cosplay" data-i18n="m.j4">Cosplay</a></nav>
+      <figure class="reel">
+        <video id="showreel" data-embed controls playsinline preload="none" poster="image/alter/showreel.webp" width="1280" height="720" src="image/alter/showreel.mp4"></video>
+        <figcaption data-i18n="m.reel">Showreel, 52 seconds: drone footage, compositing, animation and renders, cut to my track Dear Deer.</figcaption>
+      </figure>
       <div class="stats">
         <div><b>36</b><span data-i18n="m.s1">Original tracks</span></div>
         <div><b>7</b><span data-i18n="m.s2">Self-released albums</span></div>
@@ -292,7 +297,7 @@ html:has(.lightbox[open]){overflow:hidden}
     <div class="wrap">
       <div class="section-head reveal">
         <h2><span data-i18n="m.ae.h2">Aerial,</span> <span class="dim" data-i18n="m.ae.h2b">autumn from above.</span></h2>
-        <p class="lede" data-i18n="m.ae.lede">Drone shots of autumn leaves, farmland, a small town under low cloud and a lakeshore, plus two 360° panoramas you can look around in.</p>
+        <p class="lede" data-i18n="m.ae.lede">Drone shots of autumn leaves, farmland, a small town under low cloud and a lakeshore, plus three 360° panoramas you can look around in.</p>
       </div>
       <div class="pano-block reveal">
         <div class="pano" data-pano>
@@ -303,8 +308,9 @@ html:has(.lightbox[open]){overflow:hidden}
           <div class="chips pano-scenes" role="group" aria-label="360°">
             <button class="chip active" type="button" aria-pressed="true" data-pano-src="image/alter/pano-campus.webp" data-pano-cap="1" data-i18n="m.ae.p1">360° · Campus</button>
             <button class="chip" type="button" aria-pressed="false" data-pano-src="image/alter/pano-plaza.webp" data-pano-cap="2" data-i18n="m.ae.p2">360° · Plaza</button>
+            <button class="chip" type="button" aria-pressed="false" data-pano-src="image/alter/pano-lake.webp" data-pano-cap="3" data-i18n="m.ae.p3">360° · Lakeshore</button>
           </div>
-          <p class="pano-cap"><span data-pano-cap="1" data-i18n="m.ae.pc1">A full sphere above a college campus on a clear autumn day, with the lake on the horizon.</span><span data-pano-cap="2" data-i18n="m.ae.pc2" hidden>A full sphere over a shopping plaza and new housing under big cumulus clouds.</span></p>
+          <p class="pano-cap"><span data-pano-cap="1" data-i18n="m.ae.pc1">A full sphere above a college campus on a clear autumn day, with the lake on the horizon.</span><span data-pano-cap="2" data-i18n="m.ae.pc2" hidden>A full sphere over a shopping plaza and new housing under big cumulus clouds.</span><span data-pano-cap="3" data-i18n="m.ae.pc3" hidden>A full sphere high above suburbs and autumn woods, with the lake running along the horizon.</span></p>
         </div>
       </div>
       <figure class="pano-strip-fig reveal">
@@ -437,6 +443,9 @@ en: {
 
 },
 'zh-CN': {
+'m.ae.p3':'360° · 湖岸',
+'m.ae.pc3':'高空俯瞰郊区和秋天树林的完整球面全景，湖面沿着地平线展开。',
+'m.reel':'混剪，52 秒：航拍、合成、动画和渲染，配乐是我的歌《Dear Deer》。',
 'm.kg.a9':'kigurumi 展板前一起摆姿势的两个马耳 kigurumi 角色',
 'm.kg.a14':'樱花树廊里戴马耳的 cosplay 角色特写',
 'm.kg.a13':'穿靴子、站在江边白花树下的 cosplay 角色',
@@ -480,7 +489,7 @@ en: {
 'm.gm.open':'打开档案 ↗',
 'm.ae.h2':'航拍，',
 'm.ae.h2b':'从空中看秋天。',
-'m.ae.lede':'无人机拍的秋叶、农田、低云下的小镇和湖岸，还有两张可以环顾四周的 360° 全景。',
+'m.ae.lede':'无人机拍的秋叶、农田、低云下的小镇和湖岸，还有三张可以环顾四周的 360° 全景。',
 'm.ae.a1':'秋天的树林、绿色山坡和翻耕农田的航拍',
 'm.ae.c1':'林缘、草坡和翻耕过的农田。',
 'm.ae.a2':'厚云下秋树间的小镇航拍',
@@ -606,6 +615,9 @@ en: {
 'm.x.2':'导电触摸垫触发用 p5.js 打造的 WebGL 鼓机。'
 },
 'zh-TW': {
+'m.ae.p3':'360° · 湖岸',
+'m.ae.pc3':'高空俯瞰郊區和秋天樹林的完整球面全景，湖面沿著地平線展開。',
+'m.reel':'混剪，52 秒：空拍、合成、動畫和渲染，配樂是我的歌〈Dear Deer〉。',
 'm.kg.a9':'kigurumi 展板前一起擺姿勢的兩個馬耳 kigurumi 角色',
 'm.kg.a14':'櫻花樹廊裡戴馬耳的 cosplay 角色特寫',
 'm.kg.a13':'穿靴子、站在江邊白花樹下的 cosplay 角色',
@@ -649,7 +661,7 @@ en: {
 'm.gm.open':'開啟檔案 ↗',
 'm.ae.h2':'空拍，',
 'm.ae.h2b':'從空中看秋天。',
-'m.ae.lede':'無人機拍的秋葉、農田、低雲下的小鎮和湖岸，還有兩張可以環顧四周的 360° 全景。',
+'m.ae.lede':'無人機拍的秋葉、農田、低雲下的小鎮和湖岸，還有三張可以環顧四周的 360° 全景。',
 'm.ae.a1':'秋天的樹林、綠色山坡和翻耕農田的空拍',
 'm.ae.c1':'林緣、草坡和翻耕過的農田。',
 'm.ae.a2':'厚雲下秋樹間的小鎮空拍',
@@ -775,6 +787,9 @@ en: {
 'm.cta.p':'我為學生短片、互動演示和遊戲寫原創音樂，發來需求和參考即可。'
 },
 ja: {
+'m.ae.p3':'360° · 湖岸',
+'m.ae.pc3':'郊外と秋の森をはるか上空から見る全天球パノラマ。地平線に沿って湖が広がる。',
+'m.reel':'ショーリール、52 秒：空撮、コンポジット、アニメーション、レンダリング。音楽は自作曲「Dear Deer」。',
 'm.kg.a9':'着ぐるみのバナーの前で一緒にポーズをとる、馬の耳の着ぐるみキャラクター 2 人',
 'm.kg.a14':'桜並木の中の、馬耳のコスプレキャラクターのアップ',
 'm.kg.a13':'川辺の白い花の木の下に立つ、ブーツ姿のコスプレキャラクター',
@@ -818,7 +833,7 @@ ja: {
 'm.gm.open':'アーカイブを開く ↗',
 'm.ae.h2':'空撮、',
 'm.ae.h2b':'空から見た秋。',
-'m.ae.lede':'ドローンで撮った紅葉、畑、低い雲の下の小さな町、湖岸。見回せる 360° パノラマも 2 枚。',
+'m.ae.lede':'ドローンで撮った紅葉、畑、低い雲の下の小さな町、湖岸。見回せる 360° パノラマも 3 枚。',
 'm.ae.a1':'紅葉の森と緑の丘、耕された畑の空撮',
 'm.ae.c1':'森の縁、草の丘、耕された畑。',
 'm.ae.a2':'厚い雲の下、紅葉の木々に囲まれた小さな町の空撮',
@@ -944,6 +959,9 @@ ja: {
 'm.cta.p':'学生映画、インタラクションのデモ、ゲームのためにオリジナル音楽を書いています。依頼内容とリファレンスを送ってください。'
 },
 fr: {
+'m.ae.p3':'360° · Rive du lac',
+'m.ae.pc3':'Une sphère complète très haut au-dessus de banlieues et de bois d’automne, le lac le long de l’horizon.',
+'m.reel':'Bande démo, 52 secondes : prises de vue par drone, compositing, animation et rendus, montés sur mon morceau Dear Deer.',
 'm.kg.a9':'Deux personnages kigurumi aux oreilles de cheval posant ensemble devant une bannière kigurumi',
 'm.kg.a14':'Gros plan d’un personnage en cosplay aux oreilles de cheval sous une voûte de cerisiers',
 'm.kg.a13':'Personnage en cosplay en bottes sous un arbre en fleurs blanches au bord d’un fleuve',
@@ -987,7 +1005,7 @@ fr: {
 'm.gm.open':'Ouvrir le dossier ↗',
 'm.ae.h2':'Vues aériennes,',
 'm.ae.h2b':'l’automne vu d’en haut.',
-'m.ae.lede':'Des prises de vue par drone : feuillage d’automne, champs, petite ville sous les nuages bas et rive d’un lac, plus deux panoramas à 360° à explorer.',
+'m.ae.lede':'Des prises de vue par drone : feuillage d’automne, champs, petite ville sous les nuages bas et rive d’un lac, plus trois panoramas à 360° à explorer.',
 'm.ae.a1':'Vue aérienne d’une forêt d’automne, d’une colline verte et de champs labourés',
 'm.ae.c1':'Lisière de forêt, colline herbeuse et champs labourés.',
 'm.ae.a2':'Vue aérienne d’une petite ville parmi les arbres d’automne, sous un ciel chargé',
@@ -1113,6 +1131,9 @@ fr: {
 'm.x.2':'Des pastilles tactiles conductrices déclenchent une boîte à rythmes WebGL construite en p5.js.'
 },
 de: {
+'m.ae.p3':'360° · Seeufer',
+'m.ae.pc3':'Eine volle Kugel hoch über Vororten und Herbstwald, der See zieht sich am Horizont entlang.',
+'m.reel':'Showreel, 52 Sekunden: Drohnenaufnahmen, Compositing, Animation und Renderings, geschnitten auf meinen Track Dear Deer.',
 'm.kg.a9':'Zwei Kigurumi-Figuren mit Pferdeohren posieren zusammen vor einem Kigurumi-Banner',
 'm.kg.a14':'Nahaufnahme einer Cosplay-Figur mit Pferdeohren unter einem Kirschbaumtunnel',
 'm.kg.a13':'Cosplay-Figur in Stiefeln unter einem weiß blühenden Baum am Fluss',
@@ -1156,7 +1177,7 @@ de: {
 'm.gm.open':'Dossier öffnen ↗',
 'm.ae.h2':'Luftaufnahmen,',
 'm.ae.h2b':'der Herbst von oben.',
-'m.ae.lede':'Drohnenbilder von Herbstlaub, Feldern, einer Kleinstadt unter tiefen Wolken und einem Seeufer, dazu zwei 360°-Panoramen zum Umsehen.',
+'m.ae.lede':'Drohnenbilder von Herbstlaub, Feldern, einer Kleinstadt unter tiefen Wolken und einem Seeufer, dazu drei 360°-Panoramen zum Umsehen.',
 'm.ae.a1':'Luftaufnahme von Herbstwald, einem grünen Hügel und gepflügten Feldern',
 'm.ae.c1':'Waldrand, ein grüner Hügel und gepflügte Felder.',
 'm.ae.a2':'Luftaufnahme einer Kleinstadt zwischen Herbstbäumen unter dichten Wolken',

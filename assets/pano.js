@@ -67,7 +67,8 @@
       size();
       if (spin && !reduced && visible) { yaw += 0.0011; request(); }
       var lim = Math.PI / 2 - fov / 2;
-      pitch = Math.max(-lim, Math.min(lim, pitch));
+      /* the drone never shoots above about 36°, the sky up there is filled in: keep the view below 55° */
+      pitch = Math.max(-lim, Math.min(Math.max(0, Math.min(lim, 0.96 - fov / 2)), pitch));
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform1f(u.yaw, yaw);
       gl.uniform1f(u.pitch, pitch);
