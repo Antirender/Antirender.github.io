@@ -123,7 +123,7 @@ html:has(.lightbox[open]){overflow:hidden}
         </div>
       </div>
       <div class="chips" id="yearChips" role="group" aria-label="Filter by year" style="margin:0 0 1.4rem"></div>
-      <div class="track-grid reveal" id="trackGrid"></div>
+      <div class="track-grid reveal" id="trackGrid" data-collapse="6"></div>
       <p class="art-credit"><span data-i18n="art.credit">Cover art by </span><a href="https://tataqwq233.carrd.co" target="_blank" rel="noopener" data-i18n="art.name">TaTa (tataqwq233) ↗</a></p>
       <noscript><p class="empty-note">Enable JavaScript to see the track list, or <a href="https://open.spotify.com/artist/6IjMPyKB4LeW2H3cSgZLmW">open the artist page on Spotify</a>.</p></noscript>
     </div>
@@ -195,7 +195,7 @@ html:has(.lightbox[open]){overflow:hidden}
         <h2><span data-i18n="m.mo.h2">3D modeling,</span> <span class="dim" data-i18n="m.mo.h2b">from a single prop to a whole city.</span></h2>
         <p class="lede" data-i18n="m.mo.lede">Models, renders and short animations, from a kitbashed city to a chain reaction built in Blender.</p>
       </div>
-      <div class="alt-grid alt-grid--2 reveal" data-lightbox>
+      <div class="alt-grid alt-grid--2 reveal" data-lightbox data-collapse="4">
         <figure><img src="image/alter/city.webp" width="1600" height="900" alt="Overhead render of a modular city block in warm, foggy light" data-i18n-alt="m.mo.a1" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c1">Modular City: a kitbashed street grid in volumetric light, 2023.</span></figcaption></figure>
         <figure><img src="image/alter/city-street.webp" width="1600" height="900" alt="Street-level render: a crosswalk, a yellow taxi and shop signs" data-i18n-alt="m.mo.a2" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c2">Modular City at street level: signs, traffic and crossings, 2023.</span></figcaption></figure>
         <figure><video controls playsinline preload="none" poster="image/alter/rube-goldberg.webp" width="1280" height="720" src="image/alter/rube-goldberg.mp4"></video><figcaption><span data-i18n="m.mo.c4">Rube Goldberg machine: a chain reaction ball run built and rendered in Blender, 2022.</span></figcaption></figure>
@@ -941,5 +941,6 @@ de: {
   <script src="assets/theme-fade.js"></script>
   <script src="assets/music-player.js"></script>
   <script src="assets/lightbox.js"></script>
+  <script src="assets/collapse.js"></script>
 </body>
 </html>
