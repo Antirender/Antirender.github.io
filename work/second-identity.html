@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>A Second Identity | Yiyang Zhang</title>
+  <meta name="description" content="A Second Identity: an essay by Remi IO on kigurumi, the full-mask style of cosplay, and why people enjoy becoming someone else. Shared with credit, with photos from this site."/>
+  <link rel="canonical" href="https://antirender.github.io/work/second-identity.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="Yiyang Zhang"/>
+  <meta property="og:title" content="A Second Identity | Yiyang Zhang"/>
+  <meta property="og:description" content="A Second Identity: an essay by Remi IO on kigurumi, the full-mask style of cosplay, and why people enjoy becoming someone else. Shared with credit, with photos from this site."/>
+  <meta property="og:url" content="https://antirender.github.io/work/second-identity.html"/>
+  <meta property="og:image" content="https://antirender.github.io/work/second-identity/og.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="../favicon.ico"/>
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png"/>
+  <link rel="preload" href="../assets/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/inter/inter.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
+    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
+    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
+    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
+    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
+    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
+    html:not([lang="de"]) [data-lang="de"]{display:none!important}
+    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
+    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
+  </style>
+  <style>
+    /* Latest version: four chapters */
+    .cs-latest .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:560px){.cs-latest .project-hero .meta{grid-template-columns:1fr}}
+    .content ol.parts{margin:1rem 0 1.5rem}
+    .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.content ol.parts.parts--three,.content ol.parts.parts--two{grid-template-columns:1fr}}
+    .cs-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem;align-items:start}
+    .cs-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cs-figs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .cs-figs--narrow{max-width:560px}
+    .cs-figs--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
+    @media(max-width:640px){.cs-figs--2{grid-template-columns:1fr}.cs-figs--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .cs-fig{margin:0}
+    .cs-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
+    .cs-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
+    .cs-table{margin:1rem 0 1.5rem}
+    .cs-table table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+    .cs-table th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
+    .cs-table td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
+    .cs-table td.k{font-weight:750;color:var(--ink);white-space:nowrap}
+    @media(max-width:640px){
+      .cs-table table,.cs-table tbody,.cs-table tr,.cs-table td{display:block;width:auto}
+      .cs-table thead{display:none}
+      .cs-table tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
+      .cs-table td{border:0;padding:.2rem 0}
+    }
+    .content blockquote.cs-quote{margin:1rem 0 1.25rem;padding:.8rem 1rem;border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);font-size:.98rem;line-height:1.55}
+    .content blockquote.cs-quote p{margin:0}
+    .cs-flow{display:flex;gap:.4rem;align-items:stretch;margin:1rem 0 1.5rem}
+    .cs-flow .node{flex:1 1 0;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.65rem .7rem;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;line-height:1.45;color:var(--sub)}
+    .cs-flow .node b{color:var(--ink);font-size:.95rem}
+    .cs-flow .arr{align-self:center;flex:0 0 auto;font-size:1.1rem;font-weight:700;color:var(--muted)}
+    @media(max-width:760px){.cs-flow{flex-direction:column}.cs-flow .arr{transform:rotate(90deg);line-height:1}}
+    .cs-vers{list-style:none;padding:0;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+    .content ol.cs-vers li{margin:0;max-width:none;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem}
+    .cs-vers b{color:var(--ink);font-size:.98rem}
+    .cs-vers .why{font-size:.9rem;color:var(--sub);line-height:1.5}
+    .cs-latest .links{margin-top:0}
+    .content .cs-note{font-size:.82rem;color:var(--muted);line-height:1.5}
+    .content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
+    .content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}
+  </style>
+  <style>
+    .essay{max-width:40rem;margin:0 0 3rem}
+    .essay-cover{margin:1.5rem 0 2.5rem}
+    .essay-cover img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--border)}
+    .essay-cover figcaption{font-size:.82rem;color:var(--muted);margin-top:.45rem;line-height:1.45}
+    .essay-part p{font-size:1.1rem;line-height:1.8;margin:0 0 1.15em}
+    .essay-part p.essay-beat{font-size:1.32rem;line-height:1.5;font-weight:600;margin:1.9rem 0 1.1rem}
+    .essay-part p.essay-close{font-size:1.32rem;line-height:1.55;font-weight:600;margin-top:2.2rem}
+    .essay-quote{margin:2rem 0;padding:.2rem 0 .2rem 1.2rem;border-left:3px solid currentColor}
+    .essay-quote p{font-size:1.2rem;line-height:1.65;margin:0}
+    .essay-figs,.essay-wide{margin:2.5rem 0}
+    .essay .cs-fig img{background:transparent}
+    :lang(zh-Hans) .essay-part p,:lang(zh-Hant) .essay-part p,:lang(ja) .essay-part p{line-height:1.95}
+    .essay-next{display:grid;gap:.75rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)}
+    .essay-next-link{display:flex;flex-direction:column;gap:.25rem;padding:.95rem 1.2rem;border:1px solid var(--border);border-radius:12px;background:var(--card);color:inherit;text-decoration:none}
+    .essay-next-link small{color:var(--muted)}
+    .essay-next-link:hover{border-color:currentColor}
+  </style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "A Second Identity", "alternativeHeadline": "Some Thoughts on Kigurumi: Why Do We Enjoy Becoming Someone Else?", "inLanguage": ["en", "zh-Hans", "zh-Hant", "ja", "fr", "de"], "url": "https://antirender.github.io/work/second-identity.html", "image": "https://antirender.github.io/work/second-identity/og.jpg", "author": {"@type": "Person", "name": "Remi IO", "url": "https://x.com/Remi_IO"}}</script>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Yiyang Zhang <small>Interaction Design</small></a>
+      <nav class="primary" aria-label="Primary">
+        <ul>
+          <li><a href="../work.html" data-i18n="nav.work">Work</a></li>
+          <li><a href="../about.html" data-i18n="nav.about">About</a></li>
+          <!-- <li><a href="../about.html#resume" data-i18n="nav.resume">Resume</a></li> -->
+          <li><a href="../music.html" class="active" aria-current="true" data-i18n="nav.music">Beyond design</a></li>
+          <!-- <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li> -->
+        </ul>
+      </nav>
+      <div class="site-tools">
+        <select class="lang-sel" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="zh-CN">简中</option>
+          <option value="zh-TW">繁中</option>
+          <option value="ja">日本語</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+        </select>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <a class="back" href="../music.html">&larr; <span data-lang="en">Beyond design</span><span data-lang="zh">设计之外</span><span data-lang="tw">設計之外</span><span data-lang="ja">デザインの外</span><span data-lang="fr">Hors design</span><span data-lang="de">Jenseits des Designs</span></a>
+
+    <div class="cs-latest">
+    <div class="project-hero">
+      <span class="eyebrow"><span data-lang="en">Essay · Kigurumi</span><span data-lang="zh">随笔 · Kigurumi</span><span data-lang="tw">隨筆 · Kigurumi</span><span data-lang="ja">エッセイ · Kigurumi</span><span data-lang="fr">Essai · Kigurumi</span><span data-lang="de">Essay · Kigurumi</span></span>
+      <h1><span data-lang="en">A Second Identity</span><span data-lang="zh">第二个身份</span><span data-lang="tw">第二個身分</span><span data-lang="ja">もうひとりの自分</span><span data-lang="fr">Une seconde identité</span><span data-lang="de">Eine zweite Identität</span></h1>
+      <p data-lang="en">Some Thoughts on Kigurumi: Why Do We Enjoy Becoming Someone Else?</p>
+      <p data-lang="zh">关于 Kigurumi 的一些想法：我们为什么喜欢成为另一个人？</p>
+      <p data-lang="tw">關於 Kigurumi 的一些想法：我們為什麼喜歡成為另一個人？</p>
+      <p data-lang="ja">Kigurumi について思うこと：なぜ私たちは、別の誰かになるのが好きなのか</p>
+      <p data-lang="fr">Quelques réflexions sur le kigurumi : pourquoi aimons-nous devenir quelqu’un d’autre ?</p>
+      <p data-lang="de">Gedanken zum Kigurumi: Warum werden wir so gern zu jemand anderem?</p>
+      <div class="meta">
+        <span><strong><span data-lang="en">Written by</span><span data-lang="zh">作者</span><span data-lang="tw">作者</span><span data-lang="ja">文</span><span data-lang="fr">Texte</span><span data-lang="de">Text</span></strong> <a href="https://x.com/Remi_IO" target="_blank" rel="noopener">Remi IO (@Remi_IO) ↗</a></span>
+        <span><strong><span data-lang="en">Reading time</span><span data-lang="zh">阅读时间</span><span data-lang="tw">閱讀時間</span><span data-lang="ja">読了時間</span><span data-lang="fr">Lecture</span><span data-lang="de">Lesezeit</span></strong> <span data-lang="en">About 4 minutes</span><span data-lang="zh">约 4 分钟</span><span data-lang="tw">約 4 分鐘</span><span data-lang="ja">約 4 分</span><span data-lang="fr">Environ 4 minutes</span><span data-lang="de">Etwa 4 Minuten</span></span>
+      </div>
+    </div>
+
+    <figure class="cs-cover essay-cover"><img src="../image/alter/cosplay-14.webp" width="1600" height="1067" decoding="async" alt="Close-up of a kigurumi character with horse ears in a tunnel of cherry trees" data-alt-zh="樱花树廊里戴马耳的 kigurumi 角色特写" data-alt-tw="櫻花樹廊裡戴馬耳的 kigurumi 角色特寫" data-alt-ja="桜並木のトンネルにいる、馬の耳をつけた kigurumi のキャラクターのアップ" data-alt-fr="Gros plan d’un personnage kigurumi aux oreilles de cheval dans un tunnel de cerisiers" data-alt-de="Nahaufnahme einer Kigurumi-Figur mit Pferdeohren in einem Tunnel aus Kirschbäumen"><figcaption><span data-lang="en">Text by Remi IO, first posted in English on X. The other languages are translations made for this site. Photos: the kigurumi character from the Cosplay section.</span><span data-lang="zh">文字作者 Remi IO，原文为英文，最初发布在 X 上。其他语言版本由本站翻译。照片：Cosplay 部分里的那个 kigurumi 角色。</span><span data-lang="tw">文字作者 Remi IO，原文為英文，最初發布在 X 上。其他語言版本由本站翻譯。照片：Cosplay 部分裡的那個 kigurumi 角色。</span><span data-lang="ja">文：Remi IO（英語の原文は X に投稿されたもの）。ほかの言語はこのサイトで翻訳しました。写真：Cosplay のセクションに登場する kigurumi のキャラクター。</span><span data-lang="fr">Texte de Remi IO, publié d’abord en anglais sur X. Les autres langues sont des traductions faites pour ce site. Photos : le personnage kigurumi de la section Cosplay.</span><span data-lang="de">Text von Remi IO, zuerst auf Englisch auf X veröffentlicht. Die anderen Sprachen sind Übersetzungen für diese Website. Fotos: die Kigurumi-Figur aus dem Cosplay-Bereich.</span></figcaption></figure>
+
+    <article class="essay">
+        <div class="essay-part">
+        <p class="essay-beat" data-lang="en">We all have a face.</p>
+        <p class="essay-beat" data-lang="zh">我们每个人都有一张脸。</p>
+        <p class="essay-beat" data-lang="tw">我們每個人都有一張臉。</p>
+        <p class="essay-beat" data-lang="ja">誰にでも、自分の顔があります。</p>
+        <p class="essay-beat" data-lang="fr">Nous avons tous un visage.</p>
+        <p class="essay-beat" data-lang="de">Wir alle haben ein Gesicht.</p>
+        <p data-lang="en">It's been with us since the day we were born. Over time, it becomes connected to our name, personality, social identity, and the way others see us.</p>
+        <p data-lang="zh">从出生那天起，它就一直跟着我们。随着时间推移，它和我们的名字、性格、社会身份，以及别人眼中的我们连在了一起。</p>
+        <p data-lang="tw">從出生那天起，它就一直跟著我們。隨著時間推移，它和我們的名字、個性、社會身分，以及別人眼中的我們連在了一起。</p>
+        <p data-lang="ja">生まれたその日から、ずっと一緒にいる顔です。時間が経つうちに、その顔は名前や性格、社会での立場、そして周りからどう見られているかと結びついていきます。</p>
+        <p data-lang="fr">Il nous accompagne depuis le jour de notre naissance. Avec le temps, il se lie à notre nom, à notre caractère, à notre place dans la société et à la façon dont les autres nous voient.</p>
+        <p data-lang="de">Es begleitet uns seit dem Tag unserer Geburt. Mit der Zeit verbindet es sich mit unserem Namen, unserer Persönlichkeit, unserer Rolle in der Gesellschaft und damit, wie andere uns sehen.</p>
+        <p data-lang="en">We get used to living with this face. Along the way, we develop our own ways of expressing feelings and connecting with people.</p>
+        <p data-lang="zh">我们习惯了带着这张脸生活，也在这个过程中，形成了自己表达情感、与人相处的方式。</p>
+        <p data-lang="tw">我們習慣了帶著這張臉生活，也在這個過程中，形成了自己表達情感、與人相處的方式。</p>
+        <p data-lang="ja">私たちはこの顔で生きることに慣れ、その中で、気持ちの表し方や人とのつながり方を自分なりに身につけていきます。</p>
+        <p data-lang="fr">Nous nous habituons à vivre avec ce visage. En chemin, nous trouvons nos propres façons d’exprimer nos sentiments et d’aller vers les autres.</p>
+        <p data-lang="de">Wir gewöhnen uns daran, mit diesem Gesicht zu leben. Dabei finden wir unsere eigene Art, Gefühle zu zeigen und mit Menschen in Verbindung zu treten.</p>
+        <p class="essay-beat" data-lang="en">And yet, we often find ourselves drawn to other faces, other characters, and other lives.</p>
+        <p class="essay-beat" data-lang="zh">可是，我们常常会被别的面孔、别的角色、别样的人生所吸引。</p>
+        <p class="essay-beat" data-lang="tw">可是，我們常常會被別的面孔、別的角色、別樣的人生所吸引。</p>
+        <p class="essay-beat" data-lang="ja">それでも私たちは、ほかの顔、ほかのキャラクター、ほかの人生に、ふと惹かれてしまうことがよくあります。</p>
+        <p class="essay-beat" data-lang="fr">Et pourtant, nous nous sentons souvent attirés par d’autres visages, d’autres personnages, d’autres vies.</p>
+        <p class="essay-beat" data-lang="de">Und doch fühlen wir uns oft zu anderen Gesichtern, anderen Figuren und anderen Leben hingezogen.</p>
+        <p data-lang="en">Sometimes it's a character's appearance that catches our attention. Sometimes it's their personality, or the life they lead. Through stories, anime, and games, we get to know these characters, grow attached to them, and find joy in imagining their worlds.</p>
+        <p data-lang="zh">有时吸引我们的是角色的外表，有时是他们的性格，或是他们过着的生活。通过故事、动画和游戏，我们认识了这些角色，对他们产生感情，也在想象他们的世界时感到快乐。</p>
+        <p data-lang="tw">有時吸引我們的是角色的外表，有時是他們的個性，或是他們過著的生活。透過故事、動畫和遊戲，我們認識了這些角色，對他們產生感情，也在想像他們的世界時感到快樂。</p>
+        <p data-lang="ja">心をつかむのは、キャラクターの見た目のこともあれば、性格や、そのキャラクターが送っている暮らしのこともあります。物語やアニメ、ゲームを通して私たちはキャラクターを知り、愛着を持ち、その世界を思い描くことに喜びを見つけます。</p>
+        <p data-lang="fr">Parfois, c’est l’apparence d’un personnage qui retient notre attention. Parfois, c’est sa personnalité, ou la vie qu’il mène. À travers les histoires, les anime et les jeux, nous apprenons à connaître ces personnages, nous nous attachons à eux et nous prenons plaisir à imaginer leur monde.</p>
+        <p data-lang="de">Manchmal ist es das Aussehen einer Figur, das uns auffällt. Manchmal ihre Persönlichkeit oder das Leben, das sie führt. Durch Geschichten, Anime und Spiele lernen wir diese Figuren kennen, schließen sie ins Herz und stellen uns gern ihre Welten vor.</p>
+        <p data-lang="en">For some of us, that feeling grows into something more: the wish to look like a character we love, and to experience a little of what it's like to be them.</p>
+        <p data-lang="zh">对我们中的一些人来说，这份喜爱会再往前走一步：希望自己能变成喜欢的角色的样子，也想稍微体会一下，成为那个角色是什么感觉。</p>
+        <p data-lang="tw">對我們之中的一些人來說，這份喜愛會再往前走一步：希望自己能變成喜歡的角色的樣子，也想稍微體會一下，成為那個角色是什麼感覺。</p>
+        <p data-lang="ja">人によっては、その気持ちがさらに大きくなります。好きなキャラクターと同じ姿になりたい、そのキャラクターでいるのがどんな感じなのか少しだけ味わってみたい、という願いです。</p>
+        <p data-lang="fr">Pour certains d’entre nous, ce sentiment devient quelque chose de plus fort : l’envie de ressembler à un personnage que l’on aime, et de vivre un peu ce que c’est que d’être lui.</p>
+        <p data-lang="de">Bei manchen von uns wächst daraus mehr: der Wunsch, wie eine geliebte Figur auszusehen und ein wenig zu erleben, wie es ist, sie zu sein.</p>
+        </div>
+        <div class="cs-figs cs-figs--2 essay-figs">
+          <figure class="cs-fig"><a href="../image/alter/cosplay-3.webp" target="_blank" rel="noopener"><img src="../image/alter/cosplay-3.webp" width="1066" height="1600" loading="lazy" decoding="async" alt="Kigurumi character with horse ears leaning on a glass railing, paw glove on the cheek" data-alt-zh="戴马耳的 kigurumi 角色倚着玻璃栏杆，猫爪手套托着脸颊" data-alt-tw="戴馬耳的 kigurumi 角色倚著玻璃欄杆，貓爪手套托著臉頰" data-alt-ja="馬の耳をつけた kigurumi のキャラクターがガラスの手すりにもたれ、肉球手袋を頬に添えている" data-alt-fr="Personnage kigurumi aux oreilles de cheval, accoudé à une rambarde en verre, une patte contre la joue" data-alt-de="Kigurumi-Figur mit Pferdeohren an einem Glasgeländer, die Pfotenhand an der Wange"></a></figure>
+          <figure class="cs-fig"><a href="../image/alter/cosplay-11.webp" target="_blank" rel="noopener"><img src="../image/alter/cosplay-11.webp" width="1067" height="1600" loading="lazy" decoding="async" alt="Kigurumi character with hands clasped among cherry trees by the water" data-alt-zh="水边樱花树间双手交握的 kigurumi 角色" data-alt-tw="水邊櫻花樹間雙手交握的 kigurumi 角色" data-alt-ja="水辺の桜の木々の間で両手を組む kigurumi のキャラクター" data-alt-fr="Personnage kigurumi, mains jointes, parmi les cerisiers au bord de l’eau" data-alt-de="Kigurumi-Figur mit gefalteten Händen zwischen Kirschbäumen am Wasser"></a></figure>
+        </div>
+        <div class="essay-part">
+        <p data-lang="en">In fact, people have been using costumes and masks to explore different identities for a very long time.</p>
+        <p data-lang="zh">其实，人们用服装和面具去探索不同的身份，已经有很久很久的历史了。</p>
+        <p data-lang="tw">其實，人們用服裝和面具去探索不同的身分，已經有很久很久的歷史了。</p>
+        <p data-lang="ja">実は人は、ずっと昔から衣装や仮面を使って、別の自分を探ってきました。</p>
+        <p data-lang="fr">En réalité, il y a très longtemps que les humains utilisent costumes et masques pour explorer d’autres identités.</p>
+        <p data-lang="de">Tatsächlich nutzen Menschen schon sehr lange Kostüme und Masken, um andere Identitäten zu erkunden.</p>
+        <p data-lang="en">From theater and traditional festivals to modern costume parties, dressing up has always given people a chance to step into another role, try new things, and express feelings they might not normally show.</p>
+        <p data-lang="zh">从戏剧、传统节日，到现代的变装派对，装扮一直给人们机会走进另一个角色，尝试新的事物，表达平时可能藏起来的情感。</p>
+        <p data-lang="tw">從戲劇、傳統節慶，到現代的變裝派對，裝扮一直給人們機會走進另一個角色，嘗試新的事物，表達平時可能藏起來的情感。</p>
+        <p data-lang="ja">演劇や伝統的なお祭りから現代の仮装パーティーまで、装うことはいつも、別の役に入り込み、新しいことを試し、ふだんは見せないかもしれない気持ちを表すきっかけを人に与えてきました。</p>
+        <p data-lang="fr">Du théâtre aux fêtes traditionnelles, jusqu’aux soirées costumées d’aujourd’hui, se déguiser a toujours offert la possibilité d’endosser un autre rôle, d’essayer de nouvelles choses et d’exprimer des sentiments que l’on ne montre pas d’habitude.</p>
+        <p data-lang="de">Vom Theater über traditionelle Feste bis zu heutigen Kostümpartys hat das Verkleiden Menschen immer die Gelegenheit gegeben, in eine andere Rolle zu schlüpfen, Neues auszuprobieren und Gefühle zu zeigen, die sie sonst vielleicht verbergen.</p>
+        <p class="essay-beat" data-lang="en">Kigurumi carries on this old and wonderful tradition in its own way.</p>
+        <p class="essay-beat" data-lang="zh">Kigurumi 用自己的方式，延续着这个古老而美好的传统。</p>
+        <p class="essay-beat" data-lang="tw">Kigurumi 用自己的方式，延續著這個古老而美好的傳統。</p>
+        <p class="essay-beat" data-lang="ja">Kigurumi は、この古くてすてきな伝統を、自分なりのやり方で受け継いでいます。</p>
+        <p class="essay-beat" data-lang="fr">Le kigurumi prolonge à sa manière cette tradition ancienne et merveilleuse.</p>
+        <p class="essay-beat" data-lang="de">Kigurumi führt diese alte und wunderbare Tradition auf seine eigene Weise fort.</p>
+        <p data-lang="en">People choose characters they love, recreate their faces, hair, and outfits, and bring those characters to life by wearing them.</p>
+        <p data-lang="zh">人们选择自己喜欢的角色，还原他们的脸、发型和服装，再穿戴上身，让角色活过来。</p>
+        <p data-lang="tw">人們選擇自己喜歡的角色，還原他們的臉、髮型和服裝，再穿戴上身，讓角色活過來。</p>
+        <p data-lang="ja">好きなキャラクターを選び、顔や髪、衣装を再現して、それを身につけることでキャラクターに命を吹き込みます。</p>
+        <p data-lang="fr">On choisit des personnages que l’on aime, on recrée leur visage, leurs cheveux et leurs tenues, puis on leur donne vie en les portant.</p>
+        <p data-lang="de">Man wählt Figuren, die man liebt, bildet Gesicht, Haare und Kleidung nach und erweckt sie zum Leben, indem man sie trägt.</p>
+        <p data-lang="en">The first time someone puts on a Kigurumi mask and looks in the mirror, something magical happens.</p>
+        <p data-lang="zh">第一次戴上 Kigurumi 面具、看向镜子的那一刻，会发生一件很奇妙的事。</p>
+        <p data-lang="tw">第一次戴上 Kigurumi 面具、看向鏡子的那一刻，會發生一件很奇妙的事。</p>
+        <p data-lang="ja">初めて Kigurumi の面をかぶって鏡をのぞいたとき、不思議なことが起こります。</p>
+        <p data-lang="fr">La première fois que l’on enfile un masque de kigurumi et que l’on se regarde dans le miroir, il se passe quelque chose de magique.</p>
+        <p data-lang="de">Wenn man zum ersten Mal eine Kigurumi-Maske aufsetzt und in den Spiegel schaut, passiert etwas Magisches.</p>
+        <p class="essay-beat" data-lang="en">The familiar character they've admired for so long is suddenly looking back at them.</p>
+        <p class="essay-beat" data-lang="zh">那个熟悉的、喜欢了很久的角色，突然在镜子里望着自己。</p>
+        <p class="essay-beat" data-lang="tw">那個熟悉的、喜歡了很久的角色，突然在鏡子裡望著自己。</p>
+        <p class="essay-beat" data-lang="ja">ずっと憧れてきたあのキャラクターが、鏡の向こうから急にこちらを見つめ返してくるのです。</p>
+        <p class="essay-beat" data-lang="fr">Le personnage familier, admiré depuis si longtemps, vous regarde soudain en retour.</p>
+        <p class="essay-beat" data-lang="de">Die vertraute Figur, die man so lange bewundert hat, schaut plötzlich zurück.</p>
+        <p data-lang="en">A character they could once only admire has become someone they can actually experience being.</p>
+        <p data-lang="zh">曾经只能远远欣赏的角色，变成了自己可以真正去成为的人。</p>
+        <p data-lang="tw">曾經只能遠遠欣賞的角色，變成了自己可以真正去成為的人。</p>
+        <p data-lang="ja">眺めることしかできなかったキャラクターが、自分で実際になってみられる存在に変わります。</p>
+        <p data-lang="fr">Un personnage que l’on ne pouvait qu’admirer devient quelqu’un que l’on peut vraiment incarner.</p>
+        <p data-lang="de">Eine Figur, die man früher nur bewundern konnte, wird zu jemandem, der man tatsächlich sein kann.</p>
+        </div>
+        <figure class="cs-fig essay-wide"><a href="../image/alter/cosplay-5.webp" target="_blank" rel="noopener"><img src="../image/alter/cosplay-5.webp" width="1600" height="1066" loading="lazy" decoding="async" alt="Kigurumi character under a blossoming tree by a river with boats" data-alt-zh="站在江边开花的树下的 kigurumi 角色，远处有船" data-alt-tw="站在江邊開花的樹下的 kigurumi 角色，遠處有船" data-alt-ja="船の浮かぶ川辺で、花の咲いた木の下に立つ kigurumi のキャラクター" data-alt-fr="Personnage kigurumi sous un arbre en fleurs au bord d’un fleuve, des bateaux au loin" data-alt-de="Kigurumi-Figur unter einem blühenden Baum an einem Fluss mit Booten"></a></figure>
+        <div class="essay-part">
+        <p data-lang="en">Some people enjoy spending time alone in front of the mirror, trying different poses and taking photos of their new look. Others find themselves acting more playful, lively, or expressive than usual. Some take their characters out into the world, greet strangers, and make new memories with friends.</p>
+        <p data-lang="zh">有人喜欢独自待在镜子前，试各种姿势，给新的样子拍照。有人发现自己比平时更调皮、更活泼、更愿意表达。也有人带着角色走出门，和陌生人打招呼，和朋友一起留下新的回忆。</p>
+        <p data-lang="tw">有人喜歡獨自待在鏡子前，試各種姿勢，替新的樣子拍照。有人發現自己比平時更調皮、更活潑、更願意表達。也有人帶著角色走出門，和陌生人打招呼，和朋友一起留下新的回憶。</p>
+        <p data-lang="ja">鏡の前でひとり、いろいろなポーズを試したり、新しい姿を写真に撮ったりするのが好きな人もいます。ふだんよりおちゃめに、元気に、表情豊かになっている自分に気づく人もいます。キャラクターと一緒に外へ出かけ、知らない人にあいさつし、友だちと新しい思い出をつくる人もいます。</p>
+        <p data-lang="fr">Certains aiment passer du temps seuls devant le miroir, à essayer des poses et à photographier leur nouvelle apparence. D’autres se surprennent à être plus joueurs, plus vifs ou plus expressifs que d’habitude. D’autres encore emmènent leur personnage dans le monde, saluent des inconnus et se créent de nouveaux souvenirs entre amis.</p>
+        <p data-lang="de">Manche verbringen gern Zeit allein vor dem Spiegel, probieren Posen aus und fotografieren ihr neues Aussehen. Andere merken, dass sie verspielter, lebhafter oder ausdrucksstärker sind als sonst. Wieder andere nehmen ihre Figuren mit nach draußen, grüßen Fremde und sammeln neue Erinnerungen mit Freunden.</p>
+        <p class="essay-beat" data-lang="en">A different face seems to change the way we connect with others, too.</p>
+        <p class="essay-beat" data-lang="zh">换了一张脸，我们与他人相处的方式似乎也跟着变了。</p>
+        <p class="essay-beat" data-lang="tw">換了一張臉，我們與他人相處的方式似乎也跟著變了。</p>
+        <p class="essay-beat" data-lang="ja">顔が変わると、人とのつながり方まで変わるようです。</p>
+        <p class="essay-beat" data-lang="fr">Un autre visage semble aussi changer notre façon d’aller vers les autres.</p>
+        <p class="essay-beat" data-lang="de">Ein anderes Gesicht scheint auch zu verändern, wie wir mit anderen in Kontakt kommen.</p>
+        <p data-lang="en">Things that might normally feel a little embarrassing can suddenly feel natural when we're in character. Strangers come together over characters they both love. Friends discover new ways to interact and have fun together.</p>
+        <p data-lang="zh">平时可能有点难为情的事，进入角色后突然变得很自然。陌生人因为都喜欢同一个角色而走到一起。朋友之间也找到了新的互动方式和新的乐趣。</p>
+        <p data-lang="tw">平時可能有點難為情的事，進入角色後突然變得很自然。陌生人因為都喜歡同一個角色而走到一起。朋友之間也找到了新的互動方式和新的樂趣。</p>
+        <p data-lang="ja">ふだんなら少し照れくさいことも、キャラクターになっていると急に自然にできたりします。同じキャラクターが好きな知らない人同士が集まり、友だち同士は新しい関わり方や楽しみ方を見つけます。</p>
+        <p data-lang="fr">Ce qui paraîtrait d’habitude un peu gênant devient soudain naturel quand on est dans son personnage. Des inconnus se retrouvent autour de personnages qu’ils aiment tous les deux. Des amis découvrent de nouvelles façons d’échanger et de s’amuser ensemble.</p>
+        <p data-lang="de">Was sich sonst vielleicht etwas peinlich anfühlt, wirkt plötzlich ganz natürlich, wenn wir in der Rolle sind. Fremde finden über Figuren zusammen, die sie beide lieben. Freunde entdecken neue Arten, miteinander umzugehen und Spaß zu haben.</p>
+        <p class="essay-beat" data-lang="en">And often, none of this is planned.</p>
+        <p class="essay-beat" data-lang="zh">而这一切，往往都没有事先计划。</p>
+        <p class="essay-beat" data-lang="tw">而這一切，往往都沒有事先計畫。</p>
+        <p class="essay-beat" data-lang="ja">そしてたいていは、どれも計画なしに起こります。</p>
+        <p class="essay-beat" data-lang="fr">Et bien souvent, rien de tout cela n’est prévu.</p>
+        <p class="essay-beat" data-lang="de">Und oft ist nichts davon geplant.</p>
+        <p data-lang="en">People naturally start copying their character's movements, finding poses that suit them, and imagining how they might behave in the world. Some design new outfits and hairstyles for their characters. Some take photos or create stories. Others bring their characters together with friends, making up scenes and moments that never existed before.</p>
+        <p data-lang="zh">人们会自然而然地开始模仿角色的动作，找到适合这个角色的姿势，想象角色在现实世界里会怎样行动。有人为角色设计新的服装和发型，有人拍照或编故事，也有人带着角色和朋友们聚在一起，编出从未有过的场景和瞬间。</p>
+        <p data-lang="tw">人們會自然而然地開始模仿角色的動作，找到適合這個角色的姿勢，想像角色在現實世界裡會怎麼行動。有人為角色設計新的服裝和髮型，有人拍照或編故事，也有人帶著角色和朋友們聚在一起，編出從未有過的場景和瞬間。</p>
+        <p data-lang="ja">人は自然と、キャラクターの動きをまねし、似合うポーズを探し、このキャラクターが現実の世界ならどうふるまうだろうと想像し始めます。キャラクターに新しい衣装や髪型をデザインする人もいれば、写真を撮ったり物語を作ったりする人もいます。友だちとキャラクター同士を集めて、それまでどこにもなかった場面や瞬間を生み出す人もいます。</p>
+        <p data-lang="fr">Naturellement, on commence à imiter les gestes de son personnage, à trouver les poses qui lui vont et à imaginer comment il se comporterait dans le monde. Certains dessinent de nouvelles tenues et coiffures pour leurs personnages. Certains prennent des photos ou inventent des histoires. D’autres réunissent leurs personnages avec ceux de leurs amis et imaginent des scènes et des moments qui n’avaient jamais existé.</p>
+        <p data-lang="de">Ganz von selbst beginnt man, die Bewegungen der Figur nachzuahmen, Posen zu finden, die zu ihr passen, und sich vorzustellen, wie sie sich in der Welt verhalten würde. Manche entwerfen neue Outfits und Frisuren für ihre Figuren. Manche fotografieren oder erfinden Geschichten. Andere bringen ihre Figuren mit Freunden zusammen und denken sich Szenen und Momente aus, die es vorher nie gab.</p>
+        </div>
+        <div class="cs-figs cs-figs--2 essay-figs">
+          <figure class="cs-fig"><a href="../image/alter/cosplay-8.webp" target="_blank" rel="noopener"><img src="../image/alter/cosplay-8.webp" width="1066" height="1600" loading="lazy" decoding="async" alt="Two kigurumi characters posing together at a convention" data-alt-zh="漫展上一起合影的两个 kigurumi 角色" data-alt-tw="漫展上一起合影的兩個 kigurumi 角色" data-alt-ja="イベントで一緒にポーズをとる 2 人の kigurumi キャラクター" data-alt-fr="Deux personnages kigurumi qui posent ensemble dans une convention" data-alt-de="Zwei Kigurumi-Figuren posieren zusammen auf einer Convention"></a></figure>
+          <figure class="cs-fig"><a href="../image/alter/cosplay-13.webp" target="_blank" rel="noopener"><img src="../image/alter/cosplay-13.webp" width="1067" height="1600" loading="lazy" decoding="async" alt="Kigurumi character in boots standing under a white blossoming tree by a river" data-alt-zh="穿靴子、站在江边白花树下的 kigurumi 角色" data-alt-tw="穿靴子、站在江邊白花樹下的 kigurumi 角色" data-alt-ja="川辺の白い花の木の下に立つ、ブーツ姿の kigurumi のキャラクター" data-alt-fr="Personnage kigurumi en bottes sous un arbre aux fleurs blanches au bord d’un fleuve" data-alt-de="Kigurumi-Figur in Stiefeln unter einem weiß blühenden Baum an einem Fluss"></a></figure>
+        </div>
+        <div class="essay-part">
+        <p class="essay-beat" data-lang="en">At first, we simply want to become a character we love.</p>
+        <p class="essay-beat" data-lang="zh">一开始，我们只是想变成自己喜欢的角色。</p>
+        <p class="essay-beat" data-lang="tw">一開始，我們只是想變成自己喜歡的角色。</p>
+        <p class="essay-beat" data-lang="ja">はじめは、好きなキャラクターになりたいだけです。</p>
+        <p class="essay-beat" data-lang="fr">Au début, nous voulons simplement devenir un personnage que nous aimons.</p>
+        <p class="essay-beat" data-lang="de">Am Anfang wollen wir einfach eine Figur werden, die wir lieben.</p>
+        <p data-lang="en">But little by little, we begin giving that character new movements, experiences, and stories of our own.</p>
+        <p data-lang="zh">但慢慢地，我们开始赋予这个角色属于我们自己的新动作、新经历和新故事。</p>
+        <p data-lang="tw">但慢慢地，我們開始賦予這個角色屬於我們自己的新動作、新經歷和新故事。</p>
+        <p data-lang="ja">けれど少しずつ、そのキャラクターに自分だけの新しい動きや経験、物語を与えはじめます。</p>
+        <p data-lang="fr">Mais peu à peu, nous commençons à lui donner de nouveaux gestes, de nouvelles expériences et des histoires bien à nous.</p>
+        <p data-lang="de">Doch nach und nach geben wir dieser Figur neue Bewegungen, Erlebnisse und Geschichten, die ganz uns gehören.</p>
+        <p data-lang="en">The character's story continues beyond its original world, and we get to experience a life that once seemed out of reach.</p>
+        <p data-lang="zh">角色的故事在原本的世界之外继续下去，而我们也得以体验一段曾经遥不可及的人生。</p>
+        <p data-lang="tw">角色的故事在原本的世界之外繼續下去，而我們也得以體驗一段曾經遙不可及的人生。</p>
+        <p data-lang="ja">キャラクターの物語はもとの世界の外へと続いていき、私たちはかつて手の届かなかった人生を味わえるようになります。</p>
+        <p data-lang="fr">L’histoire du personnage se poursuit au-delà de son monde d’origine, et nous vivons une vie qui semblait autrefois hors de portée.</p>
+        <p data-lang="de">Die Geschichte der Figur geht über ihre ursprüngliche Welt hinaus weiter, und wir erleben ein Leben, das einst unerreichbar schien.</p>
+        <p data-lang="en">Perhaps that's what makes the experience so fascinating. There are always more possibilities to explore.</p>
+        <p data-lang="zh">也许这正是它如此迷人的原因：总有更多可能等着去探索。</p>
+        <p data-lang="tw">也許這正是它如此迷人的原因：總有更多可能等著去探索。</p>
+        <p data-lang="ja">この体験がこれほど魅力的なのは、たぶんそのためでしょう。探れる可能性が、いつもまだ残っているのです。</p>
+        <p data-lang="fr">C’est peut-être ce qui rend l’expérience si fascinante. Il y a toujours d’autres possibilités à explorer.</p>
+        <p data-lang="de">Vielleicht macht genau das die Erfahrung so faszinierend. Es gibt immer noch mehr Möglichkeiten zu entdecken.</p>
+        <blockquote class="essay-quote">
+          <p data-lang="en">A mask can change how we look, but it doesn't decide what we do next. How a character moves, how they express themselves, and who they meet are all up to the person wearing it.</p>
+          <p data-lang="zh">面具能改变我们的样子，但接下来做什么，由我们自己决定。角色怎样动、怎样表达、遇见谁，全都取决于戴着它的那个人。</p>
+          <p data-lang="tw">面具能改變我們的樣子，但接下來做什麼，由我們自己決定。角色怎麼動、怎麼表達、遇見誰，全都取決於戴著它的那個人。</p>
+          <p data-lang="ja">仮面は見た目を変えられても、次に何をするかまでは決めません。キャラクターがどう動き、どう気持ちを表し、誰と出会うかは、すべて身につけている人しだいです。</p>
+          <p data-lang="fr">Un masque peut changer notre apparence, mais il ne décide pas de ce que nous faisons ensuite. La façon dont un personnage bouge, dont il s’exprime, et les personnes qu’il rencontre dépendent entièrement de la personne qui le porte.</p>
+          <p data-lang="de">Eine Maske kann verändern, wie wir aussehen, aber sie entscheidet nicht, was wir als Nächstes tun. Wie sich eine Figur bewegt, wie sie sich ausdrückt und wen sie trifft, liegt ganz bei der Person, die sie trägt.</p>
+        </blockquote>
+        <p data-lang="en">We can stay faithful to a character we already know, add our own ideas, or even create someone entirely new.</p>
+        <p data-lang="zh">我们可以忠于一个早已熟悉的角色，可以加入自己的想法，甚至可以创造一个全新的人。</p>
+        <p data-lang="tw">我們可以忠於一個早已熟悉的角色，可以加入自己的想法，甚至可以創造一個全新的人。</p>
+        <p data-lang="ja">よく知っているキャラクターに忠実でいることも、自分のアイデアを足すことも、まったく新しい誰かを生み出すこともできます。</p>
+        <p data-lang="fr">Nous pouvons rester fidèles à un personnage que nous connaissons déjà, y ajouter nos propres idées, ou même créer quelqu’un d’entièrement nouveau.</p>
+        <p data-lang="de">Wir können einer Figur treu bleiben, die wir schon kennen, eigene Ideen hinzufügen oder sogar jemand völlig Neues erschaffen.</p>
+        <p data-lang="en">Along the way, imagination becomes something more than a thought in our heads.</p>
+        <p data-lang="zh">在这个过程中，想象不再只是脑海里的一个念头。</p>
+        <p data-lang="tw">在這個過程中，想像不再只是腦海裡的一個念頭。</p>
+        <p data-lang="ja">その中で、想像は頭の中の考えにとどまらなくなります。</p>
+        <p data-lang="fr">En chemin, l’imagination devient bien plus qu’une pensée dans notre tête.</p>
+        <p data-lang="de">Dabei wird die Fantasie zu mehr als einem Gedanken in unserem Kopf.</p>
+        <p data-lang="en">It takes on a real, physical form. Something we can wear, move in, photograph, and share with others. Something other people can see, respond to, and become part of.</p>
+        <p data-lang="zh">它有了真实的、看得见摸得着的形态：可以穿在身上，可以带着它活动，可以拍下来，也可以分享给别人。别人能看见它、回应它，也能参与其中。</p>
+        <p data-lang="tw">它有了真實的、看得見摸得著的形態：可以穿在身上，可以帶著它活動，可以拍下來，也可以分享給別人。別人能看見它、回應它，也能參與其中。</p>
+        <p data-lang="ja">想像は、現実の、手でふれられる形を持ちます。身につけて、その姿で動き、写真に撮り、人と分かち合えるもの。ほかの人が見て、反応して、その一部になれるものです。</p>
+        <p data-lang="fr">Elle prend une forme réelle et physique. Quelque chose que l’on peut porter, dans lequel on peut bouger, que l’on peut photographier et partager. Quelque chose que les autres peuvent voir, à quoi ils peuvent répondre et dont ils peuvent faire partie.</p>
+        <p data-lang="de">Sie nimmt eine echte, körperliche Form an. Etwas, das wir tragen, in dem wir uns bewegen, das wir fotografieren und mit anderen teilen können. Etwas, das andere sehen, auf das sie reagieren und von dem sie ein Teil werden können.</p>
+        <p data-lang="en">A photograph, an improvised performance, or a little story shared with friends can all become new parts of a character's life.</p>
+        <p data-lang="zh">一张照片、一段即兴表演、一个和朋友分享的小故事，都能成为角色人生的新篇章。</p>
+        <p data-lang="tw">一張照片、一段即興表演、一個和朋友分享的小故事，都能成為角色人生的新篇章。</p>
+        <p data-lang="ja">一枚の写真も、即興のパフォーマンスも、友だちと分かち合った小さな物語も、すべてキャラクターの人生の新しい一部になります。</p>
+        <p data-lang="fr">Une photo, une performance improvisée ou une petite histoire partagée entre amis peuvent toutes devenir de nouveaux morceaux de la vie d’un personnage.</p>
+        <p data-lang="de">Ein Foto, eine improvisierte Darbietung oder eine kleine Geschichte unter Freunden können alle zu neuen Teilen im Leben einer Figur werden.</p>
+        </div>
+        <figure class="cs-fig essay-wide"><a href="../image/alter/cosplay-12.webp" target="_blank" rel="noopener"><img src="../image/alter/cosplay-12.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="Kigurumi character sharing a hug under cherry blossoms" data-alt-zh="在樱花树下与人拥抱的 kigurumi 角色" data-alt-tw="在櫻花樹下與人擁抱的 kigurumi 角色" data-alt-ja="桜の下でハグを交わす kigurumi のキャラクター" data-alt-fr="Personnage kigurumi qui partage un câlin sous les cerisiers en fleurs" data-alt-de="Kigurumi-Figur bei einer Umarmung unter Kirschblüten"></a></figure>
+        <div class="essay-part">
+        <p data-lang="en">And we start to notice something interesting: when people get the chance to try being someone different, all kinds of unexpected things happen.</p>
+        <p data-lang="zh">我们也开始注意到一件有趣的事：当人们有机会试着成为另一个人时，各种意想不到的事情都会发生。</p>
+        <p data-lang="tw">我們也開始注意到一件有趣的事：當人們有機會試著成為另一個人時，各種意想不到的事情都會發生。</p>
+        <p data-lang="ja">そして、おもしろいことに気づきはじめます。人が別の誰かになってみる機会を得ると、思いがけないことがいろいろと起こるのです。</p>
+        <p data-lang="fr">Et nous remarquons quelque chose d’intéressant : quand on a l’occasion d’essayer d’être quelqu’un d’autre, toutes sortes de choses inattendues se produisent.</p>
+        <p data-lang="de">Und wir bemerken etwas Interessantes: Wenn Menschen die Gelegenheit bekommen, jemand anderes zu sein, passieren alle möglichen unerwarteten Dinge.</p>
+        <p data-lang="en">Some discover how much they enjoy performing. Some pick up photography, design, or crafting. Others work with friends to create characters and stories that belong entirely to them.</p>
+        <p data-lang="zh">有人发现自己原来这么喜欢表演，有人开始学摄影、设计或手工，也有人和朋友一起，创造出完全属于他们自己的角色和故事。</p>
+        <p data-lang="tw">有人發現自己原來這麼喜歡表演，有人開始學攝影、設計或手作，也有人和朋友一起，創造出完全屬於他們自己的角色和故事。</p>
+        <p data-lang="ja">演じることがこんなに好きだったと気づく人もいれば、写真やデザイン、ものづくりを始める人もいます。友だちと一緒に、自分たちだけのキャラクターや物語を生み出す人もいます。</p>
+        <p data-lang="fr">Certains découvrent à quel point ils aiment jouer. Certains se mettent à la photo, au design ou à l’artisanat. D’autres créent avec leurs amis des personnages et des histoires qui leur appartiennent entièrement.</p>
+        <p data-lang="de">Manche entdecken, wie gern sie auftreten. Manche fangen mit Fotografie, Design oder Handwerk an. Andere erschaffen mit Freunden Figuren und Geschichten, die ganz ihnen gehören.</p>
+        <p data-lang="en">These new interests, friendships, and experiences inspire even more ideas.</p>
+        <p data-lang="zh">这些新的爱好、友谊和经历，又会激发出更多的想法。</p>
+        <p data-lang="tw">這些新的愛好、友誼和經歷，又會激發出更多的想法。</p>
+        <p data-lang="ja">こうした新しい趣味や友情、経験が、さらに多くのアイデアを生んでいきます。</p>
+        <p data-lang="fr">Ces nouveaux centres d’intérêt, ces amitiés et ces expériences font naître encore plus d’idées.</p>
+        <p data-lang="de">Diese neuen Interessen, Freundschaften und Erfahrungen bringen noch mehr Ideen hervor.</p>
+        <p data-lang="en">The joy of Kigurumi comes from being able to step into a world we once only imagined, and create experiences that wouldn't have been possible before.</p>
+        <p data-lang="zh">Kigurumi 的快乐，来自能够走进一个曾经只存在于想象中的世界，创造出过去做不到的体验。</p>
+        <p data-lang="tw">Kigurumi 的快樂，來自能夠走進一個曾經只存在於想像中的世界，創造出過去做不到的體驗。</p>
+        <p data-lang="ja">Kigurumi の楽しさは、かつて想像するだけだった世界に足を踏み入れ、以前なら叶わなかった体験をつくれることにあります。</p>
+        <p data-lang="fr">La joie du kigurumi vient de la possibilité d’entrer dans un monde que l’on ne faisait qu’imaginer, et de vivre des expériences qui n’auraient pas été possibles auparavant.</p>
+        <p data-lang="de">Die Freude am Kigurumi kommt daher, dass wir eine Welt betreten können, die wir uns früher nur vorgestellt haben, und Erfahrungen schaffen, die vorher nicht möglich gewesen wären.</p>
+        <p class="essay-beat" data-lang="en">We've always loved pretending, playing, and imagining.</p>
+        <p class="essay-beat" data-lang="zh">我们一直都喜欢假扮、玩耍和想象。</p>
+        <p class="essay-beat" data-lang="tw">我們一直都喜歡假扮、玩耍和想像。</p>
+        <p class="essay-beat" data-lang="ja">私たちはずっと、ごっこ遊びや遊ぶこと、想像することが大好きでした。</p>
+        <p class="essay-beat" data-lang="fr">Nous avons toujours aimé faire semblant, jouer et imaginer.</p>
+        <p class="essay-beat" data-lang="de">Wir haben schon immer gern so getan als ob, gespielt und uns Dinge ausgedacht.</p>
+        <p data-lang="en">As children, we could turn a piece of fabric into a superhero's cape, or build an entire world with just a few toys. Growing up doesn't take that instinct away. Sometimes, we just need a new way to rediscover it.</p>
+        <p data-lang="zh">小时候，一块布就能变成超级英雄的披风，几个玩具就能搭出一整个世界。长大以后，这份本能依然还在。有时候，我们只是需要一种新的方式，把它重新找回来。</p>
+        <p data-lang="tw">小時候，一塊布就能變成超級英雄的披風，幾個玩具就能搭出一整個世界。長大以後，這份本能依然還在。有時候，我們只是需要一種新的方式，把它重新找回來。</p>
+        <p data-lang="ja">子どものころは、一枚の布をスーパーヒーローのマントに変えたり、いくつかのおもちゃだけで世界をまるごとつくったりできました。大人になっても、その気持ちは消えません。ときどき、それをもう一度見つける新しい方法が必要なだけです。</p>
+        <p data-lang="fr">Enfants, nous pouvions transformer un bout de tissu en cape de super-héros, ou bâtir un monde entier avec quelques jouets. Grandir ne fait pas disparaître cet instinct. Parfois, il nous faut simplement une nouvelle façon de le retrouver.</p>
+        <p data-lang="de">Als Kinder konnten wir aus einem Stück Stoff einen Superheldenumhang machen oder mit ein paar Spielzeugen eine ganze Welt bauen. Erwachsenwerden nimmt uns diesen Instinkt nicht. Manchmal brauchen wir einfach einen neuen Weg, ihn wiederzuentdecken.</p>
+        <p class="essay-beat" data-lang="en">Kigurumi gives our imagination a chance to come alive again.</p>
+        <p class="essay-beat" data-lang="zh">Kigurumi 给了我们的想象力一次重新活过来的机会。</p>
+        <p class="essay-beat" data-lang="tw">Kigurumi 給了我們的想像力一次重新活過來的機會。</p>
+        <p class="essay-beat" data-lang="ja">Kigurumi は、私たちの想像力がもう一度いきいきと動きだすきっかけをくれます。</p>
+        <p class="essay-beat" data-lang="fr">Le kigurumi donne à notre imagination une chance de reprendre vie.</p>
+        <p class="essay-beat" data-lang="de">Kigurumi gibt unserer Fantasie die Chance, wieder lebendig zu werden.</p>
+        <p data-lang="en">We can have a face we've never had before, become a character we've always admired, and experience life in a different way. Along the way, we might even create stories we never imagined ourselves being part of.</p>
+        <p data-lang="zh">我们可以拥有一张从未有过的脸，成为一直憧憬的角色，用另一种方式体验生活。在这个过程中，我们甚至可能创造出自己从没想过会参与其中的故事。</p>
+        <p data-lang="tw">我們可以擁有一張從未有過的臉，成為一直憧憬的角色，用另一種方式體驗生活。在這個過程中，我們甚至可能創造出自己從沒想過會參與其中的故事。</p>
+        <p data-lang="ja">今まで持ったことのない顔を持ち、ずっと憧れてきたキャラクターになり、違うかたちで人生を味わうことができます。その中で、自分が関わるとは思いもしなかった物語を生み出すことさえあるかもしれません。</p>
+        <p data-lang="fr">Nous pouvons avoir un visage que nous n’avons jamais eu, devenir un personnage que nous avons toujours admiré et vivre la vie autrement. En chemin, nous pourrions même créer des histoires dont nous n’aurions jamais imaginé faire partie.</p>
+        <p data-lang="de">Wir können ein Gesicht haben, das wir nie zuvor hatten, eine Figur werden, die wir immer bewundert haben, und das Leben auf andere Weise erleben. Dabei erschaffen wir vielleicht sogar Geschichten, von denen wir uns nie vorgestellt hätten, ein Teil zu sein.</p>
+        <p class="essay-close" data-lang="en">The characters we love can finally step out of their stories. And that's where our own stories begin.</p>
+        <p class="essay-close" data-lang="zh">我们喜爱的角色终于可以走出他们的故事。而我们自己的故事，也正是从这里开始。</p>
+        <p class="essay-close" data-lang="tw">我們喜愛的角色終於可以走出他們的故事。而我們自己的故事，也正是從這裡開始。</p>
+        <p class="essay-close" data-lang="ja">好きなキャラクターが、ついに物語の外へ歩み出せる。そして、私たち自身の物語はそこから始まります。</p>
+        <p class="essay-close" data-lang="fr">Les personnages que nous aimons peuvent enfin sortir de leur histoire. Et c’est là que commencent les nôtres.</p>
+        <p class="essay-close" data-lang="de">Die Figuren, die wir lieben, können endlich aus ihren Geschichten treten. Und genau dort beginnen unsere eigenen.</p>
+        </div>
+        <div class="essay-next">
+          <a class="essay-next-link" href="../music.html#cosplay"><b><span data-lang="en">See the photos in the Cosplay section →</span><span data-lang="zh">去 Cosplay 部分看照片 →</span><span data-lang="tw">去 Cosplay 部分看照片 →</span><span data-lang="ja">Cosplay のセクションで写真を見る →</span><span data-lang="fr">Voir les photos de la section Cosplay →</span><span data-lang="de">Die Fotos im Cosplay-Bereich ansehen →</span></b><small><span data-lang="en">14 photos indoors, by the river, under cherry blossoms and at conventions</span><span data-lang="zh">14 张照片：室内、江边、樱花树下和漫展</span><span data-lang="tw">14 張照片：室內、江邊、櫻花樹下和漫展</span><span data-lang="ja">室内、川辺、桜の下、イベントでの写真 14 枚</span><span data-lang="fr">14 photos en intérieur, au bord du fleuve, sous les cerisiers et en convention</span><span data-lang="de">14 Fotos drinnen, am Fluss, unter Kirschblüten und auf Conventions</span></small></a>
+          <a class="essay-next-link" href="https://space.bilibili.com/64731145/lists/5484715?type=season" target="_blank" rel="noopener"><b><span data-lang="en">Watch the kigurumi clips on Bilibili ↗</span><span data-lang="zh">在 B 站看 kigurumi 短片 ↗</span><span data-lang="tw">在 B 站看 kigurumi 短片 ↗</span><span data-lang="ja">Bilibili で kigurumi の動画を見る ↗</span><span data-lang="fr">Regarder les vidéos kigurumi sur Bilibili ↗</span><span data-lang="de">Die Kigurumi-Clips auf Bilibili ansehen ↗</span></b><small><span data-lang="en">30+ short clips from parks, conventions and trips</span><span data-lang="zh">30 多段短片：公园、漫展和出行</span><span data-lang="tw">30 多段短片：公園、漫展和出遊</span><span data-lang="ja">公園やイベント、おでかけの短い動画 30 本以上</span><span data-lang="fr">Plus de 30 courtes vidéos au parc, en convention et en voyage</span><span data-lang="de">Über 30 kurze Clips aus Parks, von Conventions und Ausflügen</span></small></a>
+        </div>
+    </article>
+    </div>
+
+    <aside class="end-cta">
+      <p><span data-lang="en">Thoughts on kigurumi, or on this essay?</span><span data-lang="zh">对 kigurumi 或这篇随笔有想法？</span><span data-lang="tw">對 kigurumi 或這篇隨筆有想法？</span><span data-lang="ja">kigurumi やこのエッセイについて、ひとことあればぜひ。</span><span data-lang="fr">Un avis sur le kigurumi ou sur cet essai ?</span><span data-lang="de">Gedanken zum Kigurumi oder zu diesem Essay?</span></p>
+      <a class="end-cta-main" href="mailto:antirender3@gmail.com"><span data-lang="en">Email me</span><span data-lang="zh">发邮件</span><span data-lang="tw">寄信</span><span data-lang="ja">メールする</span><span data-lang="fr">M’écrire</span><span data-lang="de">Schreiben Sie mir</span></a>
+      <a class="end-cta-alt" href="../about.html#resume"><span data-lang="en">Resume</span><span data-lang="zh">简历</span><span data-lang="tw">履歷</span><span data-lang="ja">履歴書</span><span data-lang="fr">CV</span><span data-lang="de">Lebenslauf</span></a>
+    </aside>
+
+    <nav class="pager" aria-label="More">
+      <a class="prev" href="../music.html#cosplay"><small><span data-lang="en">&larr; Previous</span><span data-lang="zh">&larr; 上一篇</span><span data-lang="tw">&larr; 上一篇</span><span data-lang="ja">&larr; 前へ</span><span data-lang="fr">&larr; Précédent</span><span data-lang="de">&larr; Zurück</span></small><b><span data-lang="en">Cosplay</span><span data-lang="zh">Cosplay</span><span data-lang="tw">Cosplay</span><span data-lang="ja">Cosplay</span><span data-lang="fr">Cosplay</span><span data-lang="de">Cosplay</span></b></a>
+      <a class="next" href="../about.html"><small><span data-lang="en">Next &rarr;</span><span data-lang="zh">下一篇 &rarr;</span><span data-lang="tw">下一篇 &rarr;</span><span data-lang="ja">次へ &rarr;</span><span data-lang="fr">Suivant &rarr;</span><span data-lang="de">Weiter &rarr;</span></small><b><span data-lang="en">About</span><span data-lang="zh">关于</span><span data-lang="tw">關於</span><span data-lang="ja">紹介</span><span data-lang="fr">À propos</span><span data-lang="de">Über mich</span></b></a>
+    </nav>
+    <a class="pager-all" href="../music.html">&larr; <span data-lang="en">Beyond design</span><span data-lang="zh">设计之外</span><span data-lang="tw">設計之外</span><span data-lang="ja">デザインの外</span><span data-lang="fr">Hors design</span><span data-lang="de">Jenseits des Designs</span></a>
+  </div>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>&copy; Yiyang Zhang</span>
+      <a href="mailto:antirender3@gmail.com">antirender3@gmail.com</a>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">苏ICP备2024103495号</a>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  var sel = document.getElementById('ver');
+  if (!sel) return;
+  var link = document.getElementById('openLink');
+  var box = document.getElementById('previewBox');
+  var TXT = {
+    en: { open: 'Open ↗', live: 'Live preview · {v}' },
+    zh: { open: '打开 ↗', live: '实时预览 · {v}' },
+    tw: { open: '開啟 ↗', live: '即時預覽 · {v}' },
+    ja: { open: '開く ↗', live: 'ライブプレビュー · {v}' },
+    fr: { open: 'Ouvrir ↗', live: 'Aperçu en direct · {v}' },
+    de: { open: 'Öffnen ↗', live: 'Live-Vorschau · {v}' }
+  };
+  function lang() { var l = document.documentElement.getAttribute('lang'); return l === 'zh-Hans' ? 'zh' : l === 'zh-Hant' ? 'tw' : TXT[l] ? l : 'en'; }
+  function render(load) {
+    var o = sel.options[sel.selectedIndex], t = TXT[lang()];
+    link.href = sel.value; link.textContent = t.open;
+    box.querySelector('.preview-label').textContent = t.live.replace('{v}', o.textContent);
+    if (load) box.querySelector('iframe').src = sel.value;
+  }
+  sel.addEventListener('change', function () { render(true); });
+  window.demoRefresh = function () { render(false); };
+})();
+
+/* ===== Theme Toggle ===== */
+(function(){
+  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
+  function apply(t){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';try{localStorage.setItem(KEY,t);}catch(_){}}
+  var s;try{s=localStorage.getItem(KEY);}catch(_){}
+  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
+  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
+})();
+/* ===== i18n ===== */
+var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
+function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('[data-alt-zh]').forEach(function(el){var a=el.tagName==='IMG'?'alt':'aria-label';if(!el.hasAttribute('data-alt-en'))el.setAttribute('data-alt-en',el.getAttribute(a));el.setAttribute(a,(ak&&el.getAttribute('data-alt-'+ak))||el.getAttribute('data-alt-en'));});document.querySelectorAll('[data-t-zh]').forEach(function(el){if(!el.hasAttribute('data-t-en'))el.setAttribute('data-t-en',el.textContent);el.textContent=(ak&&el.getAttribute('data-t-'+ak))||el.getAttribute('data-t-en');});if(window.demoRefresh)window.demoRefresh();try{localStorage.setItem('siteLang',l);}catch(_){}}
+document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
+try{var _sl=localStorage.getItem('siteLang');if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
+  </script>
+<script src="../assets/chapter-nav.js"></script>
+<script src="../assets/theme-fade.js"></script>
+</body>
+</html>
