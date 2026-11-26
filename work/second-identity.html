@@ -77,10 +77,33 @@
     .content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}
   </style>
   <style>
-    .essay{max-width:40rem;margin:0 0 3rem}
+    .essay{max-width:54rem;margin:0 0 3rem}
+    .essay-part,.essay-next{max-width:40rem}
+    .essay-figs--port img{aspect-ratio:2/3;object-fit:cover}
+    .essay-figs--land img{aspect-ratio:3/2;object-fit:cover}
+    @media(max-width:640px){.essay .cs-figs--3{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}.essay .cs-figs--2{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}}
     .essay-cover{margin:1.5rem 0 2.5rem}
     .essay-cover img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--border)}
-    .essay-cover figcaption{font-size:.82rem;color:var(--muted);margin-top:.45rem;line-height:1.45}
+    .essay-cover{margin-bottom:.5rem}
+    .essay-credit{font-size:.82rem;color:var(--muted);line-height:1.5;margin:0 0 2.5rem;max-width:54rem}
+    .lb-thumb{cursor:zoom-in;transition:opacity .2s}
+    .lb-thumb:hover{opacity:.88}
+    .lb-thumb:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .lightbox{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:#fff;overflow:hidden}
+    .lightbox::backdrop{background:rgba(8,10,14,.92)}
+    .lightbox figure{box-sizing:border-box;width:100%;height:100%;margin:0;padding:56px 76px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem}
+    .lightbox img{max-width:100%;max-height:calc(100% - 3.5rem);object-fit:contain;border-radius:8px;user-select:none;-webkit-user-drag:none}
+    .lightbox figcaption{max-width:64ch;font-size:.9rem;line-height:1.45;text-align:center;opacity:.85}
+    .lb-btn{position:absolute;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font:400 1.7rem/1 system-ui,sans-serif;cursor:pointer}
+    .lb-btn:hover{background:rgba(255,255,255,.28)}
+    .lb-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+    .lb-close{top:12px;right:12px}
+    .lb-prev,.lb-next{top:50%;transform:translateY(-50%)}
+    .lb-prev{left:14px}.lb-next{right:14px}
+    .lightbox.is-single .lb-prev,.lightbox.is-single .lb-next{display:none}
+    .lb-count{position:absolute;top:24px;left:20px;font-size:.85rem;opacity:.7}
+    html:has(.lightbox[open]){overflow:hidden}
+    @media(max-width:640px){.lightbox figure{padding:56px 8px 72px}.lb-prev,.lb-next{top:auto;bottom:14px;transform:none}.lb-prev{left:calc(50% - 56px)}.lb-next{right:calc(50% - 56px)}}
     .essay-part p{font-size:1.1rem;line-height:1.8;margin:0 0 1.15em}
     .essay-part p.essay-beat{font-size:1.32rem;line-height:1.5;font-weight:600;margin:1.9rem 0 1.1rem}
     .essay-part p.essay-close{font-size:1.32rem;line-height:1.55;font-weight:600;margin-top:2.2rem}
@@ -129,7 +152,7 @@
     <div class="cs-latest">
     <div class="project-hero">
       <span class="eyebrow"><span data-lang="en">Essay · Kigurumi</span><span data-lang="zh">随笔 · Kigurumi</span><span data-lang="tw">隨筆 · Kigurumi</span><span data-lang="ja">エッセイ · Kigurumi</span><span data-lang="fr">Essai · Kigurumi</span><span data-lang="de">Essay · Kigurumi</span></span>
-      <h1><span data-lang="en">A Second Identity</span><span data-lang="zh">第二个身份</span><span data-lang="tw">第二個身分</span><span data-lang="ja">もうひとりの自分</span><span data-lang="fr">Une seconde identité</span><span data-lang="de">Eine zweite Identität</span></h1>
+      <h1><span data-lang="en">A Second Identity</span><span data-lang="zh">A Second Identity</span><span data-lang="tw">A Second Identity</span><span data-lang="ja">A Second Identity</span><span data-lang="fr">A Second Identity</span><span data-lang="de">A Second Identity</span></h1>
       <p data-lang="en">Some Thoughts on Kigurumi: Why Do We Enjoy Becoming Someone Else?</p>
       <p data-lang="zh">关于 Kigurumi 的一些想法：我们为什么喜欢成为另一个人？</p>
       <p data-lang="tw">關於 Kigurumi 的一些想法：我們為什麼喜歡成為另一個人？</p>
@@ -142,7 +165,9 @@
       </div>
     </div>
 
-    <figure class="cs-cover essay-cover"><img src="../image/alter/cosplay-14.webp" width="1600" height="1067" decoding="async" alt="Close-up of a kigurumi character with horse ears in a tunnel of cherry trees" data-alt-zh="樱花树廊里戴马耳的 kigurumi 角色特写" data-alt-tw="櫻花樹廊裡戴馬耳的 kigurumi 角色特寫" data-alt-ja="桜並木のトンネルにいる、馬の耳をつけた kigurumi のキャラクターのアップ" data-alt-fr="Gros plan d’un personnage kigurumi aux oreilles de cheval dans un tunnel de cerisiers" data-alt-de="Nahaufnahme einer Kigurumi-Figur mit Pferdeohren in einem Tunnel aus Kirschbäumen"><figcaption><span data-lang="en">Text by Remi IO, first posted in English on X. The other languages are translations made for this site. Photos: the kigurumi character from the Cosplay section.</span><span data-lang="zh">文字作者 Remi IO，原文为英文，最初发布在 X 上。其他语言版本由本站翻译。照片：Cosplay 部分里的那个 kigurumi 角色。</span><span data-lang="tw">文字作者 Remi IO，原文為英文，最初發布在 X 上。其他語言版本由本站翻譯。照片：Cosplay 部分裡的那個 kigurumi 角色。</span><span data-lang="ja">文：Remi IO（英語の原文は X に投稿されたもの）。ほかの言語はこのサイトで翻訳しました。写真：Cosplay のセクションに登場する kigurumi のキャラクター。</span><span data-lang="fr">Texte de Remi IO, publié d’abord en anglais sur X. Les autres langues sont des traductions faites pour ce site. Photos : le personnage kigurumi de la section Cosplay.</span><span data-lang="de">Text von Remi IO, zuerst auf Englisch auf X veröffentlicht. Die anderen Sprachen sind Übersetzungen für diese Website. Fotos: die Kigurumi-Figur aus dem Cosplay-Bereich.</span></figcaption></figure>
+    <div data-lightbox>
+    <figure class="cs-cover essay-cover"><img src="../image/alter/cosplay-14.webp" width="1600" height="1067" decoding="async" alt="Close-up of a kigurumi character with horse ears in a tunnel of cherry trees" data-alt-zh="樱花树廊里戴马耳的 kigurumi 角色特写" data-alt-tw="櫻花樹廊裡戴馬耳的 kigurumi 角色特寫" data-alt-ja="桜並木のトンネルにいる、馬の耳をつけた kigurumi のキャラクターのアップ" data-alt-fr="Gros plan d’un personnage kigurumi aux oreilles de cheval dans un tunnel de cerisiers" data-alt-de="Nahaufnahme einer Kigurumi-Figur mit Pferdeohren in einem Tunnel aus Kirschbäumen"></figure>
+    <p class="essay-credit"><span data-lang="en">Text by Remi IO, first posted in English on X. The other languages are translations made for this site. Photos: the kigurumi character from the About page, all 14 from the Cosplay section.</span><span data-lang="zh">文字作者 Remi IO，原文为英文，最初发布在 X 上。其他语言版本由本站翻译。照片：“关于”页面里的那个 kigurumi 角色，Cosplay 部分的 14 张全在这里。</span><span data-lang="tw">文字作者 Remi IO，原文為英文，最初發布在 X 上。其他語言版本由本站翻譯。照片：「關於」頁面裡的那個 kigurumi 角色，Cosplay 部分的 14 張全在這裡。</span><span data-lang="ja">文：Remi IO（英語の原文は X に投稿されたもの）。ほかの言語はこのサイトで翻訳しました。写真：About ページのキャラクターの kigurumi 姿。Cosplay の 14 枚をすべて載せています。</span><span data-lang="fr">Texte de Remi IO, publié d’abord en anglais sur X. Les autres langues sont des traductions faites pour ce site. Photos : le personnage kigurumi de la page À propos, les 14 de la section Cosplay.</span><span data-lang="de">Text von Remi IO, zuerst auf Englisch auf X veröffentlicht. Die anderen Sprachen sind Übersetzungen für diese Website. Fotos: die Kigurumi-Figur von der Über-mich-Seite, alle 14 aus dem Cosplay-Bereich.</span></p>
 
     <article class="essay">
         <div class="essay-part">
@@ -183,9 +208,10 @@
         <p data-lang="fr">Pour certains d’entre nous, ce sentiment devient quelque chose de plus fort : l’envie de ressembler à un personnage que l’on aime, et de vivre un peu ce que c’est que d’être lui.</p>
         <p data-lang="de">Bei manchen von uns wächst daraus mehr: der Wunsch, wie eine geliebte Figur auszusehen und ein wenig zu erleben, wie es ist, sie zu sein.</p>
         </div>
-        <div class="cs-figs cs-figs--2 essay-figs">
-          <figure class="cs-fig"><a href="../image/alter/cosplay-3.webp" target="_blank" rel="noopener"><img src="../image/alter/cosplay-3.webp" width="1066" height="1600" loading="lazy" decoding="async" alt="Kigurumi character with horse ears leaning on a glass railing, paw glove on the cheek" data-alt-zh="戴马耳的 kigurumi 角色倚着玻璃栏杆，猫爪手套托着脸颊" data-alt-tw="戴馬耳的 kigurumi 角色倚著玻璃欄杆，貓爪手套托著臉頰" data-alt-ja="馬の耳をつけた kigurumi のキャラクターがガラスの手すりにもたれ、肉球手袋を頬に添えている" data-alt-fr="Personnage kigurumi aux oreilles de cheval, accoudé à une rambarde en verre, une patte contre la joue" data-alt-de="Kigurumi-Figur mit Pferdeohren an einem Glasgeländer, die Pfotenhand an der Wange"></a></figure>
-          <figure class="cs-fig"><a href="../image/alter/cosplay-11.webp" target="_blank" rel="noopener"><img src="../image/alter/cosplay-11.webp" width="1067" height="1600" loading="lazy" decoding="async" alt="Kigurumi character with hands clasped among cherry trees by the water" data-alt-zh="水边樱花树间双手交握的 kigurumi 角色" data-alt-tw="水邊櫻花樹間雙手交握的 kigurumi 角色" data-alt-ja="水辺の桜の木々の間で両手を組む kigurumi のキャラクター" data-alt-fr="Personnage kigurumi, mains jointes, parmi les cerisiers au bord de l’eau" data-alt-de="Kigurumi-Figur mit gefalteten Händen zwischen Kirschbäumen am Wasser"></a></figure>
+        <div class="cs-figs cs-figs--3 essay-figs essay-figs--port">
+          <figure class="cs-fig"><img src="../image/alter/cosplay-4.webp" width="1066" height="1600" loading="lazy" decoding="async" alt="Cosplay character sitting on a low wall under cherry blossoms" data-alt-zh="坐在樱花树下矮墙上的 cosplay 角色" data-alt-tw="坐在櫻花樹下矮牆上的 cosplay 角色" data-alt-ja="桜の下の低い塀に座るコスプレキャラクター" data-alt-fr="Personnage en cosplay assis sur un muret sous les cerisiers en fleurs" data-alt-de="Cosplay-Figur auf einer niedrigen Mauer unter Kirschblüten"></figure>
+          <figure class="cs-fig"><img src="../image/alter/cosplay-3.webp" width="1066" height="1600" loading="lazy" decoding="async" alt="Cosplay character with horse ears leaning on a glass railing, paw glove on the cheek" data-alt-zh="戴马耳的 cosplay 角色倚着玻璃栏杆，猫爪手套托着脸颊" data-alt-tw="戴馬耳的 cosplay 角色倚著玻璃欄杆，貓爪手套托著臉頰" data-alt-ja="馬の耳のコスプレキャラクターがガラスの手すりにもたれ、肉球手袋を頬に当てている" data-alt-fr="Personnage en cosplay aux oreilles de cheval, accoudé à une rambarde en verre, un gant patte sur la joue" data-alt-de="Cosplay-Figur mit Pferdeohren an einem Glasgeländer, Pfotenhandschuh an der Wange"></figure>
+          <figure class="cs-fig"><img src="../image/alter/cosplay-11.webp" width="1067" height="1600" loading="lazy" decoding="async" alt="Cosplay character with hands clasped among cherry trees by the water" data-alt-zh="水边樱花树间双手交握的 cosplay 角色" data-alt-tw="水邊櫻花樹間雙手交握的 cosplay 角色" data-alt-ja="水辺の桜の木々の間で手を組むコスプレキャラクター" data-alt-fr="Personnage en cosplay, mains jointes, parmi les cerisiers au bord de l’eau" data-alt-de="Cosplay-Figur mit gefalteten Händen zwischen Kirschbäumen am Wasser"></figure>
         </div>
         <div class="essay-part">
         <p data-lang="en">In fact, people have been using costumes and masks to explore different identities for a very long time.</p>
@@ -231,7 +257,14 @@
         <p data-lang="fr">Un personnage que l’on ne pouvait qu’admirer devient quelqu’un que l’on peut vraiment incarner.</p>
         <p data-lang="de">Eine Figur, die man früher nur bewundern konnte, wird zu jemandem, der man tatsächlich sein kann.</p>
         </div>
-        <figure class="cs-fig essay-wide"><a href="../image/alter/cosplay-5.webp" target="_blank" rel="noopener"><img src="../image/alter/cosplay-5.webp" width="1600" height="1066" loading="lazy" decoding="async" alt="Kigurumi character under a blossoming tree by a river with boats" data-alt-zh="站在江边开花的树下的 kigurumi 角色，远处有船" data-alt-tw="站在江邊開花的樹下的 kigurumi 角色，遠處有船" data-alt-ja="船の浮かぶ川辺で、花の咲いた木の下に立つ kigurumi のキャラクター" data-alt-fr="Personnage kigurumi sous un arbre en fleurs au bord d’un fleuve, des bateaux au loin" data-alt-de="Kigurumi-Figur unter einem blühenden Baum an einem Fluss mit Booten"></a></figure>
+        <div class="essay-figs essay-wide">
+          <figure class="cs-fig"><img src="../image/alter/cosplay-5.webp" width="1600" height="1066" loading="lazy" decoding="async" alt="Cosplay character under a blossoming tree by a river with boats" data-alt-zh="站在江边开花的树下的 cosplay 角色，远处有船" data-alt-tw="站在江邊開花的樹下的 cosplay 角色，遠處有船" data-alt-ja="船の行き交う川辺、花の咲く木の下に立つコスプレキャラクター" data-alt-fr="Personnage en cosplay sous un arbre en fleurs au bord d’un fleuve avec des bateaux" data-alt-de="Cosplay-Figur unter einem blühenden Baum an einem Fluss mit Schiffen"></figure>
+        </div>
+        <div class="cs-figs cs-figs--3 essay-figs essay-figs--land">
+          <figure class="cs-fig"><img src="../image/alter/cosplay-6.webp" width="1600" height="1066" loading="lazy" decoding="async" alt="Cosplay character with a tilted head, a river and boats behind" data-alt-zh="歪着头的 cosplay 角色，身后是江面和船" data-alt-tw="歪著頭的 cosplay 角色，身後是江面和船" data-alt-ja="首をかしげるコスプレキャラクター、背景に川と船" data-alt-fr="Personnage en cosplay, tête penchée, un fleuve et des bateaux derrière" data-alt-de="Cosplay-Figur mit geneigtem Kopf, dahinter Fluss und Schiffe"></figure>
+          <figure class="cs-fig"><img src="../image/alter/cosplay-7.webp" width="1600" height="1066" loading="lazy" decoding="async" alt="Cosplay character among cherry trees, one finger raised to the face" data-alt-zh="樱花树间的 cosplay 角色，一根手指抵在脸上" data-alt-tw="櫻花樹間的 cosplay 角色，一根手指抵在臉上" data-alt-ja="桜の木々の中で、指を顔に当てるコスプレキャラクター" data-alt-fr="Personnage en cosplay parmi les cerisiers, un doigt levé vers le visage" data-alt-de="Cosplay-Figur zwischen Kirschbäumen, einen Finger am Gesicht"></figure>
+          <figure class="cs-fig"><img src="../image/alter/cosplay-1.webp" width="1400" height="1158" loading="lazy" decoding="async" alt="Cosplay character with horse ears and paw gloves, reaching toward the camera" data-alt-zh="戴着马耳和猫爪手套、向镜头伸手的 cosplay 角色" data-alt-tw="戴著馬耳和貓爪手套、向鏡頭伸手的 cosplay 角色" data-alt-ja="馬の耳と肉球手袋のコスプレキャラクターが、カメラに手を伸ばしている" data-alt-fr="Personnage en cosplay aux oreilles de cheval et gants pattes, tendant la main vers l’objectif" data-alt-de="Cosplay-Figur mit Pferdeohren und Pfotenhandschuhen, die zur Kamera greift"></figure>
+        </div>
         <div class="essay-part">
         <p data-lang="en">Some people enjoy spending time alone in front of the mirror, trying different poses and taking photos of their new look. Others find themselves acting more playful, lively, or expressive than usual. Some take their characters out into the world, greet strangers, and make new memories with friends.</p>
         <p data-lang="zh">有人喜欢独自待在镜子前，试各种姿势，给新的样子拍照。有人发现自己比平时更调皮、更活泼、更愿意表达。也有人带着角色走出门，和陌生人打招呼，和朋友一起留下新的回忆。</p>
@@ -264,9 +297,10 @@
         <p data-lang="fr">Naturellement, on commence à imiter les gestes de son personnage, à trouver les poses qui lui vont et à imaginer comment il se comporterait dans le monde. Certains dessinent de nouvelles tenues et coiffures pour leurs personnages. Certains prennent des photos ou inventent des histoires. D’autres réunissent leurs personnages avec ceux de leurs amis et imaginent des scènes et des moments qui n’avaient jamais existé.</p>
         <p data-lang="de">Ganz von selbst beginnt man, die Bewegungen der Figur nachzuahmen, Posen zu finden, die zu ihr passen, und sich vorzustellen, wie sie sich in der Welt verhalten würde. Manche entwerfen neue Outfits und Frisuren für ihre Figuren. Manche fotografieren oder erfinden Geschichten. Andere bringen ihre Figuren mit Freunden zusammen und denken sich Szenen und Momente aus, die es vorher nie gab.</p>
         </div>
-        <div class="cs-figs cs-figs--2 essay-figs">
-          <figure class="cs-fig"><a href="../image/alter/cosplay-8.webp" target="_blank" rel="noopener"><img src="../image/alter/cosplay-8.webp" width="1066" height="1600" loading="lazy" decoding="async" alt="Two kigurumi characters posing together at a convention" data-alt-zh="漫展上一起合影的两个 kigurumi 角色" data-alt-tw="漫展上一起合影的兩個 kigurumi 角色" data-alt-ja="イベントで一緒にポーズをとる 2 人の kigurumi キャラクター" data-alt-fr="Deux personnages kigurumi qui posent ensemble dans une convention" data-alt-de="Zwei Kigurumi-Figuren posieren zusammen auf einer Convention"></a></figure>
-          <figure class="cs-fig"><a href="../image/alter/cosplay-13.webp" target="_blank" rel="noopener"><img src="../image/alter/cosplay-13.webp" width="1067" height="1600" loading="lazy" decoding="async" alt="Kigurumi character in boots standing under a white blossoming tree by a river" data-alt-zh="穿靴子、站在江边白花树下的 kigurumi 角色" data-alt-tw="穿靴子、站在江邊白花樹下的 kigurumi 角色" data-alt-ja="川辺の白い花の木の下に立つ、ブーツ姿の kigurumi のキャラクター" data-alt-fr="Personnage kigurumi en bottes sous un arbre aux fleurs blanches au bord d’un fleuve" data-alt-de="Kigurumi-Figur in Stiefeln unter einem weiß blühenden Baum an einem Fluss"></a></figure>
+        <div class="cs-figs cs-figs--3 essay-figs essay-figs--port">
+          <figure class="cs-fig"><img src="../image/alter/cosplay-8.webp" width="1066" height="1600" loading="lazy" decoding="async" alt="Two cosplay characters posing together at a convention" data-alt-zh="漫展上一起合影的两个 cosplay 角色" data-alt-tw="漫展上一起合影的兩個 cosplay 角色" data-alt-ja="イベントで一緒にポーズをとる 2 人のコスプレキャラクター" data-alt-fr="Deux personnages en cosplay qui posent ensemble à une convention" data-alt-de="Zwei Cosplay-Figuren posieren zusammen auf einer Convention"></figure>
+          <figure class="cs-fig"><img src="../image/alter/cosplay-9.webp" width="1066" height="1600" loading="lazy" decoding="async" alt="Two kigurumi characters with horse ears posing together in front of a kigurumi banner" data-alt-zh="kigurumi 展板前一起摆姿势的两个马耳 kigurumi 角色" data-alt-tw="kigurumi 展板前一起擺姿勢的兩個馬耳 kigurumi 角色" data-alt-ja="着ぐるみのバナーの前で一緒にポーズをとる、馬の耳の着ぐるみキャラクター 2 人" data-alt-fr="Deux personnages kigurumi aux oreilles de cheval posant ensemble devant une bannière kigurumi" data-alt-de="Zwei Kigurumi-Figuren mit Pferdeohren posieren zusammen vor einem Kigurumi-Banner"></figure>
+          <figure class="cs-fig"><img src="../image/alter/cosplay-13.webp" width="1067" height="1600" loading="lazy" decoding="async" alt="Cosplay character in boots standing under a white blossoming tree by a river" data-alt-zh="穿靴子、站在江边白花树下的 cosplay 角色" data-alt-tw="穿靴子、站在江邊白花樹下的 cosplay 角色" data-alt-ja="川辺の白い花の木の下に立つ、ブーツ姿のコスプレキャラクター" data-alt-fr="Personnage en cosplay en bottes sous un arbre en fleurs blanches au bord d’un fleuve" data-alt-de="Cosplay-Figur in Stiefeln unter einem weiß blühenden Baum am Fluss"></figure>
         </div>
         <div class="essay-part">
         <p class="essay-beat" data-lang="en">At first, we simply want to become a character we love.</p>
@@ -326,7 +360,13 @@
         <p data-lang="fr">Une photo, une performance improvisée ou une petite histoire partagée entre amis peuvent toutes devenir de nouveaux morceaux de la vie d’un personnage.</p>
         <p data-lang="de">Ein Foto, eine improvisierte Darbietung oder eine kleine Geschichte unter Freunden können alle zu neuen Teilen im Leben einer Figur werden.</p>
         </div>
-        <figure class="cs-fig essay-wide"><a href="../image/alter/cosplay-12.webp" target="_blank" rel="noopener"><img src="../image/alter/cosplay-12.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="Kigurumi character sharing a hug under cherry blossoms" data-alt-zh="在樱花树下与人拥抱的 kigurumi 角色" data-alt-tw="在櫻花樹下與人擁抱的 kigurumi 角色" data-alt-ja="桜の下でハグを交わす kigurumi のキャラクター" data-alt-fr="Personnage kigurumi qui partage un câlin sous les cerisiers en fleurs" data-alt-de="Kigurumi-Figur bei einer Umarmung unter Kirschblüten"></a></figure>
+        <div class="essay-figs essay-wide">
+          <figure class="cs-fig"><img src="../image/alter/cosplay-12.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="Cosplay character sharing a hug under cherry blossoms" data-alt-zh="在樱花树下与人拥抱的 cosplay 角色" data-alt-tw="在櫻花樹下與人擁抱的 cosplay 角色" data-alt-ja="桜の下でハグを交わすコスプレキャラクター" data-alt-fr="Personnage en cosplay partageant une étreinte sous les cerisiers en fleurs" data-alt-de="Cosplay-Figur in einer Umarmung unter Kirschblüten"></figure>
+        </div>
+        <div class="cs-figs cs-figs--2 essay-figs essay-figs--port">
+          <figure class="cs-fig"><img src="../image/alter/cosplay-2.webp" width="933" height="1400" loading="lazy" decoding="async" alt="Cosplay character in a blue skirt and boots on a rooftop at sunset" data-alt-zh="日落时分站在天台上、穿蓝色裙子和靴子的 cosplay 角色" data-alt-tw="日落時分站在天台上、穿藍色裙子和靴子的 cosplay 角色" data-alt-ja="夕暮れの屋上に立つ、青いスカートとブーツのコスプレキャラクター" data-alt-fr="Personnage en cosplay en jupe bleue et bottes sur un toit au coucher du soleil" data-alt-de="Cosplay-Figur in blauem Rock und Stiefeln auf einem Dach bei Sonnenuntergang"></figure>
+          <figure class="cs-fig"><img src="../image/alter/cosplay-10.webp" width="1067" height="1600" loading="lazy" decoding="async" alt="Cosplay character leaning on an ornate rooftop railing with towers behind at golden hour" data-alt-zh="黄昏时分倚在天台雕花栏杆上的 cosplay 角色，身后是高楼" data-alt-tw="黃昏時分倚在天台雕花欄杆上的 cosplay 角色，身後是高樓" data-alt-ja="夕暮れ、高層ビルを背に屋上の装飾柵にもたれるコスプレキャラクター" data-alt-fr="Personnage en cosplay accoudé à une rambarde ouvragée sur un toit, des tours derrière, à l’heure dorée" data-alt-de="Cosplay-Figur an einem verzierten Dachgeländer, Hochhäuser im Abendlicht dahinter"></figure>
+        </div>
         <div class="essay-part">
         <p data-lang="en">And we start to notice something interesting: when people get the chance to try being someone different, all kinds of unexpected things happen.</p>
         <p data-lang="zh">我们也开始注意到一件有趣的事：当人们有机会试着成为另一个人时，各种意想不到的事情都会发生。</p>
@@ -384,10 +424,11 @@
         <p class="essay-close" data-lang="de">Die Figuren, die wir lieben, können endlich aus ihren Geschichten treten. Und genau dort beginnen unsere eigenen.</p>
         </div>
         <div class="essay-next">
-          <a class="essay-next-link" href="../music.html#cosplay"><b><span data-lang="en">See the photos in the Cosplay section →</span><span data-lang="zh">去 Cosplay 部分看照片 →</span><span data-lang="tw">去 Cosplay 部分看照片 →</span><span data-lang="ja">Cosplay のセクションで写真を見る →</span><span data-lang="fr">Voir les photos de la section Cosplay →</span><span data-lang="de">Die Fotos im Cosplay-Bereich ansehen →</span></b><small><span data-lang="en">14 photos indoors, by the river, under cherry blossoms and at conventions</span><span data-lang="zh">14 张照片：室内、江边、樱花树下和漫展</span><span data-lang="tw">14 張照片：室內、江邊、櫻花樹下和漫展</span><span data-lang="ja">室内、川辺、桜の下、イベントでの写真 14 枚</span><span data-lang="fr">14 photos en intérieur, au bord du fleuve, sous les cerisiers et en convention</span><span data-lang="de">14 Fotos drinnen, am Fluss, unter Kirschblüten und auf Conventions</span></small></a>
+          <a class="essay-next-link" href="https://x.com/Remi_IO" target="_blank" rel="noopener"><b><span data-lang="en">More from Remi IO on X ↗</span><span data-lang="zh">在 X 上看 Remi IO 的更多内容 ↗</span><span data-lang="tw">在 X 上看 Remi IO 的更多內容 ↗</span><span data-lang="ja">X で Remi IO をもっと読む ↗</span><span data-lang="fr">Plus de Remi IO sur X ↗</span><span data-lang="de">Mehr von Remi IO auf X ↗</span></b><small>@Remi_IO</small></a>
           <a class="essay-next-link" href="https://space.bilibili.com/64731145/lists/5484715?type=season" target="_blank" rel="noopener"><b><span data-lang="en">Watch the kigurumi clips on Bilibili ↗</span><span data-lang="zh">在 B 站看 kigurumi 短片 ↗</span><span data-lang="tw">在 B 站看 kigurumi 短片 ↗</span><span data-lang="ja">Bilibili で kigurumi の動画を見る ↗</span><span data-lang="fr">Regarder les vidéos kigurumi sur Bilibili ↗</span><span data-lang="de">Die Kigurumi-Clips auf Bilibili ansehen ↗</span></b><small><span data-lang="en">30+ short clips from parks, conventions and trips</span><span data-lang="zh">30 多段短片：公园、漫展和出行</span><span data-lang="tw">30 多段短片：公園、漫展和出遊</span><span data-lang="ja">公園やイベント、おでかけの短い動画 30 本以上</span><span data-lang="fr">Plus de 30 courtes vidéos au parc, en convention et en voyage</span><span data-lang="de">Über 30 kurze Clips aus Parks, von Conventions und Ausflügen</span></small></a>
         </div>
     </article>
+    </div>
     </div>
 
     <aside class="end-cta">
@@ -453,5 +494,6 @@ try{var _sl=localStorage.getItem('siteLang');if(_sl&&T[_sl])applyLang(_sl);}catc
   </script>
 <script src="../assets/chapter-nav.js"></script>
 <script src="../assets/theme-fade.js"></script>
+  <script src="../assets/lightbox.js"></script>
 </body>
 </html>
