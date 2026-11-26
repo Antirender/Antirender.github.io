@@ -28,6 +28,33 @@
     .empty-note{color:var(--muted);font-size:.9rem;padding:1rem 0}
     .jump{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.4rem}
     .jump .chip{text-decoration:none}
+    .hero--compact h1{max-width:none}
+.jump-rail ol{list-style:none;margin:0;padding:0}
+.jump-rail a{text-decoration:none;font-weight:600}
+@media(min-width:1320px){
+  .jump-rail{position:fixed;z-index:50;top:50%;transform:translateY(-50%);left:max(16px,calc((100vw - var(--max)) / 2 - 112px));width:124px}
+  .jump-rail ol{position:relative;display:flex;flex-direction:column;gap:1.3rem}
+  .jump-rail ol::before,.jump-rail ol::after{content:"";position:absolute;left:4px;top:var(--line-top,6px);width:2px;border-radius:2px}
+  .jump-rail ol::before{height:var(--line,0px);background:var(--border)}
+  .jump-rail ol::after{height:var(--fill,0px);background:var(--accent);transition:height .3s ease}
+  .jump-rail li{position:relative;padding-left:22px}
+  .jump-rail li::before{content:"";position:absolute;z-index:1;left:0;top:50%;width:10px;height:10px;margin-top:-5px;box-sizing:border-box;border-radius:50%;border:2px solid var(--border);background:var(--bg);transition:background .25s,border-color .25s,box-shadow .25s}
+  .jump-rail li.is-past::before,.jump-rail li.is-active::before{background:var(--accent);border-color:var(--accent)}
+  .jump-rail li.is-active::before{box-shadow:0 0 0 4px var(--accent-soft)}
+  .jump-rail a{display:block;font-size:.82rem;line-height:1.3;color:var(--muted);transition:color .2s}
+  .jump-rail a:hover{color:var(--ink)}
+  .jump-rail li.is-past a{color:var(--sub)}
+  .jump-rail li.is-active a{color:var(--accent)}
+}
+@media(max-width:1319.98px){
+  .jump-rail{position:sticky;top:var(--head-h,61px);z-index:90;background:var(--header-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .jump-rail ol{position:relative;display:flex;gap:.5rem;max-width:var(--max);margin:0 auto;padding:.55rem clamp(16px,4vw,40px);overflow-x:auto;scrollbar-width:none}
+  .jump-rail ol::-webkit-scrollbar{display:none}
+  .jump-rail li{flex:none}
+  .jump-rail a{display:block;padding:.35rem .8rem;border:1px solid var(--border);border-radius:999px;background:var(--bg);font-size:.82rem;white-space:nowrap;color:var(--sub);transition:background .2s,color .2s,border-color .2s}
+  .jump-rail li.is-active a{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+}
+@media(prefers-reduced-motion:reduce){.jump-rail ol::after,.jump-rail li::before,.jump-rail a{transition:none}}
 .reel{margin:2rem 0 0}.reel video{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--border);background:#000}.reel figcaption{margin-top:.55rem;font-size:.86rem;color:var(--muted)}
     .alt-grid{display:grid;gap:clamp(14px,2vw,22px);align-items:start;margin-top:1.4rem}
     .alt-grid--2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -126,14 +153,16 @@ html:has(.lightbox[open]){overflow:hidden}
   <section class="hero hero--compact">
     <div class="wrap">
       <!-- <span class="eyebrow" data-i18n="m.eyebrow">Antirender · Original music</span> -->
-      <h1><span data-i18n="m.h1">Music first,</span><br><span class="dim" data-i18n="m.h1b">then 3D, video, games and more.</span></h1>
+      <h1><span data-i18n="m.h1">Music,</span><br><span class="dim" data-i18n="m.h1b">3D, video, games, and more</span></h1>
       <p class="lede" data-i18n="m.lede">The creative alter ego. I write, arrange and mix every track myself and release them as Antirender. 3D modeling, compositing, video editing, games, aerial photos and cosplay live here too.</p>
       <div class="hero-actions">
         <a class="btn" href="#tracks" data-i18n="m.listen">Listen to selected tracks</a>
         <a class="btn btn-outline" href="https://open.spotify.com/artist/6IjMPyKB4LeW2H3cSgZLmW" target="_blank" rel="noopener" data-i18n="m.open">Open on Spotify ↗</a>
         <a class="btn btn-outline" href="https://music.163.com/#/artist?id=33136081" target="_blank" rel="noopener" data-i18n="m.open163">NetEase Cloud Music ↗</a>
       </div>
+      <!-- moved below the hero as the following side nav (#jumpRail)
       <nav class="jump" aria-label="On this page"><a class="chip" href="#tracks" data-i18n="m.j1">Music</a><a class="chip" href="#modeling" data-i18n="m.j2">3D modeling</a><a class="chip" href="#compositing" data-i18n="m.j7">Compositing</a><a class="chip" href="#editing" data-i18n="m.j3">Video editing</a><a class="chip" href="#games" data-i18n="m.j5">Games</a><a class="chip" href="#aerial" data-i18n="m.j6">Aerial</a><a class="chip" href="#cosplay" data-i18n="m.j4">Cosplay</a></nav>
+      -->
       <figure class="reel">
         <video id="showreel" controls playsinline preload="none" poster="image/alter/showreel.webp" width="1280" height="720"><source src="image/alter/showreel-480.mp4" type="video/mp4" media="(max-width: 700px)"><source src="image/alter/showreel.mp4" type="video/mp4"></video>
         <figcaption data-i18n="m.reel">Showreel, 52 seconds: drone footage, compositing, animation and renders, cut to my track Dear Deer.</figcaption>
@@ -146,14 +175,27 @@ html:has(.lightbox[open]){overflow:hidden}
     </div>
   </section>
 
+
+  <nav class="jump-rail" id="jumpRail" aria-label="On this page">
+    <ol>
+      <li><a href="#tracks" data-i18n="m.j1">Music</a></li>
+      <li><a href="#modeling" data-i18n="m.j2">3D modeling</a></li>
+      <li><a href="#compositing" data-i18n="m.j7">Compositing</a></li>
+      <li><a href="#editing" data-i18n="m.j3">Video editing</a></li>
+      <li><a href="#games" data-i18n="m.j5">Games</a></li>
+      <li><a href="#aerial" data-i18n="m.j6">Aerial</a></li>
+      <li><a href="#cosplay" data-i18n="m.j4">Cosplay</a></li>
+    </ol>
+  </nav>
+
   <!-- Selected tracks -->
   <section class="section" id="tracks">
     <div class="wrap">
       <div class="section-head section-head--row reveal">
         <div>
           <!-- <span class="eyebrow" data-i18n="m.t.eyebrow">Selected tracks</span> -->
-          <h2><span data-i18n="m.t.h2">Start here.</span> <span class="dim" data-i18n="m.t.h2b">Fifteen tracks across five years.</span></h2>
-          <p class="lede" data-i18n="m.t.lede">The most-played tracks from each release, newest first.</p>
+          <h2><span data-i18n="m.t.h2">Five years of music</span><!-- <span class="dim" data-i18n="m.t.h2b">Fifteen tracks across five years.</span> --></h2>
+          <!-- <p class="lede" data-i18n="m.t.lede">The most-played tracks from each release, newest first.</p> -->
         </div>
       </div>
       <div class="chips" id="yearChips" role="group" aria-label="Filter by year" style="margin:0 0 1.4rem"></div>
@@ -169,7 +211,7 @@ html:has(.lightbox[open]){overflow:hidden}
     <div class="wrap">
       <div class="section-head reveal">
         <!-- <span class="eyebrow" data-i18n="m.d.eyebrow">Discography</span> -->
-        <h2><span data-i18n="m.d.h2">Seven albums,</span> <span class="dim" data-i18n="m.d.h2b">live on every major platform.</span></h2>
+        <h2><span data-i18n="m.d.h2">Seven albums</span><!-- <span class="dim" data-i18n="m.d.h2b">live on every major platform.</span> --></h2>
         <p class="lede" data-i18n="m.d.lede">On Spotify, Apple Music, YouTube Music, TIDAL, NetEase Cloud Music and more.</p>
       </div>
       <div class="sp-facade sp-facade--artist reveal"><img src="image/tracks/artist.webp" alt="" width="160" height="160" loading="lazy"><b>Anti Render</b><div class="sp-actions"><button class="btn btn-sm" type="button" data-embed="https://open.spotify.com/embed/artist/6IjMPyKB4LeW2H3cSgZLmW?utm_source=generator&amp;theme=0" data-embed-title="Spotify: Anti Render"><span aria-hidden="true">▶</span> <span data-i18n="sp.artist">Load the full catalogue</span></button><a class="btn-link" href="https://open.spotify.com/artist/6IjMPyKB4LeW2H3cSgZLmW" target="_blank" rel="noopener" data-i18n="sp.open">Open in Spotify ↗</a></div></div>
@@ -183,7 +225,7 @@ html:has(.lightbox[open]){overflow:hidden}
         <img width="1324" height="850" src="image/logic_cap.webp" alt="Logic Pro arrangement: pads, arps, bass, keys and melody layers across a multi-track session" data-i18n-alt="m.p.alt" loading="lazy">
         <div>
           <!-- <span class="eyebrow" data-i18n="m.p.eyebrow">Process</span> -->
-          <h2 style="font-size:clamp(1.5rem,1.2rem + 1.4vw,2.2rem);margin-bottom:.8rem"><span data-i18n="m.p.h2">Written from scratch,</span> <span class="dim" data-i18n="m.p.h2b">finished end to end.</span></h2>
+          <h2 style="font-size:clamp(1.5rem,1.2rem + 1.4vw,2.2rem);margin-bottom:.8rem"><span data-i18n="m.p.h2">How a track gets made</span><!-- <span class="dim" data-i18n="m.p.h2b">finished end to end.</span> --></h2>
           <!-- <p data-i18n="m.p.p1">Every track starts as a chord progression and a melody. From there I layer and structure the instruments — pads, arps, bass, keys, drums — until the arrangement carries the idea on its own.</p> -->
           <!-- <p data-i18n="m.p.p2">Mixing and basic mastering happen in the same session, so what you hear on Spotify is the same decision chain from the first sketch to the export.</p> -->
           <ul class="pairs" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1.4rem">
@@ -202,7 +244,7 @@ html:has(.lightbox[open]){overflow:hidden}
     <div class="wrap">
       <div class="section-head reveal">
         <!-- <span class="eyebrow" data-i18n="m.x.eyebrow">Where sound meets design</span> -->
-        <h2><span data-i18n="m.x.h2">The same ear,</span> <span class="dim" data-i18n="m.x.h2b">in interaction work.</span></h2>
+        <h2><span data-i18n="m.x.h2">Sound in design work</span><!-- <span class="dim" data-i18n="m.x.h2b">in interaction work.</span> --></h2>
       </div>
       <ul class="row-list reveal">
         <li>
@@ -227,7 +269,7 @@ html:has(.lightbox[open]){overflow:hidden}
   <section class="section" id="modeling">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2><span data-i18n="m.mo.h2">3D modeling,</span> <span class="dim" data-i18n="m.mo.h2b">from a single prop to a whole city.</span></h2>
+        <h2><span data-i18n="m.mo.h2">3D modeling</span><!-- <span class="dim" data-i18n="m.mo.h2b">from a single prop to a whole city.</span> --></h2>
         <p class="lede" data-i18n="m.mo.lede">Models, lit and shaded renders and short animations, from a kitbashed city to a chain reaction built in Blender.</p>
       </div>
       <div class="alt-grid alt-grid--2 reveal" data-lightbox data-collapse="6">
@@ -260,7 +302,7 @@ html:has(.lightbox[open]){overflow:hidden}
   <section class="section" id="compositing">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2><span data-i18n="m.vx.h2">Compositing,</span> <span class="dim" data-i18n="m.vx.h2b">from raw plate to finished shot.</span></h2>
+        <h2><span data-i18n="m.vx.h2">Compositing</span><!-- <span class="dim" data-i18n="m.vx.h2b">from raw plate to finished shot.</span> --></h2>
         <p class="lede" data-i18n="m.vx.lede">Shots composited in Nuke: a tracked insert with cleanup, two camera projections and a muzzle flash. Where there is a plate, the clip plays it first, then the finished shot.</p>
       </div>
       <div class="alt-grid alt-grid--2 reveal">
@@ -277,7 +319,7 @@ html:has(.lightbox[open]){overflow:hidden}
   <section class="section" id="editing">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2><span data-i18n="m.ed.h2">Video editing,</span> <span class="dim" data-i18n="m.ed.h2b">and a channel of my own.</span></h2>
+        <h2><span data-i18n="m.ed.h2">Video editing</span><!-- <span class="dim" data-i18n="m.ed.h2b">and a channel of my own.</span> --></h2>
         <p class="lede" data-i18n="m.ed.lede">I film, cut and post my own videos on Bilibili: more than 1,500 since 2021, over 1,200 hours in all and close to a million views. Most are long records of games, rides and trips; the series below show the range, and the hand-drawn animatic sits at the end.</p>
       </div>
       <ul class="row-list reveal">
@@ -299,7 +341,7 @@ html:has(.lightbox[open]){overflow:hidden}
   <section class="section" id="games">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2><span data-i18n="m.gm.h2">Games,</span> <span class="dim" data-i18n="m.gm.h2b">worlds and guides.</span></h2>
+        <h2><span data-i18n="m.gm.h2">Games</span><!-- <span class="dim" data-i18n="m.gm.h2b">worlds and guides.</span> --></h2>
         <p class="lede" data-i18n="m.gm.lede">What I make around games: a render of a Minecraft world and a decision dossier for IXION.</p>
       </div>
       <div class="alt-grid alt-grid--2 reveal" data-lightbox>
@@ -313,7 +355,7 @@ html:has(.lightbox[open]){overflow:hidden}
   <section class="section" id="aerial">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2><span data-i18n="m.ae.h2">Aerial,</span> <span class="dim" data-i18n="m.ae.h2b">autumn from above.</span></h2>
+        <h2><span data-i18n="m.ae.h2">Aerial</span><!-- <span class="dim" data-i18n="m.ae.h2b">autumn from above.</span> --></h2>
         <p class="lede" data-i18n="m.ae.lede">Drone shots of autumn leaves, farmland, a small town under low cloud and a lakeshore, plus three 360° panoramas you can look around in.</p>
       </div>
       <div class="pano-block reveal">
@@ -350,7 +392,7 @@ html:has(.lightbox[open]){overflow:hidden}
   <section class="section" id="cosplay">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2><span data-i18n="m.kg.h2">Cosplay,</span> <span class="dim" data-i18n="m.kg.h2b">the alter ego in costume.</span></h2>
+        <h2><span data-i18n="m.kg.h2">Cosplay</span><!-- <span class="dim" data-i18n="m.kg.h2b">the alter ego in costume.</span> --></h2>
         <p class="lede" data-i18n="m.kg.lede">Kigurumi, a style of cosplay with a full face mask: the character from the About page in mask, wig and outfit. Indoors, by the river, under spring cherry blossoms and at conventions. All 14 photos are in the essay below.</p>
       </div>
       <!-- gallery moved into work/second-identity.html
@@ -499,7 +541,7 @@ en: {
 'm.j6':'航拍',
 'm.mo.c7':'滚球装置 0.4 版：连锁反应的早期室内版本，2022 年。',
 'm.ed.bili':'去 B 站看我的频道 ↗',
-'m.gm.h2':'游戏，',
+'m.gm.h2':'游戏',
 'm.gm.h2b':'地图和攻略。',
 'm.gm.lede':'围绕游戏做的东西：一张 Minecraft 世界的渲染图，和一份 IXION 抉择档案。',
 'm.gm.a1':'方形 Minecraft 地形的等轴渲染：雪岭、三峰山、森林和湖泊',
@@ -507,7 +549,7 @@ en: {
 'm.gm.a2':'IXION 抉择档案的页首：章节标签和推荐、视情况、别选的图例',
 'm.gm.c2':'IXION 抉择档案：五章全部探索事件的完整分支树，标出资源拿得最多的走法和 Beyond Time and Space 成就路线。',
 'm.gm.open':'打开档案 ↗',
-'m.ae.h2':'航拍，',
+'m.ae.h2':'航拍',
 'm.ae.h2b':'从空中看秋天。',
 'm.ae.lede':'无人机拍的秋叶、农田、低云下的小镇和湖岸，还有三张可以环顾四周的 360° 全景。',
 'm.ae.a1':'秋天的树林、绿色山坡和翻耕农田的航拍',
@@ -533,7 +575,7 @@ en: {
 'm.mo.a6':'街机机柜灰模：正面、四分之三侧、侧面和背面',
 'm.mo.c6':'AlphaMax 街机机柜，模型第 0.2 版，2023 年。',
 'm.j7':'合成',
-'m.vx.h2':'合成，',
+'m.vx.h2':'合成',
 'm.vx.h2b':'从原始素材到成片。',
 'm.vx.lede':'在 Nuke 里完成的合成镜头：带清理的跟踪替换、两个摄像机投射和一次枪口火光。有原始素材的片段先播素材，再播成片。',
 'm.vx.c1':'店面：把一张照片跟踪进门边的相框，并按原片调色；招牌上的印章和最后一个字母被擦除。先播原片，再播合成。',
@@ -549,7 +591,7 @@ en: {
 'm.mo.c14':'材质：一只红色塑料杯，在白色房间里完成材质和打光，2023 年。',
 'm.mo.a15':'窗边的三个木球，各用一种不同的木纹材质',
 'm.mo.c15':'材质：在球体上试做的三种木纹，2023 年。',
-'m.mo.h2':'建模，',
+'m.mo.h2':'3D 建模',
 'm.mo.h2b':'从一件道具到一整座城市。',
 'm.mo.lede':'模型、灯光与材质渲染和短动画：从拼装建模搭出的城市，到用 Blender 做的连锁反应装置。',
 'm.ed.c5':'手绘动态分镜，2022 年。',
@@ -571,12 +613,12 @@ en: {
 'm.ed.r6c':'游戏 · 800 多个',
 'm.ed.r6t':'长录像、实测和教学',
 'm.ed.r6p':'《缺氧》《Dota 2》《战舰世界》《星露谷物语》《CS2》等游戏的完整录像，中间穿插建造实测和教学。一期讲《边缘世界》里铺地板会拖累经济的视频，播放超过 1.3 万。',
-'m.ed.h2':'剪辑，',
+'m.ed.h2':'视频剪辑',
 'm.ed.h2b':'还有我自己的频道。',
 'm.ed.lede':'我在 B 站拍摄、剪辑并发布自己的视频：2021 年至今 1500 多个，总时长超过 1200 小时，播放量接近一百万。大部分是游戏、骑行和旅行的长记录；下面几组系列能看出范围，手绘动态分镜放在最后。',
 'm.kg.a1':'戴着马耳和猫爪手套、向镜头伸手的 cosplay 角色',
 'm.kg.a2':'日落时分站在天台上、穿蓝色裙子和靴子的 cosplay 角色',
-'m.kg.h2':'Cosplay，',
+'m.kg.h2':'Cosplay',
 'm.kg.h2b':'穿上装扮的分身。',
 'm.kg.lede':'Kigurumi（kig），一种戴全脸头壳的 cosplay：“关于”页面里的那个角色，头壳、假发和服装都齐了。在室内、江边、春天的樱花树下，也在漫展上。14 张照片都放进了下面这篇随笔。',
 'm.j1':'音乐',
@@ -587,8 +629,8 @@ en: {
 'm.cta.work':'看看设计作品 →',
 'm.x.1':'收集来的声音素材库驱动生成式视觉，最终做成可交互的 Rainbow Bloom 页眉。',
 'm.eyebrow':'Antirender · 原创音乐',
-'m.h1':'音乐为主，',
-'m.h1b':'还有建模、剪辑、游戏等等。',
+'m.h1':'音乐，',
+'m.h1b':'3D、视频、游戏，还有更多',
 'm.lede':'我的创意分身。每一首曲子都由我独立作曲、编曲与混音，以 Antirender 的名义发行。建模、合成、剪辑、游戏、航拍和 cosplay 也收在这里。',
 'm.open':'在 Spotify 打开 ↗',
 'm.listen':'听精选曲目',
@@ -596,15 +638,15 @@ en: {
 'm.s2':'自发专辑',
 'm.s3':'创作与制作',
 'm.t.eyebrow':'精选曲目',
-'m.t.h2':'从这里开始。',
+'m.t.h2':'五年的音乐',
 'm.t.h2b':'五年十五首。',
 'm.t.lede':'每次发行中播放最多的曲目，最新在前。',
 'm.d.eyebrow':'全部作品',
-'m.d.h2':'七张专辑，',
+'m.d.h2':'七张专辑',
 'm.d.h2b':'全球各大平台均已上线。',
 'm.d.lede':'Spotify、Apple Music、YouTube Music、TIDAL、网易云音乐等平台都能听到。',
 'm.p.eyebrow':'创作过程',
-'m.p.h2':'从零开始写，',
+'m.p.h2':'一首歌怎么做出来',
 'm.p.h2b':'到完整成品。',
 'm.p.p1':'每首曲子都从一段和弦和一条旋律开始。然后叠加与组织乐器（pad、琶音、贝斯、键盘、鼓），直到编曲自己能承载想法。',
 'm.p.p2':'混音和基础母带在同一个工程里完成，所以你在 Spotify 听到的，就是从第一个草稿到导出的同一条决策链。',
@@ -617,7 +659,7 @@ en: {
 'm.p.4':'发行',
 'm.p.4d':'以 Antirender 自主发布到 Spotify 等平台。',
 'm.x.eyebrow':'声音与设计的交点',
-'m.x.h2':'同一双耳朵，',
+'m.x.h2':'设计里的声音',
 'm.x.h2b':'用在交互作品里。',
 'm.cta.h2':'项目需要配乐、主题或音效？',
 'm.cta.p':'我为学生短片、交互演示和游戏写原创音乐，发来需求和参考即可。',
@@ -671,7 +713,7 @@ en: {
 'm.j6':'空拍',
 'm.mo.c7':'滾球裝置 0.4 版：連鎖反應的早期室內版本，2022 年。',
 'm.ed.bili':'到 B 站看我的頻道 ↗',
-'m.gm.h2':'遊戲，',
+'m.gm.h2':'遊戲',
 'm.gm.h2b':'地圖和攻略。',
 'm.gm.lede':'圍繞遊戲做的東西：一張 Minecraft 世界的渲染圖，和一份 IXION 抉擇檔案。',
 'm.gm.a1':'方形 Minecraft 地形的等軸渲染：雪嶺、三峰山、森林和湖泊',
@@ -679,7 +721,7 @@ en: {
 'm.gm.a2':'IXION 抉擇檔案的頁首：章節標籤和推薦、視情況、別選的圖例',
 'm.gm.c2':'IXION 抉擇檔案：五章全部探索事件的完整分支樹，標出資源拿得最多的走法和 Beyond Time and Space 成就路線。以簡體中文撰寫。',
 'm.gm.open':'開啟檔案 ↗',
-'m.ae.h2':'空拍，',
+'m.ae.h2':'空拍',
 'm.ae.h2b':'從空中看秋天。',
 'm.ae.lede':'無人機拍的秋葉、農田、低雲下的小鎮和湖岸，還有三張可以環顧四周的 360° 全景。',
 'm.ae.a1':'秋天的樹林、綠色山坡和翻耕農田的空拍',
@@ -705,7 +747,7 @@ en: {
 'm.mo.a6':'街機機櫃灰模：正面、四分之三側、側面和背面',
 'm.mo.c6':'AlphaMax 街機機櫃，模型第 0.2 版，2023 年。',
 'm.j7':'合成',
-'m.vx.h2':'合成，',
+'m.vx.h2':'合成',
 'm.vx.h2b':'從原始素材到成片。',
 'm.vx.lede':'在 Nuke 裡完成的合成鏡頭：帶清理的追蹤替換、兩個攝影機投射和一次槍口火光。有原始素材的片段先播素材，再播成片。',
 'm.vx.c1':'店面：把一張照片追蹤進門邊的相框，並依原片調色；招牌上的印章和最後一個字母被擦除。先播原片，再播合成。',
@@ -721,7 +763,7 @@ en: {
 'm.mo.c14':'材質：一只紅色塑膠杯，在白色房間裡完成材質和打光，2023 年。',
 'm.mo.a15':'窗邊的三顆木球，各用一種不同的木紋材質',
 'm.mo.c15':'材質：在球體上試做的三種木紋，2023 年。',
-'m.mo.h2':'建模，',
+'m.mo.h2':'3D 建模',
 'm.mo.h2b':'從一件道具到一整座城市。',
 'm.mo.lede':'模型、燈光與材質渲染和短動畫：從拼裝建模搭出的城市，到用 Blender 做的連鎖反應裝置。',
 'm.ed.c5':'手繪動態分鏡，2022 年。',
@@ -743,12 +785,12 @@ en: {
 'm.ed.r6c':'遊戲 · 800 多支',
 'm.ed.r6t':'長錄影、實測和教學',
 'm.ed.r6p':'《缺氧》《Dota 2》《戰艦世界》《星露谷物語》《CS2》等遊戲的完整錄影，中間穿插建造實測和教學。一支講《邊緣世界》裡鋪地板會拖累經濟的影片，播放超過 1.3 萬。',
-'m.ed.h2':'剪輯，',
+'m.ed.h2':'影片剪輯',
 'm.ed.h2b':'還有我自己的頻道。',
 'm.ed.lede':'我在 B 站拍攝、剪輯並發布自己的影片：2021 年至今 1500 多支，總長超過 1200 小時，播放量接近一百萬。大部分是遊戲、騎行和旅行的長紀錄；下面幾組系列能看出範圍，手繪動態分鏡放在最後。',
 'm.kg.a1':'戴著馬耳和貓爪手套、向鏡頭伸手的 cosplay 角色',
 'm.kg.a2':'日落時分站在天台上、穿藍色裙子和靴子的 cosplay 角色',
-'m.kg.h2':'Cosplay，',
+'m.kg.h2':'Cosplay',
 'm.kg.h2b':'穿上裝扮的分身。',
 'm.kg.lede':'Kigurumi（kig），一種戴全臉頭殼的 cosplay：「關於」頁面裡的那個角色，頭殼、假髮和服裝都齊了。在室內、江邊、春天的櫻花樹下，也在漫展上。14 張照片都放進了下面這篇隨筆。',
 'm.j1':'音樂',
@@ -759,28 +801,28 @@ en: {
 'm.cta.work':'看看設計作品 →',
 'm.d.lede':'Spotify、Apple Music、YouTube Music、TIDAL、網易雲音樂等平台都聽得到。',
 'm.eyebrow':'Antirender · 原創音樂',
-'m.h1':'音樂為主，',
-'m.h1b':'還有建模、剪輯、遊戲等等。',
+'m.h1':'音樂，',
+'m.h1b':'3D、影片、遊戲，還有更多',
 'm.open':'在 Spotify 打開 ↗',
 'm.listen':'聽精選曲目',
 'm.s1':'原創曲目',
 'm.s2':'自發專輯',
 'm.s3':'創作與製作',
 'm.t.eyebrow':'精選曲目',
-'m.t.h2':'從這裡開始。',
+'m.t.h2':'五年的音樂',
 'm.t.h2b':'五年十五首。',
 'm.d.eyebrow':'全部作品',
-'m.d.h2':'七張專輯，',
+'m.d.h2':'七張專輯',
 'm.d.h2b':'全球各大平台皆已上架。',
 'm.p.eyebrow':'創作過程',
-'m.p.h2':'從零開始寫，',
+'m.p.h2':'一首歌怎麼做出來',
 'm.p.h2b':'到完整成品。',
 'm.p.1':'作曲',
 'm.p.2':'編曲',
 'm.p.3':'混音',
 'm.p.4':'發行',
 'm.x.eyebrow':'聲音與設計的交點',
-'m.x.h2':'同一雙耳朵，',
+'m.x.h2':'設計裡的聲音',
 'm.x.h2b':'用在互動作品裡。',
 'm.cta.h2':'專案需要配樂、主題或音效？',
 'cta.email':'寄信',
@@ -843,7 +885,7 @@ ja: {
 'm.j6':'空撮',
 'm.mo.c7':'ボールラン バージョン 0.4：連鎖反応の初期の屋内版。2022 年。',
 'm.ed.bili':'bilibili のチャンネルを開く ↗',
-'m.gm.h2':'ゲーム、',
+'m.gm.h2':'ゲーム',
 'm.gm.h2b':'ワールドと攻略。',
 'm.gm.lede':'ゲームまわりで作ったもの：Minecraft のワールドのレンダリングと、IXION の選択肢アーカイブ。',
 'm.gm.a1':'正方形の Minecraft 地形のアイソメトリック・レンダリング：雪の稜線、三つ峰の山、森、湖',
@@ -851,7 +893,7 @@ ja: {
 'm.gm.a2':'IXION 選択肢アーカイブの冒頭：章のタブと、推奨・状況次第・避けるべき選択肢の凡例',
 'm.gm.c2':'IXION 選択肢アーカイブ：全 5 章の探索イベントを分岐ツリーにまとめ、資源を最も多く得られる選び方と Beyond Time and Space 実績へのルートを示したもの。中国語で書かれています。',
 'm.gm.open':'アーカイブを開く ↗',
-'m.ae.h2':'空撮、',
+'m.ae.h2':'空撮',
 'm.ae.h2b':'空から見た秋。',
 'm.ae.lede':'ドローンで撮った紅葉、畑、低い雲の下の小さな町、湖岸。見回せる 360° パノラマも 3 枚。',
 'm.ae.a1':'紅葉の森と緑の丘、耕された畑の空撮',
@@ -877,7 +919,7 @@ ja: {
 'm.mo.a6':'アーケード筐体のグレーモデル：正面、斜め、側面、背面',
 'm.mo.c6':'AlphaMax のアーケード筐体、モデル バージョン 0.2。2023 年。',
 'm.j7':'コンポジット',
-'m.vx.h2':'コンポジット、',
+'m.vx.h2':'コンポジット',
 'm.vx.h2b':'素材から完成ショットまで。',
 'm.vx.lede':'Nuke で仕上げたショット：クリーンアップ付きのトラッキング合成、2 つのカメラプロジェクション、マズルフラッシュ。元素材があるクリップは、素材のあとに完成ショットが流れます。',
 'm.vx.c1':'店先：ドア横の額縁に写真をトラッキングで貼り込み、素材に合わせてグレーディング。看板のスタンプと最後の 1 文字は消しています。素材のあとに合成。',
@@ -893,7 +935,7 @@ ja: {
 'm.mo.c14':'サーフェシング：赤いプラスチックカップを白い部屋でシェーディングとライティング。2023 年。',
 'm.mo.a15':'窓辺の 3 つの木の球。それぞれ違う木のマテリアル',
 'm.mo.c15':'サーフェシング：球で試した 3 種類の木のマテリアル。2023 年。',
-'m.mo.h2':'3D モデリング、',
+'m.mo.h2':'3D モデリング',
 'm.mo.h2b':'小道具から街ひとつまで。',
 'm.mo.lede':'モデル、ライティングとサーフェシングのレンダリング、短いアニメーション。キットバッシュで組んだ街から、Blender で作った連鎖反応装置まで。',
 'm.ed.c5':'手描きのアニマティック。2022 年。',
@@ -915,12 +957,12 @@ ja: {
 'm.ed.r6c':'ゲーム · 800 本以上',
 'm.ed.r6t':'長時間プレイ、検証、解説',
 'm.ed.r6p':'Oxygen Not Included、Dota 2、World of Warships、Stardew Valley、CS2 などの通しプレイに、建築の検証や解説が混ざります。RimWorld で床を張ると経済に響く理由を話した動画は 1.3 万回再生を超えました。',
-'m.ed.h2':'映像編集、',
+'m.ed.h2':'映像編集',
 'm.ed.h2b':'そして自分のチャンネル。',
 'm.ed.lede':'bilibili で自分の動画を撮影・編集・投稿しています。2021 年から 1,500 本以上、合計 1,200 時間超、再生数は 100 万回近く。大半はゲーム、サイクリング、旅の長い記録です。下のシリーズで幅がわかり、手描きのアニマティックは最後にあります。',
 'm.kg.a1':'馬の耳と肉球手袋のコスプレキャラクターが、カメラに手を伸ばしている',
 'm.kg.a2':'夕暮れの屋上に立つ、青いスカートとブーツのコスプレキャラクター',
-'m.kg.h2':'コスプレ、',
+'m.kg.h2':'コスプレ',
 'm.kg.h2b':'衣装をまとった別人格。',
 'm.kg.lede':'着ぐるみ（kigurumi）は、顔全体を覆うマスクをかぶるコスプレのスタイルです。About ページのキャラクターを、マスク、ウィッグ、衣装までフル装備で。屋内で、川辺で、春の桜の下で、イベントで。写真 14 枚は下のエッセイにまとめました。',
 'm.j1':'音楽',
@@ -931,28 +973,28 @@ ja: {
 'm.cta.work':'デザイン作品を見る →',
 'm.d.lede':'Spotify、Apple Music、YouTube Music、TIDAL、NetEase Cloud Music などで配信中。',
 'm.eyebrow':'Antirender · オリジナル音楽',
-'m.h1':'音楽を中心に、',
-'m.h1b':'3D、映像編集、ゲームなども。',
+'m.h1':'音楽、',
+'m.h1b':'3D、映像、ゲーム、ほかにも',
 'm.open':'Spotifyで開く ↗',
 'm.listen':'選曲を聴く',
 'm.s1':'オリジナル曲',
 'm.s2':'セルフリリースアルバム',
 'm.s3':'作曲・制作',
 'm.t.eyebrow':'選曲',
-'m.t.h2':'まずはここから。',
+'m.t.h2':'5 年分の音楽',
 'm.t.h2b':'5年間の15曲。',
 'm.d.eyebrow':'ディスコグラフィ',
-'m.d.h2':'7枚のアルバム、',
+'m.d.h2':'7 枚のアルバム',
 'm.d.h2b':'世界中の主要プラットフォームで配信中。',
 'm.p.eyebrow':'制作過程',
-'m.p.h2':'ゼロから書き、',
+'m.p.h2':'1 曲ができるまで',
 'm.p.h2b':'最後まで仕上げる。',
 'm.p.1':'作曲',
 'm.p.2':'編曲',
 'm.p.3':'ミックス',
 'm.p.4':'リリース',
 'm.x.eyebrow':'音とデザインの接点',
-'m.x.h2':'同じ耳を、',
+'m.x.h2':'デザインの中の音',
 'm.x.h2b':'インタラクションに。',
 'm.cta.h2':'プロジェクトに音楽が必要ですか？',
 'cta.email':'メールする',
@@ -1015,7 +1057,7 @@ fr: {
 'm.j6':'Vues aériennes',
 'm.mo.c7':'Parcours de billes, version 0.4 : une première version en intérieur de la réaction en chaîne, 2022.',
 'm.ed.bili':'Ouvrir la chaîne sur Bilibili ↗',
-'m.gm.h2':'Jeux,',
+'m.gm.h2':'Jeux',
 'm.gm.h2b':'des mondes et des guides.',
 'm.gm.lede':'Ce que je fais autour des jeux : un rendu d’un monde Minecraft et un dossier de choix pour IXION.',
 'm.gm.a1':'Rendu isométrique d’un terrain Minecraft carré : crêtes enneigées, montagne à trois sommets, forêts et lacs',
@@ -1023,7 +1065,7 @@ fr: {
 'm.gm.a2':'Haut du dossier de choix IXION : onglets par chapitre et légende des choix recommandés, conditionnels et à éviter',
 'm.gm.c2':'Dossier de choix IXION : chaque événement d’exploration des cinq chapitres sous forme d’arbre, avec les choix qui rapportent le plus de ressources et la route vers le succès Beyond Time and Space. Rédigé en chinois.',
 'm.gm.open':'Ouvrir le dossier ↗',
-'m.ae.h2':'Vues aériennes,',
+'m.ae.h2':'Vues aériennes',
 'm.ae.h2b':'l’automne vu d’en haut.',
 'm.ae.lede':'Des prises de vue par drone : feuillage d’automne, champs, petite ville sous les nuages bas et rive d’un lac, plus trois panoramas à 360° à explorer.',
 'm.ae.a1':'Vue aérienne d’une forêt d’automne, d’une colline verte et de champs labourés',
@@ -1049,7 +1091,7 @@ fr: {
 'm.mo.a6':'Modèle gris d’une borne d’arcade de face, de trois quarts, de profil et de dos',
 'm.mo.c6':'Borne d’arcade AlphaMax, version 0.2 du modèle, 2023.',
 'm.j7':'Compositing',
-'m.vx.h2':'Compositing,',
+'m.vx.h2':'Compositing',
 'm.vx.h2b':'de la plaque brute au plan fini.',
 'm.vx.lede':'Des plans assemblés dans Nuke : une incrustation suivie avec nettoyage, deux projections caméra et un éclair de bouche. Quand il existe une plaque, le clip la montre d’abord, puis le plan fini.',
 'm.vx.c1':'Devanture : une photo suivie dans le cadre à côté de la porte et étalonnée sur la plaque ; le tampon et la dernière lettre de l’enseigne sont effacés. D’abord la plaque, puis le composite.',
@@ -1065,7 +1107,7 @@ fr: {
 'm.mo.c14':'Surfaçage : un gobelet en plastique rouge, ombré et éclairé dans une pièce blanche, 2023.',
 'm.mo.a15':'Trois sphères en bois près d’une fenêtre, chacune avec une matière de bois différente',
 'm.mo.c15':'Surfaçage : trois matières de bois essayées sur des sphères, 2023.',
-'m.mo.h2':'Modélisation 3D,',
+'m.mo.h2':'Modélisation 3D',
 'm.mo.h2b':'d’un simple objet à une ville entière.',
 'm.mo.lede':'Modèles, rendus d’éclairage et de matières, courtes animations, d’une ville en kitbash à une réaction en chaîne sous Blender.',
 'm.ed.c5':'Animatique dessinée à la main, 2022.',
@@ -1087,12 +1129,12 @@ fr: {
 'm.ed.r6c':'Jeux · plus de 800 vidéos',
 'm.ed.r6t':'Longues sessions, tests et guides',
 'm.ed.r6p':'Des sessions complètes d’Oxygen Not Included, Dota 2, World of Warships, Stardew Valley, CS2 et d’autres, avec des tests de constructions et des tutoriels en chemin. Une vidéo RimWorld sur les sols qui plombent l’économie a dépassé 13 000 vues.',
-'m.ed.h2':'Montage vidéo,',
+'m.ed.h2':'Montage vidéo',
 'm.ed.h2b':'et une chaîne à moi.',
 'm.ed.lede':'Je filme, monte et publie mes propres vidéos sur Bilibili : plus de 1 500 depuis 2021, plus de 1 200 heures au total et près d’un million de vues. La plupart sont de longs enregistrements de jeux, de sorties à vélo et de voyages ; les séries ci-dessous en montrent l’étendue, et l’animatique dessinée à la main vient à la fin.',
 'm.kg.a1':'Personnage en cosplay aux oreilles de cheval et gants pattes, tendant la main vers l’objectif',
 'm.kg.a2':'Personnage en cosplay en jupe bleue et bottes sur un toit au coucher du soleil',
-'m.kg.h2':'Cosplay,',
+'m.kg.h2':'Cosplay',
 'm.kg.h2b':'l’alter ego en costume.',
 'm.kg.lede':'Le kigurumi, un style de cosplay avec un masque intégral : le personnage de la page À propos, avec masque, perruque et tenue. En intérieur, au bord du fleuve, sous les cerisiers au printemps et en convention. Les 14 photos sont dans l’essai ci-dessous.',
 'm.j1':'Musique',
@@ -1109,8 +1151,8 @@ fr: {
 'm.p.p1':'Chaque morceau commence par une progression d’accords et une mélodie. J’empile ensuite et je structure les instruments (nappes, arpèges, basse, claviers, batterie) jusqu’à ce que l’arrangement porte l’idée à lui seul.',
 'm.p.p2':'Le mixage et le mastering de base se font dans la même session : ce que vous entendez sur Spotify suit la même chaîne de décisions, de la première esquisse à l’export.',
 'm.eyebrow':'Antirender · Musique originale',
-'m.h1':'La musique d’abord,',
-'m.h1b':'puis la 3D, la vidéo, les jeux et plus encore.',
+'m.h1':'Musique,',
+'m.h1b':'3D, vidéo, jeux, et plus',
 'm.lede':'L’alter ego créatif. J’écris, j’arrange et je mixe chaque morceau moi-même, puis je les publie sous le nom d’Antirender. La modélisation 3D, le compositing, le montage vidéo, les jeux, les vues aériennes et le cosplay sont ici aussi.',
 'm.open':'Ouvrir sur Spotify ↗',
 'm.listen':'Écouter la sélection',
@@ -1118,22 +1160,22 @@ fr: {
 'm.s2':'Albums autoproduits',
 'm.s3':'Composition & production',
 'm.t.eyebrow':'Sélection',
-'m.t.h2':'Commencez ici.',
+'m.t.h2':'Cinq ans de musique',
 'm.t.h2b':'Quinze morceaux sur cinq ans.',
 'm.t.lede':'Les morceaux les plus écoutés de chaque sortie, du plus récent au plus ancien.',
 'm.d.eyebrow':'Discographie',
-'m.d.h2':'Sept albums,',
+'m.d.h2':'Sept albums',
 'm.d.h2b':'sur toutes les grandes plateformes.',
 'm.d.lede':'Sur Spotify, Apple Music, YouTube Music, TIDAL, NetEase Cloud Music et d’autres.',
 'm.p.eyebrow':'Processus',
-'m.p.h2':'Écrit de zéro,',
+'m.p.h2':'Comment naît un morceau',
 'm.p.h2b':'fini de bout en bout.',
 'm.p.1':'Composer',
 'm.p.2':'Arranger',
 'm.p.3':'Mixer',
 'm.p.4':'Publier',
 'm.x.eyebrow':'Où le son rencontre le design',
-'m.x.h2':'La même oreille,',
+'m.x.h2':'Le son dans le design',
 'm.x.h2b':'dans le travail d’interaction.',
 'm.cta.h2':'Besoin d’un thème ou d’un son pour un projet ?',
 'm.cta.p':'J’écris de la musique originale pour films étudiants, démos interactives et jeux ; envoyez un brief et une référence.',
@@ -1187,7 +1229,7 @@ de: {
 'm.j6':'Luftaufnahmen',
 'm.mo.c7':'Kugelbahn, Version 0.4: ein früher Entwurf der Kettenreaktion im Innenraum, 2022.',
 'm.ed.bili':'Kanal auf Bilibili öffnen ↗',
-'m.gm.h2':'Spiele,',
+'m.gm.h2':'Spiele',
 'm.gm.h2b':'Welten und Guides.',
 'm.gm.lede':'Was ich rund um Spiele mache: ein Rendering einer Minecraft-Welt und ein Entscheidungsdossier für IXION.',
 'm.gm.a1':'Isometrisches Rendering eines quadratischen Minecraft-Geländes: verschneite Grate, ein dreigipfliger Berg, Wälder und Seen',
@@ -1195,7 +1237,7 @@ de: {
 'm.gm.a2':'Kopf des IXION-Entscheidungsdossiers: Kapitel-Tabs und eine Legende für empfohlene, situative und schlechte Entscheidungen',
 'm.gm.c2':'IXION-Entscheidungsdossier: alle Erkundungsereignisse der fünf Kapitel als Entscheidungsbaum, mit den Entscheidungen, die die meisten Ressourcen bringen, und dem Weg zum Erfolg Beyond Time and Space. Auf Chinesisch.',
 'm.gm.open':'Dossier öffnen ↗',
-'m.ae.h2':'Luftaufnahmen,',
+'m.ae.h2':'Luftaufnahmen',
 'm.ae.h2b':'der Herbst von oben.',
 'm.ae.lede':'Drohnenbilder von Herbstlaub, Feldern, einer Kleinstadt unter tiefen Wolken und einem Seeufer, dazu drei 360°-Panoramen zum Umsehen.',
 'm.ae.a1':'Luftaufnahme von Herbstwald, einem grünen Hügel und gepflügten Feldern',
@@ -1221,7 +1263,7 @@ de: {
 'm.mo.a6':'Graues Modell eines Arcade-Automaten von vorn, schräg, seitlich und hinten',
 'm.mo.c6':'AlphaMax-Arcade-Automat, Modellversion 0.2, 2023.',
 'm.j7':'Compositing',
-'m.vx.h2':'Compositing,',
+'m.vx.h2':'Compositing',
 'm.vx.h2b':'vom Rohmaterial zur fertigen Einstellung.',
 'm.vx.lede':'In Nuke zusammengesetzte Einstellungen: ein getrackter Einsatz mit Retusche, zwei Kameraprojektionen und ein Mündungsfeuer. Wo es eine Plate gibt, läuft sie zuerst, danach die fertige Einstellung.',
 'm.vx.c1':'Ladenfront: ein Foto in den Rahmen neben der Tür getrackt und farblich an die Plate angepasst; Stempel und letzter Buchstabe des Schilds sind wegretuschiert. Erst die Plate, dann das Composite.',
@@ -1237,7 +1279,7 @@ de: {
 'm.mo.c14':'Surfacing: ein roter Plastikbecher, schattiert und beleuchtet in einem weißen Raum, 2023.',
 'm.mo.a15':'Drei Holzkugeln am Fenster, jede mit einem anderen Holzmaterial',
 'm.mo.c15':'Surfacing: drei Holzmaterialien, an Kugeln ausprobiert, 2023.',
-'m.mo.h2':'3D-Modellierung,',
+'m.mo.h2':'3D-Modellierung',
 'm.mo.h2b':'vom einzelnen Objekt bis zur ganzen Stadt.',
 'm.mo.lede':'Modelle, Licht- und Material-Renderings und kurze Animationen, von einer Kitbash-Stadt bis zu einer Kettenreaktion in Blender.',
 'm.ed.c5':'Handgezeichnetes Animatic, 2022.',
@@ -1259,12 +1301,12 @@ de: {
 'm.ed.r6c':'Spiele · über 800 Videos',
 'm.ed.r6t':'Lange Sessions, Tests und Anleitungen',
 'm.ed.r6p':'Komplette Sessions von Oxygen Not Included, Dota 2, World of Warships, Stardew Valley, CS2 und mehr, mit Bautests und Anleitungen zwischendurch. Ein RimWorld-Video darüber, warum Böden der Wirtschaft schaden, hat über 13.000 Aufrufe.',
-'m.ed.h2':'Videoschnitt,',
+'m.ed.h2':'Videoschnitt',
 'm.ed.h2b':'und ein eigener Kanal.',
 'm.ed.lede':'Ich filme, schneide und veröffentliche eigene Videos auf Bilibili: über 1.500 seit 2021, mehr als 1.200 Stunden insgesamt und fast eine Million Aufrufe. Die meisten sind lange Aufzeichnungen von Spielen, Radtouren und Reisen; die Reihen unten zeigen die Bandbreite, und das handgezeichnete Animatic steht am Ende.',
 'm.kg.a1':'Cosplay-Figur mit Pferdeohren und Pfotenhandschuhen, die zur Kamera greift',
 'm.kg.a2':'Cosplay-Figur in blauem Rock und Stiefeln auf einem Dach bei Sonnenuntergang',
-'m.kg.h2':'Cosplay,',
+'m.kg.h2':'Cosplay',
 'm.kg.h2b':'das Alter Ego im Kostüm.',
 'm.kg.lede':'Kigurumi, eine Cosplay-Form mit Vollmaske: die Figur von der Über-mich-Seite mit Maske, Perücke und Outfit. Drinnen, am Fluss, unter Kirschblüten im Frühling und auf Conventions. Alle 14 Fotos stehen im Essay unten.',
 'm.j1':'Musik',
@@ -1285,8 +1327,8 @@ de: {
 'm.x.t2':'Drumcomputer: ein Instrument vom Berühren zum Digitalen',
 'm.x.2':'Leitfähige Touchpads lösen einen in p5.js gebauten WebGL-Drumcomputer aus.',
 'm.eyebrow':'Antirender · Eigene Musik',
-'m.h1':'Musik zuerst,',
-'m.h1b':'dann 3D, Video, Spiele und mehr.',
+'m.h1':'Musik,',
+'m.h1b':'3D, Video, Spiele und mehr',
 'm.lede':'Das kreative Alter Ego. Ich schreibe, arrangiere und mische jeden Track selbst und veröffentliche sie als Antirender. 3D-Modellierung, Compositing, Videoschnitt, Spiele, Luftaufnahmen und Cosplay sind auch hier zu finden.',
 'm.open':'Auf Spotify öffnen ↗',
 'm.listen':'Ausgewählte Tracks anhören',
@@ -1294,15 +1336,15 @@ de: {
 'm.s2':'Selbst veröffentlichte Alben',
 'm.s3':'Schreiben & Produzieren',
 'm.t.eyebrow':'Ausgewählte Tracks',
-'m.t.h2':'Hier anfangen.',
+'m.t.h2':'Fünf Jahre Musik',
 'm.t.h2b':'Fünfzehn Tracks aus fünf Jahren.',
 'm.t.lede':'Die meistgehörten Tracks jeder Veröffentlichung, die neuesten zuerst.',
 'm.d.eyebrow':'Diskografie',
-'m.d.h2':'Sieben Alben,',
+'m.d.h2':'Sieben Alben',
 'm.d.h2b':'auf allen großen Plattformen.',
 'm.d.lede':'Auf Spotify, Apple Music, YouTube Music, TIDAL, NetEase Cloud Music und weiteren Plattformen.',
 'm.p.eyebrow':'Prozess',
-'m.p.h2':'Von Grund auf geschrieben,',
+'m.p.h2':'Wie ein Track entsteht',
 'm.p.h2b':'von Anfang bis Ende fertiggestellt.',
 'm.p.p1':'Jeder Track beginnt mit einer Akkordfolge und einer Melodie. Darauf schichte und strukturiere ich die Instrumente (Pads, Arpeggios, Bass, Keys, Drums), bis das Arrangement die Idee allein trägt.',
 'm.p.p2':'Mischung und einfaches Mastering passieren in derselben Session: was Sie auf Spotify hören, folgt also derselben Entscheidungskette von der ersten Skizze bis zum Export.',
@@ -1315,7 +1357,7 @@ de: {
 'm.p.3d':'Balance, Raum und Dynamik; einfaches Mastering für die Lautheit von Streaming-Diensten.',
 'm.p.4d':'Selbst veröffentlicht auf Spotify und anderen Plattformen als Antirender.',
 'm.x.eyebrow':'Wo Klang auf Design trifft',
-'m.x.h2':'Dasselbe Ohr,',
+'m.x.h2':'Sound im Design',
 'm.x.h2b':'in der Interaktionsarbeit.',
 'm.x.1':'Eine gesammelte Klangbibliothek steuert generative Visuals, bis hin zum interaktiven Rainbow-Bloom-Header.',
 'm.cta.h2':'Brauchen Sie ein Stück, ein Thema oder einen Sound für ein Projekt?',
@@ -1339,5 +1381,6 @@ de: {
   <script src="assets/lightbox.js"></script>
   <script src="assets/collapse.js"></script>
   <script src="assets/pano.js"></script>
+  <script src="assets/jump-rail.js"></script>
 </body>
 </html>
