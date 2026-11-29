@@ -45,6 +45,7 @@ nav.primary a.active{color:var(--accent);background:var(--accent-soft)}
 .eyebrow{display:block;font-size:.82rem;font-weight:700;color:var(--accent);margin-bottom:.7rem}
 .project-hero{padding:clamp(1.5rem,4vw,3rem) 0 1.5rem;border-bottom:1px solid var(--border)}
 .project-hero h1{font-size:clamp(1.9rem,1.4rem + 2.6vw,3rem);font-weight:800;line-height:1.08;margin:0;max-width:22ch}
+.project-hero .cs-tagline{margin:.55rem 0 0;max-width:48ch;font-size:clamp(1.1rem,1rem + .6vw,1.4rem);font-weight:600;line-height:1.35;color:var(--muted)}
 .project-hero>p{color:var(--sub);margin:.9rem 0 0;max-width:var(--measure);font-size:clamp(1.02rem,.98rem + .3vw,1.15rem)}
 .project-hero .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem;margin:1.4rem 0 0;font-size:.88rem;color:var(--sub);list-style:none}
 .project-hero .meta span{display:block;padding:.6rem .8rem;background:var(--card);border:1px solid var(--border);border-radius:10px;line-height:1.45}
