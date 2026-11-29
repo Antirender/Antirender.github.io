@@ -1,0 +1,209 @@
+/* Chu-Ling's notes: a promo for Nightmare Escape told as eight days of a recovery notebook.
+   Paper by day, lake by night. The water in the dreams rises a little more every night. */
+:root{color-scheme:light;--paper:#f3efe6;--paper2:#e9e3d6;--ink:#24272c;--mute:#6a6d72;--line:#d8d1c2;--umb:#6d5a96;--rope:#9a3b3b;--night:#07090d;--lake:#16202e;--hand:"Long Cang","Caveat",cursive}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.85 "Noto Serif SC",Georgia,serif;overflow-x:clip}
+html[lang^=en] z{display:none}
+html:not([lang^=en]) e{display:none}
+html[lang^=en] body{line-height:1.7}
+a{color:inherit}
+button{font:inherit;color:inherit}
+img{max-width:100%;display:block}
+.sans{font-family:"Noto Sans SC",system-ui,sans-serif}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px max(4vw,16px);background:rgba(243,239,230,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font:14px/1.3 "Noto Sans SC",system-ui,sans-serif}
+.brand{font-weight:700;text-decoration:none;white-space:nowrap}
+.daylab{color:var(--mute);margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbtn{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #c9c1b0;background:transparent;cursor:pointer;font-size:13px;white-space:nowrap}
+.tbtn[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+body.dark .top{background:rgba(7,9,13,.86);border-color:#1d222b;color:#c9c6bf}
+body.dark .tbtn{border-color:#3a3f48}
+
+/* text column */
+main{padding-bottom:40px}
+.col{max-width:38rem;margin:0 auto;padding:0 max(5vw,18px)}
+.wide{max-width:60rem;margin:0 auto;padding:0 max(5vw,18px)}
+.day-head{padding:64px 0 8px}
+.day-head .date{font:600 15px/1.4 "Noto Sans SC",system-ui,sans-serif;color:var(--mute)}
+.day-head h1{font-size:clamp(30px,5vw,46px);line-height:1.2;margin:6px 0 0;font-weight:600}
+.p{margin:0 0 1.15em}
+.p.q{padding-left:1em;border-left:2px solid var(--line)}
+.beat{margin:2.2em 0;text-align:center;color:var(--mute);letter-spacing:.3em}
+.slow{margin:2.4em 0;font-size:1.08em}
+.gap{height:22vh}
+.place{font:600 14px/1.5 "Noto Sans SC",system-ui,sans-serif;color:var(--mute);margin:56px 0 14px;padding-top:14px;border-top:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(10px);transition:opacity 1.1s ease,transform 1.1s ease}
+.rv.in{opacity:1;transform:none}
+.big{font-size:clamp(26px,4vw,38px);line-height:1.4;margin:1.4em 0}
+.shh{font-family:var(--hand);font-size:1.3em}
+
+/* handwritten note in Chu-Ling's notebook */
+.note{position:relative;margin:2em 0;padding:18px 22px 20px 54px;background:#fbf9f3 repeating-linear-gradient(transparent 0 33px,#c9d6e6 33px 34px);background-position:0 12px;border-radius:2px;box-shadow:0 1px 0 #d9d2c2,0 8px 24px rgba(60,50,30,.08);font:24px/34px var(--hand);color:#2d3a55}
+html[lang^=en] .note{font-size:23px}
+.note::before{content:"";position:absolute;left:40px;top:0;bottom:0;width:1px;background:#e3a7a7}
+.note .nd{display:block;font:13px/34px "Noto Sans SC",system-ui,sans-serif;color:#8a93a3}
+.note s{text-decoration-thickness:2px;color:#56627a}
+.note .blank{display:inline-block;min-width:3.2em;border-bottom:2px solid #2d3a55;height:1em;vertical-align:-.1em}
+
+/* scene photo (game art) */
+.scene{position:relative;margin:48px auto;max-width:72rem;padding:0 max(3vw,12px)}
+.scene img{width:100%;height:clamp(220px,46vw,560px);object-fit:cover;border-radius:4px;filter:saturate(.65) contrast(.95)}
+.scene.dim img{filter:saturate(.45) brightness(.7)}
+.scene figcaption{font:13px/1.5 "Noto Sans SC",system-ui,sans-serif;color:var(--mute);margin-top:8px}
+
+/* paper documents */
+.doc{margin:2.4em auto;background:#fff;color:#1d1f22;box-shadow:0 1px 0 #ddd6c7,0 14px 40px rgba(50,40,20,.10);font:14px/1.7 "Noto Sans SC",system-ui,sans-serif}
+.rec{max-width:40rem;padding:26px clamp(18px,4vw,34px) 30px}
+.rec .hosp{text-align:center;font-size:19px;font-weight:700;letter-spacing:.06em}
+.rec .kind{text-align:center;font-size:13px;color:#555;margin-bottom:14px}
+.rec table{width:100%;border-collapse:collapse;font-size:13.5px}
+.rec td{border:1px solid #333;padding:6px 8px;vertical-align:top}
+.rec td.k{width:6.5em;background:#f3f3f1;white-space:nowrap}
+.rec .stamp{display:inline-block;margin-top:14px;border:2px solid #b8433b;color:#b8433b;border-radius:50%;width:84px;height:84px;text-align:center;font-size:11px;line-height:1.25;padding-top:22px;transform:rotate(-12deg);opacity:.75}
+.rec .sign{display:flex;justify-content:space-between;align-items:flex-end;margin-top:6px;gap:12px;flex-wrap:wrap}
+.rec .pen{font:26px/1.2 var(--hand);color:#1f3a7a}
+.rec .add{margin-top:16px;padding-top:10px;border-top:1px dashed #999;font:22px/1.5 var(--hand);color:#1f3a7a}
+.torn{max-width:22rem;padding:22px 24px 26px;background:#fffdf6 repeating-linear-gradient(transparent 0 27px,#d7dbe3 27px 28px);clip-path:polygon(0 3%,4% 0,9% 2%,15% 0,22% 3%,30% 1%,38% 3%,47% 0,55% 2%,63% 0,72% 3%,80% 1%,88% 3%,95% 0,100% 2%,100% 100%,0 100%);transform:rotate(-1.4deg);font:24px/28px var(--hand);color:#222}
+.torn small{font:12px/28px "Noto Sans SC",system-ui,sans-serif;color:#777}
+.smudge{filter:blur(2.4px)}
+
+/* seating chart */
+.chart{max-width:46rem;padding:22px clamp(14px,3vw,26px)}
+.chart h4{margin:0 0 4px;text-align:center;font-size:16px}
+.chart .front{text-align:center;font-size:12px;color:#666;margin-bottom:12px;border:1px solid #bbb;padding:2px}
+.seats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.seats span{border:1px solid #aaa;min-height:36px;display:grid;place-items:center;font-size:12px;text-align:center;line-height:1.2;padding:2px}
+.seats .gap{border:0;min-height:0;height:auto}
+.seats .me{background:#fff5d6;font-weight:700}
+.seats .tape{background:#fbfbfb;position:relative;color:transparent}
+.seats .tape::after{content:"";position:absolute;inset:9px 3px;background:#fefefe;box-shadow:0 0 0 1px #e4e4e4,0 1px 2px rgba(0,0,0,.12)}
+.chart .win{font-size:12px;color:#666;margin-top:8px;display:flex;justify-content:space-between}
+
+/* chat */
+.chat{max-width:24rem;margin:2.4em auto;background:#ededed;border-radius:14px;overflow:hidden;font:14px/1.5 "Noto Sans SC",system-ui,sans-serif;color:#111;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+.chat .bar{background:#f7f7f7;text-align:center;padding:10px;font-weight:600;border-bottom:1px solid #ddd}
+.chat .msgs{padding:12px;display:grid;gap:10px}
+.chat .m{display:flex;gap:8px;align-items:flex-start}
+.chat .av{width:34px;height:34px;border-radius:5px;flex:none;display:grid;place-items:center;font-size:13px;color:#fff}
+.chat .who{font-size:11px;color:#888}
+.chat .b{background:#fff;border-radius:6px;padding:7px 10px;max-width:16rem}
+.chat .sys{text-align:center;font-size:12px;color:#999}
+
+/* desk, pot, cards */
+.desk{position:relative;max-width:34rem;aspect-ratio:16/9;margin:2.4em auto;border-radius:4px;overflow:hidden;background:#b88a5a repeating-linear-gradient(176deg,rgba(90,55,25,.0) 0 9px,rgba(90,55,25,.18) 9px 11px,rgba(255,230,190,.08) 11px 19px);box-shadow:inset 0 0 60px rgba(60,30,10,.45)}
+.desk svg{position:absolute;inset:0;width:100%;height:100%}
+.desk .leaf,.desk .umb{transition:opacity 2.4s ease}
+.desk .umb{opacity:0}
+.desk.look2 .leaf{opacity:0}.desk.look2 .umb{opacity:1}
+.deskbtn{display:block;margin:-1.4em auto 2em}
+.pot{max-width:30rem;margin:2.4em auto;display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center}
+.pot svg{width:150px;height:auto}
+.pot .label{font:22px/1.45 var(--hand);color:#222}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:transparent;cursor:pointer;font:600 15px/1 "Noto Sans SC",system-ui,sans-serif;text-decoration:none}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:focus-visible,.tbtn:focus-visible,a:focus-visible{outline:3px solid #c9a227;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.center{text-align:center}
+
+/* choice */
+.choice{margin:2.6em 0;padding:22px;border:1px solid var(--line);border-radius:6px;background:var(--paper2)}
+.choice .ct{font:600 14px/1.4 "Noto Sans SC",system-ui,sans-serif;color:var(--mute);margin-bottom:12px}
+[data-if]{display:none}
+body.ch-a [data-if=a],body.ch-b [data-if=b]{display:block}
+body.ch-a .choice .row,body.ch-b .choice .row{display:none}
+
+/* easel and tin */
+.easel{position:relative;max-width:22rem;margin:2.4em auto 1em;aspect-ratio:540/500;background:#e7e0d0;box-shadow:0 0 0 10px #8b6b49,0 18px 40px rgba(0,0,0,.25)}
+.easel img{width:100%;height:100%;object-fit:cover}
+.cloth{position:absolute;inset:-14px -14px -40px;background:#f4f2ec repeating-linear-gradient(90deg,rgba(0,0,0,.025) 0 2px,transparent 2px 5px);border-radius:3px 3px 0 0;box-shadow:0 6px 18px rgba(0,0,0,.18);transform-origin:top right;transition:transform 2.2s cubic-bezier(.5,0,.2,1),opacity 2.2s;z-index:2}
+.easel.open .cloth{transform:rotate(-8deg) translate(-12%,-64%) scaleY(.4);opacity:.0}
+.tin{max-width:34rem;margin:2.4em auto;padding:22px;border-radius:12px;background:linear-gradient(135deg,#21406e,#2f5a92);box-shadow:inset 0 0 0 6px #c9a75c,inset 0 0 0 9px #21406e,0 14px 34px rgba(0,0,0,.2);color:#f4ecd8}
+.tin .lid{font:600 13px/1.4 "Noto Sans SC",system-ui,sans-serif;color:#e8d49c;margin-bottom:12px}
+.tin .items{display:grid;gap:10px}
+.tin button{display:block;width:100%;text-align:left;background:rgba(255,255,255,.08);border:1px solid rgba(232,212,156,.4);border-radius:8px;padding:12px 14px;cursor:pointer;font:15px/1.55 "Noto Serif SC",serif;color:#f4ecd8}
+.tin button[aria-expanded=true]{background:rgba(255,255,255,.16)}
+.tin .d{display:none;margin-top:6px;font-size:14px;color:#d9ccb0}
+.tin button[aria-expanded=true] .d{display:block}
+.fold{max-width:20rem;margin:1.6em auto;min-height:7rem;padding:18px;background:#fbf8ef;color:#222;box-shadow:0 8px 24px rgba(0,0,0,.12);text-align:center;transition:transform .6s,padding .6s}
+.fold .msg{font:28px/1.5 var(--hand);display:none}
+.fold.open .msg{display:block}
+.fold .ft{font:13px/1.5 "Noto Sans SC",system-ui,sans-serif;color:#777}
+.fold.open .ft{display:none}
+
+/* count to five */
+.count{margin:3em 0;padding:26px 22px;border-radius:8px;background:#11151c;color:#cdd3dc;text-align:center}
+.count .cq{margin:0 0 16px}
+.count .nums{display:flex;justify-content:center;gap:clamp(10px,3vw,22px);font:clamp(30px,6vw,44px)/1 var(--hand);min-height:1.2em;margin:6px 0 18px}
+.count .nums span{opacity:.08;transition:opacity .5s}
+.count .nums span.on{opacity:1}
+.count .btn{border-color:#8792a3;color:#e3e7ee}
+.count .cdone{margin:14px 0 0;color:#9aa4b3}
+
+/* dream: sticky full screen lake, scroll moves through the lines */
+.dream{position:relative;background:var(--night)}
+.dstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(#06080c,#0d131c 55%,#0a0e15);color:#c9ccd2}
+.dstage canvas{position:absolute;inset:0;width:100%;height:100%}
+.dstage::before{content:"";position:absolute;left:-10%;right:-10%;top:30%;height:30%;background:radial-gradient(ellipse at 50% 70%,rgba(80,100,135,.22),transparent 60%)}
+.dstage .shore{position:absolute;left:0;right:0;top:44%;height:9%;background:linear-gradient(#0e131b,#121a26);clip-path:polygon(0 60%,12% 30%,28% 52%,41% 20%,57% 48%,72% 26%,86% 50%,100% 32%,100% 100%,0 100%)}
+.dstage .surface{position:absolute;left:0;right:0;top:52%;bottom:0;background:linear-gradient(#141d2a,#0a0f17)}
+.dstage .girl{position:absolute;left:50%;top:37%;height:26%;transform:translateX(-50%);opacity:0;transition:opacity 1.6s}
+.dstage .water{position:absolute;left:0;right:0;bottom:0;height:var(--w,0%);background:linear-gradient(rgba(40,58,82,.55),rgba(8,12,18,.96));border-top:1px solid rgba(140,165,200,.35);transition:height .9s ease;backdrop-filter:blur(1.5px)}
+.dstage .flash{position:absolute;inset:0;background:#aebfdc;opacity:0;pointer-events:none;transition:opacity 1.6s ease-out}
+.dstage .flash.on{opacity:.22;transition:opacity .12s ease-in}
+.dstage.lit .girl{opacity:.85;transition:opacity .15s}
+.dlines{position:absolute;left:max(6vw,20px);right:max(6vw,20px);bottom:14svh;max-width:36rem;margin:0 auto;z-index:3}
+.dlines p{position:absolute;left:0;right:0;bottom:0;margin:0;font-size:clamp(19px,2.6vw,26px);line-height:1.6;opacity:0;transition:opacity 1.4s;text-shadow:0 1px 12px #000}
+.dlines p.on{opacity:1}
+.dlevel{position:absolute;right:max(4vw,16px);top:76px;font:12px/1.4 "Noto Sans SC",system-ui,sans-serif;color:#7d8696;z-index:3;text-align:right}
+.wake{background:#fff;color:#222;text-align:center;padding:36px 16px;font:600 15px/1.5 "Noto Sans SC",system-ui,sans-serif;letter-spacing:.2em}
+
+/* flashback: warmer paper */
+.flashback{background:#efe3cc;padding:20px 0 40px;margin:40px 0}
+.flashback .place{border-color:#d9c6a2}
+
+/* diary + reveal */
+.diary{width:min(250px,70vw);aspect-ratio:3/4;margin:2.6em auto;border-radius:3px 8px 8px 3px;background:linear-gradient(90deg,#4a1418 0 7%,#6b1f24 7% 9%,#7a2a2e 9%);box-shadow:inset -6px 0 12px rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;color:#f0dcc4;font-family:var(--hand)}
+.diary b{font-size:30px;font-weight:400}
+.diary span{font-size:19px;opacity:.85}
+.name{font-size:clamp(64px,14vw,150px);line-height:1;text-align:center;margin:.5em 0;font-weight:600;letter-spacing:.08em}
+.title-card{background:var(--night);color:#cdd0d6;padding:72px 0 80px;margin-top:60px}
+.title-card img{width:100%;max-width:60rem;margin:0 auto 34px;border-radius:4px}
+.title-card h2{font-size:clamp(40px,7vw,72px);margin:0;font-weight:600;color:#eeeae2}
+.title-card .en{color:#8e95a4;font-size:18px}
+.title-card .meta{color:#8e95a4;font:14px/1.6 "Noto Sans SC",system-ui,sans-serif;margin:16px 0 26px}
+.title-card .btn{border-color:#8e95a4;color:#e6e8ec}
+.title-card .btn.solid{background:#6d5a96;border-color:#6d5a96;color:#fff}
+
+/* next page */
+.next{max-width:38rem;margin:70px auto 0;padding:0 max(5vw,18px)}
+.next a.go{display:block;padding:22px 24px;border:1px solid var(--ink);border-radius:8px;text-decoration:none}
+.next a.go small{display:block;font:13px/1.4 "Noto Sans SC",system-ui,sans-serif;color:var(--mute)}
+.next a.go b{font-size:22px;font-weight:600}
+.next a.go:hover{background:var(--paper2)}
+.next .prev{display:inline-block;margin-top:14px;font:14px "Noto Sans SC",system-ui,sans-serif;color:var(--mute)}
+footer{padding:50px max(5vw,18px) 60px;font:13px/1.7 "Noto Sans SC",system-ui,sans-serif;color:var(--mute)}
+footer .in{max-width:60rem;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+body.dark,body.dark footer{background:var(--night);color:#8e95a4}
+body.dark .next a.go{border-color:#5a6270;color:#d8dbe0}
+body.dark .next a.go:hover{background:#121720}
+
+/* cover */
+.cover{min-height:calc(100svh - 57px);display:grid;align-content:center;padding:50px 0}
+.cover h1{font-size:clamp(40px,7vw,70px);line-height:1.15;margin:0 0 10px;font-weight:600}
+.cover .sub{color:var(--mute);margin:0 0 26px}
+.cover .card{max-width:26rem;margin:30px 0;padding:18px 20px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.08);font:14px/1.6 "Noto Sans SC",system-ui,sans-serif}
+.cover .card .pen{font:26px/1.35 var(--hand);color:#1f3a7a;margin-top:6px}
+.toc{list-style:none;margin:30px 0 0;padding:0;font:14px/1.5 "Noto Sans SC",system-ui,sans-serif}
+.toc li{display:flex;gap:14px;padding:9px 0;border-top:1px solid var(--line)}
+.toc li span:first-child{color:var(--mute);min-width:7.5em}
+.toc a{text-decoration:none}
+.toc li.read a::after{content:" ✓";color:var(--mute)}
+.warn{font:13px/1.6 "Noto Sans SC",system-ui,sans-serif;color:var(--mute);max-width:34rem}
+
+.sticky{max-width:19rem;margin:2.4em auto;padding:18px 18px 22px;background:#fbe98f;box-shadow:0 10px 24px rgba(80,60,0,.16);transform:rotate(1.6deg);font:22px/1.5 var(--hand);color:#3a3320}
+.boom{height:1px}
+@media(max-width:560px){body{font-size:16px}.pot{grid-template-columns:96px minmax(0,1fr)}.pot svg{width:96px}.seats span{font-size:10px;min-height:30px}.note{padding-left:46px;font-size:21px}.note::before{left:34px}.daylab{display:none}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.dlines p,.dstage .water,.dstage .flash,.cloth,.desk .leaf,.desk .umb{transition:none}}
