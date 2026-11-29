@@ -199,7 +199,7 @@ html:has(.lightbox[open]){overflow:hidden}
         </div>
       </div>
       <div class="chips" id="yearChips" role="group" aria-label="Filter by year" style="margin:0 0 1.4rem"></div>
-      <div class="track-grid reveal" id="trackGrid" data-collapse="12"></div>
+      <div class="track-grid reveal" id="trackGrid" data-collapse="9"></div>
       <a class="alt-link alt-link--row reveal" href="work/dear-deer.html"><span data-i18n="m.t.cs">How Dear Deer was made &rarr;</span><small data-i18n="m.t.css">From a 2021 sketch to the 2026 release, with before and after clips</small></a>
       <p class="art-credit"><span data-i18n="art.credit">Cover art by </span><a href="https://tataqwq233.carrd.co" target="_blank" rel="noopener" data-i18n="art.name">TaTa (tataqwq233) ↗</a></p>
       <noscript><p class="empty-note">Enable JavaScript to see the track list, or <a href="https://open.spotify.com/artist/6IjMPyKB4LeW2H3cSgZLmW">open the artist page on Spotify</a>.</p></noscript>
@@ -448,7 +448,8 @@ html:has(.lightbox[open]){overflow:hidden}
 
   <script>
 /* ===== Track list — add a line here to add a card =====
-   id: Spotify track id · title · date (YYYY-MM-DD) · length · note (optional; 'Latest release' and 'Album track' are translated) */
+   id: Spotify track id · title · date (YYYY-MM-DD) · length · note (optional; 'Latest release' and 'Album track' are translated)
+   Under "All", the tracks in PICKS come first in this order; the rest follow by date. A year filter sorts by date. */
 var TRACKS = [
   { id: '6lwfu8koKFhQXWRrKs7wYO', title: 'September Oath',           date: '2026-10-13', len: '3:48', note: 'Latest release' },
   { id: '1x9cwZclgWFJTPFpwgvHFd', title: 'Dear Deer',                date: '2026-02-12', len: '3:23' },
@@ -464,8 +465,13 @@ var TRACKS = [
   { id: '4BNqkC1pOYKu6hGPsPZhsV', title: 'Glass Heart',              date: '2022-02-10', len: '4:36', note: 'Album track' },
   { id: '3eyVw8blyZOA2VnAHIGFMT', title: 'Made for Fire',            date: '2021-10-07', len: '4:02', note: 'Album track' },
   { id: '5kDhf8RWqXGpy8DEkQvioU', title: 'Ground Ensemble',          date: '2021-10-07', len: '4:02', note: 'Album track' },
-  { id: '5xrvkfstqZ9YFsX2xRq5a1', title: 'Sensor Hot',               date: '2021-10-07', len: '3:54', note: 'Album track' }
+  { id: '5xrvkfstqZ9YFsX2xRq5a1', title: 'Sensor Hot',               date: '2021-10-07', len: '3:54', note: 'Album track' },
+  { id: '1vvtjvIHeh1aS6vRJtVbSV', title: 'Ws7!jend;',                date: '2023-07-26', len: '3:19', note: 'Album track' },
+  { id: '6uQ3iDLfCv6nfZIOscFbTl', title: 'M.O.R.P.H.',               date: '2023-07-26', len: '2:52', note: 'Album track' },
+  { id: '1AnOZgBnOQMQyc37D70toO', title: 'TATA QAQ',                 date: '2022-12-05', len: '3:08' },
+  { id: '3l9TGF3jRCkNFw0gKaV9RH', title: 'Break Up Tonight',         date: '2022-02-10', len: '9:48', note: 'Album track' }
 ];
+var PICKS = ['September Oath', 'Dear Deer', 'T.T', "I'm fine if You're Mine", 'Ws7!jend;', 'TATA QAQ', 'M.O.R.P.H.', 'Break Up Tonight', 'Made for Fire'];
 
 (function () {
   var grid = document.getElementById('trackGrid');
@@ -477,7 +483,7 @@ var TRACKS = [
   function card(t) {
     var y = t.date.slice(0, 4), m = MONTHS[parseInt(t.date.slice(5, 7), 10) - 1];
     var note = t.note ? '<span' + (NOTES[t.note] ? ' data-i18n="' + NOTES[t.note] + '"' : '') + '>' + esc(t.note) + '</span> · ' : '';
-    return '<div class="track-card" data-cat="' + y + '">' +
+    return '<div class="track-card" data-cat="' + y + '" data-date="' + t.date + '" data-pick="' + PICKS.indexOf(t.title) + '">' +
       /* '<span class="eyebrow" data-i18n="m.card.eye">Original track</span>' + */
       '<h3>' + esc(t.title) + '</h3>' +
       '<span class="card-cat">' + note + '<span data-i18n-date="' + t.date.slice(0, 7) + '">' + m + ' ' + y + '</span> · ' + esc(t.len) + '</span>' +
@@ -492,10 +498,22 @@ var TRACKS = [
   var years = []; TRACKS.forEach(function (t) { var y = t.date.slice(0, 4); if (years.indexOf(y) === -1) years.push(y); });
   chips.innerHTML = '<button class="chip active" type="button" data-filter="all" data-i18n="m.all">All</button>' +
     years.map(function (y) { return '<button class="chip" type="button" data-filter="' + y + '">' + y + '</button>'; }).join('');
+  /* "All" puts the picks first; a single year is plain newest first */
+  function order(all) {
+    var cards = Array.prototype.slice.call(grid.children);
+    cards.sort(function (a, b) {
+      var pa = +a.getAttribute('data-pick'), pb = +b.getAttribute('data-pick');
+      if (all && (pa > -1 || pb > -1)) return (pa < 0 ? 99 : pa) - (pb < 0 ? 99 : pb);
+      return b.getAttribute('data-date').localeCompare(a.getAttribute('data-date'));
+    });
+    cards.forEach(function (c) { grid.appendChild(c); });
+  }
+  order(true);
   chips.addEventListener('click', function (e) {
     var b = e.target.closest('.chip'); if (!b) return;
     var want = b.getAttribute('data-filter');
     chips.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('active', c === b); });
+    order(want === 'all');
     grid.querySelectorAll('[data-cat]').forEach(function (el) { el.classList.toggle('is-hidden', want !== 'all' && el.getAttribute('data-cat') !== want); });
   });
 })();
