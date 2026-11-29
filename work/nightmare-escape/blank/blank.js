@@ -172,4 +172,6 @@
   });
 
   setLang(pick());
+  /* sprite idle (breathing and blinking) lives in idle.js */
+  var idle=document.createElement('script');idle.src='idle.js';document.body.appendChild(idle);
 })();

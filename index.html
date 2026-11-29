@@ -83,7 +83,8 @@
         <button class="hero-fig hero-fig-secondary" id="heroFigSecondary" type="button" aria-label="Switch identity" data-i18n-alt="hero.switch">
           <img src="image/inner.webp" alt="Antirender" id="heroImgSecondary" width="780" height="1040">
         </button>
-        <span class="hero-tip" data-i18n="hero.tip" style="position:absolute;bottom:-1.6rem;left:0;white-space:nowrap">Click a figure to switch persona</span>
+        <!-- <span class="hero-tip" data-i18n="hero.tip" style="position:absolute;bottom:-1.6rem;left:0;white-space:nowrap">Click a figure to switch persona</span> -->
+        <button class="hero-switch" id="heroSwitch" type="button" data-i18n="hero.toAr">Switch to Antirender ⇄</button>
       </div>
     </div>
   </section>
@@ -186,9 +187,9 @@
         <li>
           <a class="row row--thumb" href="work/physical-computing.html">
             <span class="row-cat" data-i18n="row.lamp.cat">Physical computing</span>
-            <span class="row-main"><span class="row-title" data-i18n="row.lamp.t">Comfort Lamp: sensor-driven ambient lamp</span><p data-i18n="card.physical.desc">A sensor-driven ambient lamp inside a 3D-printed scene. Temperature, humidity and light map to colour states; a ProtoPie mobile UI replaces the LCD.</p></span>
+            <span class="row-main"><span class="row-title"><span data-i18n="row.lamp.t">Comfort Lamp: sensor-driven ambient lamp</span> <span class="year">(2025)</span></span><p data-i18n="card.physical.desc">A sensor-driven ambient lamp inside a 3D-printed scene. Temperature, humidity and light map to colour states; a ProtoPie mobile UI replaces the LCD.</p></span>
             <span class="row-thumb"><img src="work/physical-computing/thumb-336.webp" alt="" width="168" height="105" loading="lazy"></span>
-            <span class="row-side"><span class="year">2025</span><span>&rarr;</span></span>
+            <span class="row-side"><!-- <span class="year">2025</span> --><span>&rarr;</span></span>
           </a>
         </li>
         <!-- Moved off the home page: these projects are listed on work.html. Kept commented out for reference.
@@ -238,12 +239,12 @@
         <h2><span data-i18n="how.h2">How I work</span><!-- <span class="dim" data-i18n="how.h2b">A builder by habit.</span> --></h2>
       </div>
       <ul class="pairs reveal">
-        <li><b data-i18n="how.1">Prototyper</b><span data-i18n="how.1d">From Figma to working HTML/CSS/JS in days: every project ships as something you can click.</span></li>
-        <li><b data-i18n="how.2">Researcher</b><span data-i18n="how.2d">Interviews, usability tests, and decisions written down so iteration has evidence behind it.</span></li>
-        <li><b data-i18n="how.3">Front-end builder</b><span data-i18n="how.3d">Responsive, accessible pages; React and auth when the product needs them.</span></li>
-        <li><b data-i18n="how.4">Physical computing</b><span data-i18n="how.4d">Arduino, sensors, NeoPixels, 3D-printed housings, ProtoPie mobile control.</span></li>
-        <li><b data-i18n="how.5">Sound &amp; visuals</b><span data-i18n="how.5d">Sound-reactive p5.js sketches; music composition and production as Antirender.</span></li>
-        <li><b data-i18n="how.6">Camera &amp; drone</b><span data-i18n="how.6d">Aerial footage, event video and post-production since 2021.</span></li>
+        <li><b data-i18n="how.1">Prototyper</b><span data-i18n="how.1d">From Figma to working HTML/CSS/JS in days: every project ships as something you can click.</span><a class="pair-link" href="work/nightmare-hub.html">Trafalgar Labyrinth &rarr;</a></li>
+        <li><b data-i18n="how.2">Researcher</b><span data-i18n="how.2d">Interviews, usability tests, and decisions written down so iteration has evidence behind it.</span><a class="pair-link" href="work/snapchat.html"><span data-i18n="t.snap">Snapchat Data Transparency</span> &rarr;</a></li>
+        <li><b data-i18n="how.3">Front-end builder</b><span data-i18n="how.3d">Responsive, accessible pages; React and auth when the product needs them.</span><a class="pair-link" href="work/moodpeek.html">MoodPeek Pro &rarr;</a></li>
+        <li><b data-i18n="how.4">Physical computing</b><span data-i18n="how.4d">Arduino, sensors, NeoPixels, 3D-printed housings, ProtoPie mobile control.</span><a class="pair-link" href="work/physical-computing.html"><span data-i18n="t.lamp">Comfort Lamp</span> &rarr;</a></li>
+        <li><b data-i18n="how.5">Sound &amp; visuals</b><span data-i18n="how.5d">Sound-reactive p5.js sketches; music composition and production as Antirender.</span><a class="pair-link" href="work/interactive-prototype.html">Media, Motion &amp; the Body &rarr;</a><a class="pair-link" href="work/dear-deer.html">Dear Deer &rarr;</a></li>
+        <li><b data-i18n="how.6">Camera &amp; drone</b><span data-i18n="how.6d">Aerial footage, event video and post-production since 2021.</span><a class="pair-link" href="music.html#aerial"><span data-i18n="how.6l">Aerial photos</span> &rarr;</a></li>
       </ul>
     </div>
   </section>
@@ -259,23 +260,39 @@
         </div>
         <!-- moved below the list: <a class="btn btn-outline" href="music.html" data-i18n="music.all">All music &rarr;</a> -->
       </div>
+      <!-- Earlier picks, replaced by the newest releases:
       <div class="card-grid card-grid--3 reveal">
         <div class="track-card">
-          <!-- <span class="eyebrow" data-i18n="music.track">Original track</span> -->
           <h3>I'm fine if You're Mine</h3>
           <span class="card-cat"><span data-i18n="music.single">Single</span> · 2026 · 3:19</span>
           <div class="sp-facade"><img src="image/tracks/6RBtBXukNVfRCsReW6CzhI.webp" alt="" width="120" height="120" loading="lazy"><div class="sp-actions"><button class="btn btn-sm" type="button" data-embed="https://open.spotify.com/embed/track/6RBtBXukNVfRCsReW6CzhI?utm_source=generator&amp;theme=0" data-embed-title="Spotify: I'm fine if You're Mine"><span aria-hidden="true">▶</span> <span data-i18n="sp.play">Play here</span></button><a class="btn-link" href="https://open.spotify.com/track/6RBtBXukNVfRCsReW6CzhI" target="_blank" rel="noopener" data-i18n="sp.open">Open in Spotify ↗</a></div></div>
         </div>
         <div class="track-card">
-          <!-- <span class="eyebrow" data-i18n="music.track">Original track</span> -->
           <h3>Chase the Unknown</h3>
           <span class="card-cat">2024 · 4:07</span>
           <div class="sp-facade"><img src="image/tracks/2V5MOhPa6JYTVQf4XcUzUM.webp" alt="" width="120" height="120" loading="lazy"><div class="sp-actions"><button class="btn btn-sm" type="button" data-embed="https://open.spotify.com/embed/track/2V5MOhPa6JYTVQf4XcUzUM?utm_source=generator&amp;theme=0" data-embed-title="Spotify: Chase the Unknown"><span aria-hidden="true">▶</span> <span data-i18n="sp.play">Play here</span></button><a class="btn-link" href="https://open.spotify.com/track/2V5MOhPa6JYTVQf4XcUzUM" target="_blank" rel="noopener" data-i18n="sp.open">Open in Spotify ↗</a></div></div>
         </div>
         <div class="track-card">
-          <!-- <span class="eyebrow" data-i18n="music.track">Original track</span> -->
           <h3>T.T</h3>
           <span class="card-cat">2024 · 3:17</span>
+          <div class="sp-facade"><img src="image/tracks/1c75fmmHDbCGNg96YtraxE.webp" alt="" width="120" height="120" loading="lazy"><div class="sp-actions"><button class="btn btn-sm" type="button" data-embed="https://open.spotify.com/embed/track/1c75fmmHDbCGNg96YtraxE?utm_source=generator&amp;theme=0" data-embed-title="Spotify: T.T"><span aria-hidden="true">▶</span> <span data-i18n="sp.play">Play here</span></button><a class="btn-link" href="https://open.spotify.com/track/1c75fmmHDbCGNg96YtraxE" target="_blank" rel="noopener" data-i18n="sp.open">Open in Spotify ↗</a></div></div>
+        </div>
+      </div>
+      -->
+      <div class="card-grid card-grid--3 reveal">
+        <div class="track-card">
+          <h3>September Oath</h3>
+          <span class="card-cat"><span data-i18n="music.single">Single</span> · 2026 · 3:48</span>
+          <div class="sp-facade"><img src="image/tracks/6lwfu8koKFhQXWRrKs7wYO.webp" alt="" width="120" height="120" loading="lazy"><div class="sp-actions"><button class="btn btn-sm" type="button" data-embed="https://open.spotify.com/embed/track/6lwfu8koKFhQXWRrKs7wYO?utm_source=generator&amp;theme=0" data-embed-title="Spotify: September Oath"><span aria-hidden="true">▶</span> <span data-i18n="sp.play">Play here</span></button><a class="btn-link" href="https://open.spotify.com/track/6lwfu8koKFhQXWRrKs7wYO" target="_blank" rel="noopener" data-i18n="sp.open">Open in Spotify ↗</a></div></div>
+        </div>
+        <div class="track-card">
+          <h3>Dear Deer</h3>
+          <span class="card-cat"><span data-i18n="music.single">Single</span> · 2026 · 3:23</span>
+          <div class="sp-facade"><img src="image/tracks/1x9cwZclgWFJTPFpwgvHFd.webp" alt="" width="120" height="120" loading="lazy"><div class="sp-actions"><button class="btn btn-sm" type="button" data-embed="https://open.spotify.com/embed/track/1x9cwZclgWFJTPFpwgvHFd?utm_source=generator&amp;theme=0" data-embed-title="Spotify: Dear Deer"><span aria-hidden="true">▶</span> <span data-i18n="sp.play">Play here</span></button><a class="btn-link" href="https://open.spotify.com/track/1x9cwZclgWFJTPFpwgvHFd" target="_blank" rel="noopener" data-i18n="sp.open">Open in Spotify ↗</a></div></div>
+        </div>
+        <div class="track-card">
+          <h3>T.T</h3>
+          <span class="card-cat"><span data-i18n="music.single">Single</span> · 2024 · 3:17</span>
           <div class="sp-facade"><img src="image/tracks/1c75fmmHDbCGNg96YtraxE.webp" alt="" width="120" height="120" loading="lazy"><div class="sp-actions"><button class="btn btn-sm" type="button" data-embed="https://open.spotify.com/embed/track/1c75fmmHDbCGNg96YtraxE?utm_source=generator&amp;theme=0" data-embed-title="Spotify: T.T"><span aria-hidden="true">▶</span> <span data-i18n="sp.play">Play here</span></button><a class="btn-link" href="https://open.spotify.com/track/1c75fmmHDbCGNg96YtraxE" target="_blank" rel="noopener" data-i18n="sp.open">Open in Spotify ↗</a></div></div>
         </div>
       </div>
@@ -320,6 +337,9 @@
 window.PAGE_T = {
 en: {
 'ar.place':'Sheridan College · Oakville, ON',
+'hero.toAr':'Switch to Antirender ⇄',
+'hero.toYy':'Switch to Yiyang ⇄',
+'how.6l':'Aerial photos',
 'hero.tip':'Click a figure to switch persona',
 'ar.eyebrow':'Antirender · Original music · Since 2019',
 'ar.h1':'Antirender.',
@@ -334,6 +354,9 @@ en: {
 'hero.place':'谢尔丹学院 · 安大略省奥克维尔',
 'ar.place':'谢尔丹学院 · 安大略省奥克维尔',
 'row.lamp.cat':'物理计算',
+'hero.toAr':'切换到 Antirender ⇄',
+'hero.toYy':'切换到 Yiyang ⇄',
+'how.6l':'航拍作品',
 'hero.tip':'点击人像切换身份',
 'ar.eyebrow':'Antirender · 原创音乐 · 2019 年至今',
 'ar.h1':'Antirender。',
@@ -427,6 +450,9 @@ en: {
 'hero.place':'謝爾丹學院 · 安大略省奧克維爾',
 'ar.place':'謝爾丹學院 · 安大略省奧克維爾',
 'row.lamp.cat':'實體運算',
+'hero.toAr':'切換到 Antirender ⇄',
+'hero.toYy':'切換到 Yiyang ⇄',
+'how.6l':'空拍作品',
 'hero.tip':'點擊人像切換身份',
 'ar.eyebrow':'Antirender · 原創音樂 · 2019 年至今',
 'ar.h1':'Antirender。',
@@ -520,6 +546,9 @@ ja: {
 'hero.place':'シェリダンカレッジ · オンタリオ',
 'ar.place':'シェリダンカレッジ · オンタリオ',
 'row.lamp.cat':'フィジカルコンピューティング',
+'hero.toAr':'Antirender に切り替え ⇄',
+'hero.toYy':'Yiyang に切り替え ⇄',
+'how.6l':'空撮作品',
 'hero.tip':'フィギュアをクリックして切替',
 'ar.eyebrow':'Antirender · オリジナル音楽 · 2019年〜',
 'ar.h1':'Antirender。',
@@ -628,6 +657,9 @@ fr: {
 'row.client.desc':'Un vrai brief commercial : conçu et développé en trois itérations pour un studio d’art et de design dirigé par des enseignants.',
 'row.gsgc.desc':'Site de campus pensé d’abord pour le mobile : plan du site, personas et trois séries de maquettes avant le développement.',
 'row.interactive.desc':'Circuits en ruban de cuivre, visualisations sonores p5.js et une boîte à rythmes Makey Makey.',
+'hero.toAr':'Passer à Antirender ⇄',
+'hero.toYy':'Passer à Yiyang ⇄',
+'how.6l':'Photos aériennes',
 'hero.tip':'Cliquez sur une figure pour changer de persona',
 'ar.eyebrow':'Antirender · Musique originale · Depuis 2019',
 'ar.h1':'Antirender.',
@@ -753,6 +785,9 @@ de: {
 'how.4d':'Arduino, Sensoren, NeoPixels, 3D-gedruckte Gehäuse, mobile Steuerung mit ProtoPie.',
 'how.5d':'Klangreaktive p5.js-Sketches; Komposition und Musikproduktion als Antirender.',
 'how.6d':'Luftaufnahmen, Eventvideos und Postproduktion seit 2021.',
+'hero.toAr':'Zu Antirender wechseln ⇄',
+'hero.toYy':'Zu Yiyang wechseln ⇄',
+'how.6l':'Luftaufnahmen',
 'hero.tip':'Auf eine Figur klicken, um die Persona zu wechseln',
 'ar.eyebrow':'Antirender · Eigene Musik · Seit 2019',
 'ar.lede':'Das Alter Ego für die kreative Arbeit, die in keine Fallstudie passt: 36 eigene Tracks auf 7 selbst veröffentlichten Alben, geschrieben, arrangiert und gemischt in Logic Pro und Ableton Live. Dazu kommen 3D-Modellierung, Videoschnitt, Spiele, Luftaufnahmen und Cosplay.',
@@ -832,6 +867,8 @@ de: {
       var k=el.getAttribute('data-i18n');
       el.setAttribute('data-i18n',p.prefix+k.slice(k.indexOf('.')+1));
     });
+    var sw=document.getElementById('heroSwitch');
+    if(sw)sw.setAttribute('data-i18n',primaryId==='outer'?'hero.toAr':'hero.toYy');
     if(window.siteI18n)window.siteI18n.refresh();
     cta1.href=p.cta1; cta2.href=p.cta2;
     if(p.cta2dl){cta2.setAttribute('download','');cta2.removeAttribute('target');cta2.removeAttribute('rel');}
@@ -855,6 +892,18 @@ de: {
   }
   figPrimary.addEventListener('click',doSwap);
   figSecondary.addEventListener('click',doSwap);
+  /* the button under the figures does the same, and the back figure hops once to show it can be clicked */
+  var swBtn=document.getElementById('heroSwitch');
+  if(swBtn)swBtn.addEventListener('click',function(){doSwap();try{localStorage.setItem('personaSeen','1')}catch(e){}});
+  figSecondary.addEventListener('click',function(){try{localStorage.setItem('personaSeen','1')}catch(e){}});
+  var seen=null;try{seen=localStorage.getItem('personaSeen')}catch(e){}
+  if(!seen&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    setTimeout(function(){
+      if(swapping||figSecondary.getBoundingClientRect().bottom<0)return;
+      figSecondary.classList.add('nudge');
+      setTimeout(function(){figSecondary.classList.remove('nudge')},2000);
+    },2400);
+  }
 })();
   </script>
 </body>
