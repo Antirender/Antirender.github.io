@@ -110,6 +110,30 @@
     });
   });
 
+  /* visual novel scenes: click or press Enter to advance */
+  $$('.vn').forEach(function(vn){
+    var box=$('.vn-in',vn),fig=$('.vn-fig',vn),bg=$('.vn-bg',vn),nm=$('.vn-name',vn),ln=$('.vn-line',vn),hint=$('.vn-hint',vn),lines=$$('.vn-src > div',vn),i=-1,cur=fig.getAttribute('src');
+    lines.forEach(function(l){var f=l.getAttribute('data-fig');if(f&&f!=='none'){var im=new Image();im.src='img/fig/'+f+'.webp'}});
+    function show(k){
+      var l=lines[k];i=k;
+      var n=(l.getAttribute('data-n')||'').split('|');
+      nm.innerHTML=n[0]?'<z>'+n[0]+'</z><e>'+(n[1]||n[0])+'</e>':'';
+      ln.innerHTML=l.innerHTML;ln.classList.toggle('nar',!n[0]);
+      var f=l.getAttribute('data-fig'),b=l.getAttribute('data-bg');
+      if(b)bg.src='img/'+b+'.webp';
+      fig.classList.toggle('side',l.hasAttribute('data-side'));
+      if(f==='none'){fig.classList.add('out');cur=null}
+      else if(f){var src='img/fig/'+f+'.webp';if(src!==cur){cur=src;if(RM){fig.src=src;fig.classList.remove('out')}else{fig.classList.add('out');setTimeout(function(){fig.src=src;fig.classList.remove('out')},160)}}else fig.classList.remove('out')}
+      if(l.hasAttribute('data-thunder')&&k>0){flashScreen();thunder(1,1)}
+      hint.innerHTML=k<lines.length-1?'<z>点击继续 ▼</z><e>Tap to continue ▼</e>':'<z>（完）</z><e>(end)</e>';
+    }
+    function next(){if(i<lines.length-1)show(i+1)}
+    box.addEventListener('click',next);
+    box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}});
+    var rs=$('.vn-cap button',vn);if(rs)rs.addEventListener('click',function(){show(0)});
+    show(0);
+  });
+
   /* dreams */
   $$('.dream').forEach(function(sec){
     var st=$('.dstage',sec),lines=$$('.dlines p',sec),water=$('.water',st),fl2=$('.flash',st);
