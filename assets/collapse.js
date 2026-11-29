@@ -7,8 +7,13 @@
 
   /* Own styles, so the fold works even with an older cached stylesheet. */
   var css = document.createElement('style');
-  css.textContent = '.is-folded{display:none!important}.fold-bar{display:flex;justify-content:center;margin-top:1.2rem}.fold-bar[hidden]{display:none}';
+  css.textContent = '.is-folded{display:none!important}.fold-bar{display:flex;justify-content:center;margin-top:1.2rem}.fold-bar[hidden]{display:none}' +
+    '.fold-in{animation:foldIn .55s cubic-bezier(.2,.7,.2,1) both}.fold-out{animation:foldOut .22s ease-in both;pointer-events:none}' +
+    '@keyframes foldIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}' +
+    '@keyframes foldOut{to{opacity:0;transform:translateY(10px)}}' +
+    '@media(prefers-reduced-motion:reduce){.fold-in,.fold-out{animation:none}}';
   document.head.appendChild(css);
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var TEXT = {
     en: { more: 'Show {n} more', less: 'Show less' },
@@ -41,9 +46,20 @@
       var kids = Array.prototype.slice.call(box.children);
       var shown = kids.filter(function (c) { return !c.classList.contains('is-hidden'); });
       var extra = Math.max(0, shown.length - limit);
+      var n = 0;
       kids.forEach(function (c) {
         var fold = !open && shown.indexOf(c) >= limit;
-        if (c.classList.contains('is-folded') !== fold) c.classList.toggle('is-folded', fold);
+        if (c.classList.contains('is-folded') !== fold) {
+          c.classList.toggle('is-folded', fold);
+          /* items that just appeared rise in one after another */
+          if (!fold && open && !reduced) {
+            var d = Math.min(n++ * 55, 500);
+            c.style.animationDelay = d + 'ms';
+            c.classList.add('fold-in');
+            /* clear the class afterwards so hover effects on the card work again */
+            setTimeout(function () { c.classList.remove('fold-in'); c.style.animationDelay = ''; }, d + 650);
+          }
+        }
         if (fold) c.querySelectorAll('video').forEach(function (v) { if (!v.paused) v.pause(); });
       });
       var t = TEXT[lang()];
@@ -52,13 +68,24 @@
       btn.setAttribute('aria-expanded', String(open));
     }
 
+    var busy = false;
     btn.addEventListener('click', function () {
-      open = !open;
-      apply();
-      if (!open) {
+      if (busy) return;
+      if (!open) { open = true; apply(); return; }
+      /* closing: the extra items fade out first, then fold away */
+      var kids = Array.prototype.slice.call(box.children).filter(function (c) { return !c.classList.contains('is-hidden'); });
+      var going = kids.slice(limit);
+      function close() {
+        going.forEach(function (c) { c.classList.remove('fold-out', 'fold-in'); });
+        open = false; busy = false;
+        apply();
         var sec = box.closest('section') || box;
-        if (sec.getBoundingClientRect().top < 0) sec.scrollIntoView({ block: 'start' });
+        if (sec.getBoundingClientRect().top < 0) sec.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
       }
+      if (reduced || !going.length) { close(); return; }
+      busy = true;
+      going.forEach(function (c) { c.style.animationDelay = ''; c.classList.remove('fold-in'); c.classList.add('fold-out'); });
+      setTimeout(close, 230);
     });
     /* Re-count when a filter hides items or the grid is rebuilt. */
     new MutationObserver(apply).observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
