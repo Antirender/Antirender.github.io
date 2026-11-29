@@ -149,11 +149,11 @@ body.ch-a .choice .row,body.ch-b .choice .row{display:none}
 .dstage::before{content:"";position:absolute;left:-10%;right:-10%;top:30%;height:30%;background:radial-gradient(ellipse at 50% 70%,rgba(80,100,135,.22),transparent 60%)}
 .dstage .shore{position:absolute;left:0;right:0;top:44%;height:9%;background:linear-gradient(#0e131b,#121a26);clip-path:polygon(0 60%,12% 30%,28% 52%,41% 20%,57% 48%,72% 26%,86% 50%,100% 32%,100% 100%,0 100%)}
 .dstage .surface{position:absolute;left:0;right:0;top:52%;bottom:0;background:linear-gradient(#141d2a,#0a0f17)}
-.dstage .girl{position:absolute;left:50%;top:37%;height:26%;transform:translateX(-50%);opacity:0;transition:opacity 1.6s}
+.dstage .girl{position:absolute;left:50%;top:22%;height:42%;width:auto;max-width:none;transform:translateX(-50%);opacity:0;transition:opacity 1.6s;filter:blur(.6px)}
 .dstage .water{position:absolute;left:0;right:0;bottom:0;height:var(--w,0%);background:linear-gradient(rgba(40,58,82,.55),rgba(8,12,18,.96));border-top:1px solid rgba(140,165,200,.35);transition:height .9s ease;backdrop-filter:blur(1.5px)}
 .dstage .flash{position:absolute;inset:0;background:#aebfdc;opacity:0;pointer-events:none;transition:opacity 1.6s ease-out}
 .dstage .flash.on{opacity:.22;transition:opacity .12s ease-in}
-.dstage.lit .girl{opacity:.85;transition:opacity .15s}
+.dstage.lit .girl{opacity:.95;transition:opacity .15s}
 .dlines{position:absolute;left:max(6vw,20px);right:max(6vw,20px);bottom:14svh;max-width:36rem;margin:0 auto;z-index:3}
 .dlines p{position:absolute;left:0;right:0;bottom:0;margin:0;font-size:clamp(19px,2.6vw,26px);line-height:1.6;opacity:0;transition:opacity 1.4s;text-shadow:0 1px 12px #000}
 .dlines p.on{opacity:1}

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>空白 · 温和记忆疗程</title>
+<meta name="description" content="The short promo for Nightmare Escape: a memory-care clinic's website that drains into a stormy night by the lake.">
+<meta property="og:image" content="https://antirender.github.io/work/nightmare-escape/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* The short promo: a calm clinic site that drains, section by section, into the night at the lake.
+   All people on the page are the game's own CGs and sprites. */
+:root{color-scheme:light;--ink:#18202b;--mute:#5a6472;--lake:#3d6fa8;--umb:#6d5a96;--paper:#fbfaf6}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;background:#fff}
+body{margin:0;background:#0b0c10;color:var(--ink);font:16px/1.65 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+html[lang^=en] z{display:none}
+html:not([lang^=en]) e{display:none}
+a{color:inherit}
+button{font:inherit}
+img{display:block;max-width:100%}
+.band{padding:clamp(52px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+h1{font-size:clamp(38px,6.6vw,74px);line-height:1.08;font-weight:900;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,40px);line-height:1.15;font-weight:900;margin:0 0 14px;text-wrap:balance}
+h3{font-size:18px;line-height:1.3;margin:0 0 6px}
+p{margin:0}
+.sub{color:var(--mute);max-width:40em;margin-bottom:28px}
+.mute{color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:0;font-weight:700;cursor:pointer;text-decoration:none;background:var(--lake);color:#fff}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #e2b93b;outline-offset:3px}
+#nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:clamp(10px,2vw,24px);padding:10px max(5vw,16px);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);transition:opacity 1.8s,transform 1.8s}
+#nav.gone{opacity:0;transform:translateY(-100%);pointer-events:none}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:19px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.links{display:flex;gap:clamp(10px,1.8vw,22px);font-size:15px}
+.links a{text-decoration:none;color:var(--mute);white-space:nowrap}
+.lang{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #cfd6df;background:#fff;cursor:pointer;font-size:14px}
+#nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+.hero{background:#fff;padding-bottom:30px}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:34em;margin:20px 0 26px;color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.small{font-size:14px;color:var(--mute);margin-top:14px}
+.pic{position:relative;margin-top:38px;height:clamp(260px,40vw,500px);border-radius:24px;overflow:hidden;background:#dfe8f0}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 2.4s}
+#heroB{opacity:0}
+.pic.changed #heroB{opacity:1}
+.cap{font-size:13px;color:var(--mute);margin-top:10px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;align-items:start}
+.card{border-radius:20px;padding:24px;background:#f3f6f9}
+.case{background:#f2f1ed}
+.sheet{margin:0;background:var(--paper);border-radius:8px;overflow:hidden;box-shadow:0 1px 0 #d8d4ca,0 10px 30px rgba(0,0,0,.06)}
+.sheet img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.sheet figcaption{padding:12px 18px 16px;font-size:14px;color:var(--mute)}
+.check{background:linear-gradient(#f2f1ed,#e6e2db)}
+.qs{display:grid;gap:10px;max-width:760px}
+.qs label{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:14px;padding:13px 18px;cursor:pointer}
+.qs input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--lake)}
+#qRes{margin-top:18px;font-size:19px;font-weight:700;min-height:1.6em}
+.reviews{background:linear-gradient(#e6e2db,#cfcac1)}
+.review{background:rgba(255,255,255,.8);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.stars{color:#e7a62a;letter-spacing:3px}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin-top:auto}
+.av{width:38px;height:38px;border-radius:50%;flex:none;object-fit:cover;background:#cfd6df;display:grid;place-items:center;font-weight:700;color:#fff;font-size:14px}
+.faq{background:linear-gradient(#cfcac1,#aaa49a)}
+.faq ol{list-style:none;margin:0;padding:0;max-width:820px}
+.faq li{display:grid;grid-template-columns:2.2em minmax(0,1fr);border-bottom:1px solid rgba(0,0,0,.16);padding:16px 0}
+.faq li>span{font-weight:900;color:#5d5850}
+.faq b{font-size:17px}
+.faq li p{color:#36332e;margin-top:6px}
+.faq li:nth-child(4){margin-left:8px}.faq li:nth-child(5){margin-left:18px;border-bottom:0}
+.dusk{height:clamp(110px,16vw,200px);background:linear-gradient(#aaa49a,#232327)}
+.lost{background:linear-gradient(#232327,#121317);color:#d3d0ca;font-family:"Noto Serif SC",serif}
+.lost h2{font-family:"Noto Sans SC",sans-serif;color:#e6e3dd}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.item{border:1px solid #3a3a40;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.item img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:saturate(.55) brightness(.82)}
+.item .tx{padding:16px 18px 18px;display:grid;gap:6px}
+.item .noimg{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:16px;background:#18191d;color:#5e5d63;font:14px "Noto Sans SC",sans-serif}
+.item small{color:#8f8b85;font-size:14px}
+.st{font:13px "Noto Sans SC",sans-serif;color:#a7a39c}
+.st.taken{color:#c4a7d9}
+#night{position:relative;height:460vh;background:#000}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#05070b}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.26) saturate(.35) hue-rotate(185deg) contrast(1.1);transition:opacity 1s}
+#nB{opacity:0}
+.stage.with #nB{opacity:1}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#glow{position:absolute;inset:0;background:#a9bde2;opacity:0;pointer-events:none;transition:opacity 1.4s ease-out}
+#glow.on{opacity:.18;transition:opacity .2s ease-in}
+#dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .8s}
+.caps{position:absolute;left:max(6vw,20px);right:20px;bottom:12svh;height:3.6em;font-family:"Noto Serif SC",serif;font-size:clamp(20px,3vw,30px);line-height:1.4;color:#d2cfc9;text-shadow:0 1px 14px #000}
+.caps p{position:absolute;left:0;bottom:0;opacity:0;transition:opacity 1.6s}
+.caps p.on{opacity:1}
+.title{background:#0b0c10;color:#cfccc6}
+.title h2{font-family:"Noto Serif SC",serif;font-weight:600;font-size:clamp(40px,6vw,72px);color:#eeebe5;margin:10px 0 4px}
+.title .en-name{font-family:"Noto Serif SC",serif;color:#8d93a3;font-size:18px}
+.title .meta{color:#8d93a3;margin:18px 0 28px;font-size:15px}
+.title .btn{background:var(--umb)}
+.title .btn.ghost{background:transparent;color:#cfccc6}
+.full{margin-top:40px;padding:22px 24px;border:1px solid #33343b;border-radius:14px;max-width:40rem}
+.full a{color:#e6e3dd}
+footer{background:#0b0c10;color:#6f6d69;font-size:14px;padding:40px max(5vw,16px) 70px;border-top:1px solid #1c1d22}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:30;opacity:0;background:radial-gradient(ellipse at center,transparent 48%,#000 100%)}
+#warn{position:fixed;left:0;right:0;top:0;z-index:25;background:#2c3646;color:#e7ecf3;font-size:14px;padding:8px max(5vw,16px);transform:translateY(-110%);transition:transform 1.2s}
+#warn.on{transform:none}
+.cookie{position:fixed;left:16px;bottom:16px;z-index:40;max-width:min(330px,calc(100% - 96px));background:#fff;color:var(--ink);border-radius:18px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.18);font-size:14px}
+.cookie .cta{margin-top:10px;gap:8px}
+.cookie .btn{min-height:40px;padding:0 18px;font-size:14px}
+.chat{position:fixed;right:16px;bottom:16px;z-index:41;transition:opacity 1.5s}
+.chat.gone{opacity:0;pointer-events:none}
+.chat-btn{position:relative;width:56px;height:56px;border-radius:50%;border:0;background:var(--lake);color:#fff;font-weight:900;font-size:20px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.badge{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:10px;background:#8b4557;color:#fff;font-size:12px;line-height:20px;padding:0 5px}
+.peek{position:absolute;right:0;bottom:66px;width:min(270px,calc(100vw - 32px));background:#fff;color:var(--ink);border-radius:16px 16px 4px 16px;padding:12px 14px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.panel{position:absolute;right:0;bottom:66px;width:min(330px,calc(100vw - 32px));height:min(420px,70svh);background:#fff;color:var(--ink);border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.22);display:flex;flex-direction:column;overflow:hidden}
+.chead{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid #edf0f3}
+.chead .chat-av{width:34px;height:34px;border-radius:50%;background:var(--lake);color:#fff;display:grid;place-items:center;font-weight:900}
+.chead small{display:block;color:var(--mute);font-size:12px}
+.log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:84%;padding:8px 12px;border-radius:14px;background:#eef2f6;font-size:14px;align-self:flex-start}
+.msg.u{align-self:flex-end;background:var(--lake);color:#fff}
+.cform{display:flex;gap:6px;padding:10px;border-top:1px solid #edf0f3}
+.cform input{flex:1;min-height:40px;border-radius:10px;border:1px solid #cfd6df;padding:0 10px;font-size:16px}
+.cform button{min-height:40px;border-radius:10px;border:0;background:var(--lake);color:#fff;padding:0 14px;font-weight:700;cursor:pointer}
+.flick{opacity:.8}
+@media(max-width:720px){.links{display:none}}
+@media(max-width:600px){#nav .btn{display:none}.pic{border-radius:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.caps p,#glow,#dim,.stage img,.pic img{transition:none}}
+</style>
+</head>
+<body>
+
+<div id="warn" role="status"><z>气象台 · 雷暴黄色预警：今晚有雷阵雨，请勿靠近湖边。</z><e>Weather service · Thunderstorm warning: storms tonight. Stay away from the lake.</e></div>
+
+<nav id="nav">
+  <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="none" stroke="#3d6fa8" stroke-width="3.2" stroke-dasharray="52 11" transform="rotate(-60 14 14)"/></svg><z>空白</z><e>Blank</e></a>
+  <div class="links"><a href="#care"><z>适合谁</z><e>Who it's for</e></a><a href="#case"><z>案例</z><e>Case study</e></a><a href="#check"><z>自检</z><e>Self-check</e></a><a href="#faq" id="navLast"><z>常见问题</z><e>Questions</e></a></div>
+  <button class="lang" type="button" data-lang-toggle><z>EN</z><e>中文</e></button>
+  <a class="btn" href="#check"><z>预约</z><e>Book</e></a>
+</nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <h1 id="h1"><z>有些事，不记得会更好。</z><e>Some things are better left unremembered.</e></h1>
+    <p class="lead" id="lead"><z>空白是一套温和的记忆整理疗程。我们陪你回到那个让你难过的夜晚，然后帮你把它轻轻放下。</z><e>Blank is a gentle memory-care program. We walk back with you to the night that hurts, then help you set it down, softly.</e></p>
+    <div class="cta"><a class="btn" href="#check" id="heroCta"><z>先做一次免费自检</z><e>Take the free self-check</e></a><button class="btn ghost" id="sound" type="button"><z>试听雨声冥想</z><e>Play the rain meditation</e></button></div>
+    <p class="small"><z data-alt="首次倾听免费 · 全程保密 · 停不下来">首次倾听免费 · 全程保密 · 随时停止</z><e data-alt="First session free · Fully confidential · You cannot stop">First session free · Fully confidential · Stop anytime</e></p>
+    <div class="pic" id="pic"><img id="heroA" src="img/bench.webp" alt="A misty lake with an empty bench on the shore"><img id="heroB" src="img/bench2.webp" alt="Two girls sitting on the bench by the lake"></div>
+    <p class="cap"><z>湖畔康复中心 · 二号疗程室窗外，中午 12:40</z><e>Lakeside Recovery Centre · view from session room 2, 12:40 pm</e></p>
+  </div>
+</header>
+
+<section class="band" id="care" style="background:#fff;padding-top:24px">
+  <div class="wrap">
+    <h2><z>适合谁</z><e>Who it's for</e></h2>
+    <p class="sub"><z>有些记忆不会自己褪色。它们会在雷雨夜回来，在镜子里回来，在别人避开的眼神里回来。</z><e>Some memories don't fade on their own. They come back on stormy nights, in mirrors, in the way people look away.</e></p>
+    <div class="grid3">
+      <div class="card"><h3><z>一段关系结束之后</z><e>After someone leaves</e></h3><p class="mute"><z>你们曾经形影不离。现在，你只想正常地走过那条路。</z><e>You used to be inseparable. Now you just want to walk down that street like any other.</e></p></div>
+      <div class="card"><h3><z>失去重要的人之后</z><e>After a loss</e></h3><p class="mute"><z>每年的那一天，总是下雨。</z><e>Every year, on that day, it rains.</e></p></div>
+      <div class="card"><h3><z>一场意外之后</z><e>After an accident</e></h3><p class="mute"><z>那晚发生了什么并不重要。重要的是，你可以再也不想起。</z><e>What happened that night doesn't matter. What matters is that you never have to think about it again.</e></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="case band" id="case">
+  <div class="wrap">
+    <h2><z>案例：一张画</z><e>Case study: a picture</e></h2>
+    <p class="sub"><z>来访者 C 在疗程前后各交来一张同一个下午的画。疗程后，她说画面"干净多了"。</z><e>Client C brought in a picture of the same afternoon before and after her sessions. Afterwards, she said it felt "much cleaner".</e></p>
+    <div class="grid2">
+      <figure class="sheet"><img src="img/together.webp" alt="Two girls lying on a bed, drawing in the same sketchbook" loading="lazy"><figcaption><z>疗程前 · 两个人，一本画册</z><e>Before · two people, one sketchbook</e></figcaption></figure>
+      <figure class="sheet"><img src="img/after.webp" alt="The same picture with the second girl washed out, only her hand and pencil left" loading="lazy"><figcaption><z>疗程后 · 画面干净多了。另一只握着笔的手，她说想不起来是谁的。</z><e>After · much cleaner. The other hand, still holding a pencil, she says she can't place.</e></figcaption></figure>
+    </div>
+    <p class="cap" style="margin-top:14px"><z>图片取自《梦魇逃亡》游戏 CG。</z><e>Pictures from the Nightmare Escape game CGs.</e></p>
+  </div>
+</section>
+
+<section class="check band" id="check">
+  <div class="wrap">
+    <h2><z>免费记忆自检</z><e>Free memory self-check</e></h2>
+    <p class="sub"><z>勾选符合你近况的描述。回答只保存在你的浏览器里。</z><e>Tick whatever matches the past few weeks. Your answers stay in your browser.</e></p>
+    <div class="qs">
+      <label><input type="checkbox"><span><z>最近是否不止一次梦见雷声，或者湖水？</z><e>Have you dreamed of thunder or a lake more than once lately?</e></span></label>
+      <label><input type="checkbox"><span><z>是否有一个名字，身边的人都避而不谈？</z><e>Is there a name that everyone around you avoids?</e></span></label>
+      <label><input type="checkbox"><span><z>课桌上是否有一道你不记得的刻痕，看着像叶子，再看又像伞？</z><e>Is there a carving on your desk you don't remember, that looks like a leaf, then like an umbrella?</e></span></label>
+      <label><input type="checkbox"><span><z>打雷的时候，你会不会不自觉地数到五？</z><e>When it thunders, do you find yourself counting to five?</e></span></label>
+      <label><input type="checkbox"><span><z>没人的时候，你是否对着空气做过"嘘"的手势？</z><e>Alone, have you ever caught yourself making a "shh" gesture at nobody?</e></span></label>
+      <label><input type="checkbox"><span><z>是否有人对你说过"没什么"，而你知道那是假的？</z><e>Has someone told you "it's nothing" when you knew it wasn't?</e></span></label>
+    </div>
+    <div class="cta" style="margin-top:20px"><button class="btn" type="button" id="qBtn"><z>查看结果</z><e>See my result</e></button></div>
+    <p id="qRes" aria-live="polite"><z></z><e></e></p>
+  </div>
+</section>
+
+<section class="reviews band" id="reviews">
+  <div class="wrap">
+    <h2><z>来访者怎么说</z><e>What clients say</e></h2>
+    <div class="grid3">
+      <div class="review"><div class="stars">★★★★★</div><p><z>醒来以后轻松多了。只是课桌右下角有一道刻痕，我想不起来是谁刻的。</z><e>I feel so much lighter now. There's a carving in the corner of my desk, though. I can't remember who made it.</e></p><div class="who"><img class="av" src="img/av_c.webp" alt=""><z>C 同学 · 17 岁 · 3 天前</z><e>C., 17 · 3 days ago</e></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p><z>女儿现在每天都很正常。吃饭，上学，回家。很正常。<br>那把紫色的伞，我再也没问过。</z><e>My daughter is completely normal now. Eats, goes to school, comes home. Completely normal.<br>I never asked about the purple umbrella again.</e></p><div class="who"><span class="av" style="background:#8b97a8"><z>沈</z><e>S</e></span><z>沈女士 · 2 周前</z><e>Ms Shen · 2 weeks ago</e></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p><z data-alt="你不会忘记我的。对吧？">疗程很好。现在想起那年夏天，只剩下一片白。偶尔还会听见雷声，不过没什么。</z><e data-alt="You won't forget me. Right?">The sessions were great. When I think of that summer now, there's only white. Sometimes I still hear thunder. It's nothing.</e></p><div class="who"><img class="av" src="img/av_x.webp" alt=""><z>匿名来访者 · 最后在线 7月14日</z><e>Anonymous · last seen 14 July</e></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq band" id="faq">
+  <div class="wrap">
+    <h2><z>常见问题</z><e>Questions</e></h2>
+    <ol>
+      <li><span>1</span><div><b><z>疗程会让我忘记重要的人吗？</z><e>Will I forget people who matter?</e></b><p><z>我们只移除让你痛苦的部分。</z><e>We only remove the parts that hurt.</e></p></div></li>
+      <li><span>2</span><div><b><z>遗忘可以撤销吗？</z><e>Can it be undone?</e></b><p><z data-alt="不可以。">可以。</z><e data-alt="No.">Yes.</e></p></div></li>
+      <li><span>3</span><div><b><z>如果我又梦见那个湖怎么办？</z><e>What if I dream about the lake again?</e></b><p><z>请不要在梦里靠近湖心。水会一晚比一晚深。</z><e>Please don't wade out, even in the dream. The water gets deeper every night.</e></p></div></li>
+      <li><span>5</span><div><b><z>为什么美术老师的抽屉总是锁着？</z><e>Why is the art teacher's drawer always locked?</e></b><p><z>这个问题与疗程无关。</z><e>This question isn't related to your treatment.</e></p></div></li>
+      <li><span>6</span><div><b><z>她还会回来吗？</z><e>Will she come back?</e></b><p>&nbsp;</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<div class="dusk" aria-hidden="true"></div>
+
+<section class="lost band" id="lost">
+  <div class="wrap">
+    <h2><z>失物招领</z><e>Lost and found</e></h2>
+    <p style="color:#8f8b85;margin-bottom:26px"><z>湖畔康复中心前台 · 以下物品于 7月14日 雷雨夜后在湖边拾得，请失主尽快认领。</z><e>Lakeside Recovery Centre front desk · Found by the lake after the storm on 14 July. Owners, please collect them soon.</e></p>
+    <div class="items">
+      <div class="item"><div class="noimg"><z>登记号 0714-01 · 物品已交湖畔派出所</z><e>Ref. 0714-01 · held at the lakeside police post</e></div><div class="tx"><b><z>紫色长柄伞</z><e>Purple umbrella</e></b><small><z>被发现时是撑开的，立在湖边栏杆上。伞柄缠着一圈红绳。</z><e>Found open, propped on the railing by the lake. A red string wound round the handle.</e></small><span class="st" id="umbSt"><z>待认领</z><e>Unclaimed</e></span></div></div>
+      <div class="item"><img src="img/sketchbook.webp" alt="An open sketchbook with a pencil drawing of a girl" loading="lazy"><div class="tx"><b><z>速写本</z><e>Sketchbook</e></b><small><z>画着同一个女孩。其中一页的角落写着"没什么……"</z><e>The same girl on every page. In the corner of one: "It's nothing…"</e></small><span class="st"><z>待认领</z><e>Unclaimed</e></span></div></div>
+      <div class="item"><img src="img/heartbook.webp" alt="A worn notebook with a metal heart on the cover, tied with faded pink cloth" loading="lazy"><div class="tx"><b><z>手账本</z><e>Notebook</e></b><small><z>封面嵌着一颗心，系着褪色的粉布条。没有人解开过。</z><e>A heart set into the cover, tied with faded pink cloth. Nobody has untied it.</e></small><span class="st"><z>待认领</z><e>Unclaimed</e></span></div></div>
+      <div class="item"><div class="noimg"><z>登记号 0714-04 · 盒内物品未登记</z><e>Ref. 0714-04 · contents not listed</e></div><div class="tx"><b><z>旧丹麦曲奇铁盒</z><e>Old cookie tin</e></b><small><z>蓝金两色，盒盖上的鹿只剩半只。很轻。</z><e>Blue and gold, half the deer worn off the lid. Very light.</e></small><span class="st"><z>待认领</z><e>Unclaimed</e></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="night" aria-label="Ending: the same lake at night, in the rain">
+  <div class="stage" id="stage">
+    <img id="nA" src="img/bench.webp" alt="">
+    <img id="nB" src="img/bench2.webp" alt="">
+    <canvas id="rain" aria-hidden="true"></canvas>
+    <div id="glow"></div>
+    <div id="dim"></div>
+    <div class="caps">
+      <p class="on"><z>那天晚上，也下着雨。</z><e>It was raining that night, too.</e></p>
+      <p><z>湖边栏杆上，撑着一把紫色的伞。</z><e>An open purple umbrella stood on the railing by the lake.</e></p>
+      <p><z>现在是 <span class="now">--:--</span>。<span id="lateZ"></span></z><e>It's <span class="now">--:--</span>. <span id="lateE"></span></e></p>
+      <p><z>"你不会忘记我的。"</z><e>"You won't forget me."</e></p>
+      <p><z>"对吧？"</z><e>"Right?"</e></p>
+      <p><z>"没什么。"</z><e>"It's nothing."</e></p>
+    </div>
+  </div>
+</section>
+
+<section class="title band">
+  <div class="wrap">
+    <p style="color:#8d93a3"><z>空白是一家虚构的机构。这一页是《梦魇逃亡》的宣传页。</z><e>Blank is not a real clinic. This page is a promo for Nightmare Escape.</e></p>
+    <h2>梦魇逃亡</h2>
+    <p class="en-name">Nightmare Escape</p>
+    <p class="meta"><z>百合向心理惊悚视觉小说 · 六个结局，其中一个隐藏 · 简体中文文本、界面与语音 · 即将登陆 Steam</z><e>A yuri psychological thriller visual novel · Six endings, one hidden · Text, interface and voice in Simplified Chinese · Coming soon on Steam</e></p>
+    <p style="max-width:40em;font-size:18px;margin-bottom:28px"><z>一个雷雨夜之后，初苓失去了部分记忆。每一处空白，都和小雪有关：那个和她同年同月同日生的邻居。所有人都对那个名字避而不谈。</z><e>After a stormy night, Chu-Ling has lost part of her memory, and every gap is about Xiaoxue, the neighbour born on the same day as her. Everyone avoids the name.</e></p>
+    <div class="cta"><a class="btn" href="https://store.steampowered.com/app/4132450/" rel="noopener"><z>在 Steam 加入愿望单 ↗</z><e>Wishlist on Steam ↗</e></a><a class="btn ghost" href="../../../g4v7/index.html"><z>试玩网页版</z><e>Play the web build</e></a></div>
+    <div class="full"><p style="margin-bottom:8px"><z>这是 3 分钟的简短版。完整版按序章和第一、二章，写成初苓出事后的八天笔记，约 20 分钟。</z><e>This is the 3-minute version. The full one follows Chu-Ling through the eight days after that night, from the prologue and chapters one and two. About 20 minutes.</e></p><a href="index.html"><b><z>阅读初苓的记录 →</z><e>Read Chu-Ling's notes →</e></b></a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span><z>页面：Yiyang Zhang · 场景、CG 与立绘取自游戏美术 · 主视觉插画：</z><e>Page: Yiyang Zhang · Scenes, CGs and sprites from the game · Key art: </e><a href="https://tataqwq233.carrd.co" rel="noopener">TaTa (tataqwq233) ↗</a> · © deertube</span><a href="../../nightmare-escape.html"><z>这个游戏的设计过程 →</z><e>How the game is made →</e></a></div>
+</footer>
+
+<div class="cookie" id="cookie1"><p id="ckT"><z>我们使用 Cookie 来改善你的体验。</z><e>We use cookies to improve your experience.</e></p><div class="cta"><button class="btn" type="button" id="ckB"><z>接受</z><e>Accept</e></button></div></div>
+
+<div class="chat" id="chat">
+  <div class="peek" id="peek" hidden></div>
+  <div class="panel" id="panel" hidden>
+    <div class="chead"><span class="chat-av" id="cav">白</span><div><b id="cname"></b><small id="cstat"></small></div></div>
+    <div class="log" id="log"></div>
+    <form class="cform" id="cform"><input id="cin" autocomplete="off" aria-label="Message"><button type="submit"><z>发送</z><e>Send</e></button></form>
+  </div>
+  <button class="chat-btn" id="cbtn" type="button" aria-expanded="false" aria-controls="panel"><span id="cbtnT">白</span><span class="badge" id="badge" hidden>1</span></button>
+</div>
+
+<div id="vig"></div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var cl=function(v,a,b){return Math.min(b,Math.max(a,v))};
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,root=document.documentElement;
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var L='zh';
+var T={
+ zh:{title:'空白 · 温和记忆疗程',hidden:'别走',endTitle:'空白 · 你想起她了吗',h1:'你想起她了吗？',lead:'有些事，不记得会更好。可她一直记得你。',cta:'回到湖边',faq:'常见问题',her:'她',late1:'你本该睡着了。',late2:'天快亮了。你一整晚都没睡吗？',late3:'外面还亮着。可你已经在这里了。',late4:'天黑了。别去湖边。',sound:'试听雨声冥想',soundOn:'冥想播放中 · 点击暂停',noSound:'此浏览器播放不了声音',
+  res:['你的记忆很完整。请保持。','轻度空白。建议留意雷雨天的情绪。','中度空白。建议尽快预约首次倾听。','我们已经为你预约好了。时间：今晚。地点：湖边。'],none:'请至少勾选一项。',
+  bai:'咨询助理 · 小白',xue:'咨询助理 · 小雪',online:'在线',typing:'正在输入…',av1:'白',av2:'雪',ph:'输入消息',ck2:'我们使用 Cookie 来记住你忘记的事。',
+  m:['您好，我是空白的咨询助理小白。有什么可以帮您？','您在那一段停留了很久。是想起什么了吗？','打雷的时候，您还会数到五吗？','伞还撑在栏杆上。','没什么。']},
+ en:{title:'Blank · Gentle memory care',hidden:'Don\'t go',endTitle:'Blank · Do you remember her now',h1:'Do you remember her now?',lead:'Some things are better left unremembered. She has always remembered you.',cta:'Back to the lake',faq:'Questions',her:'Her',late1:'You should be asleep.',late2:'It\'s almost morning. Have you been up all night?',late3:'It\'s still light out, and you\'re already here.',late4:'It\'s dark now. Don\'t go to the lake.',sound:'Play the rain meditation',soundOn:'Meditation playing · tap to pause',noSound:'This browser can\'t play sound',
+  res:['Your memory is intact. Keep it that way.','Mild gaps. Watch how you feel when it storms.','Moderate gaps. We suggest booking a first session soon.','We have already booked you in. Time: tonight. Place: the lake.'],none:'Please tick at least one.',
+  bai:'Care assistant · Bai',xue:'Care assistant · Xiaoxue',online:'Online',typing:'typing…',av1:'B',av2:'X',ph:'Type a message',ck2:'We use cookies to remember what you forgot.',
+  m:['Hi, I\'m Bai, Blank\'s care assistant. How can I help?','You stayed on that part for a long time. Did something come back?','When it thunders, do you still count to five?','The umbrella is still open on the railing.','It\'s nothing.']}
+};
+var t=function(k){return T[L][k]};
+function both(el,k){el.querySelector('z').textContent=T.zh[k];el.querySelector('e').textContent=T.en[k]}
+
+function pick(){var h=location.hash.slice(1);if(h==='en'||h==='zh')return h;var s=get('neNotesLang');if(s)return s;s=get('siteLang');if(s)return s.indexOf('zh')===0||s==='tw'?'zh':'en';return (navigator.language||'').toLowerCase().indexOf('zh')===0?'zh':'en'}
+var changed=false;
+function setLang(l){L=l;root.lang=l==='en'?'en':'zh-CN';document.title=t(changed?'endTitle':'title');$('#cin').placeholder=t('ph');renderChat();renderSound();quiz(false)}
+$$('[data-lang-toggle]').forEach(function(b){b.addEventListener('click',function(){var n=L==='en'?'zh':'en';put('neNotesLang',n);setLang(n)})});
+
+/* time */
+var now=new Date(),hr=now.getHours(),hm=String(hr).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+$$('.now').forEach(function(e){e.textContent=hm});
+var lk=(hr<5||hr>=22)?'late1':hr<9?'late2':hr<18?'late3':'late4';$('#lateZ').textContent=T.zh[lk];$('#lateE').textContent=T.en[lk];
+
+/* cookie: the second time it asks, it asks differently */
+var ck=0;$('#ckB').addEventListener('click',function(){ck++;$('#cookie1').hidden=true});
+
+/* self-check */
+var asked=false,boxes=$$('.qs input');
+function quiz(fromClick){if(fromClick)asked=true;if(!asked)return;var k=boxes.filter(function(b){return b.checked}).length;var r=$('#qRes');
+ ['zh','en'].forEach(function(lg){r.querySelector(lg==='zh'?'z':'e').textContent=k===0?T[lg].none:T[lg].res[k<=1?0:k<=3?1:k<=4?2:3]})}
+$('#qBtn').addEventListener('click',function(){quiz(true)});
+
+/* chat */
+var msgs=[{a:1,k:0}],unread=1,typing=false,xue=false,open=false,peekT=0;
+var panel=$('#panel'),cbtn=$('#cbtn'),badge=$('#badge'),peek=$('#peek'),log=$('#log');
+function renderChat(){
+ $('#cname').textContent=t(xue?'xue':'bai');$('#cstat').textContent=typing?t('typing'):t('online');
+ var av=t(xue?'av2':'av1');$('#cav').textContent=av;$('#cbtnT').textContent=av;log.textContent='';
+ msgs.forEach(function(m){var d=document.createElement('div');d.className='msg'+(m.a?'':' u');d.textContent=m.a?T[L].m[m.k]:m.text;log.appendChild(d)});
+ if(typing){var d=document.createElement('div');d.className='msg';d.textContent='···';log.appendChild(d)}
+ log.scrollTop=log.scrollHeight;badge.textContent=unread;badge.hidden=!unread;
+}
+function say(k){msgs.push({a:1,k:k});if(!open){unread++;peek.textContent=T[L].m[k];peek.hidden=false;clearTimeout(peekT);peekT=setTimeout(function(){peek.hidden=true},6000)}renderChat()}
+cbtn.addEventListener('click',function(){open=!open;panel.hidden=!open;peek.hidden=true;cbtn.setAttribute('aria-expanded',open);if(open){unread=0;renderChat();$('#cin').focus({preventScroll:true})}});
+$('#cform').addEventListener('submit',function(ev){ev.preventDefault();var v=$('#cin').value.trim();if(!v)return;msgs.push({a:0,text:v});$('#cin').value='';renderChat();setTimeout(function(){msgs.push({a:1,k:4});renderChat()},1400)});
+setTimeout(function(){if(!open){peek.textContent=T[L].m[0];peek.hidden=false;peekT=setTimeout(function(){peek.hidden=true},6000)}},4000);
+
+/* sound */
+var ac=null,master,rainG,lp,sb=$('#sound');
+function renderSound(){sb.querySelector(L==='en'?'e':'z').textContent=ac&&ac.state==='running'?t('soundOn'):t('sound')}
+sb.addEventListener('click',function(){
+ try{
+  if(ac&&ac.state==='running'){ac.suspend().then(renderSound);return}
+  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.55;master.connect(ac.destination);
+   var len=ac.sampleRate*3,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+   var src=ac.createBufferSource();src.buffer=buf;src.loop=true;lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;rainG=ac.createGain();rainG.gain.value=.04;src.connect(lp).connect(rainG).connect(master);src.start()}
+  ac.resume().then(renderSound);
+ }catch(e){sb.querySelector(L==='en'?'e':'z').textContent=t('noSound')}
+});
+function thunder(){if(!ac||ac.state!=='running')return;var t0=ac.currentTime+1.4,len=ac.sampleRate*3,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0),last=0;
+ for(var i=0;i<len;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*3}var s=ac.createBufferSource();s.buffer=buf;var f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=160;var g=ac.createGain();
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.32,t0+.9);g.gain.exponentialRampToValueAtTime(.001,t0+3);s.connect(f).connect(g).connect(master);s.start(t0);s.stop(t0+3.1)}
+
+/* night */
+var night=$('#night'),stageEl=$('#stage'),dim=$('#dim'),glow=$('#glow'),caps=$$('.caps p'),stage=-1,inNight=false;
+var WITH=[false,false,false,true,true,false];
+function setStage(s){
+ if(s===stage)return;var prev=stage;stage=s;
+ caps.forEach(function(c,i){c.classList.toggle('on',i===s)});
+ if(s>=1){var u=$('#umbSt');u.querySelector('z').textContent='已认领 · 今晚';u.querySelector('e').textContent='Claimed · tonight';u.classList.add('taken')}
+ var apply=function(){stageEl.classList.toggle('with',WITH[s])};
+ if(RM||prev<0||WITH[s]===WITH[prev]){apply();return}
+ dim.style.opacity=.92;setTimeout(function(){apply();dim.style.opacity=0},900);
+}
+var gT=0;function ambient(){clearTimeout(gT);gT=setTimeout(function(){if(inNight&&!RM){glow.classList.add('on');setTimeout(function(){glow.classList.remove('on')},380);thunder()}ambient()},7000+Math.random()*6000)}ambient();
+
+var rc=$('#rain'),rx=rc.getContext('2d'),drops=[],rw=0,rh=0,rainOn=false;
+function sizeRain(){var r=rc.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);rw=r.width;rh=r.height;rc.width=rw*dpr;rc.height=rh*dpr;rx.setTransform(dpr,0,0,dpr,0,0);drops=[];for(var i=0;i<Math.round(rw*rh/2600);i++)drops.push({x:Math.random()*rw,y:Math.random()*rh,l:10+Math.random()*16,v:9+Math.random()*7})}
+function rainLoop(){if(!rainOn)return;rx.clearRect(0,0,rw,rh);rx.strokeStyle='rgba(170,186,214,.32)';rx.lineWidth=1;rx.beginPath();
+ drops.forEach(function(d){rx.moveTo(d.x,d.y);rx.lineTo(d.x-d.l*.18,d.y+d.l);if(!RM){d.y+=d.v;d.x-=d.v*.18;if(d.y>rh){d.y=-20;d.x=Math.random()*(rw+60)}}});rx.stroke();if(!RM)requestAnimationFrame(rainLoop)}
+new IntersectionObserver(function(es){inNight=es[0].isIntersecting;if(inNight&&!rainOn){rainOn=true;sizeRain();requestAnimationFrame(rainLoop)}else if(!inNight)rainOn=false}).observe(stageEl);
+addEventListener('resize',function(){if(rainOn)sizeRain()});
+
+/* scroll */
+var nav=$('#nav'),warn=$('#warn'),vig=$('#vig'),chat=$('#chat'),glitch=$$('[data-alt]'),P=0,raf=0,seenEnd=false,said=[0,0,0,0];
+function update(){
+ raf=0;var max=Math.max(1,root.scrollHeight-innerHeight),p=cl(scrollY/max,0,1);P=p;
+ var nr=night.getBoundingClientRect(),q=cl(-nr.top/Math.max(1,nr.height-innerHeight),0,1),dark=nr.top<innerHeight*.95;
+ vig.style.opacity=cl((p-.4)*1.6,0,.8).toFixed(3);
+ both($('#navLast'),p>.45?'her':'faq');
+ nav.classList.toggle('gone',p>.6);warn.classList.toggle('on',p>.5&&!dark);chat.classList.toggle('gone',dark);
+ var c1=$('#cookie1');if(ck===1&&p>.42&&!dark){ck=2;both($('#ckT'),'ck2');c1.hidden=false}else if(dark)c1.hidden=true;
+ if(p>.22&&!said[0]){said[0]=1;say(1)}
+ if(p>.4&&!said[1]){said[1]=1;say(2)}
+ if(p>.52&&!said[2]){said[2]=1;xue=true;say(3)}
+ if(p>.6&&!said[3]){said[3]=1;typing=true;renderChat()}
+ if(ac){var tt=ac.currentTime;lp.frequency.setTargetAtTime(900+1600*p,tt,.6);rainG.gain.setTargetAtTime(.04+.14*p,tt,.8)}
+ var stops=[0,.16,.34,.52,.68,.86],s=0;for(var i=0;i<stops.length;i++)if(q>=stops[i])s=i;setStage(s);
+ if(q>.95)seenEnd=true;
+ if(seenEnd&&p<.04&&!changed){
+  changed=true;both($('#h1'),'h1');both($('#lead'),'lead');var c=$('#heroCta');both(c,'cta');c.href='#night';
+  $('#pic').classList.add('changed');document.title=t('endTitle');
+ }
+}
+addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(update)},{passive:true});
+addEventListener('resize',update);
+document.addEventListener('visibilitychange',function(){if(changed)return;document.title=document.hidden&&P>.4?t('hidden'):t('title')});
+if(!RM)setInterval(function(){
+ if(P<.15||Math.random()>.3+P*.5)return;
+ var vis=glitch.filter(function(el){if(!el.offsetParent)return false;var b=el.getBoundingClientRect();return b.bottom>0&&b.top<innerHeight});if(!vis.length)return;
+ var el=vis[Math.random()*vis.length|0],orig=el.textContent;el.textContent=el.dataset.alt;el.classList.add('flick');setTimeout(function(){el.textContent=orig;el.classList.remove('flick')},140+Math.random()*150);
+},1700);
+setLang(pick());update();
+})();
+</script>
+</body>
+</html>
