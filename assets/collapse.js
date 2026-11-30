@@ -31,8 +31,13 @@
     return TEXT[l] ? l : 'en';
   }
 
-  function setup(box) {
+  /* an opened list stays open when the visitor comes back to the page */
+  function saved(key) { try { return sessionStorage.getItem(key) === '1'; } catch (_) { return false; } }
+  function save(key, v) { try { sessionStorage.setItem(key, v ? '1' : '0'); } catch (_) {} }
+
+  function setup(box, idx) {
     var limit = parseInt(box.getAttribute('data-collapse'), 10) || 4;
+    var key = 'fold:' + location.pathname + ':' + idx;
     var bar = document.createElement('div');
     bar.className = 'fold-bar';
     var btn = document.createElement('button');
@@ -40,7 +45,7 @@
     btn.className = 'btn btn-sm fold-toggle';
     bar.appendChild(btn);
     box.parentNode.insertBefore(bar, box.nextSibling);
-    var open = false;
+    var open = saved(key);
 
     function apply() {
       var kids = Array.prototype.slice.call(box.children);
@@ -71,13 +76,13 @@
     var busy = false;
     btn.addEventListener('click', function () {
       if (busy) return;
-      if (!open) { open = true; apply(); return; }
+      if (!open) { open = true; save(key, true); apply(); return; }
       /* closing: the extra items fade out first, then fold away */
       var kids = Array.prototype.slice.call(box.children).filter(function (c) { return !c.classList.contains('is-hidden'); });
       var going = kids.slice(limit);
       function close() {
         going.forEach(function (c) { c.classList.remove('fold-out', 'fold-in'); });
-        open = false; busy = false;
+        open = false; busy = false; save(key, false);
         apply();
         var sec = box.closest('section') || box;
         if (sec.getBoundingClientRect().top < 0) sec.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });

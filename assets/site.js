@@ -47,6 +47,12 @@
       chip.addEventListener('click', function () {
         var want = chip.getAttribute('data-filter');
         chips.forEach(function (c) { c.classList.toggle('active', c === chip); });
+        /* the filter lives in the address, so Back from a project returns to it */
+        try {
+          var u = new URL(location.href);
+          if (want === 'all') u.searchParams.delete('cat'); else u.searchParams.set('cat', want);
+          history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+        } catch (_) {}
         scope.querySelectorAll('[data-cat]').forEach(function (el) {
           var cats = (el.getAttribute('data-cat') || '').split(/\s+/);
           el.classList.toggle('is-hidden', want !== 'all' && cats.indexOf(want) === -1);
@@ -58,6 +64,10 @@
         });
       });
     });
+    /* open with the filter named in the address, if any */
+    var start = null;
+    try { start = new URL(location.href).searchParams.get('cat'); } catch (_) {}
+    if (start) chips.forEach(function (c) { if (c.getAttribute('data-filter') === start) c.click(); });
   });
 
   /* ---- Version switcher (client work preview) ---- */

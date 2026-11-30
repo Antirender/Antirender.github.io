@@ -27,12 +27,12 @@
     volume: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9.5h4l5-4v13l-5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M16 9a4 4 0 0 1 0 6"/></svg>'
   };
   var TEXT = {
-    en: { playing: 'Now playing', paused: 'Paused', play: 'Play {t}', pause: 'Pause {t}', next: 'Next song', volume: 'Volume', spotify: 'Open {t} on Spotify', region: 'Music player' },
-    'zh-CN': { playing: '正在播放', paused: '已暂停', play: '播放 {t}', pause: '暂停 {t}', next: '下一首', volume: '音量', spotify: '在 Spotify 打开 {t}', region: '音乐播放器' },
-    'zh-TW': { playing: '正在播放', paused: '已暫停', play: '播放 {t}', pause: '暫停 {t}', next: '下一首', volume: '音量', spotify: '在 Spotify 開啟 {t}', region: '音樂播放器' },
-    ja: { playing: '再生中', paused: '一時停止中', play: '{t} を再生', pause: '{t} を一時停止', next: '次の曲', volume: '音量', spotify: 'Spotify で {t} を開く', region: '音楽プレーヤー' },
-    fr: { playing: 'En lecture', paused: 'En pause', play: 'Lire {t}', pause: 'Mettre {t} en pause', next: 'Morceau suivant', volume: 'Volume', spotify: 'Ouvrir {t} sur Spotify', region: 'Lecteur de musique' },
-    de: { playing: 'Läuft gerade', paused: 'Pausiert', play: '{t} abspielen', pause: '{t} pausieren', next: 'Nächster Song', volume: 'Lautstärke', spotify: '{t} auf Spotify öffnen', region: 'Musikplayer' }
+    en: { hint: 'Listen while you browse', playing: 'Now playing', paused: 'Paused', play: 'Play {t}', pause: 'Pause {t}', next: 'Next song', volume: 'Volume', spotify: 'Open {t} on Spotify', region: 'Music player' },
+    'zh-CN': { hint: '边看边听', playing: '正在播放', paused: '已暂停', play: '播放 {t}', pause: '暂停 {t}', next: '下一首', volume: '音量', spotify: '在 Spotify 打开 {t}', region: '音乐播放器' },
+    'zh-TW': { hint: '邊看邊聽', playing: '正在播放', paused: '已暫停', play: '播放 {t}', pause: '暫停 {t}', next: '下一首', volume: '音量', spotify: '在 Spotify 開啟 {t}', region: '音樂播放器' },
+    ja: { hint: '見ながら聴けます', playing: '再生中', paused: '一時停止中', play: '{t} を再生', pause: '{t} を一時停止', next: '次の曲', volume: '音量', spotify: 'Spotify で {t} を開く', region: '音楽プレーヤー' },
+    fr: { hint: 'À écouter en naviguant', playing: 'En lecture', paused: 'En pause', play: 'Lire {t}', pause: 'Mettre {t} en pause', next: 'Morceau suivant', volume: 'Volume', spotify: 'Ouvrir {t} sur Spotify', region: 'Lecteur de musique' },
+    de: { hint: 'Beim Stöbern hören', playing: 'Läuft gerade', paused: 'Pausiert', play: '{t} abspielen', pause: '{t} pausieren', next: 'Nächster Song', volume: 'Lautstärke', spotify: '{t} auf Spotify öffnen', region: 'Musikplayer' }
   };
 
   /* Loudness level 0..1 to amplitude: 10^(10*log2(p)/20) = p^(log2(10)/2), about p^1.66 */
@@ -263,6 +263,42 @@
   audio.preload = saved.on ? 'auto' : 'none';
   setTrack(index, true);
   if (saved.t) audio.currentTime = saved.t;
+
+  /* First the player asks for attention, then it gets out of the way. On the first page of a
+     visit it opens for a few seconds with a small hop. Once the visitor scrolls down it tucks into
+     the right edge, with only a sliver of the disc showing; scrolling back up or reaching the top
+     brings it out again. A tap on the tucked disc only brings it out, the next tap plays. */
+  var HINT_KEY = 'siteMusicHint';
+  function tuck(on) { root.classList.toggle('is-tucked', on); }
+  var hinted = false;
+  try { hinted = sessionStorage.getItem(HINT_KEY) === '1'; } catch (_) {}
+  if (!hinted && !saved.on) {
+    setTimeout(function () {
+      if (!audio.paused || root.classList.contains('is-tucked')) return;
+      try { sessionStorage.setItem(HINT_KEY, '1'); } catch (_) {}
+      root.classList.add('is-open', 'is-hint');
+      statusEl.textContent = text().hint;
+      setTimeout(function () { root.classList.remove('is-open', 'is-hint'); render(); }, 4000);
+    }, 1600);
+  }
+  var lastY = window.scrollY, run = 0;
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY, d = y - lastY;
+    lastY = y;
+    if (y < 120) { run = 0; tuck(false); return; }
+    run = (d > 0) === (run > 0) ? run + d : d;
+    if (run > 60 && !root.matches(':hover') && !root.contains(document.activeElement)) {
+      root.classList.remove('is-open', 'is-hint');
+      tuck(true);
+    } else if (run < -160) tuck(false);
+  }, { passive: true });
+  root.addEventListener('click', function (e) {
+    if (!root.classList.contains('is-tucked')) return;
+    e.preventDefault(); e.stopPropagation();
+    tuck(false);
+  }, true);
+  root.addEventListener('mouseenter', function () { tuck(false); });
+  root.addEventListener('focusin', function () { tuck(false); });
 
   render();
   if (window.siteI18n) window.siteI18n.refresh();
