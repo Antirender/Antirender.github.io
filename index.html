@@ -264,7 +264,7 @@
       <div class="card-grid card-grid--3 reveal">
         <div class="track-card">
           <h3>I'm fine if You're Mine</h3>
-          <span class="card-cat"><span data-i18n="music.single">Single</span> · 2026 · 3:19</span>
+          <span class="card-cat">Album · 2026 · 3:18</span>
           <div class="sp-facade"><img src="image/tracks/6RBtBXukNVfRCsReW6CzhI.webp" alt="" width="120" height="120" loading="lazy"><div class="sp-actions"><button class="btn btn-sm" type="button" data-embed="https://open.spotify.com/embed/track/6RBtBXukNVfRCsReW6CzhI?utm_source=generator&amp;theme=0" data-embed-title="Spotify: I'm fine if You're Mine"><span aria-hidden="true">▶</span> <span data-i18n="sp.play">Play here</span></button><a class="btn-link" href="https://open.spotify.com/track/6RBtBXukNVfRCsReW6CzhI" target="_blank" rel="noopener" data-i18n="sp.open">Open in Spotify ↗</a></div></div>
         </div>
         <div class="track-card">
@@ -282,17 +282,17 @@
       <div class="card-grid card-grid--3 reveal">
         <div class="track-card">
           <h3>September Oath</h3>
-          <span class="card-cat"><span data-i18n="music.single">Single</span> · 2026 · 3:48</span>
+          <span class="card-cat"><span data-i18n="music.single">Single</span> · 2026 · 3:47</span>
           <div class="sp-facade"><img src="image/tracks/6lwfu8koKFhQXWRrKs7wYO.webp" alt="" width="120" height="120" loading="lazy"><div class="sp-actions"><button class="btn btn-sm" type="button" data-embed="https://open.spotify.com/embed/track/6lwfu8koKFhQXWRrKs7wYO?utm_source=generator&amp;theme=0" data-embed-title="Spotify: September Oath"><span aria-hidden="true">▶</span> <span data-i18n="sp.play">Play here</span></button><a class="btn-link" href="https://open.spotify.com/track/6lwfu8koKFhQXWRrKs7wYO" target="_blank" rel="noopener" data-i18n="sp.open">Open in Spotify ↗</a></div></div>
         </div>
         <div class="track-card">
           <h3>Dear Deer</h3>
-          <span class="card-cat"><span data-i18n="music.single">Single</span> · 2026 · 3:23</span>
+          <span class="card-cat"><span data-i18n="music.single">Single</span> · 2026 · 3:22</span>
           <div class="sp-facade"><img src="image/tracks/1x9cwZclgWFJTPFpwgvHFd.webp" alt="" width="120" height="120" loading="lazy"><div class="sp-actions"><button class="btn btn-sm" type="button" data-embed="https://open.spotify.com/embed/track/1x9cwZclgWFJTPFpwgvHFd?utm_source=generator&amp;theme=0" data-embed-title="Spotify: Dear Deer"><span aria-hidden="true">▶</span> <span data-i18n="sp.play">Play here</span></button><a class="btn-link" href="https://open.spotify.com/track/1x9cwZclgWFJTPFpwgvHFd" target="_blank" rel="noopener" data-i18n="sp.open">Open in Spotify ↗</a></div></div>
         </div>
         <div class="track-card">
           <h3>T.T</h3>
-          <span class="card-cat"><span data-i18n="music.single">Single</span> · 2024 · 3:17</span>
+          <span class="card-cat"><span data-i18n="music.single">Single</span> · 2024 · 3:16</span>
           <div class="sp-facade"><img src="image/tracks/1c75fmmHDbCGNg96YtraxE.webp" alt="" width="120" height="120" loading="lazy"><div class="sp-actions"><button class="btn btn-sm" type="button" data-embed="https://open.spotify.com/embed/track/1c75fmmHDbCGNg96YtraxE?utm_source=generator&amp;theme=0" data-embed-title="Spotify: T.T"><span aria-hidden="true">▶</span> <span data-i18n="sp.play">Play here</span></button><a class="btn-link" href="https://open.spotify.com/track/1c75fmmHDbCGNg96YtraxE" target="_blank" rel="noopener" data-i18n="sp.open">Open in Spotify ↗</a></div></div>
         </div>
       </div>
@@ -881,8 +881,11 @@ de: {
     heroText.classList.add('swapping');
     var cs=getComputedStyle(figPrimary), priLeft=cs.left, priH=cs.height;
     cs=getComputedStyle(figSecondary); var secLeft=cs.left, secH=cs.height;
-    figPrimary.style.left=secLeft;figPrimary.style.height=secH;figPrimary.style.opacity='.4';figPrimary.style.filter='grayscale(.45)';figPrimary.style.zIndex='1';
-    figSecondary.style.left=priLeft;figSecondary.style.height=priH;figSecondary.style.opacity='1';figSecondary.style.filter='none';figSecondary.style.zIndex='2';
+    var backOp=getComputedStyle(figSecondary).opacity, backFilter=getComputedStyle(figSecondary).filter;
+    figPrimary.style.left=secLeft;figPrimary.style.height=secH;figPrimary.style.opacity=backOp;figPrimary.style.filter=backFilter;
+    figSecondary.style.left=priLeft;figSecondary.style.height=priH;figSecondary.style.opacity='1';figSecondary.style.filter='none';
+    /* change the stacking halfway, when the two figures pass each other, so neither one pops in front */
+    setTimeout(function(){figPrimary.style.zIndex='1';figSecondary.style.zIndex='2';},200);
     setTimeout(function(){
       figPrimary.style.cssText='transition:none'; figSecondary.style.cssText='transition:none';
       primaryId=secondaryId(); applyState();

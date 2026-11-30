@@ -210,6 +210,11 @@
     var v = e.target;
     if (v !== audio && v.tagName === 'VIDEO' && !v.muted && !audio.paused) pause();
   }, true);
+  /* A muted video that loops on its own counts once its sound is turned on. */
+  document.addEventListener('volumechange', function (e) {
+    var v = e.target;
+    if (v !== audio && v.tagName === 'VIDEO' && !v.muted && !v.paused && !audio.paused) pause();
+  }, true);
 
   /* Only one tab plays at a time. */
   var channel = null;
