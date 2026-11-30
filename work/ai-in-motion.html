@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>AI in Motion | Yiyang Zhang</title>
+  <meta name="description" content="An interactive AI timeline for the AIGC learning center of a Nanjing middle school: gesture lit LED lines, fans that spin up when someone walks in, and a mechanical visitor counter."/>
+  <link rel="canonical" href="https://antirender.github.io/work/ai-in-motion.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="Yiyang Zhang"/>
+  <meta property="og:title" content="AI in Motion | Yiyang Zhang"/>
+  <meta property="og:description" content="An interactive AI timeline for the AIGC learning center of a Nanjing middle school: gesture lit LED lines, fans that spin up when someone walks in, and a mechanical visitor counter."/>
+  <meta property="og:url" content="https://antirender.github.io/work/ai-in-motion.html"/>
+  <meta property="og:image" content="https://antirender.github.io/work/ai-in-motion/og.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="../favicon.ico"/>
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png"/>
+  <link rel="preload" href="../assets/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/inter/inter.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
+    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
+    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
+    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
+    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
+    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
+    html:not([lang="de"]) [data-lang="de"]{display:none!important}
+    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
+    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
+  </style>
+  <style>
+    /* Latest version: four chapters */
+    .cs-latest .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:560px){.cs-latest .project-hero .meta{grid-template-columns:1fr}}
+    .content ol.parts{margin:1rem 0 1.5rem}
+    .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.content ol.parts.parts--three,.content ol.parts.parts--two{grid-template-columns:1fr}}
+    .cs-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem;align-items:start}
+    .cs-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cs-figs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .cs-figs--narrow{max-width:560px}
+    .cs-figs--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
+    @media(max-width:640px){.cs-figs--2{grid-template-columns:1fr}.cs-figs--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .cs-fig{margin:0}
+    .cs-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
+    .cs-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
+    .cs-table{margin:1rem 0 1.5rem}
+    .cs-table table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+    .cs-table th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
+    .cs-table td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
+    .cs-table td.k{font-weight:750;color:var(--ink);white-space:nowrap}
+    @media(max-width:640px){
+      .cs-table table,.cs-table tbody,.cs-table tr,.cs-table td{display:block;width:auto}
+      .cs-table thead{display:none}
+      .cs-table tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
+      .cs-table td{border:0;padding:.2rem 0}
+    }
+    .content blockquote.cs-quote{margin:1rem 0 1.25rem;padding:.8rem 1rem;border-left:3px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);font-size:.98rem;line-height:1.55}
+    .content blockquote.cs-quote p{margin:0}
+    .cs-flow{display:flex;gap:.4rem;align-items:stretch;margin:1rem 0 1.5rem}
+    .cs-flow .node{flex:1 1 0;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.65rem .7rem;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;line-height:1.45;color:var(--sub)}
+    .cs-flow .node b{color:var(--ink);font-size:.95rem}
+    .cs-flow .arr{align-self:center;flex:0 0 auto;font-size:1.1rem;font-weight:700;color:var(--muted)}
+    @media(max-width:760px){.cs-flow{flex-direction:column}.cs-flow .arr{transform:rotate(90deg);line-height:1}}
+    .cs-vers{list-style:none;padding:0;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+    .content ol.cs-vers li{margin:0;max-width:none;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem}
+    .cs-vers b{color:var(--ink);font-size:.98rem}
+    .cs-vers .why{font-size:.9rem;color:var(--sub);line-height:1.5}
+    .cs-latest .links{margin-top:0}
+    .content .cs-note{font-size:.82rem;color:var(--muted);line-height:1.5}
+    .content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
+    .content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}
+  </style>
+  <style>
+    .aim-hero{margin:1.5rem 0 2rem}
+    .aim-hero img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--border)}
+    .cs-figs--tall{grid-template-columns:repeat(3,minmax(0,1fr))}
+    @media(max-width:640px){.cs-figs--tall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .aim-vid{max-width:360px}
+    .aim-vid video{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#000}
+    .aim-split{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:1.25rem;align-items:start;margin:1rem 0 1.5rem}
+    .aim-split .cs-figs{margin:0}
+    @media(max-width:760px){.aim-split{grid-template-columns:1fr}.aim-vid{max-width:320px}}
+  </style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "AI in Motion", "description": "An interactive AI timeline for the AIGC learning center of a Nanjing middle school: gesture lit LED lines, fans that spin up when someone walks in, and a mechanical visitor counter.", "url": "https://antirender.github.io/work/ai-in-motion.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/ai-in-motion/og.jpg", "dateCreated": "2025-11"}</script>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Yiyang Zhang <small>Interaction Design</small></a>
+      <nav class="primary" aria-label="Primary">
+        <ul>
+          <li><a href="../work.html" class="active" aria-current="true" data-i18n="nav.work">Work</a></li>
+          <li><a href="../about.html" data-i18n="nav.about">About</a></li>
+          <!-- <li><a href="../about.html#resume" data-i18n="nav.resume">Resume</a></li> -->
+          <li><a href="../music.html" data-i18n="nav.music">Beyond design</a></li>
+          <!-- <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li> -->
+        </ul>
+      </nav>
+      <div class="site-tools">
+        <select class="lang-sel" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="zh-CN">简中</option>
+          <option value="zh-TW">繁中</option>
+          <option value="ja">日本語</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+        </select>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <a class="back" href="../work.html" data-i18n="work.back">&larr; All work</a>
+
+    <div class="cs-latest">
+    <div class="project-hero">
+      <span class="eyebrow"><span data-lang="en">Interactive installation · Client work · 2025</span><span data-lang="zh">互动装置 · 客户项目 · 2025</span><span data-lang="tw">互動裝置 · 客戶專案 · 2025</span><span data-lang="ja">インタラクティブ・インスタレーション · クライアントワーク · 2025</span><span data-lang="fr">Installation interactive · Projet client · 2025</span><span data-lang="de">Interaktive Installation · Kundenprojekt · 2025</span></span>
+      <h1>AI in Motion</h1>
+      <p class="cs-tagline"><span data-lang="en">An AI timeline that answers the students who walk past it</span><span data-lang="zh">一条会回应路过学生的人工智能时间线</span><span data-lang="tw">一條會回應路過學生的人工智慧時間線</span><span data-lang="ja">前を通る生徒に応える AI の年表</span><span data-lang="fr">Une frise de l’IA qui répond aux élèves qui passent devant</span><span data-lang="de">Eine Zeitleiste der KI, die auf die Schüler reagiert, die an ihr vorbeigehen</span></p>
+        <p data-lang="en">Yuying Foreign Language Middle School in Nanjing turned the second floor of an older building into an AIGC learning center. The entrance lobby needed one wall that tells the history of artificial intelligence and greets students as they come in. The proposal, made inside the Pinzuo Design team, was a timeline that grows out of the letters “AI”. LED lines run outward through five eras, a wave of the hand sends light along them, fans spin up when someone walks in, and a flip counter keeps count of visitors. The page follows the part of the project that made the wall move: the interaction flow, the 3D printed parts, the circuits and the tuning.</p>
+        <p data-lang="zh">南京育英外国语中学把一栋老楼的二层改造成 AIGC 学习中心。入口大厅需要一面墙，既讲人工智能的发展史，也要迎接走进来的学生。在品作设计团队里提出的方案，是一条从“AI”两个字母向外生长的时间线。LED 灯带穿过五个年代向外延伸，挥一挥手，光就沿着灯带传出去；有人走进来，风扇开始转动；翻页计数器记下来访人数。这一页记录让这面墙动起来的部分：交互流程、3D 打印部件、电路和调试。</p>
+        <p data-lang="tw">南京育英外國語中學把一棟老樓的二樓改造成 AIGC 學習中心。入口大廳需要一面牆，既講人工智慧的發展史，也要迎接走進來的學生。在品作設計團隊裡提出的方案，是一條從「AI」兩個字母向外生長的時間線。LED 燈條穿過五個年代向外延伸，揮一揮手，光就沿著燈條傳出去；有人走進來，風扇開始轉動；翻頁計數器記下來訪人數。這一頁記錄讓這面牆動起來的部分：互動流程、3D 列印零件、電路和調校。</p>
+        <p data-lang="ja">南京の育英外国語中学校は、古い校舎の 2 階を AIGC 学習センターに改装しました。入口のロビーには、人工知能の歴史を伝え、入ってくる生徒を迎える壁が 1 面必要でした。品作設計のチームで提案したのは、「AI」の 2 文字から外へ伸びていく年表です。LED のラインが 5 つの時代を通って外へ広がり、手をかざすと光がラインに沿って流れ、人が入るとファンが回り、めくり式のカウンターが来場者を数えます。このページでは、壁を動かす部分を追います。インタラクションの流れ、3D プリントの部品、回路、そして調整です。</p>
+        <p data-lang="fr">Le collège de langues étrangères Yuying, à Nankin, transforme le deuxième étage d’un ancien bâtiment en centre d’apprentissage AIGC. Le hall d’entrée demande un mur qui raconte l’histoire de l’intelligence artificielle et accueille les élèves à leur arrivée. La proposition, faite au sein de l’équipe de Pinzuo Design, est une frise qui naît des lettres « AI ». Des lignes LED rayonnent à travers cinq époques, un geste de la main y fait courir la lumière, des ventilateurs se mettent à tourner quand quelqu’un entre et un compteur à palettes compte les visiteurs. La page suit la partie du projet qui fait bouger le mur : le parcours d’interaction, les pièces imprimées en 3D, les circuits et les réglages.</p>
+        <p data-lang="de">Die Yuying Fremdsprachen Mittelschule in Nanjing baut das zweite Geschoss eines älteren Gebäudes zu einem AIGC Lernzentrum um. Die Eingangshalle braucht eine Wand, die die Geschichte der künstlichen Intelligenz erzählt und die Schüler beim Hereinkommen begrüßt. Der Vorschlag aus dem Team von Pinzuo Design ist eine Zeitleiste, die aus den Buchstaben „AI“ wächst. LED Linien laufen durch fünf Epochen nach außen, eine Handbewegung schickt Licht an ihnen entlang, Lüfter drehen sich, sobald jemand hereinkommt, und ein Fallblattzähler zählt die Besucher. Die Seite folgt dem Teil des Projekts, der die Wand bewegt: Interaktionsablauf, 3D gedruckte Teile, Schaltungen und Feinabstimmung.</p>
+      <div class="meta">
+        <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">Interaction flow, 3D modeling, 3D printing, circuits and integration</span><span data-lang="zh">交互流程、三维建模、3D 打印、电路设计与系统整合</span><span data-lang="tw">互動流程、3D 建模、3D 列印、電路設計與系統整合</span><span data-lang="ja">インタラクションの流れ、3D モデリング、3D プリント、回路設計と統合</span><span data-lang="fr">Parcours d’interaction, modélisation 3D, impression 3D, circuits et intégration</span><span data-lang="de">Interaktionsablauf, 3D Modellierung, 3D Druck, Schaltungen und Integration</span></span>
+        <span><strong><span data-lang="en">Team</span><span data-lang="zh">团队</span><span data-lang="tw">團隊</span><span data-lang="ja">チーム</span><span data-lang="fr">Équipe</span><span data-lang="de">Team</span></strong> <span data-lang="en">Pinzuo Design (Nanjing) · 品作设计</span><span data-lang="zh">品作设计（南京）有限公司</span><span data-lang="tw">品作設計（南京）有限公司</span><span data-lang="ja">品作設計（南京）</span><span data-lang="fr">Pinzuo Design (Nankin) · 品作设计</span><span data-lang="de">Pinzuo Design (Nanjing) · 品作设计</span></span>
+        <span><strong><span data-lang="en">Client</span><span data-lang="zh">客户</span><span data-lang="tw">客戶</span><span data-lang="ja">クライアント</span><span data-lang="fr">Client</span><span data-lang="de">Auftraggeber</span></strong> <span data-lang="en">Yuying Foreign Language Middle School, Nanjing · AIGC learning center</span><span data-lang="zh">南京育英外国语中学 · AIGC 学习中心</span><span data-lang="tw">南京育英外國語中學 · AIGC 學習中心</span><span data-lang="ja">南京・育英外国語中学校 · AIGC 学習センター</span><span data-lang="fr">Collège de langues étrangères Yuying, Nankin · centre AIGC</span><span data-lang="de">Yuying Fremdsprachen Mittelschule, Nanjing · AIGC Lernzentrum</span></span>
+        <span><strong><span data-lang="en">Timeline</span><span data-lang="zh">时间</span><span data-lang="tw">時間</span><span data-lang="ja">期間</span><span data-lang="fr">Durée</span><span data-lang="de">Zeitraum</span></strong> <span data-lang="en">Autumn 2025 · LED test on 1 November · finished wall photographed on 19 November</span><span data-lang="zh">2025 年秋 · 11 月 1 日灯带测试 · 11 月 19 日完工拍摄</span><span data-lang="tw">2025 年秋 · 11 月 1 日燈條測試 · 11 月 19 日完工拍攝</span><span data-lang="ja">2025 年秋 · 11 月 1 日に LED テスト · 11 月 19 日に完成した壁を撮影</span><span data-lang="fr">Automne 2025 · test LED le 1er novembre · mur terminé photographié le 19 novembre</span><span data-lang="de">Herbst 2025 · LED Test am 1. November · fertige Wand am 19. November fotografiert</span></span>
+      </div>
+    </div>
+
+    <figure class="aim-hero"><img src="ai-in-motion/entrance.webp" srcset="ai-in-motion/entrance-800w.webp 800w, ai-in-motion/entrance.webp 1600w" sizes="(max-width: 1100px) 100vw, 1040px" width="1600" height="899" alt="The AIGC learning center lobby: the lit AI timeline wall at the end, a ring sculpture hanging from the ceiling" data-alt-zh="AIGC 学习中心大厅：尽头是亮着灯的 AI 时间线墙，天花板下挂着一个圆环雕塑" data-alt-tw="AIGC 學習中心大廳：盡頭是亮著燈的 AI 時間線牆，天花板下掛著一個圓環雕塑" data-alt-ja="AIGC 学習センターのロビー。奥に光る AI 年表の壁、天井からリングの彫刻が下がる" data-alt-fr="Le hall du centre AIGC : au fond, le mur de la frise de l’IA éclairé, une sculpture en anneau suspendue au plafond" data-alt-de="Die Halle des AIGC Lernzentrums: hinten die beleuchtete Wand mit der Zeitleiste, eine Ringskulptur hängt von der Decke"></figure>
+
+    <div class="cs">
+      <nav class="chapter-nav" aria-label="Chapters"><a href="#brief"><span data-lang="en">Brief</span><span data-lang="zh">需求</span><span data-lang="tw">需求</span><span data-lang="ja">課題</span><span data-lang="fr">Brief</span><span data-lang="de">Auftrag</span></a><a href="#interaction"><span data-lang="en">Interaction</span><span data-lang="zh">交互</span><span data-lang="tw">互動</span><span data-lang="ja">インタラクション</span><span data-lang="fr">Interaction</span><span data-lang="de">Interaktion</span></a><a href="#build"><span data-lang="en">Build</span><span data-lang="zh">制作</span><span data-lang="tw">製作</span><span data-lang="ja">制作</span><span data-lang="fr">Fabrication</span><span data-lang="de">Bau</span></a><a href="#outcome"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></a></nav>
+      <div class="content">
+      <section class="chapter" id="brief">
+        <h2 class="chapter-title"><span data-lang="en">Brief</span><span data-lang="zh">需求</span><span data-lang="tw">需求</span><span data-lang="ja">課題</span><span data-lang="fr">Brief</span><span data-lang="de">Auftrag</span></h2>
+        <p class="chapter-lede" data-lang="en">One wall in the entrance lobby, five eras of AI, and students who walk past it every day.</p>
+        <p class="chapter-lede" data-lang="zh">入口大厅的一面墙，人工智能的五个年代，还有每天从它面前走过的学生。</p>
+        <p class="chapter-lede" data-lang="tw">入口大廳的一面牆，人工智慧的五個年代，還有每天從它面前走過的學生。</p>
+        <p class="chapter-lede" data-lang="ja">入口ロビーの壁が 1 面、AI の 5 つの時代、そして毎日その前を通る生徒たち。</p>
+        <p class="chapter-lede" data-lang="fr">Un mur dans le hall d’entrée, cinq époques de l’IA et des élèves qui passent devant chaque jour.</p>
+        <p class="chapter-lede" data-lang="de">Eine Wand in der Eingangshalle, fünf Epochen der KI und Schüler, die jeden Tag daran vorbeigehen.</p>
+        <h3><span data-lang="en">A wall that teaches and greets</span><span data-lang="zh">一面既讲知识、也打招呼的墙</span><span data-lang="tw">一面既講知識、也打招呼的牆</span><span data-lang="ja">教えて、迎える壁</span><span data-lang="fr">Un mur qui enseigne et accueille</span><span data-lang="de">Eine Wand, die lehrt und begrüßt</span></h3>
+        <p data-lang="en">The wall faces the entrance of the learning center, so it had to work as architecture and as a lesson at once: the history of AI from the 1940s to today, readable from across the room, with enough detail to reward a closer look. A printed timeline covers the reading. The proposal added a layer on top, where the wall reacts to the people in front of it, so a student can trigger the story with a hand or simply by walking up.</p>
+        <p data-lang="zh">这面墙正对学习中心的入口，所以它要同时是建筑的一部分和一堂课：从 1940 年代到今天的人工智能发展史，隔着大厅也能看清，走近了还有细节可看。印刷的时间线负责“读”的部分。方案在这之上又加了一层，让墙对面前的人做出反应，学生挥一挥手或者走近，就能触发这段历史。</p>
+        <p data-lang="tw">這面牆正對學習中心的入口，所以它要同時是建築的一部分和一堂課：從 1940 年代到今天的人工智慧發展史，隔著大廳也能看清，走近了還有細節可看。印刷的時間線負責「讀」的部分。方案在這之上又加了一層，讓牆對面前的人做出反應，學生揮一揮手或者走近，就能觸發這段歷史。</p>
+        <p data-lang="ja">この壁は学習センターの入口の正面にあるため、建築の一部であると同時に授業でもある必要がありました。1940 年代から今日までの AI の歴史を、ロビーの反対側からも読めて、近づけば細部も楽しめるように。読む部分は印刷された年表が担います。提案ではその上に、前に立つ人に壁が反応する層を加えました。生徒は手をかざすか、近づくだけで物語を動かせます。</p>
+        <p data-lang="fr">Le mur fait face à l’entrée du centre : il doit être à la fois un élément d’architecture et une leçon. L’histoire de l’IA des années 1940 à aujourd’hui, lisible depuis l’autre bout du hall, avec assez de détails pour récompenser un regard de près. Une frise imprimée assure la lecture. La proposition y ajoute une couche où le mur réagit aux personnes devant lui : un élève déclenche le récit d’un geste de la main, ou simplement en s’approchant.</p>
+        <p data-lang="de">Die Wand liegt dem Eingang des Lernzentrums gegenüber und muss deshalb Architektur und Unterricht zugleich sein: die Geschichte der KI von den 1940er Jahren bis heute, lesbar vom anderen Ende der Halle, mit genug Details für einen näheren Blick. Eine gedruckte Zeitleiste übernimmt das Lesen. Der Vorschlag legt eine weitere Ebene darüber, auf der die Wand auf die Menschen davor reagiert. Ein Schüler löst die Geschichte mit einer Handbewegung aus oder einfach, indem er näher kommt.</p>
+        <h3><span data-lang="en">Three layers to connect</span><span data-lang="zh">要连起来的三层</span><span data-lang="tw">要連起來的三層</span><span data-lang="ja">つなぐべき 3 つの層</span><span data-lang="fr">Trois couches à relier</span><span data-lang="de">Drei Ebenen, die zusammenkommen</span></h3>
+        <div class="cs-table"><table>
+          <thead><tr><th><span data-lang="en">Layer</span><span data-lang="zh">层</span><span data-lang="tw">層</span><span data-lang="ja">層</span><span data-lang="fr">Couche</span><span data-lang="de">Ebene</span></th><th><span data-lang="en">What it asks for</span><span data-lang="zh">要做到什么</span><span data-lang="tw">要做到什麼</span><span data-lang="ja">求められること</span><span data-lang="fr">Ce qu’elle demande</span><span data-lang="de">Was sie verlangt</span></th></tr></thead>
+          <tbody>
+            <tr><td class="k"><span data-lang="en">Knowledge</span><span data-lang="zh">知识</span><span data-lang="tw">知識</span><span data-lang="ja">知識</span><span data-lang="fr">Savoir</span><span data-lang="de">Wissen</span></td><td><span data-lang="en">The development of AI laid out as five eras along a spatial timeline.</span><span data-lang="zh">把人工智能的发展排成一条空间时间线，分为五个年代。</span><span data-lang="tw">把人工智慧的發展排成一條空間時間線，分為五個年代。</span><span data-lang="ja">AI の発展を、空間の年表として 5 つの時代に並べる。</span><span data-lang="fr">Le développement de l’IA disposé en cinq époques le long d’une frise dans l’espace.</span><span data-lang="de">Die Entwicklung der KI als räumliche Zeitleiste in fünf Epochen.</span></td></tr>
+            <tr><td class="k"><span data-lang="en">Interaction</span><span data-lang="zh">交互</span><span data-lang="tw">互動</span><span data-lang="ja">インタラクション</span><span data-lang="fr">Interaction</span><span data-lang="de">Interaktion</span></td><td><span data-lang="en">Students explore it with a gesture or just by being there.</span><span data-lang="zh">学生通过手势，或者只是站在那里，就能探索它。</span><span data-lang="tw">學生透過手勢，或者只是站在那裡，就能探索它。</span><span data-lang="ja">生徒が手の動きで、あるいはそこにいるだけで探れる。</span><span data-lang="fr">Les élèves l’explorent d’un geste, ou simplement par leur présence.</span><span data-lang="de">Schüler erkunden sie mit einer Geste oder allein durch ihre Anwesenheit.</span></td></tr>
+            <tr><td class="k"><span data-lang="en">Expression</span><span data-lang="zh">表达</span><span data-lang="tw">表達</span><span data-lang="ja">表現</span><span data-lang="fr">Expression</span><span data-lang="de">Ausdruck</span></td><td><span data-lang="en">Abstract progress turned into light, motion and mechanical response.</span><span data-lang="zh">把抽象的技术进步变成光、运动和机械反馈。</span><span data-lang="tw">把抽象的技術進步變成光、運動和機械回饋。</span><span data-lang="ja">抽象的な技術の進歩を、光と動きと機械の反応に変える。</span><span data-lang="fr">Un progrès abstrait traduit en lumière, en mouvement et en réponse mécanique.</span><span data-lang="de">Abstrakter Fortschritt, übersetzt in Licht, Bewegung und mechanische Reaktion.</span></td></tr>
+          </tbody>
+        </table></div>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="ai-in-motion/elevation.webp" target="_blank" rel="noopener"><img src="ai-in-motion/elevation.webp" srcset="ai-in-motion/elevation-800w.webp 800w, ai-in-motion/elevation.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="953" loading="lazy" alt="Wall elevation: five numbered eras from the 1940s to the 2020s arranged around the AI letters, with a grid of fans at the top right" data-alt-zh="墙面立面图：从 1940 年代到 2020 年代的五个编号年代围绕 AI 字母排布，右上角是一组风扇" data-alt-tw="牆面立面圖：從 1940 年代到 2020 年代的五個編號年代圍繞 AI 字母排布，右上角是一組風扇" data-alt-ja="壁の立面図。1940 年代から 2020 年代までの番号付きの 5 つの時代が AI の文字を囲み、右上にファンが並ぶ" data-alt-fr="Élévation du mur : cinq époques numérotées, des années 1940 aux années 2020, autour des lettres AI, avec une grille de ventilateurs en haut à droite" data-alt-de="Wandansicht: fünf nummerierte Epochen von den 1940er bis zu den 2020er Jahren rund um die Buchstaben AI, oben rechts ein Raster aus Lüftern"></a><figcaption><span data-lang="en">The wall elevation. Five eras, 1940s to the 2020s, each opened by a large numeral, around the AI letters at the center.</span><span data-lang="zh">墙面立面图。从 1940 年代到 2020 年代的五个年代，每个年代由一个大数字开头，围绕中间的 AI 字母。</span><span data-lang="tw">牆面立面圖。從 1940 年代到 2020 年代的五個年代，每個年代由一個大數字開頭，圍繞中間的 AI 字母。</span><span data-lang="ja">壁の立面図。1940 年代から 2020 年代までの 5 つの時代が、それぞれ大きな数字で始まり、中央の AI の文字を囲みます。</span><span data-lang="fr">L’élévation du mur. Cinq époques, des années 1940 aux années 2020, chacune ouverte par un grand chiffre, autour des lettres AI au centre.</span><span data-lang="de">Die Wandansicht. Fünf Epochen, von den 1940er bis zu den 2020er Jahren, jede mit einer großen Ziffer, rund um die Buchstaben AI in der Mitte.</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="chapter" id="interaction">
+        <h2 class="chapter-title"><span data-lang="en">Interaction</span><span data-lang="zh">交互</span><span data-lang="tw">互動</span><span data-lang="ja">インタラクション</span><span data-lang="fr">Interaction</span><span data-lang="de">Interaktion</span></h2>
+        <p class="chapter-lede" data-lang="en">Three ways for the wall to respond, each tied to something a student does.</p>
+        <p class="chapter-lede" data-lang="zh">墙有三种回应方式，每一种都对应学生的一个动作。</p>
+        <p class="chapter-lede" data-lang="tw">牆有三種回應方式，每一種都對應學生的一個動作。</p>
+        <p class="chapter-lede" data-lang="ja">壁が応える方法は 3 つ。どれも生徒の行動ひとつに結びついています。</p>
+        <p class="chapter-lede" data-lang="fr">Trois façons pour le mur de répondre, chacune liée à un geste de l’élève.</p>
+        <p class="chapter-lede" data-lang="de">Drei Arten, wie die Wand antwortet, jede an eine Handlung der Schüler gebunden.</p>
+        <ol class="parts">
+          <li><b><span data-lang="en">Gesture driven light</span><span data-lang="zh">手势触发灯光</span><span data-lang="tw">手勢觸發燈光</span><span data-lang="ja">ジェスチャーで光る</span><span data-lang="fr">La lumière au geste</span><span data-lang="de">Licht auf Handbewegung</span></b><span><span data-lang="en">A wave of the hand lights the LED strips and sends the light outward from the letters along the lines of the timeline.</span><span data-lang="zh">挥一挥手，LED 灯带亮起，光从字母出发，沿着时间线向外传播。</span><span data-lang="tw">揮一揮手，LED 燈條亮起，光從字母出發，沿著時間線向外傳播。</span><span data-lang="ja">手をかざすと LED ストリップが点灯し、光が文字から年表のラインに沿って外へ流れます。</span><span data-lang="fr">Un geste de la main allume les rubans LED et fait courir la lumière depuis les lettres, le long des lignes de la frise.</span><span data-lang="de">Eine Handbewegung schaltet die LED Streifen ein und schickt das Licht von den Buchstaben aus entlang der Linien der Zeitleiste.</span></span></li>
+          <li><b><span data-lang="en">Presence activated motion</span><span data-lang="zh">人体感应启动机械运动</span><span data-lang="tw">人體感應啟動機械運動</span><span data-lang="ja">人の気配で動き出す</span><span data-lang="fr">Le mouvement à la présence</span><span data-lang="de">Bewegung bei Anwesenheit</span></b><span><span data-lang="en">When someone steps into the sensing area, six groups of lit computer fans start to spin.</span><span data-lang="zh">有人走进感应区域时，六组发光的电脑风扇开始转动。</span><span data-lang="tw">有人走進感應區域時，六組發光的電腦風扇開始轉動。</span><span data-lang="ja">感知エリアに人が入ると、光る PC ファン 6 組が回り始めます。</span><span data-lang="fr">Quand quelqu’un entre dans la zone de détection, six groupes de ventilateurs d’ordinateur lumineux se mettent à tourner.</span><span data-lang="de">Sobald jemand den Erfassungsbereich betritt, beginnen sechs Gruppen beleuchteter Computerlüfter sich zu drehen.</span></span></li>
+          <li><b><span data-lang="en">Mechanical visitor counter</span><span data-lang="zh">机械访客计数器</span><span data-lang="tw">機械訪客計數器</span><span data-lang="ja">機械式の来場者カウンター</span><span data-lang="fr">Compteur mécanique de visiteurs</span><span data-lang="de">Mechanischer Besucherzähler</span></b><span><span data-lang="en">A motion sensor drives a flip style number display, so each visit becomes a physical movement and the wall keeps its own count.</span><span data-lang="zh">运动传感器驱动一个翻页式数字显示，每一次到访都变成一次实体的翻动，墙自己记下人数。</span><span data-lang="tw">運動感測器驅動一個翻頁式數字顯示，每一次到訪都變成一次實體的翻動，牆自己記下人數。</span><span data-lang="ja">モーションセンサーがめくり式の数字表示を動かし、来場のたびに物理的な動きが生まれ、壁が自分で数を記録します。</span><span data-lang="fr">Un capteur de mouvement entraîne un afficheur à palettes : chaque visite devient un mouvement physique et le mur tient son propre compte.</span><span data-lang="de">Ein Bewegungssensor treibt eine Fallblattanzeige an. Jeder Besuch wird zu einer sichtbaren Bewegung, und die Wand führt ihre eigene Zählung.</span></span></li>
+        </ol>
+        <div class="cs-figs cs-figs--tall">
+          <figure class="cs-fig"><a href="ai-in-motion/ai-column.webp" target="_blank" rel="noopener"><img src="ai-in-motion/ai-column.webp" width="900" height="1601" loading="lazy" alt="The AI letters outlined in glowing LED lines, with a fan and printed parts beside them" data-alt-zh="轮廓由发光 LED 线条勾出的 AI 字母，旁边是风扇和打印部件" data-alt-tw="輪廓由發光 LED 線條勾出的 AI 字母，旁邊是風扇和列印零件" data-alt-ja="光る LED のラインで縁取られた AI の文字。横にファンとプリント部品" data-alt-fr="Les lettres AI tracées en lignes LED lumineuses, avec un ventilateur et des pièces imprimées" data-alt-de="Die Buchstaben AI in leuchtenden LED Linien, daneben ein Lüfter und gedruckte Teile"></a><figcaption><span data-lang="en">The AI letters, where every light line starts.</span><span data-lang="zh">AI 字母，所有光线的起点。</span><span data-lang="tw">AI 字母，所有光線的起點。</span><span data-lang="ja">AI の文字。すべての光のラインはここから始まります。</span><span data-lang="fr">Les lettres AI, d’où part chaque ligne de lumière.</span><span data-lang="de">Die Buchstaben AI, wo jede Lichtlinie beginnt.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="ai-in-motion/panel-fans.webp" target="_blank" rel="noopener"><img src="ai-in-motion/panel-fans.webp" width="900" height="1602" loading="lazy" alt="A wall panel with a grid of round white fans above a robot head outline and the 2000s to 2010s era" data-alt-zh="一块墙板：机器人头部轮廓上方是一组圆形白色风扇，下方是 2000 到 2010 年代" data-alt-tw="一塊牆板：機器人頭部輪廓上方是一組圓形白色風扇，下方是 2000 到 2010 年代" data-alt-ja="ロボットの頭の輪郭の上に丸い白いファンが並び、その下に 2000〜2010 年代の時代がある壁パネル" data-alt-fr="Un panneau avec une grille de ventilateurs blancs ronds au dessus d’un profil de robot et de l’époque 2000 à 2010" data-alt-de="Ein Wandfeld mit einem Raster runder weißer Lüfter über einem Roboterkopf und der Epoche 2000 bis 2010"></a><figcaption><span data-lang="en">The fan grid, which spins up when someone walks in.</span><span data-lang="zh">风扇阵列，有人走进来时开始转动。</span><span data-lang="tw">風扇陣列，有人走進來時開始轉動。</span><span data-lang="ja">ファンの列。人が入ってくると回り出します。</span><span data-lang="fr">La grille de ventilateurs, qui démarre quand quelqu’un entre.</span><span data-lang="de">Das Lüfterraster, das anläuft, sobald jemand hereinkommt.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="ai-in-motion/era-4.webp" target="_blank" rel="noopener"><img src="ai-in-motion/era-4.webp" width="900" height="1602" loading="lazy" alt="The printed numeral 4 mounted on the wall, with a dial, a vent and cable connectors inside its outline" data-alt-zh="墙上的打印数字 4，轮廓里有一个旋钮、一个格栅和几组线缆接头" data-alt-tw="牆上的列印數字 4，輪廓裡有一個旋鈕、一個格柵和幾組線纜接頭" data-alt-ja="壁に取り付けられたプリントの数字 4。輪郭の中にダイヤル、通気口、ケーブルのコネクター" data-alt-fr="Le chiffre 4 imprimé, fixé au mur, avec un cadran, une grille et des connecteurs de câbles dans son contour" data-alt-de="Die gedruckte Ziffer 4 an der Wand, in ihrem Umriss ein Drehregler, ein Lüftungsgitter und Kabelstecker"></a><figcaption><span data-lang="en">Era four, 2000s to 2010s, opened by its printed numeral.</span><span data-lang="zh">第四个年代，2000 到 2010 年代，由打印的数字开头。</span><span data-lang="tw">第四個年代，2000 到 2010 年代，由列印的數字開頭。</span><span data-lang="ja">4 つ目の時代、2000〜2010 年代。プリントした数字で始まります。</span><span data-lang="fr">La quatrième époque, années 2000 à 2010, ouverte par son chiffre imprimé.</span><span data-lang="de">Die vierte Epoche, 2000er bis 2010er Jahre, eröffnet von ihrer gedruckten Ziffer.</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="chapter" id="build">
+        <h2 class="chapter-title"><span data-lang="en">Build</span><span data-lang="zh">制作</span><span data-lang="tw">製作</span><span data-lang="ja">制作</span><span data-lang="fr">Fabrication</span><span data-lang="de">Bau</span></h2>
+        <p class="chapter-lede" data-lang="en">The concept became hardware: modeled, printed, wired and tested flat on the floor before it went up on the wall.</p>
+        <p class="chapter-lede" data-lang="zh">概念变成了硬件：先建模、打印、接线，平放在地上测试，再装上墙。</p>
+        <p class="chapter-lede" data-lang="tw">概念變成了硬體：先建模、列印、接線，平放在地上測試，再裝上牆。</p>
+        <p class="chapter-lede" data-lang="ja">コンセプトをハードウェアにしました。モデリングし、プリントし、配線し、床に平らに置いてテストしてから壁に取り付けます。</p>
+        <p class="chapter-lede" data-lang="fr">Le concept devient matériel : modélisé, imprimé, câblé et testé à plat au sol avant de monter au mur.</p>
+        <p class="chapter-lede" data-lang="de">Aus dem Konzept wird Hardware: modelliert, gedruckt, verkabelt und flach am Boden getestet, bevor es an die Wand kommt.</p>
+        <h3><span data-lang="en">Numerals built like small machines</span><span data-lang="zh">像小机器一样搭起来的数字</span><span data-lang="tw">像小機器一樣搭起來的數字</span><span data-lang="ja">小さな機械のように組んだ数字</span><span data-lang="fr">Des chiffres construits comme de petites machines</span><span data-lang="de">Ziffern, gebaut wie kleine Maschinen</span></h3>
+        <p data-lang="en">Each era opens with a large numeral that is also a 3D model full of hardware: gears, cable runs, connectors, vents and a circuit board sit inside the outline of the digit. The models were set up for printing in Bambu Studio, then printed in white so they read as one material with the wall.</p>
+        <p data-lang="zh">每个年代都由一个大数字开头，这个数字同时是一个装满“硬件”的三维模型：齿轮、走线、接头、格栅和电路板都放在数字的轮廓里。模型在 Bambu Studio 里排版切片，用白色打印，和墙面看起来是同一种材料。</p>
+        <p data-lang="tw">每個年代都由一個大數字開頭，這個數字同時是一個裝滿「硬體」的 3D 模型：齒輪、走線、接頭、格柵和電路板都放在數字的輪廓裡。模型在 Bambu Studio 裡排版切片，用白色列印，和牆面看起來是同一種材料。</p>
+        <p data-lang="ja">各時代は大きな数字で始まり、その数字はハードウェアを詰め込んだ 3D モデルでもあります。歯車、ケーブルの取り回し、コネクター、通気口、回路基板が数字の輪郭の中に収まっています。モデルは Bambu Studio でプリントの準備をし、壁と同じ素材に見えるよう白で出力しました。</p>
+        <p data-lang="fr">Chaque époque s’ouvre sur un grand chiffre qui est aussi un modèle 3D rempli de matériel : engrenages, passages de câbles, connecteurs, grilles et circuit imprimé tiennent dans le contour du chiffre. Les modèles sont préparés dans Bambu Studio, puis imprimés en blanc pour se fondre avec le mur.</p>
+        <p data-lang="de">Jede Epoche beginnt mit einer großen Ziffer, die zugleich ein 3D Modell voller Technik ist: Zahnräder, Kabelwege, Stecker, Lüftungsgitter und eine Platine sitzen im Umriss der Ziffer. Die Modelle wurden in Bambu Studio für den Druck vorbereitet und weiß gedruckt, damit sie mit der Wand wie ein Material wirken.</p>
+        <div class="cs-figs cs-figs--3">
+          <figure class="cs-fig"><a href="ai-in-motion/model-4.webp" target="_blank" rel="noopener"><img src="ai-in-motion/model-4.webp" width="1186" height="1156" loading="lazy" alt="The numeral 4 model on the print plate, with a dial, cables and connectors" data-alt-zh="打印板上的数字 4 模型，带旋钮、线缆和接头" data-alt-tw="列印板上的數字 4 模型，帶旋鈕、線纜和接頭" data-alt-ja="プリントプレート上の数字 4 のモデル。ダイヤル、ケーブル、コネクター付き" data-alt-fr="Le modèle du chiffre 4 sur le plateau, avec cadran, câbles et connecteurs" data-alt-de="Das Modell der Ziffer 4 auf der Druckplatte, mit Drehregler, Kabeln und Steckern"></a><figcaption><span data-lang="en">Numeral 4 on the print plate.</span><span data-lang="zh">打印板上的数字 4。</span><span data-lang="tw">列印板上的數字 4。</span><span data-lang="ja">プリントプレート上の数字 4。</span><span data-lang="fr">Le chiffre 4 sur le plateau.</span><span data-lang="de">Die Ziffer 4 auf der Druckplatte.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="ai-in-motion/model-3.webp" target="_blank" rel="noopener"><img src="ai-in-motion/model-3.webp" width="1036" height="1034" loading="lazy" alt="The numeral 3 model with gears, a vent and four cable connectors" data-alt-zh="数字 3 模型，带齿轮、格栅和四组线缆接头" data-alt-tw="數字 3 模型，帶齒輪、格柵和四組線纜接頭" data-alt-ja="歯車、通気口、4 本のケーブルコネクターが付いた数字 3 のモデル" data-alt-fr="Le modèle du chiffre 3 avec engrenages, grille et quatre connecteurs" data-alt-de="Das Modell der Ziffer 3 mit Zahnrädern, Lüftungsgitter und vier Kabelsteckern"></a><figcaption><span data-lang="en">Numeral 3, with gears behind a window.</span><span data-lang="zh">数字 3，窗口里是齿轮。</span><span data-lang="tw">數字 3，窗口裡是齒輪。</span><span data-lang="ja">数字 3。窓の奥に歯車。</span><span data-lang="fr">Le chiffre 3, des engrenages derrière une fenêtre.</span><span data-lang="de">Die Ziffer 3, Zahnräder hinter einem Fenster.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="ai-in-motion/model-2.webp" target="_blank" rel="noopener"><img src="ai-in-motion/model-2.webp" width="1200" height="1044" loading="lazy" alt="The numeral 2 model filled with gears and looping cables" data-alt-zh="装满齿轮和环形线缆的数字 2 模型" data-alt-tw="裝滿齒輪和環形線纜的數字 2 模型" data-alt-ja="歯車とループ状のケーブルで埋まった数字 2 のモデル" data-alt-fr="Le modèle du chiffre 2 rempli d’engrenages et de câbles en boucle" data-alt-de="Das Modell der Ziffer 2 voller Zahnräder und geschwungener Kabel"></a><figcaption><span data-lang="en">Numeral 2, the most mechanical of the set.</span><span data-lang="zh">数字 2，这一组里机械感最强的一个。</span><span data-lang="tw">數字 2，這一組裡機械感最強的一個。</span><span data-lang="ja">数字 2。セットの中で最も機械的なもの。</span><span data-lang="fr">Le chiffre 2, le plus mécanique de la série.</span><span data-lang="de">Die Ziffer 2, die mechanischste der Reihe.</span></figcaption></figure>
+        </div>
+        <h3><span data-lang="en">Tested on the floor</span><span data-lang="zh">先在地上测试</span><span data-lang="tw">先在地上測試</span><span data-lang="ja">床でテスト</span><span data-lang="fr">Testé au sol</span><span data-lang="de">Am Boden getestet</span></h3>
+        <p data-lang="en">Before anything was mounted, the cut panel was laid flat on the floor with LED strip threaded through its channels, to check the light path, the run of each line and the joins between panels.</p>
+        <p data-lang="zh">安装之前，切好的面板平放在地上，LED 灯带穿进槽里，检查光的走向、每条线的走线，以及面板之间的接缝。</p>
+        <p data-lang="tw">安裝之前，切好的面板平放在地上，LED 燈條穿進槽裡，檢查光的走向、每條線的走線，以及面板之間的接縫。</p>
+        <p data-lang="ja">取り付けの前に、切り出したパネルを床に平らに置き、溝に LED ストリップを通して、光の流れ、各ラインの取り回し、パネル同士の継ぎ目を確かめました。</p>
+        <p data-lang="fr">Avant tout montage, le panneau découpé est posé à plat au sol, le ruban LED passé dans ses rainures, pour vérifier le trajet de la lumière, le tracé de chaque ligne et les jonctions entre panneaux.</p>
+        <p data-lang="de">Vor der Montage lag die geschnittene Platte flach am Boden, der LED Streifen in ihre Kanäle gefädelt, um Lichtweg, Verlauf jeder Linie und die Stöße zwischen den Platten zu prüfen.</p>
+        <div class="aim-split">
+          <figure class="cs-fig aim-vid"><video data-autoplay muted loop playsinline controls preload="none" poster="ai-in-motion/led-test.jpg" width="720" height="1280" src="ai-in-motion/led-test.mp4" aria-label="LED strip lighting up in the channels of the cut panel on the floor" data-alt-zh="地上切好的面板里，LED 灯带在槽中亮起" data-alt-tw="地上切好的面板裡，LED 燈條在槽中亮起" data-alt-ja="床に置いたパネルの溝で LED ストリップが光る" data-alt-fr="Le ruban LED s’allume dans les rainures du panneau posé au sol" data-alt-de="Der LED Streifen leuchtet in den Kanälen der Platte am Boden"></video><figcaption><span data-lang="en">LED test on the cut panel, 1 November 2025.</span><span data-lang="zh">2025 年 11 月 1 日，在切好的面板上测试灯带。</span><span data-lang="tw">2025 年 11 月 1 日，在切好的面板上測試燈條。</span><span data-lang="ja">2025 年 11 月 1 日、切り出したパネルで LED をテスト。</span><span data-lang="fr">Test des LED sur le panneau découpé, 1er novembre 2025.</span><span data-lang="de">LED Test auf der geschnittenen Platte, 1. November 2025.</span></figcaption></figure>
+          <div class="cs-figs">
+          <figure class="cs-fig"><a href="ai-in-motion/layout.webp" target="_blank" rel="noopener"><img src="ai-in-motion/layout.webp" srcset="ai-in-motion/layout-800w.webp 800w, ai-in-motion/layout.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="960" loading="lazy" alt="The white cut panel on the floor with the AI letters and timeline channels" data-alt-zh="地上的白色切割面板，带 AI 字母和时间线槽" data-alt-tw="地上的白色切割面板，帶 AI 字母和時間線槽" data-alt-ja="床に置いた白いパネル。AI の文字と年表の溝" data-alt-fr="Le panneau blanc découpé au sol, avec les lettres AI et les rainures de la frise" data-alt-de="Die weiße geschnittene Platte am Boden mit den Buchstaben AI und den Kanälen der Zeitleiste"></a><figcaption><span data-lang="en">The cut panel with the AI letters and the timeline channels.</span><span data-lang="zh">切好的面板，上面是 AI 字母和时间线的槽。</span><span data-lang="tw">切好的面板，上面是 AI 字母和時間線的槽。</span><span data-lang="ja">AI の文字と年表の溝が入ったパネル。</span><span data-lang="fr">Le panneau découpé, avec les lettres AI et les rainures de la frise.</span><span data-lang="de">Die geschnittene Platte mit den Buchstaben AI und den Kanälen der Zeitleiste.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="ai-in-motion/assembly.webp" target="_blank" rel="noopener"><img src="ai-in-motion/assembly.webp" srcset="ai-in-motion/assembly-800w.webp 800w, ai-in-motion/assembly.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="1200" loading="lazy" alt="Printed parts and the blue brain shape laid out on the panels before mounting" data-alt-zh="安装前，打印部件和蓝色大脑造型摆在面板上" data-alt-tw="安裝前，列印零件和藍色大腦造型擺在面板上" data-alt-ja="取り付け前、パネルの上に並べたプリント部品と青い脳の形" data-alt-fr="Pièces imprimées et cerveau bleu disposés sur les panneaux avant le montage" data-alt-de="Gedruckte Teile und die blaue Gehirnform vor der Montage auf den Platten ausgelegt"></a><figcaption><span data-lang="en">Printed parts placed on the panels before mounting.</span><span data-lang="zh">安装前，把打印部件摆到面板上定位。</span><span data-lang="tw">安裝前，把列印零件擺到面板上定位。</span><span data-lang="ja">取り付け前に、プリント部品をパネルの上に配置。</span><span data-lang="fr">Les pièces imprimées placées sur les panneaux avant le montage.</span><span data-lang="de">Die gedruckten Teile vor der Montage auf den Platten platziert.</span></figcaption></figure>
+          </div>
+        </div>
+        <h3><span data-lang="en">One circuit for every moving part</span><span data-lang="zh">一套电路带动所有会动的部分</span><span data-lang="tw">一套電路帶動所有會動的部分</span><span data-lang="ja">すべての動く部品をひとつの回路で</span><span data-lang="fr">Un circuit pour chaque pièce qui bouge</span><span data-lang="de">Eine Schaltung für jedes bewegte Teil</span></h3>
+        <p data-lang="en">The circuit design links the gesture and presence sensors to the LED strips, the fans and the counter, and connects the control boards to each mechanical and electronic part. Gesture sensing, presence detection, lighting and motion run as one system inside the wall.</p>
+        <p data-lang="zh">电路设计把手势传感器和人体感应器连到 LED 灯带、风扇和计数器上，再把控制板和每一个机械、电子部件连起来。手势感应、人体检测、灯光和运动在墙里作为一个系统运行。</p>
+        <p data-lang="tw">電路設計把手勢感測器和人體感應器連到 LED 燈條、風扇和計數器上，再把控制板和每一個機械、電子零件連起來。手勢感應、人體偵測、燈光和運動在牆裡作為一個系統運作。</p>
+        <p data-lang="ja">回路設計では、ジェスチャーセンサーと人感センサーを LED ストリップ、ファン、カウンターにつなぎ、制御基板を機械と電子の各部品に接続しました。ジェスチャー検知、人の検知、照明、動きが、壁の中でひとつのシステムとして動きます。</p>
+        <p data-lang="fr">Le circuit relie les capteurs de geste et de présence aux rubans LED, aux ventilateurs et au compteur, puis raccorde les cartes de commande à chaque pièce mécanique et électronique. Détection du geste, détection de présence, lumière et mouvement fonctionnent comme un seul système dans le mur.</p>
+        <p data-lang="de">Die Schaltung verbindet Gesten und Präsenzsensoren mit den LED Streifen, den Lüftern und dem Zähler und schließt die Steuerplatinen an jedes mechanische und elektronische Teil an. Gestenerkennung, Präsenzerkennung, Licht und Bewegung laufen als ein System in der Wand.</p>
+        <div class="cs-figs cs-figs--narrow">
+          <figure class="cs-fig"><a href="ai-in-motion/parts.webp" target="_blank" rel="noopener"><img src="ai-in-motion/parts.webp" srcset="ai-in-motion/parts-800w.webp 800w, ai-in-motion/parts.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="1200" loading="lazy" alt="Gears, circuit boards, fans and era titles sorted on a table" data-alt-zh="桌上分好类的齿轮、电路板、风扇和年代标题" data-alt-tw="桌上分好類的齒輪、電路板、風扇和年代標題" data-alt-ja="テーブルの上に分けて並べた歯車、回路基板、ファン、時代のタイトル" data-alt-fr="Engrenages, circuits, ventilateurs et titres d’époques triés sur une table" data-alt-de="Zahnräder, Platinen, Lüfter und Epochentitel sortiert auf einem Tisch"></a><figcaption><span data-lang="en">Gears, boards, fans and titles, sorted by era.</span><span data-lang="zh">齿轮、电路板、风扇和标题，按年代分好。</span><span data-lang="tw">齒輪、電路板、風扇和標題，按年代分好。</span><span data-lang="ja">歯車、基板、ファン、タイトルを時代ごとに分類。</span><span data-lang="fr">Engrenages, circuits, ventilateurs et titres, triés par époque.</span><span data-lang="de">Zahnräder, Platinen, Lüfter und Titel, nach Epochen sortiert.</span></figcaption></figure>
+        </div>
+      </section>
+      <section class="chapter" id="outcome">
+        <h2 class="chapter-title"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></h2>
+        <p class="chapter-lede" data-lang="en">Finished in November 2025: a timeline students can read, wave at and walk into.</p>
+        <p class="chapter-lede" data-lang="zh">2025 年 11 月完工：一条学生可以读、可以挥手、也可以走进去的时间线。</p>
+        <p class="chapter-lede" data-lang="tw">2025 年 11 月完工：一條學生可以讀、可以揮手、也可以走進去的時間線。</p>
+        <p class="chapter-lede" data-lang="ja">2025 年 11 月に完成。生徒が読めて、手を振れて、歩いて入っていける年表です。</p>
+        <p class="chapter-lede" data-lang="fr">Terminé en novembre 2025 : une frise que les élèves peuvent lire, saluer de la main et traverser.</p>
+        <p class="chapter-lede" data-lang="de">Fertig im November 2025: eine Zeitleiste, die Schüler lesen, der sie zuwinken und in die sie hineingehen können.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="ai-in-motion/wall-wide.webp" target="_blank" rel="noopener"><img src="ai-in-motion/wall-wide.webp" srcset="ai-in-motion/wall-wide-800w.webp 800w, ai-in-motion/wall-wide.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="971" loading="lazy" alt="The finished wall seen across the polished lobby floor, lit from behind, with AI TIME LINE along the bottom" data-alt-zh="隔着光亮的大厅地面看完工的墙，背光照亮，底部写着 AI TIME LINE" data-alt-tw="隔著光亮的大廳地面看完工的牆，背光照亮，底部寫著 AI TIME LINE" data-alt-ja="磨かれたロビーの床越しに見る完成した壁。背面から照らされ、下に AI TIME LINE の文字" data-alt-fr="Le mur terminé vu depuis le sol brillant du hall, rétroéclairé, avec AI TIME LINE en bas" data-alt-de="Die fertige Wand über den glänzenden Hallenboden gesehen, hinterleuchtet, unten AI TIME LINE"></a><figcaption><span data-lang="en">The finished wall from the lobby.</span><span data-lang="zh">从大厅看完工的墙。</span><span data-lang="tw">從大廳看完工的牆。</span><span data-lang="ja">ロビーから見た完成した壁。</span><span data-lang="fr">Le mur terminé, vu du hall.</span><span data-lang="de">Die fertige Wand von der Halle aus.</span></figcaption></figure>
+        </div>
+        <div class="cs-figs cs-figs--2">
+          <figure class="cs-fig"><a href="ai-in-motion/ai-letters.webp" target="_blank" rel="noopener"><img src="ai-in-motion/ai-letters.webp" srcset="ai-in-motion/ai-letters-800w.webp 800w, ai-in-motion/ai-letters.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="899" loading="lazy" alt="Close view of the AI letters in a frame, with glowing lines running out to the eras" data-alt-zh="AI 字母框的近景，发光的线条通向各个年代" data-alt-tw="AI 字母框的近景，發光的線條通向各個年代" data-alt-ja="枠の中の AI の文字の近景。光るラインが各時代へ伸びる" data-alt-fr="Gros plan sur les lettres AI encadrées, des lignes lumineuses partant vers les époques" data-alt-de="Nahaufnahme der gerahmten Buchstaben AI, leuchtende Linien laufen zu den Epochen"></a><figcaption><span data-lang="en">Light lines leaving the AI letters.</span><span data-lang="zh">从 AI 字母出发的光线。</span><span data-lang="tw">從 AI 字母出發的光線。</span><span data-lang="ja">AI の文字から伸びる光のライン。</span><span data-lang="fr">Les lignes de lumière quittent les lettres AI.</span><span data-lang="de">Lichtlinien verlassen die Buchstaben AI.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="ai-in-motion/era-3.webp" target="_blank" rel="noopener"><img src="ai-in-motion/era-3.webp" srcset="ai-in-motion/era-3-800w.webp 800w, ai-in-motion/era-3.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="899" loading="lazy" alt="Era three, 1980s to 1990s, with the printed numeral 3 and the blue brain shape below" data-alt-zh="第三个年代，1980 到 1990 年代，打印的数字 3，下方是蓝色大脑造型" data-alt-tw="第三個年代，1980 到 1990 年代，列印的數字 3，下方是藍色大腦造型" data-alt-ja="3 つ目の時代、1980〜1990 年代。プリントした数字 3 と、その下に青い脳の形" data-alt-fr="La troisième époque, années 1980 à 1990, avec le chiffre 3 imprimé et le cerveau bleu dessous" data-alt-de="Die dritte Epoche, 1980er bis 1990er Jahre, mit der gedruckten Ziffer 3 und darunter der blauen Gehirnform"></a><figcaption><span data-lang="en">Era three, 1980s to 1990s.</span><span data-lang="zh">第三个年代，1980 到 1990 年代。</span><span data-lang="tw">第三個年代，1980 到 1990 年代。</span><span data-lang="ja">3 つ目の時代、1980〜1990 年代。</span><span data-lang="fr">Troisième époque, années 1980 à 1990.</span><span data-lang="de">Dritte Epoche, 1980er bis 1990er Jahre.</span></figcaption></figure>
+        </div>
+        <div class="cs-figs cs-figs--2 cs-figs--narrow">
+          <figure class="cs-fig"><a href="ai-in-motion/era-2.webp" target="_blank" rel="noopener"><img src="ai-in-motion/era-2.webp" width="900" height="1602" loading="lazy" alt="Close view of printed parts in white relief on the wall, beside the era two text" data-alt-zh="墙上白色浮雕般的打印部件近景，旁边是第二个年代的文字" data-alt-tw="牆上白色浮雕般的列印零件近景，旁邊是第二個年代的文字" data-alt-ja="壁の白いレリーフのようなプリント部品の近景。横に 2 つ目の時代の文字" data-alt-fr="Gros plan sur les pièces imprimées en relief blanc, à côté du texte de la deuxième époque" data-alt-de="Nahaufnahme der gedruckten Teile als weißes Relief, neben dem Text der zweiten Epoche"></a><figcaption><span data-lang="en">Printed relief around era two.</span><span data-lang="zh">第二个年代周围的打印浮雕。</span><span data-lang="tw">第二個年代周圍的列印浮雕。</span><span data-lang="ja">2 つ目の時代のまわりのプリントのレリーフ。</span><span data-lang="fr">Relief imprimé autour de la deuxième époque.</span><span data-lang="de">Gedrucktes Relief um die zweite Epoche.</span></figcaption></figure>
+          <figure class="cs-fig"><a href="ai-in-motion/era-5.webp" target="_blank" rel="noopener"><img src="ai-in-motion/era-5.webp" width="900" height="1602" loading="lazy" alt="The printed numeral 5 with a circuit board, beside the blue brain shape and the 2020s text" data-alt-zh="带电路板的打印数字 5，旁边是蓝色大脑造型和 2020 年代的文字" data-alt-tw="帶電路板的列印數字 5，旁邊是藍色大腦造型和 2020 年代的文字" data-alt-ja="回路基板付きのプリントの数字 5。横に青い脳の形と 2020 年代の文字" data-alt-fr="Le chiffre 5 imprimé avec un circuit, à côté du cerveau bleu et du texte des années 2020" data-alt-de="Die gedruckte Ziffer 5 mit Platine, neben der blauen Gehirnform und dem Text der 2020er Jahre"></a><figcaption><span data-lang="en">Era five, the 2020s, with a real circuit board in the numeral.</span><span data-lang="zh">第五个年代，2020 年代，数字里装着一块真的电路板。</span><span data-lang="tw">第五個年代，2020 年代，數字裡裝著一塊真的電路板。</span><span data-lang="ja">5 つ目の時代、2020 年代。数字の中に本物の回路基板。</span><span data-lang="fr">Cinquième époque, les années 2020, avec un vrai circuit dans le chiffre.</span><span data-lang="de">Fünfte Epoche, die 2020er Jahre, mit einer echten Platine in der Ziffer.</span></figcaption></figure>
+        </div>
+        <p data-lang="en">The finished wall joins a visual timeline, gesture responsive light, fans that react to presence and a physical visitor counter. The entrance of the learning center became a place where students meet AI through information and through their own movement, and the history of the field turns into something they can see, set off and walk through.</p>
+        <p data-lang="zh">完工的墙把视觉时间线、随手势响应的灯光、感应到人就转动的风扇和实体访客计数器放在了一起。学习中心的入口变成了一个地方，学生在这里通过信息、也通过自己的动作认识人工智能，这段历史变成了可以看见、可以触发、可以走过的东西。</p>
+        <p data-lang="tw">完工的牆把視覺時間線、隨手勢回應的燈光、感應到人就轉動的風扇和實體訪客計數器放在了一起。學習中心的入口變成了一個地方，學生在這裡透過資訊、也透過自己的動作認識人工智慧，這段歷史變成了可以看見、可以觸發、可以走過的東西。</p>
+        <p data-lang="ja">完成した壁は、視覚的な年表、ジェスチャーに応える光、人の気配に反応するファン、物理的な来場者カウンターをひとつにまとめています。学習センターの入口は、生徒が情報と自分自身の動きの両方を通して AI に出会う場所になり、この分野の歴史は、見て、動かして、通り抜けられるものになりました。</p>
+        <p data-lang="fr">Le mur terminé réunit une frise visuelle, une lumière qui répond au geste, des ventilateurs qui réagissent à la présence et un compteur physique de visiteurs. L’entrée du centre devient un lieu où les élèves rencontrent l’IA par l’information et par leurs propres mouvements, et l’histoire du domaine devient quelque chose qu’on voit, qu’on déclenche et qu’on traverse.</p>
+        <p data-lang="de">Die fertige Wand verbindet eine visuelle Zeitleiste, Licht, das auf Gesten antwortet, Lüfter, die auf Anwesenheit reagieren, und einen physischen Besucherzähler. Der Eingang des Lernzentrums wird zu einem Ort, an dem Schüler der KI über Information und über ihre eigene Bewegung begegnen, und die Geschichte des Fachs wird zu etwas, das man sehen, auslösen und durchschreiten kann.</p>
+        <div class="cs-figs">
+          <figure class="cs-fig"><a href="ai-in-motion/before-after.webp" target="_blank" rel="noopener"><img src="ai-in-motion/before-after.webp" width="1280" height="496" loading="lazy" alt="The lobby before the renovation, a bare tiled room, beside the finished lobby with the lit timeline wall" data-alt-zh="改造前的大厅，一间空荡的瓷砖房间，旁边是完工后亮着时间线墙的大厅" data-alt-tw="改造前的大廳，一間空蕩的磁磚房間，旁邊是完工後亮著時間線牆的大廳" data-alt-ja="改装前のタイル張りのがらんとしたロビーと、光る年表の壁がある完成後のロビー" data-alt-fr="Le hall avant la rénovation, une pièce carrelée vide, à côté du hall terminé avec le mur éclairé" data-alt-de="Die Halle vor dem Umbau, ein leerer gefliester Raum, neben der fertigen Halle mit der beleuchteten Wand"></a><figcaption><span data-lang="en">The lobby before and after the renovation. Image: Pinzuo Design.</span><span data-lang="zh">改造前后的大厅。图片：品作设计。</span><span data-lang="tw">改造前後的大廳。圖片：品作設計。</span><span data-lang="ja">改装前と改装後のロビー。画像：品作設計。</span><span data-lang="fr">Le hall avant et après la rénovation. Image : Pinzuo Design.</span><span data-lang="de">Die Halle vor und nach dem Umbau. Bild: Pinzuo Design.</span></figcaption></figure>
+        </div>
+        <p class="cs-note" data-lang="en">Project by Pinzuo Design (Nanjing). Wall photos taken on site on 19 November 2025; the floor test and assembly photos come from the build.</p>
+        <p class="cs-note" data-lang="zh">项目由品作设计（南京）完成。墙面照片摄于 2025 年 11 月 19 日现场；地面测试和组装照片来自制作过程。</p>
+        <p class="cs-note" data-lang="tw">專案由品作設計（南京）完成。牆面照片攝於 2025 年 11 月 19 日現場；地面測試和組裝照片來自製作過程。</p>
+        <p class="cs-note" data-lang="ja">プロジェクト：品作設計（南京）。壁の写真は 2025 年 11 月 19 日に現地で撮影。床でのテストと組み立ての写真は制作中のものです。</p>
+        <p class="cs-note" data-lang="fr">Projet de Pinzuo Design (Nankin). Photos du mur prises sur place le 19 novembre 2025 ; les photos du test au sol et de l’assemblage viennent du chantier.</p>
+        <p class="cs-note" data-lang="de">Projekt von Pinzuo Design (Nanjing). Wandfotos vor Ort am 19. November 2025 aufgenommen; die Fotos vom Bodentest und von der Montage stammen aus dem Bau.</p>
+      </section>
+      </div>
+    </div>
+    </div>
+
+    <aside class="end-cta">
+      <p><span data-lang="en">Want to talk about this project?</span><span data-lang="zh">想聊聊这个项目？</span><span data-lang="tw">想聊聊這個專案？</span><span data-lang="ja">このプロジェクトについて話しませんか？</span><span data-lang="fr">Envie d’en parler ?</span><span data-lang="de">Möchten Sie darüber sprechen?</span></p>
+      <a class="end-cta-main" href="mailto:antirender3@gmail.com"><span data-lang="en">Email me</span><span data-lang="zh">发邮件</span><span data-lang="tw">寄信</span><span data-lang="ja">メールする</span><span data-lang="fr">M’écrire</span><span data-lang="de">Schreiben Sie mir</span></a>
+      <a class="end-cta-alt" href="../about.html#resume"><span data-lang="en">Resume</span><span data-lang="zh">简历</span><span data-lang="tw">履歷</span><span data-lang="ja">履歴書</span><span data-lang="fr">CV</span><span data-lang="de">Lebenslauf</span></a>
+    </aside>
+
+    <nav class="pager" aria-label="Case studies">
+      <a class="prev" href="nightmare-hub.html"><small><span data-lang="en">&larr; Previous</span><span data-lang="zh">&larr; 上一篇</span><span data-lang="tw">&larr; 上一篇</span><span data-lang="ja">&larr; 前へ</span><span data-lang="fr">&larr; Précédent</span><span data-lang="de">&larr; Zurück</span></small><b>Trafalgar Labyrinth</b></a>
+      <a class="next" href="fluxmap.html"><small><span data-lang="en">Next &rarr;</span><span data-lang="zh">下一篇 &rarr;</span><span data-lang="tw">下一篇 &rarr;</span><span data-lang="ja">次へ &rarr;</span><span data-lang="fr">Suivant &rarr;</span><span data-lang="de">Weiter &rarr;</span></small><b>FluxMap</b></a>
+    </nav>
+    <a class="pager-all" href="../work.html" data-i18n="work.back">&larr; All work</a>
+  </div>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>&copy; Yiyang Zhang</span>
+      <a href="mailto:antirender3@gmail.com">antirender3@gmail.com</a>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">苏ICP备2024103495号</a>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  var sel = document.getElementById('ver');
+  if (!sel) return;
+  var link = document.getElementById('openLink');
+  var box = document.getElementById('previewBox');
+  var TXT = {
+    en: { open: 'Open ↗', live: 'Live preview · {v}' },
+    zh: { open: '打开 ↗', live: '实时预览 · {v}' },
+    tw: { open: '開啟 ↗', live: '即時預覽 · {v}' },
+    ja: { open: '開く ↗', live: 'ライブプレビュー · {v}' },
+    fr: { open: 'Ouvrir ↗', live: 'Aperçu en direct · {v}' },
+    de: { open: 'Öffnen ↗', live: 'Live-Vorschau · {v}' }
+  };
+  function lang() { var l = document.documentElement.getAttribute('lang'); return l === 'zh-Hans' ? 'zh' : l === 'zh-Hant' ? 'tw' : TXT[l] ? l : 'en'; }
+  function render(load) {
+    var o = sel.options[sel.selectedIndex], t = TXT[lang()];
+    link.href = sel.value; link.textContent = t.open;
+    box.querySelector('.preview-label').textContent = t.live.replace('{v}', o.textContent);
+    if (load) box.querySelector('iframe').src = sel.value;
+  }
+  sel.addEventListener('change', function () { render(true); });
+  window.demoRefresh = function () { render(false); };
+})();
+
+/* ===== Theme Toggle ===== */
+(function(){
+  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
+  function apply(t){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';try{localStorage.setItem(KEY,t);}catch(_){}}
+  var s;try{s=localStorage.getItem(KEY);}catch(_){}
+  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
+  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
+})();
+/* ===== i18n ===== */
+var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
+function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('[data-alt-zh]').forEach(function(el){var a=el.tagName==='IMG'?'alt':'aria-label';if(!el.hasAttribute('data-alt-en'))el.setAttribute('data-alt-en',el.getAttribute(a));el.setAttribute(a,(ak&&el.getAttribute('data-alt-'+ak))||el.getAttribute('data-alt-en'));});document.querySelectorAll('[data-t-zh]').forEach(function(el){if(!el.hasAttribute('data-t-en'))el.setAttribute('data-t-en',el.textContent);el.textContent=(ak&&el.getAttribute('data-t-'+ak))||el.getAttribute('data-t-en');});if(window.demoRefresh)window.demoRefresh();try{localStorage.setItem('siteLang',l);}catch(_){}}
+document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
+try{var _sl=localStorage.getItem('siteLang');if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
+  </script>
+<script src="../assets/chapter-nav.js"></script>
+<script src="../assets/autoplay.js"></script>
+<script src="../assets/theme-fade.js"></script>
+</body>
+</html>
