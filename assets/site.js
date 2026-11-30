@@ -32,7 +32,8 @@
   if (items.length && 'IntersectionObserver' in window) {
     var obs = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); } });
-    }, { threshold: 0.08 });
+    /* a pixel on screen is enough: tall grids never reach a share of their own height */
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
     items.forEach(function (s) { obs.observe(s); });
   } else {
     items.forEach(function (s) { s.classList.add('is-visible'); });
