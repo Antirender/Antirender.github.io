@@ -43,10 +43,56 @@
   document.querySelectorAll('[data-filter-group]').forEach(function (group) {
     var chips = group.querySelectorAll('.chip');
     var scope = document.querySelector(group.getAttribute('data-filter-group')) || document;
+    var ready = false, pending = null;
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function shown() {
+      return Array.prototype.filter.call(scope.querySelectorAll('[data-cat]'), function (el) {
+        return !el.classList.contains('is-hidden') && el.offsetParent;
+      });
+    }
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
         var want = chip.getAttribute('data-filter');
         chips.forEach(function (c) { c.classList.toggle('active', c === chip); });
+        function keep(el) { return want === 'all' || (el.getAttribute('data-cat') || '').split(/\s+/).indexOf(want) !== -1; }
+        /* cards that stay slide to their new place; cards that leave fade first; new ones fade in */
+        var animate = ready && !still && !!Element.prototype.animate;
+        if (pending) { clearTimeout(pending.t); pending.run(); }
+        var before = new Map(), leaving = [];
+        if (animate) shown().forEach(function (el) {
+          before.set(el, el.getBoundingClientRect());
+          if (!keep(el)) leaving.push(el);
+        });
+        function run() {
+          pending = null;
+          leaving.forEach(function (el) { el.style.opacity = ''; });
+          apply();
+          if (!animate) return;
+          /* measure after the fold has re-counted, in the frame before paint */
+          requestAnimationFrame(function () {
+            shown().forEach(function (el) {
+              var a = before.get(el), b = el.getBoundingClientRect();
+              if (a) {
+                var dx = a.left - b.left, dy = a.top - b.top;
+                if (Math.abs(dx) > 1 || Math.abs(dy) > 1) el.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.2,.75,.2,1)' });
+              } else if (b.bottom > 0 && b.top < innerHeight) {
+                el.animate([{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 340, delay: 140, easing: 'ease-out', fill: 'backwards' });
+              }
+            });
+          });
+        }
+        if (animate && leaving.length) {
+          leaving.forEach(function (el) {
+            el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.97)' }], { duration: 170, easing: 'ease-in' });
+            el.style.opacity = '0';
+          });
+          pending = { run: run, t: setTimeout(run, 170) };
+        } else run();
+      });
+    });
+    function apply() {
+        var chip = group.querySelector('.chip.active');
+        var want = chip ? chip.getAttribute('data-filter') : 'all';
         /* the filter lives in the address, so Back from a project returns to it */
         try {
           var u = new URL(location.href);
@@ -62,12 +108,12 @@
           var visible = g.querySelectorAll('[data-cat]:not(.is-hidden)').length;
           g.classList.toggle('is-hidden', visible === 0);
         });
-      });
-    });
+    }
     /* open with the filter named in the address, if any */
     var start = null;
     try { start = new URL(location.href).searchParams.get('cat'); } catch (_) {}
     if (start) chips.forEach(function (c) { if (c.getAttribute('data-filter') === start) c.click(); });
+    ready = true;
   });
 
   /* ---- Version switcher (client work preview) ---- */

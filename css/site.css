@@ -336,3 +336,27 @@ footer{padding:clamp(24px,4vw,40px) 0;color:var(--muted);font-size:.85rem;border
 @media(prefers-reduced-motion:reduce){.music-player.is-hint .mp-disc{animation:none}}
 /* Phones: the persona switch sits at the top of the figures, inside the first screen */
 @media(max-width:820px){.hero-switch{top:0;bottom:auto;left:auto;right:0}.hero-figures{margin-bottom:1.2rem}}
+
+/* ===== Motion (assets/motion.js) ===== */
+@media (prefers-reduced-motion:no-preference){
+  /* pages fade into each other; a card photo grows into its case study */
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
+  ::view-transition-group(cs-media){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.75,.2,1)}
+  ::view-transition-old(cs-media),::view-transition-new(cs-media){height:100%;object-fit:cover;overflow:clip}
+  .site-header{view-transition-name:site-header}
+}
+/* card hover: the photo leans in, the arrow steps forward */
+.card-foot{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+a.card:hover .card-foot,a.card:focus-visible .card-foot{transform:translateX(5px)}
+a.card:hover .card-media img,a.card:focus-visible .card-media img{transform:scale(1.045)}
+a.card:focus-visible{transform:translateY(-3px);box-shadow:0 12px 28px var(--shadow);border-color:var(--accent)}
+/* cards rise in one after another */
+.mo .card-grid.reveal{opacity:1;transform:none}
+.mo .card-grid.reveal:not(.stg-done)>.stg-in{transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.mo .card-grid.reveal:not(.stg-done)>:not(.stg-in){opacity:0;transform:translateY(20px)}
+/* key results wait hidden until their numbers are set to zero */
+.mo .cs-keys .k{opacity:0;transition:opacity .3s}
+.mo .cs-keys.kc .k{opacity:1}
+.cs-keys .k{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.card-foot,.card-media img{transition:none}a.card:hover .card-foot{transform:none}}
