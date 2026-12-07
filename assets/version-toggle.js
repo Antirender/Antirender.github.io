@@ -1,5 +1,6 @@
 /* Version switch on case study pages (Latest / Previous, or Original / Latest / Previous).
-   Markup: .ver-toggle with button[data-v], and containers with [data-version].
+   Markup: .ver-toggle with button[data-v], and containers with [data-version]. Each container
+   carries its own copy of the switch, under its key results.
    The container without the hidden attribute is the default; #<version> in the URL opens another one.
    Interactive blocks that need unique ids (live charts, calculators, a hero video) exist once:
    each sits in a [data-piece] element, and the versions hold a [data-slot] of the same name.
@@ -73,7 +74,22 @@
 
   buttons.forEach(function (b) {
     var v = b.getAttribute('data-v');
-    b.addEventListener('click', function () { show(v, true); });
+    b.addEventListener('click', function () {
+      /* Each version has its own switch under its key results. Keep the switch that was
+         clicked at the same spot on screen, so the new version starts right below it. */
+      var before = b.closest('.ver-toggle').getBoundingClientRect().top;
+      show(v, true);
+      var box = document.querySelector('[data-version="' + v + '"]');
+      var twin = box && box.querySelector('.ver-toggle');
+      if (twin) {
+        var btn = twin.querySelector('button[data-v="' + v + '"]');
+        var root = document.documentElement, sb = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto'; /* jump, the page uses smooth scrolling */
+        window.scrollBy(0, twin.getBoundingClientRect().top - before);
+        root.style.scrollBehavior = sb;
+        if (btn && document.activeElement === b) btn.focus({ preventScroll: true });
+      }
+    });
     ['pointerenter', 'focus', 'touchstart'].forEach(function (type) {
       b.addEventListener(type, function () { warm(v); }, { passive: true });
     });

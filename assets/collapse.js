@@ -1,5 +1,6 @@
 /* Long grids show their first few items; a button underneath reveals the rest.
-   Put data-collapse="N" on the grid. Items hidden by a filter (.is-hidden) are not counted,
+   Put data-collapse="N" on the grid, and data-collapse-sm="M" for a smaller count on phones
+   (one column, 680px and under). Items hidden by a filter (.is-hidden) are not counted,
    so a year filter and the fold work together. Videos in folded items are paused. */
 (function () {
   var boxes = document.querySelectorAll('[data-collapse]');
@@ -36,7 +37,10 @@
   function save(key, v) { try { sessionStorage.setItem(key, v ? '1' : '0'); } catch (_) {} }
 
   function setup(box, idx) {
-    var limit = parseInt(box.getAttribute('data-collapse'), 10) || 4;
+    var wide = parseInt(box.getAttribute('data-collapse'), 10) || 4;
+    var small = parseInt(box.getAttribute('data-collapse-sm'), 10) || wide;
+    var phone = window.matchMedia ? matchMedia('(max-width: 680px)') : null;
+    var limit = phone && phone.matches ? small : wide;
     var key = 'fold:' + location.pathname + ':' + idx;
     var bar = document.createElement('div');
     bar.className = 'fold-bar';
@@ -94,6 +98,10 @@
     });
     /* Re-count when a filter hides items or the grid is rebuilt. */
     new MutationObserver(apply).observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    if (phone && small !== wide) {
+      var onSize = function () { limit = phone.matches ? small : wide; apply(); };
+      if (phone.addEventListener) phone.addEventListener('change', onSize); else if (phone.addListener) phone.addListener(onSize);
+    }
     apply();
     return apply;
   }

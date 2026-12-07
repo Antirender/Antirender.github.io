@@ -267,3 +267,46 @@ a.card:focus-visible{transform:translateY(-3px);box-shadow:0 12px 28px var(--sha
 /* reading time and a shortcut to the outcome, at the end of the project header */
 .cs-read{margin:1rem 0 0;font-size:.9rem;color:var(--muted)}
 .cs-read a{font-weight:650}
+
+/* Phones: the project facts (role, time, tools) become a short two column list
+   with no boxes, and the key results get tighter, so the first picture comes sooner.
+   display:block also turns off the grid columns some pages set in their own <style>. */
+@media(max-width:560px){
+  .project-hero .meta{display:block;margin:1rem 0 0;font-size:.86rem}
+  .project-hero .meta>span{position:relative;display:block;min-height:1.45em;padding:.5rem 0 .5rem 6.6rem;background:none;border:0;border-top:1px solid var(--border);border-radius:0}
+  .project-hero .meta>span:last-of-type{border-bottom:1px solid var(--border)}
+  .project-hero .meta>span>strong{position:absolute;left:0;top:.5rem;width:6rem;margin:0;font-size:.8rem;line-height:1.45}
+  .project-hero{padding-bottom:1.1rem}
+  .cs-keys-wrap{margin:1rem 0 1.2rem}
+  .cs-keys{gap:.5rem}
+  .cs-keys li{flex-direction:row;align-items:baseline;gap:.8rem;padding:.6rem .85rem}
+  .cs-keys .k{flex:0 0 32%;font-size:1.05rem}
+  .cs-keys .d{font-size:.86rem}
+  .ver-toggle{margin:.8rem 0 1.2rem}
+}
+
+/* Folded process steps (assets/fold.js): the headline is a button, the details open under it */
+.content .chapter>h3.fold-head{margin:0;padding:0;border-top:1px solid var(--border);max-width:none}
+.content .chapter>.fold-body.fold-end{border-bottom:1px solid var(--border);margin-bottom:1.6rem}
+.content .chapter>.fold-body+h3.fold-head{margin-top:0}
+.fold-h{appearance:none;-webkit-appearance:none;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;width:100%;min-height:44px;margin:0;padding:.95rem .2rem;border:0;background:none;color:inherit;font:inherit;line-height:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;border-radius:6px}
+.fold-h>span:not(.fold-ic){max-width:var(--measure)}
+.fold-h:hover{color:var(--accent)}
+.fold-h:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fold-ic{flex:0 0 auto;position:relative;width:1.6rem;height:1.6rem;margin-top:-.05rem;border:1px solid var(--border);border-radius:50%;background:var(--card);transition:transform .25s cubic-bezier(.2,.7,.2,1),background-color .2s}
+.fold-ic::before,.fold-ic::after{content:"";position:absolute;left:50%;top:50%;width:.65rem;height:2px;margin:-1px 0 0 -.325rem;border-radius:1px;background:currentColor}
+.fold-ic::after{transform:rotate(90deg);transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.fold-head.is-open .fold-ic::after{transform:rotate(0)}
+.fold-head.is-open .fold-ic{background:var(--bg)}
+.fold-body{padding:0 0 1.2rem}
+.fold-body[hidden]{padding:0}
+.fold-body>:first-child{margin-top:.2rem}
+.fold-anim{animation:foldBody .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes foldBody{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.fold-all{display:flex;justify-content:flex-end;margin:1.2rem 0 .4rem}
+.fold-all-btn{appearance:none;-webkit-appearance:none;min-height:40px;padding:.45rem .9rem;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:.88rem;font-weight:650;cursor:pointer}
+.fold-all-btn:hover{border-color:var(--accent);color:var(--accent)}
+.fold-all-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fold-all-btn[aria-expanded="false"] .fold-all-close,.fold-all-btn[aria-expanded="true"] .fold-all-open{display:none}
+@media(prefers-reduced-motion:reduce){.fold-anim{animation:none}.fold-ic,.fold-ic::after{transition:none}}
+@media print{.fold-ic,.fold-all{display:none}}

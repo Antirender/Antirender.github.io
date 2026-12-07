@@ -102,18 +102,8 @@
         <!-- moved below the list: <a class="btn btn-outline" href="work.html" data-i18n="work.all">All work &rarr;</a> -->
       </div>
 
-      <div class="card-grid reveal">
-        <a class="card" href="work/nightmare-hub.html">
-          <div class="card-media"><img width="800" height="500" src="work/nightmare-hub/card-800.webp" alt="Trafalgar Labyrinth key art: a golden thread through a Greek labyrinth" data-i18n-alt="alt.nh" loading="lazy"></div>
-          <div class="card-body">
-            <!-- <span class="eyebrow" data-i18n="card.eye">Case study</span> -->
-            <span class="card-cat" data-i18n="card.nh.cat">Interactive narrative · Web + AR/VR</span>
-            <h3>Trafalgar Labyrinth <span class="year">(2026)</span></h3>
-            <p data-i18n="card.nh.desc">A campus-wide escape game across web puzzles, a visual novel, poster AR, a WebXR room and an envelope hidden in the library: two modes, three endings. I led the team and built the hub.</p>
-            <span class="card-foot" data-i18n="card.read">Read case study &rarr;</span>
-          </div>
-        </a>
-
+      <!-- Same order as the case studies on work.html. Six show on wide screens, two on phones; collapse.js adds "Show N more". -->
+      <div class="card-grid card-grid--3 reveal" data-collapse="6" data-collapse-sm="2">
         <a class="card" href="work/solar.html">
           <div class="card-media"><picture><source type="image/avif" srcset="work/solar/card-800.avif"><img width="800" height="600" src="work/solar/card-800.webp" alt="Aerial view of the solar arrays on a farmhouse roof" data-i18n-alt="alt.solar" loading="lazy"></picture></div>
           <div class="card-body">
@@ -125,19 +115,65 @@
           </div>
         </a>
 
-        <a class="card" href="work/moodpeek.html">
-          <div class="card-media"><img width="800" height="500" src="work/moodpeek/card-800.webp" srcset="work/moodpeek/card-800.webp 800w, work/moodpeek/card-1600.webp 1600w" sizes="(min-width: 821px) 540px, 100vw" alt="MoodPeek Pro: calendar-first mood logging dashboard" data-i18n-alt="alt.mood" loading="lazy"></div>
+        <a class="card" href="work/nightmare-hub.html">
+          <div class="card-media"><img width="800" height="500" src="work/nightmare-hub/card-800.webp" alt="Trafalgar Labyrinth key art: a golden thread through a Greek labyrinth" data-i18n-alt="alt.nh" loading="lazy"></div>
           <div class="card-body">
             <!-- <span class="eyebrow" data-i18n="card.eye">Case study</span> -->
-            <span class="card-cat" data-i18n="card.mood.cat">Full-stack prototype · React · JWT</span>
-            <h3>MoodPeek Pro <span class="year">(2026)</span></h3>
-            <p data-i18n="card.mood.desc">Calendar-first mood logging built on Day → Week → Month continuity, with multi-user accounts and iCal export.</p>
+            <span class="card-cat" data-i18n="card.nh.cat">Interactive narrative · Web + AR/VR</span>
+            <h3>Trafalgar Labyrinth <span class="year">(2026)</span></h3>
+            <p data-i18n="card.nh.desc">A campus-wide escape game across web puzzles, a visual novel, poster AR, a WebXR room and an envelope hidden in the library: two modes, three endings. I led the team and built the hub.</p>
+            <span class="card-foot" data-i18n="card.read">Read case study &rarr;</span>
+          </div>
+        </a>
+
+        <a class="card" href="work/physical-computing.html">
+          <div class="card-media"><img width="800" height="500" src="work/physical-computing/card-800.webp" srcset="work/physical-computing/card-800.webp 800w, work/physical-computing/card-1600.webp 1600w" sizes="(min-width: 1001px) 360px, (min-width: 681px) 50vw, 100vw" alt="Comfort Lamp prototype glowing green" data-i18n-alt="alt.pc" loading="lazy"></div>
+          <div class="card-body">
+            <!-- <span class="eyebrow" data-i18n="card.eye">Case study</span> -->
+            <span class="card-cat" data-i18n="w.pc.cat">Physical computing · Arduino</span>
+            <h3><span data-i18n="t.lamp">Comfort Lamp</span> <span class="year">(2025)</span></h3>
+            <p data-i18n="w.pc.p">Sensor-driven ambient lamp in a 3D-printed scene. Temperature, humidity and light map to colour states; ProtoPie mobile UI.</p>
+            <!-- <div class="card-tags"><span>DHT11</span><span>NeoPixel</span><span data-i18n="n.modules" data-i18n-v="3">3 modules</span></div> -->
+            <span class="card-foot" data-i18n="card.read">Read case study &rarr;</span>
+          </div>
+        </a>
+
+        <a class="card" href="work/fluxmap.html">
+          <div class="card-media"><img width="800" height="500" src="work/fluxmap/card-800.webp" srcset="work/fluxmap/card-800.webp 800w, work/fluxmap/card-1600.webp 1600w" sizes="(min-width: 1001px) 360px, (min-width: 681px) 50vw, 100vw" alt="FluxMap: a news heatmap over a world map with trend and top-location panels" data-i18n-alt="alt.flux" loading="lazy"></div>
+          <div class="card-body">
+            <!-- <span class="eyebrow" data-i18n="card.eye">Case study</span> -->
+            <span class="card-cat" data-i18n="w.flux.cat">Data visualization · Real-time</span>
+            <h3>FluxMap <span class="year">(2026)</span></h3>
+            <p data-i18n="w.flux.p">A real-time news radar: three news APIs geocoded onto a deck.gl heatmap, linked to trend, ranking and article views, refreshing every 60 s, with a five-layer fallback so the map never goes blank.</p>
+            <!-- <div class="card-tags"><span data-i18n="w.flux.t1">Live data</span><span>deck.gl</span><span data-i18n="w.flux.t2">5-layer fallback</span></div> -->
+            <span class="card-foot" data-i18n="card.read">Read case study &rarr;</span>
+          </div>
+        </a>
+
+        <a class="card" href="work/farewind.html">
+          <div class="card-media"><img width="800" height="500" src="work/farewind/card-800.webp" srcset="work/farewind/card-800.webp 800w, work/farewind/card-1600.webp 1600w" sizes="(min-width: 1001px) 360px, (min-width: 681px) 50vw, 100vw" alt="FareWind Route Insights: fare range, key numbers and a fare-over-time chart, shown in a browser and on a phone" data-i18n-alt="alt.fare" loading="lazy"></div>
+          <div class="card-body">
+            <!-- <span class="eyebrow" data-i18n="card.eye">Case study</span> -->
+            <span class="card-cat" data-i18n="w.fare.cat">Data visualization · Personal analytics</span>
+            <h3>FareWind <span class="year">(2026)</span></h3>
+            <p data-i18n="w.fare.p">A privacy-first ride-fare timing tool: your logged rides become a price history per route, with a day × hour heatmap, trend chart, route map and rule-based advice on when to leave, wait or avoid.</p>
+            <!-- <div class="card-tags"><span data-i18n="w.fare.t1">Privacy-first</span><span>Recharts</span><span data-i18n="w.fare.t2">Rule-based advice</span></div> -->
+            <span class="card-foot" data-i18n="card.read">Read case study &rarr;</span>
+          </div>
+        </a>
+
+        <a class="card" href="work/ride-readout.html">
+          <div class="card-media"><img width="800" height="500" src="work/ride-readout/card-800.webp" alt="The first screen of Ride Readout with a drop zone for a ride file" data-i18n-alt="alt.rr" loading="lazy"></div>
+          <div class="card-body">
+            <span class="card-cat" data-i18n="w.rr.cat">Product design · Local-first web app · Team of three</span>
+            <h3>Ride Readout <span class="year">(2026)</span></h3>
+            <p data-i18n="w.rr.p">One ride file in, a few plain sentences out: how hard it was, where it got hard and how it compares with the last ride. Rides never leave the device.</p>
             <span class="card-foot" data-i18n="card.read">Read case study &rarr;</span>
           </div>
         </a>
 
         <a class="card" href="work/snapchat.html">
-          <div class="card-media"><img width="800" height="500" src="work/snapchat/card-800.webp" srcset="work/snapchat/card-800.webp 800w, work/snapchat/card-1600.webp 1600w" sizes="(min-width: 821px) 540px, 100vw" alt="Snapchat data transparency prototype" data-i18n-alt="alt.snap" loading="lazy"></div>
+          <div class="card-media"><img width="800" height="500" src="work/snapchat/card-800.webp" srcset="work/snapchat/card-800.webp 800w, work/snapchat/card-1600.webp 1600w" sizes="(min-width: 1001px) 360px, (min-width: 681px) 50vw, 100vw" alt="Snapchat data transparency prototype" data-i18n-alt="alt.snap" loading="lazy"></div>
           <div class="card-body">
             <!-- <span class="eyebrow" data-i18n="card.eye">Case study</span> -->
             <span class="card-cat" data-i18n="card.snap.cat">UX research · Privacy · Progressive disclosure</span>
@@ -147,10 +183,21 @@
           </div>
         </a>
 
+        <a class="card" href="work/moodpeek.html">
+          <div class="card-media"><img width="800" height="500" src="work/moodpeek/card-800.webp" srcset="work/moodpeek/card-800.webp 800w, work/moodpeek/card-1600.webp 1600w" sizes="(min-width: 1001px) 360px, (min-width: 681px) 50vw, 100vw" alt="MoodPeek Pro: calendar-first mood logging dashboard" data-i18n-alt="alt.mood" loading="lazy"></div>
+          <div class="card-body">
+            <!-- <span class="eyebrow" data-i18n="card.eye">Case study</span> -->
+            <span class="card-cat" data-i18n="card.mood.cat">Full-stack prototype · React · JWT</span>
+            <h3>MoodPeek Pro <span class="year">(2026)</span></h3>
+            <p data-i18n="card.mood.desc">Calendar-first mood logging built on Day → Week → Month continuity, with multi-user accounts and iCal export.</p>
+            <span class="card-foot" data-i18n="card.read">Read case study &rarr;</span>
+          </div>
+        </a>
+
       </div>
 
-      <!-- Secondary: client work + other case studies as rows -->
-      <ul class="row-list reveal" style="margin-top:1.6rem">
+      <!-- Secondary: client work + other case studies as rows. Hidden: Comfort Lamp moved into the card grid above, and the other rows were already moved to work.html. -->
+      <ul class="row-list reveal" style="margin-top:1.6rem" hidden>
         <!-- Moved off the home page: these projects are listed on work.html. Kept commented out for reference.
         <li>
           <a class="row row--thumb" href="work/fluxmap.html">
@@ -350,6 +397,17 @@ en: {
 'ar.cta2':'Open on Spotify ↗'
 },
 'zh-CN': {
+'w.pc.cat':'物理计算 · Arduino',
+'w.pc.p':'放在 3D 打印场景里、由传感器驱动的氛围灯。温度、湿度和光照映射为颜色状态；配有 ProtoPie 手机界面。',
+'w.flux.cat':'数据可视化 · 实时',
+'w.flux.p':'实时新闻雷达：三个新闻 API 经地理编码后画成 deck.gl 热力图，并与趋势、排行和文章视图联动，每 60 秒刷新一次，五层数据回退保证地图永不空白。',
+'alt.flux':'FluxMap：世界地图上的新闻热力图，配有趋势和热门地点面板',
+'w.fare.cat':'数据可视化 · 个人分析',
+'w.fare.p':'隐私优先的打车时机工具：你记录的行程变成每条路线的价格历史，配合星期 × 小时热力图、走势图、路线地图，以及告诉你何时出发、等待或避开的规则建议。',
+'alt.fare':'FareWind 路线分析页：价格区间、关键数字和票价走势图，分别显示在浏览器和手机上',
+'w.rr.cat':'产品设计 · 本地优先的网页应用 · 三人团队',
+'w.rr.p':'放进一次骑行的文件，读到几句大白话：骑得多累、从哪里开始吃力、和上次比怎么样。骑行数据从不离开设备。',
+'alt.rr':'Ride Readout 的首屏，有一个拖放骑行文件的区域',
 'hero.ne':'网易云音乐',
 'yr.2426p':'(2024 至 2026)',
 'hero.place':'谢尔丹学院 · 安大略省奥克维尔',
@@ -446,6 +504,17 @@ en: {
 'alt.pc':'舒适灯：发出绿光的 3D 打印楼梯场景'
 },
 'zh-TW': {
+'w.pc.cat':'實體運算 · Arduino',
+'w.pc.p':'放在 3D 列印場景裡、由感測器驅動的氛圍燈。溫度、濕度和光照對應為顏色狀態；配有 ProtoPie 手機介面。',
+'w.flux.cat':'資料視覺化 · 即時',
+'w.flux.p':'即時新聞雷達：三個新聞 API 經地理編碼後畫成 deck.gl 熱力圖，並與趨勢、排行和文章檢視連動，每 60 秒更新一次，五層資料備援確保地圖永不空白。',
+'alt.flux':'FluxMap：世界地圖上的新聞熱力圖，搭配趨勢和熱門地點面板',
+'w.fare.cat':'資料視覺化 · 個人分析',
+'w.fare.p':'隱私優先的叫車時機工具：你記錄的行程變成每條路線的價格歷史，搭配星期 × 小時熱力圖、走勢圖、路線地圖，以及告訴你何時出發、等待或避開的規則建議。',
+'alt.fare':'FareWind 路線分析頁：價格區間、關鍵數字和車資走勢圖，分別顯示在瀏覽器和手機上',
+'w.rr.cat':'產品設計 · 本機優先的網頁應用 · 三人團隊',
+'w.rr.p':'放進一次騎行的檔案，讀到幾句白話：騎得多累、從哪裡開始吃力、和上次比怎麼樣。騎行資料從不離開裝置。',
+'alt.rr':'Ride Readout 的首屏，有一個拖放騎行檔案的區域',
 'hero.ne':'網易雲音樂',
 'yr.2426p':'(2024 至 2026)',
 'hero.place':'謝爾丹學院 · 安大略省奧克維爾',
@@ -542,6 +611,17 @@ en: {
 'how.6d':'2021 年至今的航拍、活動影片與後期。'
 },
 ja: {
+'w.pc.cat':'フィジカルコンピューティング · Arduino',
+'w.pc.p':'3D プリントの情景に収めた、センサーで動くアンビエントランプ。温度・湿度・明るさを色の状態に対応させ、ProtoPie のモバイル UI を備える。',
+'w.flux.cat':'データビジュアライゼーション · リアルタイム',
+'w.flux.p':'リアルタイムのニュースレーダー。3 つのニュース API をジオコーディングして deck.gl のヒートマップに描き、トレンド、ランキング、記事のビューと連動。60 秒ごとに更新し、5 層のフォールバックで地図が空になることはありません。',
+'alt.flux':'FluxMap：世界地図上のニュースのヒートマップと、トレンドと上位の地点のパネル',
+'w.fare.cat':'データビジュアライゼーション · 個人分析',
+'w.fare.p':'プライバシー優先の配車タイミングツール。記録した乗車がルートごとの料金履歴になり、曜日 × 時間のヒートマップ、推移チャート、ルートマップ、そして今出るか・待つか・避けるかのルールベースの提案につながります。',
+'alt.fare':'FareWind の Route Insights：料金の幅、主要な数字、料金推移チャートをブラウザとスマホで表示',
+'w.rr.cat':'プロダクトデザイン · ローカルファーストのウェブアプリ · 3 人チーム',
+'w.rr.p':'ライドのファイルを 1 つ入れると、短い言葉が返ってきます。どれくらいきつかったか、どこからきつくなったか、前回と比べてどうか。ライドは端末から出ません。',
+'alt.rr':'ライドのファイルを置くドロップゾーンがある Ride Readout の最初の画面',
 'hero.ne':'NetEase Cloud Music',
 'yr.2426p':'(2024〜2026)',
 'hero.place':'シェリダンカレッジ · オンタリオ',
@@ -638,6 +718,17 @@ ja: {
 'ar.lede':'ケーススタディに収まらない創作のための分身：Logic Pro と Ableton Live で作曲・編曲・ミックスした、7 枚のセルフリリースアルバムと 36 曲のオリジナル曲。3D モデリング、映像編集、ゲーム、空撮、コスプレもあります。'
 },
 fr: {
+'w.pc.cat':'Informatique physique · Arduino',
+'w.pc.p':'Une lampe d’ambiance pilotée par capteurs dans une scène imprimée en 3D. Température, humidité et lumière deviennent des états de couleur ; interface mobile ProtoPie.',
+'w.flux.cat':'Visualisation de données · Temps réel',
+'w.flux.p':'Un radar de l’actualité en temps réel : trois API d’information géocodées sur une carte de chaleur deck.gl, liée à la tendance, au classement et aux articles, actualisée toutes les 60 s, avec un repli à cinq niveaux pour que la carte ne soit jamais vide.',
+'alt.flux':'FluxMap : une carte de chaleur de l’actualité sur une carte du monde, avec les panneaux de tendance et de lieux principaux',
+'w.fare.cat':'Visualisation de données · Analyse personnelle',
+'w.fare.p':'Un outil de timing pour les VTC, respectueux de la vie privée : les courses notées deviennent un historique de prix par trajet, avec carte de chaleur jour × heure, courbe, carte des trajets et conseils pour partir, attendre ou éviter.',
+'alt.fare':'Route Insights de FareWind : écart de prix, chiffres clés et courbe des prix, sur navigateur et sur téléphone',
+'w.rr.cat':'Design produit · App web locale d’abord · Équipe de trois',
+'w.rr.p':'Un fichier de sortie en entrée, quelques phrases simples en sortie : à quel point c’était dur, où ça s’est corsé et comment ça se compare à la sortie précédente. Les sorties ne quittent jamais l’appareil.',
+'alt.rr':'Le premier écran de Ride Readout avec une zone de dépôt pour un fichier de sortie',
 'hero.ne':'NetEase Cloud Music',
 'yr.2426p':'(2024 à 2026)',
 'hero.place':'Sheridan College · Oakville, ON',
@@ -734,6 +825,17 @@ fr: {
 'alt.pc':'Lampe de confort : scène d’escalier imprimée en 3D, allumée en vert'
 },
 de: {
+'w.pc.cat':'Physical Computing · Arduino',
+'w.pc.p':'Sensorgesteuerte Stimmungslampe in einer 3D-gedruckten Szene. Temperatur, Luftfeuchte und Licht werden zu Farbzuständen; mobile Oberfläche in ProtoPie.',
+'w.flux.cat':'Datenvisualisierung · Echtzeit',
+'w.flux.p':'Ein Echtzeit-Nachrichtenradar: drei Nachrichten-APIs, geokodiert auf einer deck.gl-Heatmap, verknüpft mit Trend, Rangliste und Artikeln, alle 60 s aktualisiert, mit fünfstufigem Fallback, damit die Karte nie leer ist.',
+'alt.flux':'FluxMap: eine Nachrichten-Heatmap auf einer Weltkarte mit Trend- und Orte-Panels',
+'w.fare.cat':'Datenvisualisierung · Persönliche Analyse',
+'w.fare.p':'Ein datenschutzfreundliches Timing-Tool für Fahrdienste: Eingetragene Fahrten werden zur Preisgeschichte pro Strecke, mit Heatmap Wochentag × Stunde, Verlaufsdiagramm, Streckenkarte und regelbasierten Tipps zum Losfahren, Warten oder Meiden.',
+'alt.fare':'Route Insights von FareWind: Preisspanne, Kennzahlen und Preisverlauf im Browser und auf dem Handy',
+'w.rr.cat':'Produktdesign · Local-first Web-App · Dreierteam',
+'w.rr.p':'Eine Fahrtdatei rein, ein paar klare Sätze raus: wie hart es war, wo es hart wurde und wie es sich mit der letzten Fahrt vergleicht. Die Fahrten verlassen nie das Gerät.',
+'alt.rr':'Der erste Bildschirm von Ride Readout mit einer Ablagefläche für eine Fahrtdatei',
 'hero.ne':'NetEase Cloud Music',
 'yr.2426p':'(2024 bis 2026)',
 'hero.place':'Sheridan College · Oakville, ON',
@@ -842,6 +944,7 @@ de: {
   </aside>
   -->
   <script src="assets/site.js"></script>
+  <script src="assets/collapse.js"></script>
   <script src="assets/theme-fade.js"></script>
   <script src="assets/music-player.js"></script>
   <script>

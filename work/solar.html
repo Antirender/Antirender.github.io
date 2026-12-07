@@ -148,7 +148,9 @@
     :root[data-theme="dark"]{--good:#4ade80;--warn:#fbbf24;--bad:#f87171;--bad-soft:rgba(248,113,113,.18)}
 
     /* Info tips */
-    .info{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:.35rem;padding:0;border:1px solid var(--muted);border-radius:50%;background:transparent;color:var(--sub);font:700 11px/1 "Inter",system-ui,sans-serif;letter-spacing:0;text-transform:none;cursor:help;vertical-align:.15em;flex:0 0 auto}
+    .info{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:.35rem;padding:0;border:1px solid var(--muted);border-radius:50%;background:transparent;color:var(--sub);font:700 12px/1 "Inter",system-ui,sans-serif;letter-spacing:0;text-transform:none;cursor:help;vertical-align:.15em;flex:0 0 auto;position:relative}
+    .info::after{content:"";position:absolute;inset:-6px;border-radius:50%}
+    @media(pointer:coarse){.info::after{inset:-13px}}
     .info:hover,.info:focus-visible,.info[aria-describedby]{border-color:var(--accent);color:var(--accent)}
     .info-bubble{position:fixed;z-index:1000;max-width:min(300px,calc(100vw - 16px));background:var(--ink);color:var(--bg);font-size:.8rem;line-height:1.5;padding:.55rem .75rem;border-radius:8px;box-shadow:0 8px 24px var(--shadow);pointer-events:none}
     .info-bubble[hidden]{display:none}
@@ -204,7 +206,7 @@
     .readout{font-size:.84rem!important;color:var(--sub)!important;margin:.45rem 0 0!important;min-height:1.3em}
     .check{display:inline-flex;align-items:center;gap:.45rem;font-size:.84rem;color:var(--sub);margin:0 0 .5rem;cursor:pointer}
     .check input{width:16px;height:16px;accent-color:var(--accent)}
-    .stat .sub-note{display:block;font-size:.72rem;color:var(--muted);margin-top:.15rem}
+    .stat .sub-note{display:block;font-size:.78rem;color:var(--muted);margin-top:.15rem}
     .stat b span{display:inline;font-size:inherit;color:inherit;margin:0}
 
     /* String checker */
@@ -285,7 +287,7 @@
   <div class="wrap">
     <a class="back" href="../work.html" data-i18n="work.back">&larr; All work</a>
 
-    <div class="ver-toggle" role="group" aria-label="Page version"><button type="button" data-v="latest" aria-pressed="true"><span data-lang="en">Latest version</span><span data-lang="zh">最新版</span><span data-lang="tw">最新版</span><span data-lang="ja">最新版</span><span data-lang="fr">Version actuelle</span><span data-lang="de">Neue Fassung</span></button><button type="button" data-v="previous" aria-pressed="false"><span data-lang="en">Previous version</span><span data-lang="zh">上一版</span><span data-lang="tw">上一版</span><span data-lang="ja">前の版</span><span data-lang="fr">Version précédente</span><span data-lang="de">Vorherige Fassung</span></button></div>
+    <!-- Version switch moved under the key results, inside each version: <div class="ver-toggle" role="group" aria-label="Page version"><button type="button" data-v="latest" aria-pressed="true"><span data-lang="en">Latest version</span><span data-lang="zh">最新版</span><span data-lang="tw">最新版</span><span data-lang="ja">最新版</span><span data-lang="fr">Version actuelle</span><span data-lang="de">Neue Fassung</span></button><button type="button" data-v="previous" aria-pressed="false"><span data-lang="en">Previous version</span><span data-lang="zh">上一版</span><span data-lang="tw">上一版</span><span data-lang="ja">前の版</span><span data-lang="fr">Version précédente</span><span data-lang="de">Vorherige Fassung</span></button></div> -->
 
     <div data-version="latest">
     <div class="project-hero">
@@ -318,6 +320,8 @@
         <li><b class="k"><span data-lang="en">Servers first</span><span data-lang="zh">服务器优先</span><span data-lang="tw">伺服器優先</span><span data-lang="ja">サーバーが最優先</span><span data-lang="fr">Les serveurs d’abord</span><span data-lang="de">Server zuerst</span></b><span class="d"><span data-lang="en">AI compute, then the farm and the village; the grid is only a backup</span><span data-lang="zh">先供 AI 算力，再供农场和村子；电网只作备用</span><span data-lang="tw">先供 AI 算力，再供農場和村子；電網只作備用</span><span data-lang="ja">AI の計算、次に農場と村。電力網は予備だけ</span><span data-lang="fr">Le calcul IA, puis la ferme et le village ; le réseau sert seulement de secours</span><span data-lang="de">Erst KI Rechenleistung, dann Hof und Dorf; das Netz dient nur als Reserve</span></span></li>
       </ul>
     </section>
+    <div class="ver-toggle" role="group" aria-label="Page version"><button type="button" data-v="latest" aria-pressed="true"><span data-lang="en">Latest version</span><span data-lang="zh">最新版</span><span data-lang="tw">最新版</span><span data-lang="ja">最新版</span><span data-lang="fr">Version actuelle</span><span data-lang="de">Neue Fassung</span></button><button type="button" data-v="previous" aria-pressed="false"><span data-lang="en">Previous version</span><span data-lang="zh">上一版</span><span data-lang="tw">上一版</span><span data-lang="ja">前の版</span><span data-lang="fr">Version précédente</span><span data-lang="de">Vorherige Fassung</span></button></div>
+
 
 
     <div data-slot="hero"><figure class="hero-media" data-piece="hero">
@@ -1128,6 +1132,8 @@
         <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span></strong><span data-lang="en">First power December 2024; solar now covers about 9 to 12% of monthly demand</span><span data-lang="zh">2024 年 12 月首次发电，现在每月覆盖约 9% 到 12% 的用电</span><span data-lang="fr">Première mise en service en décembre 2024 ; le solaire couvre aujourd’hui environ 9 à 12 % de la consommation mensuelle</span><span data-lang="de">Erster Strom im Dezember 2024; Solarstrom deckt heute etwa 9 bis 12 % des monatlichen Bedarfs</span><span data-lang="tw">2024 年 12 月首次發電，現在每月覆蓋約 9% 到 12% 的用電</span><span data-lang="ja">2024 年 12 月に初めて発電。現在は月間需要の約 9〜12% をまかなっています</span></span>
       </div>
     </div>
+    <div class="ver-toggle" role="group" aria-label="Page version"><button type="button" data-v="latest" aria-pressed="true"><span data-lang="en">Latest version</span><span data-lang="zh">最新版</span><span data-lang="tw">最新版</span><span data-lang="ja">最新版</span><span data-lang="fr">Version actuelle</span><span data-lang="de">Neue Fassung</span></button><button type="button" data-v="previous" aria-pressed="false"><span data-lang="en">Previous version</span><span data-lang="zh">上一版</span><span data-lang="tw">上一版</span><span data-lang="ja">前の版</span><span data-lang="fr">Version précédente</span><span data-lang="de">Vorherige Fassung</span></button></div>
+
 
 <div data-slot="hero"></div>
 
@@ -2514,6 +2520,7 @@ try{var _sl=localStorage.getItem('siteLang');if(_sl&&T[_sl])applyLang(_sl);}catc
   </script>
 <script src="../assets/version-toggle.js"></script>
 <script src="../assets/chapter-nav.js"></script>
+<script src="../assets/fold.js"></script>
 <script src="../assets/theme-fade.js"></script>
 </body>
 </html>
