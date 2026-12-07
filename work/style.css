@@ -263,3 +263,7 @@ a.card:focus-visible{transform:translateY(-3px);box-shadow:0 12px 28px var(--sha
 .fx-flow path.pulse{stroke-width:2.2;stroke-linecap:round;stroke-dasharray:.07 .93;stroke-dashoffset:1;opacity:0}
 .fx-flow.is-run path.pulse{animation:flowRun var(--d,7s) linear var(--w,0s) 3 both}
 @keyframes flowRun{0%{stroke-dashoffset:1;opacity:0}12%{opacity:.75}88%{opacity:.75}100%{stroke-dashoffset:0;opacity:0}}
+
+/* reading time and a shortcut to the outcome, at the end of the project header */
+.cs-read{margin:1rem 0 0;font-size:.9rem;color:var(--muted)}
+.cs-read a{font-weight:650}

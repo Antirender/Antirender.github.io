@@ -49,6 +49,11 @@
       vid.preload = vid.getAttribute('data-preload');
       vid.removeAttribute('data-preload');
     });
+    /* an embedded page in a hidden version loads only once its version is shown */
+    document.querySelectorAll('[data-version="' + v + '"] iframe[data-src]').forEach(function (f) {
+      f.src = f.getAttribute('data-src');
+      f.removeAttribute('data-src');
+    });
   }
 
   function show(v, remember) {
@@ -73,6 +78,7 @@
       b.addEventListener(type, function () { warm(v); }, { passive: true });
     });
   });
+  wake(defaultV);
   var h = location.hash.slice(1);
   if (h && h !== defaultV && has(h)) show(h, false);
   /* #original was the first name of the previous version on pages that have no original */
