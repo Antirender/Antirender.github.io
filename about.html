@@ -25,8 +25,10 @@
   <link rel="stylesheet" href="css/effects.css">
   <link rel="stylesheet" href="css/shared.css">
   <link rel="stylesheet" href="css/about.css">
+  <script>/* theme before the first paint: a saved choice, else the system setting */try{var t=localStorage.getItem('siteTheme');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t)}catch(_){}</script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header" id="siteHeader">
     <div class="wrap header-inner">
       <a class="brand" href="index.html">Yiyang Zhang <small>Interaction Design</small></a>
@@ -52,7 +54,7 @@
       </div>
     </div>
   </header>
-  <div class="wrap">
+  <div class="wrap" id="main-content" role="main">
     <!-- Replaced by the site header above
     <div class="site-tools">
       <select class="lang-sel" aria-label="Language">
@@ -145,17 +147,139 @@
     </section>
     -->
 
-    <!-- Resume -->
+    <!-- Resume: a Latest and a Previous version, switched like the case studies (assets/version-toggle.js).
+         Each version names its own PDF in data-pdf, and Download PDF follows the version on screen.
+         image/Yiyang-Zhang-Resume.pdf is the Latest version printed from this page (Print uses the same layout). -->
     <section class="about-section" id="resume">
       <div class="resume-head">
         <h2 data-i18n="nav.resume">Resume</h2>
         <div class="no-print resume-controls">
-          <a class="btn" href="image/Yiyang-Zhang-Resume.pdf" download data-i18n="about.dlpdf">Download PDF</a>
+          <a class="btn" id="resumePdf" href="image/Yiyang-Zhang-Resume.pdf" download data-i18n="about.dlpdf">Download PDF</a>
           <a class="btn btn-outline" href="image/Yiyang-Zhang-Portfolio.pdf" download data-i18n="about.pfpdf">Portfolio PDF</a>
           <button class="btn btn-outline" id="printResume" type="button" aria-label="Print or save resume as PDF" data-i18n="about.print">Print</button>
         </div>
       </div>
+      <div class="ver-toggle no-print" role="group" aria-label="Resume version"><button type="button" data-v="latest" aria-pressed="true" data-i18n="about.v.latest">Latest version</button><button type="button" data-v="previous" aria-pressed="false" data-i18n="about.v.prev">Previous version</button></div>
 
+      <!-- Latest version, December 2026: rebuilt from the case studies on this site -->
+      <div data-version="latest" data-pdf="image/Yiyang-Zhang-Resume.pdf">
+      <article class="rv2" id="resume-latest" aria-labelledby="rv2-name">
+        <header class="rv2-top">
+          <h3 class="rv2-name" id="rv2-name">Yiyang Zhang</h3>
+          <p class="rv2-role">Interaction designer · Oakville, ON</p>
+          <ul class="rv2-contact">
+            <li><a href="mailto:antirender3@gmail.com">antirender3@gmail.com</a></li>
+            <li><a href="tel:+17783187386">+1 778 318 7386</a></li>
+            <li><a href="https://antirender.github.io/" target="_blank" rel="noopener">antirender.github.io</a></li>
+            <li><a href="https://www.linkedin.com/in/yiyang-zhang-04aa21313/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/Antirender" target="_blank" rel="noopener">github.com/Antirender</a></li>
+          </ul>
+          <p class="rv2-summary">Interaction design student at Sheridan College who researches, prototypes and tests digital products and physical objects, then writes down what worked so the next version is better. Builds working prototypes in React, TypeScript and Arduino, has led two teams of three, and has delivered client work for a design studio in Nanjing.</p>
+        </header>
+
+        <div class="rv2-grid">
+          <div class="rv2-main">
+            <h4>Experience</h4>
+
+            <div class="rv2-item">
+              <p class="rv2-head"><b>Pinzuo Design, Nanjing</b><span class="rv2-when">2025 to 2026</span></p>
+              <p class="rv2-sub">Client work: website and interactive installation</p>
+              <ul>
+                <li>Designed and built the studio’s bilingual corporate website in three iterations, refining brand expression, content hierarchy and presentation.</li>
+                <li><a href="work/ai-in-motion.html">AI in Motion</a>, autumn 2025: an interactive AI timeline wall for the AIGC learning center of Yuying Foreign Language Middle School. Designed the interaction flow, 3D printed the era numerals and wired gesture and presence sensors to LED lines, fans and a visitor counter.</li>
+              </ul>
+            </div>
+
+            <div class="rv2-item">
+              <p class="rv2-head"><b><a href="work/solar.html">Solar + Storage for AI Compute</a>, Nanjing</b><span class="rv2-when">2024 to 2026</span></p>
+              <p class="rv2-sub">Design, wiring and automation (Arduino, PLC, Mi Home, IoTrix), built with both parents</p>
+              <ul>
+                <li>A 49&nbsp;kWp rooftop array and about 180&nbsp;kWh of battery storage on a rented farmhouse roof, for about ¥120,000; first power in December 2024.</li>
+                <li>Powers AI pretraining and inference servers first, then the farm and the village: 66,504&nbsp;kWh generated by 31&nbsp;July 2026, covering 9 to 12% of monthly demand.</li>
+              </ul>
+            </div>
+
+            <div class="rv2-item">
+              <p class="rv2-head"><b>Antirender, music producer and composer</b><span class="rv2-when">2019 to present</span></p>
+              <ul>
+                <li>36 original tracks across 7 self-released albums, written, arranged and mixed through basic mastering; on 26 streaming platforms and stores.</li>
+                <li>Writes original cues for student films, interaction demos and games.</li>
+              </ul>
+            </div>
+
+            <div class="rv2-item">
+              <p class="rv2-head"><b>Video creator and drone photographer</b><span class="rv2-when">2021 to present</span></p>
+              <ul>
+                <li>More than 1,500 videos on Bilibili, over 1,200 hours in all and close to a million views; the most watched clip passed 135,000 views.</li>
+                <li>Aerial stills, video and 360° panoramas for events and promos, plus thermal imaging from an M30.</li>
+              </ul>
+            </div>
+
+            <h4>Selected projects</h4>
+
+            <div class="rv2-item">
+              <p class="rv2-head"><b><a href="work/nightmare-hub.html">Trafalgar Labyrinth</a></b><span class="rv2-sub">Team lead, web hub</span><span class="rv2-when">2026</span></p>
+              <p>A campus-wide escape game across web puzzles, a WebGAL visual novel, poster AR, a WebXR room and a paper clue. A team of three, 14 weeks, 2 modes and 3 endings; testers asked to play again on Hard Mode.</p>
+            </div>
+
+            <div class="rv2-item">
+              <p class="rv2-head"><b><a href="work/ride-readout.html">Ride Readout</a></b><span class="rv2-sub">Project lead, UX, readout rules</span><span class="rv2-when">2026</span></p>
+              <p>Turns one ride file into a few plain sentences on effort and the last ride, with no account and no server. 3 of 3 riders in testing said the readout matched how the ride felt.</p>
+            </div>
+
+            <div class="rv2-item">
+              <p class="rv2-head"><b><a href="work/fluxmap.html">FluxMap</a></b><span class="rv2-sub">Research, UX, data pipeline, front-end</span><span class="rv2-when">2026</span></p>
+              <p>A real-time news radar: three news APIs on a deck.gl heatmap with four linked views, updated every 60 seconds, and five fallback layers so the map never goes blank.</p>
+            </div>
+
+            <div class="rv2-item">
+              <p class="rv2-head"><b><a href="work/farewind.html">FareWind</a></b><span class="rv2-sub">Research, UX, data visualization, front-end</span><span class="rv2-when">2026</span></p>
+              <p>Turns logged rides into a fare history per route, with four views and advice that shows its reasoning. No account and no tracking; every ride stays in the browser.</p>
+            </div>
+
+            <div class="rv2-item">
+              <p class="rv2-head"><b><a href="work/physical-computing.html">Comfort Lamp</a></b><span class="rv2-sub">Arduino logic, sensors, enclosure; group project</span><span class="rv2-when">2025</span></p>
+              <p>Shows indoor comfort as one of four colours from temperature and humidity, steady near each threshold, in a lit 3D printed scene with a ProtoPie phone app.</p>
+            </div>
+
+            <div class="rv2-item">
+              <p class="rv2-head"><b><a href="work/snapchat.html">Snapchat Data Transparency</a></b><span class="rv2-sub">UX research, coded prototype</span><span class="rv2-when">2025</span></p>
+              <p>Sign-up and privacy screens where each of 9 switches says what changes when it is off; heuristic evaluation, interviews, a diary study and seven coded versions.</p>
+            </div>
+          </div>
+
+          <aside class="rv2-side" aria-label="Education, skills and tools">
+            <h4>Education</h4>
+            <p><b>Honours Bachelor of Interaction Design</b><br>Sheridan College, Oakville, ON<br>Sept 2024 to Apr 2028 (expected)<br>GPA 3.7</p>
+
+            <h4>Skills</h4>
+            <dl class="rv2-skills">
+              <dt>Research</dt><dd>Interviews, diary studies, heuristic evaluation, personas, usability testing</dd>
+              <dt>Design</dt><dd>User flows, information architecture, wireframes, prototyping, data visualization</dd>
+              <dt>Code</dt><dd>HTML, CSS, JavaScript, TypeScript, React, deck.gl, MapLibre, Recharts, Leaflet, p5.js, Python (pandas)</dd>
+              <dt>Hardware</dt><dd>Arduino, sensors and LEDs, PLC, circuits, 3D modeling and printing</dd>
+            </dl>
+
+            <h4>Tools</h4>
+            <p>Figma, ProtoPie, TouchDesigner, Tableau, Illustrator, InDesign, Photoshop, After Effects, Premiere Pro, Maya, Redshift, Substance, Nuke, Blender, Logic Pro, WebGAL, Vercel</p>
+
+            <h4>Certification</h4>
+            <p><a href="https://mycourse.app/7dCD33jcE6I3CbOGL" target="_blank" rel="noopener">ProtoPie 101: Crash Course</a><br>ProtoPie, Sep 2025</p>
+
+            <h4>Languages</h4>
+            <p>English, Chinese (Mandarin)</p>
+
+            <h4>Volunteer</h4>
+            <p><b>Video creator</b>, Nanjing University High School, 2018 to 2021: news photos, short videos, drone footage and a Teachers’ Day short film.</p>
+          </aside>
+        </div>
+
+        <p class="rv2-foot">Every case study, with its versions and testing: <a href="work.html">antirender.github.io/work.html</a></p>
+      </article>
+      </div>
+
+      <!-- Previous version, as it was before December 2026; its PDF is image/Yiyang-Zhang-Resume-previous.pdf -->
+      <div data-version="previous" hidden data-pdf="image/Yiyang-Zhang-Resume-previous.pdf">
       <article id="resume-full">
         <h2>Yiyang Zhang</h2>
         <ul class="contact-list">
@@ -229,6 +353,7 @@
         <h3>Languages</h3>
         <p>English; Chinese (Mandarin)</p>
       </article>
+      </div>
     </section>
 
     <!-- Next step after the resume -->
@@ -268,31 +393,48 @@
     </div>
   </footer>
 
+  <script src="assets/version-toggle.js"></script>
   <script>
 /* ===== Theme Toggle ===== */
 (function(){
   var root=document.documentElement;
   var btn=document.getElementById('themeToggle');
   var KEY='siteTheme';
-  function apply(theme){
+  function apply(theme,save){
     root.setAttribute('data-theme',theme);
     if(btn) btn.textContent=theme==='dark'?'\u2600':'\u263E';
-    try{localStorage.setItem(KEY,theme);}catch(_){}
+    /* only a click on the button is remembered; otherwise the page follows the system setting */
+    if(save)try{localStorage.setItem(KEY,theme);}catch(_){}
   }
   var saved;try{saved=localStorage.getItem(KEY);}catch(_){}
   if(saved){apply(saved);}
   else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
-  if(btn) btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+  if(btn) btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark',1);});
   try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
 })();
 
 var printBtn=document.getElementById('printResume');
 if(printBtn)printBtn.addEventListener('click',function(){window.print();});
 
+/* Download PDF gives the PDF of the resume version on screen (data-pdf on each version) */
+(function(){
+  var dl=document.getElementById('resumePdf');
+  if(!dl)return;
+  function sync(){
+    var box=[].filter.call(document.querySelectorAll('#resume [data-version]'),function(el){return !el.hidden;})[0];
+    if(box&&box.getAttribute('data-pdf'))dl.setAttribute('href',box.getAttribute('data-pdf'));
+  }
+  document.querySelectorAll('#resume .ver-toggle button').forEach(function(b){
+    b.addEventListener('click',function(){setTimeout(sync,0);});
+  });
+  sync();
+})();
+
 /* ===== i18n ===== */
 var T={
 en:{
 'about.dl':'Download resume (PDF)','about.email':'Email me','about.dlpdf':'Download PDF','about.pfpdf':'Portfolio PDF','about.print':'Print',
+'about.v.latest':'Latest version','about.v.prev':'Previous version',
 'nav.about':'About','nav.contact':'Contact','about.seeWork':'See my work \u2192','about.listen':'Music, 3D, games and more \u2192',
 'nav.work':'Work','nav.music':'Beyond design','nav.resume':'Resume',
 'about.back':'\u2190 Back to Portfolio',
@@ -313,6 +455,7 @@ en:{
 },
 'zh-CN':{
 'about.dl':'\u4e0b\u8f7d\u7b80\u5386\uff08PDF\uff09','about.email':'\u53d1\u90ae\u4ef6\u7ed9\u6211','about.dlpdf':'\u4e0b\u8f7d PDF','about.pfpdf':'\u4f5c\u54c1\u96c6 PDF','about.print':'\u6253\u5370',
+'about.v.latest':'最新版','about.v.prev':'上一版',
 'nav.about':'关于','nav.contact':'联系','about.seeWork':'查看作品 \u2192','about.listen':'\u97f3\u4e50\u3001\u5efa\u6a21\u3001\u6e38\u620f\u7b49\u7b49 \u2192',
 'nav.work':'作品','nav.music':'设计之外','nav.resume':'简历',
 'about.back':'\u2190 \u8fd4\u56de\u4f5c\u54c1\u96c6',
@@ -333,6 +476,7 @@ en:{
 },
 'zh-TW':{
 'about.dl':'\u4e0b\u8f09\u5c65\u6b77\uff08PDF\uff09','about.email':'\u5bc4\u4fe1\u7d66\u6211','about.dlpdf':'\u4e0b\u8f09 PDF','about.pfpdf':'\u4f5c\u54c1\u96c6 PDF','about.print':'\u5217\u5370',
+'about.v.latest':'最新版','about.v.prev':'上一版',
 'nav.about':'關於','nav.contact':'聯絡','about.seeWork':'查看作品 \u2192','about.listen':'\u97f3\u6a02\u3001\u5efa\u6a21\u3001\u904a\u6232\u7b49\u7b49 \u2192',
 'nav.work':'作品','nav.music':'設計之外','nav.resume':'履歷',
 'about.back':'\u2190 \u8fd4\u56de\u4f5c\u54c1\u96c6',
@@ -353,6 +497,7 @@ en:{
 },
 ja:{
 'about.dl':'\u5c65\u6b74\u66f8\u3092\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\uff08PDF\uff09','about.email':'\u30e1\u30fc\u30eb\u3059\u308b','about.dlpdf':'PDF \u3092\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9','about.pfpdf':'\u30dd\u30fc\u30c8\u30d5\u30a9\u30ea\u30aa PDF','about.print':'\u5370\u5237',
+'about.v.latest':'最新版','about.v.prev':'前の版',
 'nav.about':'紹介','nav.contact':'連絡','about.seeWork':'作品を見る \u2192','about.listen':'\u97f3\u697d\u30013D\u3001\u30b2\u30fc\u30e0\u306a\u3069 \u2192',
 'nav.work':'作品','nav.music':'デザインの外','nav.resume':'履歴書',
 'about.back':'\u2190 \u30dd\u30fc\u30c8\u30d5\u30a9\u30ea\u30aa\u306b\u623b\u308b',
@@ -373,6 +518,7 @@ ja:{
 },
 fr:{
 'about.dl':'T\u00e9l\u00e9charger le CV (PDF)','about.email':'M\u2019\u00e9crire','about.dlpdf':'T\u00e9l\u00e9charger le PDF','about.pfpdf':'Portfolio PDF','about.print':'Imprimer',
+'about.v.latest':'Version actuelle','about.v.prev':'Version précédente',
 'nav.about':'À propos','nav.contact':'Contact','about.seeWork':'Voir mes travaux \u2192','about.listen':'Musique, 3D, jeux et plus \u2192',
 'nav.work':'Travaux','nav.music':'Hors design','nav.resume':'CV',
 'about.back':'\u2190 Retour au portfolio',
@@ -393,6 +539,7 @@ fr:{
 },
 de:{
 'about.dl':'Lebenslauf herunterladen (PDF)','about.email':'E-Mail schreiben','about.dlpdf':'PDF herunterladen','about.pfpdf':'Portfolio als PDF','about.print':'Drucken',
+'about.v.latest':'Neue Fassung','about.v.prev':'Vorherige Fassung',
 'nav.about':'Über mich','nav.contact':'Kontakt','about.seeWork':'Meine Arbeiten ansehen \u2192','about.listen':'Musik, 3D, Spiele und mehr \u2192',
 'nav.work':'Arbeiten',
 'nav.music':'Jenseits des Designs',

@@ -71,7 +71,8 @@
 #resume-full ul{padding-left:1.15rem;margin:.25rem 0}
 #resume-full li{margin:.15rem 0}
 
-/* Print: resume only */
+/* Print: resume only. Replaced in December 2026 by the print block at the end of this file,
+   which prints the resume version on screen on one Letter page, with nothing else laid out behind it.
 @page{size:A4;margin:10mm 12mm}
 @media print{
   body *{visibility:hidden}
@@ -84,6 +85,7 @@
   #resume-full ul{margin:0 0 2px!important}
   #resume-full a{color:#000!important}
 }
+*/
 
 /* Tools sit top-right with breathing room (the page has no sticky site header) */
 .wrap > .site-tools{justify-content:flex-end;padding-top:1rem}
@@ -122,3 +124,81 @@ nav.primary a.active{color:var(--accent-ink);background:var(--accent-soft)}
 .identity-link{margin-top:auto;padding-top:.8rem;align-self:flex-start;font-weight:700;font-size:.9rem}
 
 @media(max-width:400px){nav.primary a{padding:.35rem .34rem}nav.primary ul{gap:.05rem}}
+
+/* Resume versions: Latest and Previous, the same switch as the case studies (assets/version-toggle.js) */
+.ver-toggle{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;margin:0 0 1rem;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+.ver-toggle button{appearance:none;-webkit-appearance:none;border:0;border-radius:9px;background:transparent;color:var(--muted);font:inherit;font-size:.92rem;font-weight:650;line-height:1.3;padding:.6rem .75rem;cursor:pointer}
+.ver-toggle button:hover{color:var(--ink)}
+.ver-toggle button[aria-pressed="true"]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px var(--shadow),0 0 0 1px var(--border)}
+.ver-toggle button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[data-version][hidden]{display:none!important}
+@media(max-width:420px){.ver-toggle button{font-size:.84rem;padding:.55rem .35rem}}
+
+/* Latest resume: a header across the top, then experience and projects beside education and skills */
+.rv2{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:clamp(16px,3vw,30px)}
+.rv2 p{max-width:none;margin:0;color:var(--ink)}
+.rv2 .rv2-top{padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.rv2 .rv2-name{margin:0;font-size:clamp(1.6rem,1.4rem + 1vw,2.1rem);font-weight:800;line-height:1.1}
+.rv2 .rv2-role{margin:.3rem 0 .55rem;color:var(--sub);font-family:var(--font-head);font-weight:700}
+.rv2 .rv2-contact{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;list-style:none;margin:0 0 .85rem;padding:0;font-size:.9rem}
+.rv2 .rv2-contact li{margin:0}
+.rv2 .rv2-summary{font-size:.98rem;line-height:1.55}
+.rv2 .rv2-grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:0 clamp(18px,3.5vw,36px)}
+.rv2 h4{margin:1.15rem 0 .55rem;padding-bottom:.25rem;border-bottom:1px solid var(--border);color:var(--accent-ink);font-size:1.02rem;font-weight:800}
+.rv2 .rv2-item{margin:0 0 .9rem}
+.rv2 .rv2-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 .75rem}
+.rv2 .rv2-head b{font-size:1rem}
+.rv2 .rv2-when{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.rv2 .rv2-sub{margin:.05rem 0 .2rem;color:var(--muted);font-size:.88rem}
+/* in project rows the role sits on the title line, the year at the far right */
+.rv2 .rv2-head .rv2-sub{margin:0}
+.rv2 .rv2-head .rv2-when{margin-left:auto}
+.rv2 ul{margin:.25rem 0 0;padding-left:1.1rem}
+.rv2 li{margin:.15rem 0;font-size:.95rem;line-height:1.5}
+.rv2 .rv2-item>p:not(.rv2-head):not(.rv2-sub){font-size:.95rem;line-height:1.5}
+.rv2 .rv2-side p{font-size:.92rem;line-height:1.5}
+.rv2 .rv2-skills{margin:0}
+.rv2 .rv2-skills dt{margin:.45rem 0 0;font-family:var(--font-head);font-size:.92rem;font-weight:700}
+.rv2 .rv2-skills dt:first-child{margin-top:0}
+.rv2 .rv2-skills dd{margin:0;font-size:.92rem;line-height:1.5}
+.rv2 .rv2-foot{margin-top:1.1rem;padding-top:.75rem;border-top:1px solid var(--border);color:var(--sub);font-size:.9rem}
+@media screen and (max-width:700px){.rv2 .rv2-grid{grid-template-columns:1fr}}
+
+/* Print and the PDF: only the resume version on screen, light colours, one Letter page.
+   image/Yiyang-Zhang-Resume.pdf is this page printed with the Latest version showing. */
+@page{size:letter;margin:.45in .55in}
+@media print{
+  :root,:root[data-theme="dark"]{--bg:#fff;--card:#fff;--ink:#16212e;--sub:#344150;--muted:#56626e;--border:#d3dee2;--accent:#00668f;--accent-ink:#00506b}
+  html,body{background:#fff!important}
+  .skip-link,.site-header,.site-foot,#main-content>:not(#resume),#resume>.resume-head,#resume>.ver-toggle,.no-print{display:none!important}
+  #main-content{max-width:none;margin:0;padding:0}
+  #resume{padding:0;border:0}
+  /* Previous version: the sizes it always printed at */
+  html:has(#resume [data-version="previous"]:not([hidden])),html:has(#resume [data-version="previous"]:not([hidden])) body{font-size:9.6pt;line-height:1.28}
+  #resume-full{background:#fff;border:0;padding:0;color:#000;font-size:9.6pt;line-height:1.28}
+  #resume-full h2{font-size:11pt;margin:1px 0 3px}
+  #resume-full h3{font-size:10.5pt;margin:2px 0 2px}
+  #resume-full p{margin:1px 0 2px;color:#000}
+  #resume-full ul{margin:0 0 2px}
+  #resume-full a{color:#000}
+  /* Latest version */
+  .rv2{border:0;border-radius:0;padding:0;background:#fff;font-size:8.6pt;line-height:1.32}
+  .rv2 a{color:inherit;text-decoration:none}
+  .rv2 .rv2-top{padding-bottom:7pt}
+  .rv2 .rv2-name{font-size:20pt}
+  .rv2 .rv2-role{margin:2pt 0 4pt;font-size:9.6pt}
+  .rv2 .rv2-contact{gap:1pt 11pt;margin:0 0 6pt;font-size:8.6pt}
+  .rv2 .rv2-contact a{color:var(--accent-ink)}
+  .rv2 .rv2-summary{font-size:8.9pt;line-height:1.42}
+  .rv2 .rv2-grid{grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:0 20pt}
+  .rv2 h4{margin:8pt 0 3.5pt;padding-bottom:2pt;font-size:10pt}
+  .rv2 .rv2-item{margin:0 0 5pt;break-inside:avoid}
+  .rv2 .rv2-head b{font-size:9.2pt}
+  .rv2 .rv2-when,.rv2 .rv2-sub{font-size:8.2pt}
+  .rv2 .rv2-sub{margin:0 0 1pt}
+  .rv2 ul{margin:1pt 0 0;padding-left:11pt}
+  .rv2 li{margin:1pt 0}
+  .rv2 li,.rv2 .rv2-item>p:not(.rv2-head):not(.rv2-sub),.rv2 .rv2-side p,.rv2 .rv2-skills dt,.rv2 .rv2-skills dd{font-size:8.6pt;line-height:1.32}
+  .rv2 .rv2-skills dt{margin-top:3pt}
+  .rv2 .rv2-foot{margin-top:5pt;padding-top:4pt;font-size:8.4pt;break-inside:avoid}
+}
