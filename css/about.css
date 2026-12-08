@@ -93,7 +93,7 @@
 .site-foot a{color:var(--muted)} .site-foot a:hover{color:var(--accent)}
 
 /* Site header, same as the other pages */
-:root{--header-bg:rgba(245,246,249,.86);--accent-soft:rgba(53,213,56,.16)}
+:root{--header-bg:rgba(0,183,234,.88);--accent-soft:rgba(250,244,226,.4)}
 :root[data-theme="dark"]{--header-bg:rgba(3,4,25,.86);--accent-soft:rgba(53,213,56,.16)}
 html{scroll-padding-top:5rem}
 .site-header{position:sticky;top:0;z-index:100;background:var(--header-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}

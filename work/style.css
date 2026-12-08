@@ -1,12 +1,12 @@
 /* ===== Case study pages ===== */
 :root{
-  /* Palette (Dec 2026, Huemint): navy #030419, blue #354b87, green #35d538, grey #e7e8ed.
-     Dark mode: navy page, blue cards (the second background), green name, links and main button.
-     Green text on blue cards is lightened to #5ae25d so small links stay above 4.5:1 there.
-     Light mode: pale grey page, #e7e8ed cards, navy text, blue secondary text, links in a deep green
-     #167018 (5:1); the main button stays bright green with navy text (10:1) in both modes.
-     --accent-2 (small labels, LEDs, flow lines) is blue in light and pale blue in dark.
-     --accent-3 green: rules and the sun. */
+  /* Palette (Dec 2026, Huemint).
+     Light: sky blue page #00b7ea, cream cards #faf4e2 (the second background), navy #050a34 text and
+     name, dark teal #01485f main button with cream text (9:1). Links use a deeper teal #013a4d so small
+     text passes on the blue (5.2:1). --accent-3 cream: rules and the sun.
+     Dark: navy #030419 page, blue #354b87 cards, green #35d538 name, links and main button (links on
+     blue cards lightened to #5ae25d). --accent-2 (small labels, LEDs, flow lines): deep teal in light,
+     pale blue in dark. */
   /* Motion: three durations and one curve for the whole site.
      1 = hover and press feedback, 2 = something opens, closes or moves, 3 = something enters. */
   /* Type: Nunito for headings and anything bold (Metrophobic has one weight), Metrophobic for body text,
@@ -17,10 +17,10 @@
   --font-tag:"Alegreya Sans","Inter",system-ui,-apple-system,sans-serif;
   --dur-1:.15s;--dur-2:.3s;--dur-3:.6s;
   --ease:cubic-bezier(.2,.7,.2,1);--ease-exit:cubic-bezier(.4,0,1,1);
-  --bg:#f5f6f9;--card:#e7e8ed;--ink:#030419;--sub:#354b87;--muted:#4a5578;
-  --border:#cfd3e0;--accent-2:#354b87;--accent:#167018;--accent-ink:#0f5411;--accent-soft:rgba(53,213,56,.16);
-  --header-bg:rgba(245,246,249,.86);--shadow:rgba(3,4,25,.08);--measure:66ch;
-  --brand:#167018;--accent-fill:#35d538;--accent-fill-hover:#2bb82e;--on-accent:#030419;--on-accent-hover:#030419;--accent-3:#35d538;
+  --bg:#00b7ea;--card:#faf4e2;--ink:#050a34;--sub:#0b1a4a;--muted:#10305a;
+  --border:rgba(5,10,52,.2);--accent-2:#013a4d;--accent:#013a4d;--accent-ink:#012c3b;--accent-soft:rgba(250,244,226,.4);
+  --header-bg:rgba(0,183,234,.88);--shadow:rgba(5,10,52,.14);--measure:66ch;
+  --brand:#050a34;--accent-fill:#01485f;--accent-fill-hover:#050a34;--on-accent:#faf4e2;--on-accent-hover:#faf4e2;--accent-3:#faf4e2;
 }
 :root[data-theme="dark"]{
   --bg:#030419;--card:#354b87;--ink:#e7e8ed;--sub:#d3d7e6;--muted:#bfc5de;
