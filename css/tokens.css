@@ -1,0 +1,36 @@
+/* ===== Design tokens for every page: colour, motion and type. =====
+   Loaded before site.css, work/style.css, shared.css and about.css. To change the palette, edit only this file.
+   Layout sizes (--max, --radius, --measure) stay in each page stylesheet. */
+:root{
+  /* Palette (Dec 2026): the first version's white page and navy text, with pink #faa5c6, sky blue
+     #00b7ea and pale blue #d5ecfd as accents. Pink and sky blue are too light for small text on white
+     (1.9:1 and 2.3:1). By choice the name and links still use #00b7ea itself; small labels use a deeper
+     pink #b0336a (5.9:1). Page white leans cool, toward blue green (#f6fbfb, cards #eaf4f5).
+     Main button: pink with navy text (8:1); hover sky blue. Dark mode: navy page, sky blue name and links,
+     pink labels and main button. --accent-3 pink: rules and the sun. */
+  /* Motion: three durations and one curve for the whole site.
+     1 = hover and press feedback, 2 = something opens, closes or moves, 3 = something enters. */
+  /* Type: Nunito for headings and anything bold (Metrophobic has one weight), Metrophobic for body text,
+     Alegreya Sans light italic for the one line under a title. Files: assets/fonts/type.css.
+     Chinese and Japanese fall through to the system fonts. */
+  --font-head:"Nunito","Inter",system-ui,-apple-system,sans-serif;
+  --font-body:"Metrophobic","Inter",system-ui,-apple-system,sans-serif;
+  --font-tag:"Alegreya Sans","Inter",system-ui,-apple-system,sans-serif;
+  /* body text: 17px on phones up to 18px on wide screens (Metrophobic is thin, so a step above 16) */
+  --body-size:clamp(1.0625rem,1rem + .3vw,1.125rem);
+  --dur-1:.15s;--dur-2:.3s;--dur-3:.6s;
+  --ease:cubic-bezier(.2,.7,.2,1);--ease-exit:cubic-bezier(.4,0,1,1);
+  --bg:#f6fbfb;--card:#eaf4f5;--ink:#1b2738;--sub:#3a4757;--muted:#5a6876;
+  --border:#cfe2e5;--accent-2:#b0336a;--accent:#00b7ea;--accent-ink:#004d66;--accent-soft:#d5ecfd;
+  --header-bg:rgba(246,251,251,.86);--shadow:rgba(27,39,56,.08);
+  --brand:#00b7ea;--accent-fill:#faa5c6;--accent-fill-hover:#00b7ea;--on-accent:#1b2738;--on-accent-hover:#1b2738;--accent-3:#faa5c6;--title:var(--ink);
+}
+:root[data-theme="dark"]{
+  --bg:#101823;--card:#1b2738;--ink:#f2f5f6;--sub:#c3ced3;--muted:#98a7b1;
+  --border:#2c3b50;--accent-2:#faa5c6;--accent:#00b7ea;--accent-ink:#a5e6f8;--accent-soft:rgba(0,183,234,.16);
+  --header-bg:rgba(16,24,35,.86);--shadow:rgba(0,0,0,.4);
+  --brand:#00b7ea;--accent-fill:#faa5c6;--accent-fill-hover:#fbc0d7;--on-accent:#101823;--on-accent-hover:#101823;--accent-3:#faa5c6;--title:var(--ink);
+}
+/* cover frame behind every card and row picture: one tint, so covers of different styles read as a set */
+:root{--cover-bg:#d5ecfd}
+:root[data-theme="dark"]{--cover-bg:#16324a}

@@ -83,7 +83,57 @@
     led();
     sun();
     flow();
+    readProgress();
+    uncover();
   });
+
+  /* ---- Reading progress: a thin pink bar on case pages (style in css/effects.css) ---- */
+  function readProgress() {
+    if (reduced || !document.querySelector('.project-hero')) return;
+    var bar = document.createElement('div');
+    bar.className = 'read-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    var ticking = false;
+    function draw() {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+    }
+    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
+    addEventListener('resize', draw);
+    draw();
+  }
+
+  /* ---- Pictures below the first screen are uncovered from the bottom up as they scroll in.
+     Anything visible when the page opens is left alone. ---- */
+  function uncover() {
+    if (reduced || !('IntersectionObserver' in window)) return;
+    var skip = '.card-media, .row-thumb, .project-hero, .hero, header, footer, .lightbox, .music-player, .sp-facade, .track-card, .pano, .alt-link';
+    var imgs = [].filter.call(document.querySelectorAll('figure img, picture img'), function (im) {
+      return !im.closest(skip) && im.getBoundingClientRect().top > innerHeight;
+    });
+    if (!imgs.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        var im = e.target._im;
+        im.classList.add('im-in');
+        im.addEventListener('transitionend', function done() {
+          im.removeEventListener('transitionend', done);
+          im.classList.remove('im-wait', 'im-in');
+        });
+      });
+    }, { threshold: 0.12 });
+    /* watch the picture's box, not the image: a fully clipped image never counts as visible */
+    imgs.forEach(function (im) {
+      var box = im.closest('picture') || im.parentElement;
+      box._im = im;
+      im.classList.add('im-wait');
+      io.observe(box);
+    });
+  }
 
   /* ---- 2. Key results count up ---- */
   function countUp() {

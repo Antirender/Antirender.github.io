@@ -46,6 +46,10 @@
   /* Runs just before the page's own click handler, which does the actual theme change. */
   btn.addEventListener('click', function () {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    /* the sun and moon shrink, turn and swap (css/effects.css) */
+    btn.classList.remove('tt-swap');
+    void btn.offsetWidth;
+    btn.classList.add('tt-swap');
     clearTimeout(timer);
     clear();
     add(root, 'tf-self');
@@ -53,4 +57,5 @@
     mark(document.body);
     timer = setTimeout(clear, MS + 50);
   }, true);
+  btn.addEventListener('animationend', function () { btn.classList.remove('tt-swap'); });
 })();

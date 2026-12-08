@@ -1,0 +1,31 @@
+/* ===== Small motions shared by every page (Dec 2026) =====
+   None of these change what happens when a page first opens: they run on hover, on click,
+   or when something below the first screen scrolls into view. All stop under reduced motion. */
+
+/* 1. Links in running text: a sky blue underline grows from the left on hover */
+body :is(p,li,figcaption,td,dd,blockquote):not(footer *,header *,.hero-meta *)>a:not([class]){text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 1.5px no-repeat;transition:background-size var(--dur-2) var(--ease)}
+body :is(p,li,figcaption,td,dd,blockquote):not(footer *,header *,.hero-meta *)>a:not([class]):hover,
+body :is(p,li,figcaption,td,dd,blockquote):not(footer *,header *,.hero-meta *)>a:not([class]):focus-visible{text-decoration:none;background-size:100% 1.5px}
+
+/* 2. The short pink rule under a section title grows when the section scrolls in */
+.js .section-head.reveal h2::after{width:0;transition:width var(--dur-3) var(--ease) .15s}
+.js .section-head.reveal.is-visible h2::after{width:2.4rem}
+
+/* 3. Reading progress on case pages: a thin pink bar along the top (element added by motion.js) */
+.read-progress{position:fixed;top:0;left:0;right:0;z-index:200;height:3px;background:var(--accent-3);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+
+/* 5. Theme button: the sun and moon shrink, turn and swap */
+@keyframes ttSwap{0%{transform:none}45%{transform:scale(.55) rotate(-60deg);opacity:.2}55%{transform:scale(.55) rotate(60deg);opacity:.2}100%{transform:none}}
+.theme-toggle.tt-swap{animation:ttSwap var(--dur-3) var(--ease)}
+
+/* 6. Pictures further down a case page are uncovered from the bottom up (classes set by motion.js) */
+.mo img.im-wait{clip-path:inset(100% 0 0 0)}
+.mo img.im-wait.im-in{clip-path:inset(0 0 0 0);transition:clip-path calc(var(--dur-3) * 1.4) var(--ease)}
+
+@media(prefers-reduced-motion:reduce){
+  body :is(p,li,figcaption,td,dd,blockquote):not(footer *,header *,.hero-meta *)>a:not([class]){transition:none}
+  .js .section-head.reveal h2::after{width:2.4rem;transition:none}
+  .read-progress{display:none}
+  .theme-toggle.tt-swap{animation:none}
+  .mo img.im-wait{clip-path:none}
+}
