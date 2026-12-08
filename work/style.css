@@ -159,14 +159,14 @@ nav.primary a.active{color:var(--accent-ink);background:var(--accent-soft)}
 @media(max-width:420px){.ver-toggle button{font-size:.84rem;padding:.55rem .35rem}}
 
 /* Chapter layout for case studies (Background, Research, Process, Outcome) with assets/chapter-nav.js */
-html:has(.chapter-nav){scroll-behavior:smooth}
+html:has(.chapter-nav){scroll-behavior:smooth;scroll-padding-top:calc(var(--head-h,60px) + var(--cn-h,3.4rem) + .75rem)}
 @media(prefers-reduced-motion:reduce){html:has(.chapter-nav){scroll-behavior:auto}}
 .cs{margin-top:.5rem}
-.chapter-nav{position:sticky;top:60px;z-index:40;display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding:.65rem 0;background:var(--bg);border-bottom:1px solid var(--border)}
+.chapter-nav{position:sticky;top:var(--head-h,60px);z-index:40;display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding:.65rem 0;background:var(--bg);border-bottom:1px solid var(--border)}
 .chapter-nav::-webkit-scrollbar{display:none}
 .chapter-nav a{flex:0 0 auto;padding:.38rem .85rem;border:1px solid var(--border);border-radius:999px;font-size:.88rem;font-weight:650;color:var(--sub);white-space:nowrap}
 .chapter-nav a:hover{text-decoration:none;border-color:var(--ink);color:var(--ink)}
-.chapter-nav a.on{background:var(--accent);border-color:var(--accent);color:#101823}
+.chapter-nav a.on{background:var(--accent);border-color:var(--accent);color:var(--on-blue)}
 @media(max-width:420px){.chapter-nav{gap:.3rem}.chapter-nav a{padding:.32rem .6rem;font-size:.82rem}}
 .chapter{scroll-margin-top:118px}
 .content .chapter-title{font-size:clamp(1.65rem,1.3rem + 1.3vw,2.2rem);font-weight:800;letter-spacing:-.01em;margin:3.25rem 0 .55rem;padding-top:2rem;border-top:2px solid var(--ink);counter-increment:none}

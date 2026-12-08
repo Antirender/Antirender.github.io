@@ -6,6 +6,18 @@
   if (!links.length || !('IntersectionObserver' in window)) return;
   var navs = [].slice.call(document.querySelectorAll('.chapter-nav'));
 
+  /* the bar sticks right under the header, whose height changes with the screen and the language,
+     and a jump to a chapter stops below both bars */
+  var root = document.documentElement, head = document.querySelector('.site-header');
+  function measure() {
+    if (head) root.style.setProperty('--head-h', head.offsetHeight + 'px');
+    var shown = navs.filter(function (n) { return n.offsetParent; })[0];
+    if (shown) root.style.setProperty('--cn-h', shown.offsetHeight + 'px');
+  }
+  measure();
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(head || root);
+  else addEventListener('resize', measure);
+
   /* one pill per nav, moved under the current link */
   var pills = navs.map(function (nav) {
     var p = document.createElement('span');

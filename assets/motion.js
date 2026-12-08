@@ -83,27 +83,8 @@
     led();
     sun();
     flow();
-    readProgress();
     uncover();
   });
-
-  /* ---- Reading progress: a thin pink bar on case pages (style in css/effects.css) ---- */
-  function readProgress() {
-    if (reduced || !document.querySelector('.project-hero')) return;
-    var bar = document.createElement('div');
-    bar.className = 'read-progress';
-    bar.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(bar);
-    var ticking = false;
-    function draw() {
-      ticking = false;
-      var max = document.documentElement.scrollHeight - innerHeight;
-      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
-    }
-    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
-    addEventListener('resize', draw);
-    draw();
-  }
 
   /* ---- Pictures below the first screen are uncovered from the bottom up as they scroll in.
      Anything visible when the page opens is left alone. ---- */
@@ -351,15 +332,21 @@
       svg.style.setProperty('--sun-h', (Math.sin(Math.PI * k)).toFixed(3));
     }
     if (reduced) { place(0.5); return; }
+    /* at the top of the page the sun has already risen a little (MORNING), so arriving shows a
+       visible sunrise; the rest of the arc follows the reading position down to sunset */
+    var MORNING = 0.22;
     function target() {
       var max = document.documentElement.scrollHeight - innerHeight;
-      return max > 0 ? scrollY / max : 0;
+      return MORNING + (1 - MORNING) * (max > 0 ? Math.min(1, scrollY / max) : 0);
     }
     /* sunrise on arrival, then the sun follows the reading position from morning to evening */
-    var t0 = performance.now(), start = 0;
+    /* the clock starts on the first drawn frame: on a heavy page that frame can come a second
+       after this runs, and counting from here made the sunrise finish before anyone saw it */
+    var t0 = -1, start = 0;
     function tick(now) {
+      if (t0 < 0) t0 = now;
       var want = target();
-      var x = Math.min(1, (now - t0) / 1400);
+      var x = Math.min(1, (now - t0) / 1800);
       var ease = 1 - Math.pow(1 - x, 3);
       shown = x < 1 ? start + (want - start) * ease : shown + (want - shown) * 0.18;
       place(shown);

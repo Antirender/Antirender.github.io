@@ -17,3 +17,9 @@
 @font-face{font-family:'Metrophobic';font-style:italic;font-weight:100 1000;font-display:swap;
   src:url(alegreya-sans/alegreya-sans-300-italic-latin.woff2) format('woff2');
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Resource Han Rounded CN Bold (OFL, github.com/CyanoHao/Resource-Han-Rounded v0.990): rounded Chinese and
+   Japanese for headings and bold text, beside Nunito. Subset to the 2,926 CJK characters the site uses
+   (536 KB); characters added later fall back to the system font until the subset is rebuilt. */
+@font-face{font-family:'Resource Han Rounded';font-style:normal;font-weight:500 1000;font-display:swap;
+  src:url(resource-han-rounded/resource-han-rounded-cn-bold-subset.woff2) format('woff2');
+  unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF}

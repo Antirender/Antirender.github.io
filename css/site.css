@@ -362,8 +362,8 @@ html:is([lang^="zh"],[lang="ja"]) .hero h1 .dim{font-style:normal;font-weight:40
 .jump-rail ol::before{background:color-mix(in srgb,var(--accent-3) 55%,var(--border))}
 /* page title colour, one token so a later trial is a one-line change */
 .hero h1{color:var(--title)}
-/* text on a sky blue fill is always dark navy: white on #00b7ea is only 2.3:1 */
-@media(max-width:1319.98px){html .jump-rail li.is-active a{color:#101823}}
+/* text on a blue fill: --on-blue (white in light, navy in dark) */
+@media(max-width:1319.98px){html .jump-rail li.is-active a{color:var(--on-blue)}}
 
 /* Covers (Dec 2026): every card and row picture sits inside the same pale blue frame */
 .card-media{position:relative;background:var(--cover-bg);padding:clamp(10px,1.3vw,14px)}

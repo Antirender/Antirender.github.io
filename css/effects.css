@@ -11,9 +11,6 @@ body :is(p,li,figcaption,td,dd,blockquote):not(footer *,header *,.hero-meta *)>a
 .js .section-head.reveal h2::after{width:0;transition:width var(--dur-3) var(--ease) .15s}
 .js .section-head.reveal.is-visible h2::after{width:2.4rem}
 
-/* 3. Reading progress on case pages: a thin pink bar along the top (element added by motion.js) */
-.read-progress{position:fixed;top:0;left:0;right:0;z-index:200;height:3px;background:var(--accent-3);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
-
 /* 5. Theme button: the sun and moon shrink, turn and swap */
 @keyframes ttSwap{0%{transform:none}45%{transform:scale(.55) rotate(-60deg);opacity:.2}55%{transform:scale(.55) rotate(60deg);opacity:.2}100%{transform:none}}
 .theme-toggle.tt-swap{animation:ttSwap var(--dur-3) var(--ease)}
@@ -25,7 +22,6 @@ body :is(p,li,figcaption,td,dd,blockquote):not(footer *,header *,.hero-meta *)>a
 @media(prefers-reduced-motion:reduce){
   body :is(p,li,figcaption,td,dd,blockquote):not(footer *,header *,.hero-meta *)>a:not([class]){transition:none}
   .js .section-head.reveal h2::after{width:2.4rem;transition:none}
-  .read-progress{display:none}
   .theme-toggle.tt-swap{animation:none}
   .mo img.im-wait{clip-path:none}
 }
