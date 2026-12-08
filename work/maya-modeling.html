@@ -90,6 +90,7 @@
   <script src="../assets/motion.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header" id="siteHeader">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html">Yiyang Zhang <small>Interaction Design</small></a>
@@ -116,7 +117,7 @@
     </div>
   </header>
 
-  <div class="wrap">
+  <div class="wrap" id="main-content" role="main">
     <a class="back" href="../work.html" data-i18n="work.back">&larr; All work</a>
 
     <div class="cs-latest">
@@ -148,8 +149,8 @@
       <section class="chapter" id="background">
         <h2 class="chapter-title"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></h2>
         <p class="chapter-lede" data-lang="en">The term grows from one prop to a full set: a cup, two cabinets, then a room.</p>
-        <p class="chapter-lede" data-lang="zh">这一学期从一个道具做到一整个场景：一个杯子、两台街机，然后是一间房。</p>
-        <p class="chapter-lede" data-lang="tw">這一學期從一個道具做到一整個場景：一個杯子、兩台街機，然後是一間房。</p>
+        <p class="chapter-lede" data-lang="zh">这一学期从一个道具做到一整个场景：先是杯子，再是两台街机，最后是一间房。</p>
+        <p class="chapter-lede" data-lang="tw">這一學期從一個道具做到一整個場景：先是杯子，再是兩台街機，最後是一間房。</p>
         <p class="chapter-lede" data-lang="ja">1 つの小道具から 1 つのセットまで広がっていきます。カップ、2 台の筐体、そして部屋。</p>
         <p class="chapter-lede" data-lang="fr">Le trimestre passe d’un seul accessoire à un décor complet : un gobelet, deux bornes, puis une salle.</p>
         <p class="chapter-lede" data-lang="de">Das Semester wächst von einem Requisit zu einem ganzen Set: ein Becher, zwei Automaten, dann ein Raum.</p>
@@ -294,10 +295,10 @@
 /* ===== Theme Toggle ===== */
 (function(){
   var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
-  function apply(t){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';try{localStorage.setItem(KEY,t);}catch(_){}}
+  function apply(t,save){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';if(save)try{localStorage.setItem(KEY,t);}catch(_){}}
   var s;try{s=localStorage.getItem(KEY);}catch(_){}
   if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
-  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark',1);});
   try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
 })();
 /* ===== i18n ===== */

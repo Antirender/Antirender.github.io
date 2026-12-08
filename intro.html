@@ -20,7 +20,10 @@
   <link rel="preload" href="assets/fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/inter/inter.css">
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="assets/fonts/type.css">
+  <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/intro.css">
+  <script>/* theme before the first paint: a saved choice, else the system setting */try{var t=localStorage.getItem('siteTheme');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t)}catch(_){}</script>
 </head>
 <body>
 
@@ -45,7 +48,7 @@
         <div class="orbit-ring ring-2"></div>
         <div class="orbit-ring ring-3"></div>
         <div class="center-text">
-          <h2 data-i18n="intro.name">Yiyang Zhang</h2>
+          <h1 data-i18n="intro.name">Yiyang Zhang</h1>
           <p data-i18n="intro.role">Interaction Designer</p>
         </div>
       </div>
@@ -96,15 +99,16 @@
   var root=document.documentElement;
   var btn=document.getElementById('themeToggle');
   var KEY='siteTheme';
-  function apply(theme){
+  function apply(theme,save){
     root.setAttribute('data-theme',theme);
     if(btn) btn.textContent=theme==='dark'?'\u2600':'\u263E';
-    try{localStorage.setItem(KEY,theme);}catch(_){}
+    /* only a click on the button is remembered; otherwise the page follows the system setting */
+    if(save)try{localStorage.setItem(KEY,theme);}catch(_){}
   }
   var saved;try{saved=localStorage.getItem(KEY);}catch(_){}
   if(saved){apply(saved);}
   else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
-  if(btn) btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+  if(btn) btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark',1);});
   try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
 })();
 

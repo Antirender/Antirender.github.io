@@ -14,15 +14,22 @@
   /* ---- Theme ---- */
   var KEY = 'siteTheme';
   var btn = document.getElementById('themeToggle');
-  function applyTheme(t) {
+  function applyTheme(t, save) {
     root.setAttribute('data-theme', t);
     if (btn) btn.textContent = t === 'dark' ? '☀' : '☾';
-    try { localStorage.setItem(KEY, t); } catch (_) {}
+    /* only a click on the button is remembered; otherwise the page follows the system setting */
+    if (save) try { localStorage.setItem(KEY, t); } catch (_) {}
   }
   var saved; try { saved = localStorage.getItem(KEY); } catch (_) {}
   if (saved) applyTheme(saved);
   else if (window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches) applyTheme('dark');
-  if (btn) btn.addEventListener('click', function () { applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
+  if (btn) btn.addEventListener('click', function () { applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true); });
+  try {
+    window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change', function (e) {
+      var s; try { s = localStorage.getItem(KEY); } catch (_) {}
+      if (!s) applyTheme(e.matches ? 'dark' : 'light');
+    });
+  } catch (_) {}
 
   /* ---- Year ---- */
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });

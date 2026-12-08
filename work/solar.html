@@ -262,6 +262,7 @@
   <script src="../assets/motion.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header" id="siteHeader">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html">Yiyang Zhang <small>Interaction Design</small></a>
@@ -288,7 +289,7 @@
     </div>
   </header>
 
-  <div class="wrap">
+  <div class="wrap" id="main-content" role="main">
     <a class="back" href="../work.html" data-i18n="work.back">&larr; All work</a>
 
     <!-- Version switch moved under the key results, inside each version: <div class="ver-toggle" role="group" aria-label="Page version"><button type="button" data-v="latest" aria-pressed="true"><span data-lang="en">Latest version</span><span data-lang="zh">最新版</span><span data-lang="tw">最新版</span><span data-lang="ja">最新版</span><span data-lang="fr">Version actuelle</span><span data-lang="de">Neue Fassung</span></button><button type="button" data-v="previous" aria-pressed="false"><span data-lang="en">Previous version</span><span data-lang="zh">上一版</span><span data-lang="tw">上一版</span><span data-lang="ja">前の版</span><span data-lang="fr">Version précédente</span><span data-lang="de">Vorherige Fassung</span></button></div> -->
@@ -299,7 +300,7 @@
       <span class="eyebrow"><span data-lang="en">Energy systems · 2024 to 2026</span><span data-lang="zh">能源系统 · 2024 到 2026</span><span data-lang="fr">Systèmes énergétiques · 2024 à 2026</span><span data-lang="de">Energiesysteme · 2024 bis 2026</span><span data-lang="tw">能源系統 · 2024 到 2026</span><span data-lang="ja">エネルギーシステム · 2024〜2026</span></span>
       <!-- <h1><span data-lang="en">Solar + Storage for AI Compute: rooftop solar that powers AI servers first</span><span data-lang="zh">光伏储能供 AI 算力：优先为 AI 服务器供电的屋顶光伏电站</span><span data-lang="tw">光伏儲能供 AI 算力：優先為 AI 伺服器供電的屋頂光伏電站</span><span data-lang="ja">AI 計算のための太陽光と蓄電：AI サーバーを最優先で動かす屋根上の太陽光発電所</span><span data-lang="fr">Solaire et stockage pour le calcul IA : une centrale sur toit qui alimente d’abord les serveurs IA</span><span data-lang="de">Solar und Speicher für KI-Rechenleistung: eine Dachanlage, die zuerst die KI-Server versorgt</span></h1> -->
       <h1><span data-lang="en">Solar + Storage for AI Compute</span><span data-lang="zh">光伏储能供 AI 算力</span><span data-lang="tw">光伏儲能供 AI 算力</span><span data-lang="ja">AI 計算のための太陽光と蓄電</span><span data-lang="fr">Solaire et stockage pour le calcul IA</span><span data-lang="de">Solar und Speicher für KI-Rechenleistung</span></h1>
-      <p class="cs-tagline"><span data-lang="en">Rooftop solar that powers AI servers and farming village</span><span data-lang="zh">优先为 AI 服务器和农家村庄供电的屋顶光伏电站</span><span data-lang="tw">優先為 AI 伺服器和農家村莊供電的屋頂光伏電站</span><span data-lang="ja">AI サーバーと農村に電力を供給する屋根上の太陽光発電所</span><span data-lang="fr">Une centrale sur toit qui alimente les serveurs IA et le village agricole</span><span data-lang="de">Eine Dachanlage, die KI-Server und das Bauerndorf versorgt</span></p>
+      <p class="cs-tagline"><span data-lang="en">Rooftop solar that powers AI servers and a farming village</span><span data-lang="zh">优先为 AI 服务器和农家村庄供电的屋顶光伏电站</span><span data-lang="tw">優先為 AI 伺服器和農家村莊供電的屋頂光伏電站</span><span data-lang="ja">AI サーバーと農村に電力を供給する屋根上の太陽光発電所</span><span data-lang="fr">Une centrale sur toit qui alimente les serveurs IA et le village agricole</span><span data-lang="de">Eine Dachanlage, die KI-Server und das Bauerndorf versorgt</span></p>
       <p data-lang="en">A 49 kWp solar array and a battery bank of about 180 kWh on the rented roof of a farmhouse in Liuhe, Nanjing. The station runs servers for AI pretraining and inference first, and the surplus goes to the farm and the village.</p>
       <p data-lang="zh">南京六合一户农家的屋顶上，租来建了一座 49 kWp 光伏阵列和约 180 kWh 的电池组。电站优先给 AI 预训练和推理服务器供电，余电留给农家和村里。</p>
       <p data-lang="tw">南京六合一戶農家的屋頂上，租來建了一座 49 kWp 光伏陣列和約 180 kWh 的電池組。電站優先給 AI 預訓練和推理伺服器供電，餘電留給農家和村裡。</p>
@@ -2503,10 +2504,10 @@
 /* ===== Theme Toggle ===== */
 (function(){
   var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
-  function apply(t){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'☀':'☾';try{localStorage.setItem(KEY,t);}catch(_){}}
+  function apply(t,save){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'☀':'☾';if(save)try{localStorage.setItem(KEY,t);}catch(_){}}
   var s;try{s=localStorage.getItem(KEY);}catch(_){}
   if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
-  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark',1);});
   try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
 })();
 /* ===== i18n ===== */

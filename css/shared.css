@@ -37,3 +37,7 @@ img{max-width:100%;height:auto;display:block}
 
 /* Type roles (Dec 2026) */
 h1,h2,h3,h4,h5,h6,b,strong,th,summary,legend,label,button,.btn,.brand,.chip,nav,.row-cat,.stats b{font-family:var(--font-head)}
+
+/* Skip link: hidden until a keyboard user tabs to it */
+.skip-link{position:absolute;top:-100%;left:1rem;background:var(--accent);color:var(--on-blue);padding:.5rem 1rem;border-radius:8px;font-weight:700;z-index:999}
+.skip-link:focus{top:1rem}

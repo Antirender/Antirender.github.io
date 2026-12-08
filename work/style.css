@@ -310,3 +310,10 @@ a.card:focus-visible{transform:translateY(-3px);box-shadow:0 12px 28px var(--sha
 h1,h2,h3,h4,h5,h6,b,strong,th,summary,legend,label,button,.btn,.brand,.chip,nav,.row-cat,.stats b{font-family:var(--font-head)}
 .project-hero .cs-tagline{font-family:var(--font-tag);font-style:italic;font-weight:300}
 html:is([lang^="zh"],[lang="ja"]) .project-hero .cs-tagline{font-style:normal;font-weight:400}
+
+/* Skip link: hidden until a keyboard user tabs to it */
+.skip-link{position:absolute;top:-100%;left:1rem;background:var(--accent);color:var(--on-blue);padding:.5rem 1rem;border-radius:8px;font-weight:700;z-index:999}
+.skip-link:focus{top:1rem}
+
+/* Phones: long labels in case tables (German especially) wrap inside their card */
+@media(max-width:640px){.cs-table table td.k{white-space:normal;overflow-wrap:anywhere}}

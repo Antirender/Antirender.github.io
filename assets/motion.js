@@ -20,6 +20,12 @@
   }
   /* set before the body draws, so cards and key results wait hidden for their entrance */
   if (!reduced && 'IntersectionObserver' in window) document.documentElement.classList.add('mo');
+  /* the theme too, so a dark page never draws light first: a saved choice, else the system setting */
+  try {
+    var theme = localStorage.getItem('siteTheme');
+    if (!theme && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+    if (theme) document.documentElement.setAttribute('data-theme', theme);
+  } catch (_) {}
 
   function path(u) { try { return new URL(u, location.href).pathname.replace(/index\.html$/, ''); } catch (_) { return ''; } }
   function onScreen(el) {

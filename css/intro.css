@@ -3,3 +3,13 @@ body{margin:0;background:var(--bg)}
 .intro-footer{padding:clamp(16px,3vw,32px) 0;text-align:center;border-top:1px solid var(--border)}
 .intro-legal{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;justify-content:center;margin-top:1rem;font-size:.8rem;color:var(--muted)}
 .intro-legal a{color:inherit}
+
+/* Site palette and type (css/tokens.css, assets/fonts/type.css) on top of the older main.css */
+:root,:root[data-theme="dark"]{--glass:color-mix(in srgb,var(--card) 92%,transparent)}
+body{font-family:var(--font-body);font-size:var(--body-size)}
+h1,h2,h3,.step-tag,.skip-link{font-family:var(--font-head)}
+.skip-link{color:var(--on-blue)}
+/* the name is the page heading */
+.scroll-visual .center-text h1{font-size:clamp(1.5rem,3vw,2.5rem);font-weight:800;margin:0 0 .3rem;transition:all .5s ease}
+.scroll-visual[data-step="0"] .center-text h1{opacity:.4}
+.scroll-visual[data-step="4"] .center-text h1{color:var(--accent)}
