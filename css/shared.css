@@ -1,12 +1,12 @@
 /* ===== Shared Reset & Base ===== */
 :root{
-  /* Palette (Dec 2026, Antirender): night #060f16, surface #1c262c, green #44ee4a, mint #30e3a8,
-     red #f91c46, rose #995863. Dark mode uses them as they are. Light mode keeps the hues and darkens
-     them until small text passes 4.5:1 on the pale mint page.
-     --brand green: the name in the header. --accent mint: links, "you are here" and the line under a
-     page title. --accent-fill red: the main button, dark text on it in dark mode (4.6:1), white in light.
-     --accent-2 red: small labels, LEDs and flow lines (#ff4d6a in dark, so small text stays above 5:1
-     on cards). --accent-3 rose: rules, underlines and the sun. */
+  /* Palette (Dec 2026, Huemint): navy #030419, blue #354b87, green #35d538, grey #e7e8ed.
+     Dark mode: navy page, blue cards (the second background), green name, links and main button.
+     Green text on blue cards is lightened to #5ae25d so small links stay above 4.5:1 there.
+     Light mode: pale grey page, #e7e8ed cards, navy text, blue secondary text, links in a deep green
+     #167018 (5:1); the main button stays bright green with navy text (10:1) in both modes.
+     --accent-2 (small labels, LEDs, flow lines) is blue in light and pale blue in dark.
+     --accent-3 green: rules and the sun. */
   /* Motion: three durations and one curve for the whole site.
      1 = hover and press feedback, 2 = something opens, closes or moves, 3 = something enters. */
   /* Type: Nunito for headings and anything bold (Metrophobic has one weight), Metrophobic for body text,
@@ -17,16 +17,16 @@
   --font-tag:"Alegreya Sans","Inter",system-ui,-apple-system,sans-serif;
   --dur-1:.15s;--dur-2:.3s;--dur-3:.6s;
   --ease:cubic-bezier(.2,.7,.2,1);--ease-exit:cubic-bezier(.4,0,1,1);
-  --bg:#f3fbf7;--card:#e7f4ee;--ink:#060f16;--sub:#26343a;--muted:#4b5b5f;
-  --border:#c9ddd4;--accent-2:#d1103a;--accent:#0b7a57;--accent-ink:#065c41;
-  --shadow:rgba(6,15,22,.08);
-  --brand:#13801a;--accent-fill:#d1103a;--accent-fill-hover:#a80c2e;--on-accent:#ffffff;--on-accent-hover:#ffffff;--accent-3:#995863;
+  --bg:#f5f6f9;--card:#e7e8ed;--ink:#030419;--sub:#354b87;--muted:#4a5578;
+  --border:#cfd3e0;--accent-2:#354b87;--accent:#167018;--accent-ink:#0f5411;
+  --shadow:rgba(3,4,25,.08);
+  --brand:#167018;--accent-fill:#35d538;--accent-fill-hover:#2bb82e;--on-accent:#030419;--on-accent-hover:#030419;--accent-3:#35d538;
 }
 :root[data-theme="dark"]{
-  --bg:#060f16;--card:#1c262c;--ink:#eef5f2;--sub:#bccbc6;--muted:#8fa09c;
-  --border:#26333b;--accent-2:#ff4d6a;--accent:#30e3a8;--accent-ink:#9ff3d4;
+  --bg:#030419;--card:#354b87;--ink:#e7e8ed;--sub:#d3d7e6;--muted:#bfc5de;
+  --border:#4a5f9c;--accent-2:#b4c2ef;--accent:#5ae25d;--accent-ink:#a8f0aa;
   --shadow:rgba(0,0,0,.5);
-  --brand:#44ee4a;--accent-fill:#f91c46;--accent-fill-hover:#ff4d6a;--on-accent:#060f16;--on-accent-hover:#060f16;--accent-3:#995863;
+  --brand:#35d538;--accent-fill:#35d538;--accent-fill-hover:#5ae25d;--on-accent:#030419;--on-accent-hover:#030419;--accent-3:#35d538;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
