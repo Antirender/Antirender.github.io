@@ -1,13 +1,13 @@
 /* ===== Site design system — index / work / music ===== */
 
 :root{
-  /* Palette (Dec 2026): navy #1b2738, teal #39c1c7, coral #e96149, yellow #f8ce00, grey #d2dcdf, white #fffeff.
-     Teal #39c1c7 is too light for small text on white (2.2:1), so text and links use a deeper teal of the
-     same hue (--accent, 4.8:1 on cards) and #39c1c7 itself fills buttons with navy text (6.9:1).
-     --brand: the name in the header and the one line under a page title. --accent-2 coral and --accent-3
-     yellow are for drawings and charts only. */
-  /* --accent is for what can be clicked and for "you are here". --accent-2 colours illustrations,
-     charts and quote rules, so labels and drawings stop looking like links. */
+  /* Palette (Dec 2026, Antirender): night #060f16, surface #1c262c, green #44ee4a, mint #30e3a8,
+     red #f91c46, rose #995863. Dark mode uses them as they are. Light mode keeps the hues and darkens
+     them until small text passes 4.5:1 on the pale mint page.
+     --brand green: the name in the header. --accent mint: links, "you are here" and the line under a
+     page title. --accent-fill red: the main button, dark text on it in dark mode (4.6:1), white in light.
+     --accent-2 red: small labels, LEDs and flow lines (#ff4d6a in dark, so small text stays above 5:1
+     on cards). --accent-3 rose: rules, underlines and the sun. */
   /* Motion: three durations and one curve for the whole site.
      1 = hover and press feedback, 2 = something opens, closes or moves, 3 = something enters. */
   /* Type: Nunito for headings and anything bold (Metrophobic has one weight), Metrophobic for body text,
@@ -18,41 +18,18 @@
   --font-tag:"Alegreya Sans","Inter",system-ui,-apple-system,sans-serif;
   --dur-1:.15s;--dur-2:.3s;--dur-3:.6s;
   --ease:cubic-bezier(.2,.7,.2,1);--ease-exit:cubic-bezier(.4,0,1,1);
-  --bg:#fffeff;--card:#f4f7f8;--ink:#1b2738;--sub:#3a4757;--muted:#5a6876;
-  --border:#d2dcdf;--accent-2:#e96149;--accent:#23787c;--accent-ink:#154e51;--accent-soft:rgba(57,193,199,.14);
-  --header-bg:rgba(255,254,255,.86);--shadow:rgba(27,39,56,.08);
+  --bg:#f3fbf7;--card:#e7f4ee;--ink:#060f16;--sub:#26343a;--muted:#4b5b5f;
+  --border:#c9ddd4;--accent-2:#d1103a;--accent:#0b7a57;--accent-ink:#065c41;--accent-soft:rgba(48,227,168,.18);
+  --header-bg:rgba(243,251,247,.86);--shadow:rgba(6,15,22,.08);
   --max:1120px;--radius:14px;--measure:62ch;
-  --brand:#23787c;--accent-fill:#39c1c7;--accent-fill-hover:#23787c;--on-accent:#1b2738;--on-accent-hover:#ffffff;--accent-3:#f8ce00;
+  --brand:#13801a;--accent-fill:#d1103a;--accent-fill-hover:#a80c2e;--on-accent:#ffffff;--on-accent-hover:#ffffff;--accent-3:#995863;
 }
 :root[data-theme="dark"]{
-  --bg:#101823;--card:#1b2738;--ink:#f2f5f6;--sub:#c3ced3;--muted:#98a7b1;
-  --border:#2c3b50;--accent-2:#f07a64;--accent:#39c1c7;--accent-ink:#a9e6e9;--accent-soft:rgba(57,193,199,.16);
-  --header-bg:rgba(16,24,35,.86);--shadow:rgba(0,0,0,.4);
-  --brand:#39c1c7;--accent-fill:#39c1c7;--accent-fill-hover:#7fd8dc;--on-accent:#101823;--on-accent-hover:#101823;--accent-3:#f8ce00;
-}
-/* Antirender persona: music.html only (class="persona-ar" on <html>). Work pages keep the calm teal set.
-   Dark is the home of this palette: bg #060f16, surface #1c262c, green #44ee4a (name), mint #30e3a8 (links,
-   headline), red #f91c46 (button fill and small labels), rose #995863 (rules).
-   Red text uses #ff4d6a in dark (5:1 on cards); #f91c46 stays a fill with dark text (4.6:1).
-   Light mode darkens the same hues until text passes AA on the pale mint page. */
-html.persona-ar{
-  --bg:#f3fbf7;--card:#e7f4ee;--ink:#060f16;--sub:#26343a;--muted:#4b5b5f;
-  --border:#c9ddd4;--accent:#0b7a57;--accent-ink:#065c41;--accent-soft:rgba(48,227,168,.18);
-  --accent-2:#d1103a;--accent-3:#995863;
-  --header-bg:rgba(243,251,247,.86);--shadow:rgba(6,15,22,.08);
-  --brand:#13801a;--accent-fill:#d1103a;--accent-fill-hover:#a80c2e;--on-accent:#ffffff;--on-accent-hover:#ffffff;
-}
-html.persona-ar[data-theme="dark"]{
   --bg:#060f16;--card:#1c262c;--ink:#eef5f2;--sub:#bccbc6;--muted:#8fa09c;
-  --border:#26333b;--accent:#30e3a8;--accent-ink:#9ff3d4;--accent-soft:rgba(48,227,168,.14);
-  --accent-2:#ff4d6a;--accent-3:#995863;
+  --border:#26333b;--accent-2:#ff4d6a;--accent:#30e3a8;--accent-ink:#9ff3d4;--accent-soft:rgba(48,227,168,.14);
   --header-bg:rgba(6,15,22,.86);--shadow:rgba(0,0,0,.5);
-  --brand:#44ee4a;--accent-fill:#f91c46;--accent-fill-hover:#ff4d6a;--on-accent:#060f16;--on-accent-hover:#060f16;
+  --brand:#44ee4a;--accent-fill:#f91c46;--accent-fill-hover:#ff4d6a;--on-accent:#060f16;--on-accent-hover:#060f16;--accent-3:#995863;
 }
-html.persona-ar .hero h1 .dim,html.persona-ar .stats b{color:var(--accent)}
-html.persona-ar .row-cat{color:var(--accent-2)}
-html.persona-ar .section-head h2::after{content:"";display:block;width:2.4rem;height:3px;margin-top:.7rem;border-radius:2px;background:var(--accent-3)}
-html.persona-ar .jump-rail ol::before{background:color-mix(in srgb,var(--accent-3) 55%,var(--border))}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:4rem}
 body{
@@ -144,7 +121,7 @@ body:has(.music-player) footer{padding-bottom:calc(clamp(24px,4vw,40px) + 64px)}
 /* ===== Hero ===== */
 .hero{padding:clamp(56px,9vw,120px) 0 clamp(40px,6vw,72px)}
 .hero h1{font-size:clamp(2.6rem,1.6rem + 4.6vw,5rem);line-height:1.02;font-weight:800;max-width:14ch}
-.hero h1 .dim{color:var(--brand);font-weight:600;font-size:.78em}
+.hero h1 .dim{color:var(--accent);font-weight:600;font-size:.78em}
 .hero .lede{font-size:clamp(1.05rem,1rem + .5vw,1.3rem);color:var(--sub);max-width:52ch;margin:1.4rem 0 1.6rem}
 .hero-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.8rem}
 .hero-meta{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;list-style:none;font-size:.88rem;color:var(--muted);border-top:1px solid var(--border);padding-top:1rem}
@@ -155,7 +132,7 @@ body:has(.music-player) footer{padding-bottom:calc(clamp(24px,4vw,40px) + 64px)}
 .hero--compact h1{font-size:clamp(2.2rem,1.4rem + 3.4vw,3.8rem)}
 .stats{display:flex;flex-wrap:wrap;gap:1.6rem 2.4rem;margin-top:1.6rem}
 .stats div{display:flex;flex-direction:column}
-.stats b{font-size:1.6rem;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.stats b{color:var(--accent);font-size:1.6rem;font-weight:800;letter-spacing:-.03em;line-height:1.1}
 .stats span{font-size:.85rem;color:var(--muted);font-weight:600}
 
 /* Hero with persona figures (moved from about.html) */
@@ -233,7 +210,7 @@ a.card:hover .card-foot{text-decoration:underline}
 /* ===== Row list (client work / archive) ===== */
 .row-list{list-style:none;border-top:1px solid var(--border)}
 .row{display:grid;grid-template-columns:150px 1fr auto;gap:.5rem 1.5rem;align-items:baseline;padding:1rem 0;border-bottom:1px solid var(--border)}
-.row-cat{font-size:.82rem;font-weight:700;color:var(--muted)}
+.row-cat{font-size:.82rem;font-weight:700;color:var(--accent-2)}
 .row-main h3,.row-main h4,.row-main .row-title{margin:0;font-size:1.05rem;font-weight:700;line-height:1.3}
 .row-main .row-title a{color:var(--ink)} .row-main .row-title a:hover{color:var(--accent);text-decoration:none}
 .row-main p{font-size:.9rem;color:var(--sub);margin-top:.2rem;max-width:var(--measure)}
@@ -407,3 +384,5 @@ a.card:focus-visible{transform:translateY(-3px);box-shadow:0 12px 28px var(--sha
 h1,h2,h3,h4,h5,h6,b,strong,th,summary,legend,label,button,.btn,.brand,.chip,nav,.row-cat,.stats b{font-family:var(--font-head)}
 .hero h1 .dim{font-family:var(--font-tag);font-style:italic;font-weight:300}
 html:is([lang^="zh"],[lang="ja"]) .hero h1 .dim{font-style:normal;font-weight:400}
+.section-head h2::after{content:"";display:block;width:2.4rem;height:3px;margin-top:.7rem;border-radius:2px;background:var(--accent-3)}
+.jump-rail ol::before{background:color-mix(in srgb,var(--accent-3) 55%,var(--border))}

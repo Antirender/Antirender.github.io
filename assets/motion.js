@@ -76,9 +76,7 @@
     window.addEventListener('pageshow', unname);
   }
 
-  var readyAt = 0;
   document.addEventListener('DOMContentLoaded', function () {
-    readyAt = performance.now();
     countUp();
     stagger();
     lightboxZoom();
@@ -115,25 +113,17 @@
         return typeof p === 'string' ? p : fmt(Math.round(p.n * k), p.sep);
       }).join('');
     }
-    /* One thing moves at a time on arrival: the page transition and the hero detail
-       (LED strip, sun, flow lines) go first, and numbers already on screen start counting
-       after them. Numbers reached by scrolling count at once. */
-    var lead = document.querySelector('.fx-led, .fx-sun, .fx-flow') ? 900 : 400;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         io.unobserve(e.target);
-        var box = e.target, items = box._count;
-        var wait = performance.now() - readyAt < 600 ? lead : 0;
-        setTimeout(function () {
-          box.classList.add('kc'); /* the numbers fade in from zero while they count */
-          var t0 = performance.now(), D = tok(3) * 1.5;
-          (function step(now) {
-            var x = Math.min(1, Math.max(0, now - t0) / D), k = 1 - Math.pow(1 - x, 3);
-            items.forEach(function (it) { if (x < 1) render(it, k); else it.span.textContent = it.text; });
-            if (x < 1) requestAnimationFrame(step);
-          })(t0);
-        }, wait);
+        var items = e.target._count;
+        var t0 = performance.now(), D = tok(3) * 1.5;
+        (function step(now) {
+          var x = Math.min(1, Math.max(0, now - t0) / D), k = 1 - Math.pow(1 - x, 3);
+          items.forEach(function (it) { if (x < 1) render(it, k); else it.span.textContent = it.text; });
+          if (x < 1) requestAnimationFrame(step);
+        })(t0);
       });
     }, { threshold: 0.35 });
     [].forEach.call(boxes, function (box) {
@@ -145,7 +135,8 @@
           if (it.parts.length > 1) { items.push(it); render(it, 0); }
         });
       });
-      if (!items.length) { box.classList.add('kc'); return; }
+      box.classList.add('kc');
+      if (!items.length) return;
       box._count = items;
       io.observe(box);
     });
