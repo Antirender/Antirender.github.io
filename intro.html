@@ -92,7 +92,9 @@
     </div>
   </footer>
 
-  <script src="https://unpkg.com/scrollama"></script>
+  <!-- <script src="https://unpkg.com/scrollama"></script>
+       Pinned in December 2026: the bare address always loads the newest release, which could change under the page. -->
+  <script src="https://unpkg.com/scrollama@3.2.0/build/scrollama.js"></script>
   <script>
 /* ===== Theme Toggle ===== */
 (function(){
@@ -177,6 +179,7 @@ function applyLang(lang){
     else if(T.en[key]!=null)el.textContent=T.en[key];
   });
   document.querySelectorAll('.lang-sel').forEach(function(s){s.value=lang;});
+  document.documentElement.setAttribute('lang',{'zh-CN':'zh-Hans','zh-TW':'zh-Hant'}[lang]||lang);
   try{localStorage.setItem('siteLang',lang);}catch(_){}
 }
 document.querySelectorAll('.lang-sel').forEach(function(s){

@@ -233,6 +233,10 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
   .opt { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .sum, .chapter-tab { transition: none; } }
+/* The tab bar wraps to two rows on most screens; the script at the end measures it (--tabs-h)
+   so a jump to a chapter or a place stops below it. The fallbacks are the old 80px and 90px. */
+.chapter { scroll-margin-top: calc(var(--tabs-h, 68px) + 12px); }
+.loc { scroll-margin-top: calc(var(--tabs-h, 68px) + 22px); }
 </style>
 
 <main class="wrap">
@@ -5428,6 +5432,10 @@ h1 { font-weight: 700; font-size: clamp(2rem, 1.4rem + 2.6vw, 2.9rem); line-heig
   var chapters = Array.prototype.slice.call(document.querySelectorAll('.chapter[data-chapter]'));
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.chapter-tab'));
   var latest = '5';
+  var bar = document.querySelector('.chapter-tabs');
+  function fitBar() { if (bar) document.documentElement.style.setProperty('--tabs-h', bar.offsetHeight + 'px'); }
+  fitBar();
+  window.addEventListener('resize', fitBar);
   function show(ch) {
     chapters.forEach(function (sec) { sec.hidden = sec.getAttribute('data-chapter') !== ch; });
     tabs.forEach(function (t) {

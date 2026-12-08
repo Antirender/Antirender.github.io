@@ -64,6 +64,7 @@
       <!-- <span class="eyebrow" data-i18n="w.eyebrow">All work · ordered by depth</span> -->
       <h1><span data-i18n="w.h1">UX designer,</span><br><span data-i18n="w.h1b">researcher,</span><br><span data-i18n="w.h1c">and developer</span></h1>
       <!-- <p class="lede" data-i18n="w.lede">Three levels: full case studies with research and testing; client work on a real brief; and the archive — every version of every project, grouped by category, so you can see how each one got there.</p> -->
+      <!-- The filter moved out of the hero into the strip below, so it stays on screen while the work scrolls past
       <div class="chips" data-filter-group="#work-all" role="group" aria-label="Filter by category">
         <button class="chip active" type="button" data-filter="all" data-i18n="w.f.all">All</button>
         <button class="chip" type="button" data-filter="energy" data-i18n="w.f.energy">Energy</button>
@@ -76,8 +77,25 @@
         <button class="chip" type="button" data-filter="music" data-i18n="w.f.music">Music</button>
         <button class="chip" type="button" data-filter="client" data-i18n="w.f.client">Client</button>
       </div>
+      -->
     </div>
   </section>
+
+  <!-- Category filter: a strip that sticks under the header, like the section strip on the music page -->
+  <div class="filter-rail">
+    <div class="chips" data-filter-group="#work-all" role="group" aria-label="Filter by category">
+      <button class="chip active" type="button" data-filter="all" data-i18n="w.f.all">All</button>
+      <button class="chip" type="button" data-filter="energy" data-i18n="w.f.energy">Energy</button>
+      <button class="chip" type="button" data-filter="data" data-i18n="w.f.data">Data viz</button>
+      <button class="chip" type="button" data-filter="ux" data-i18n="w.f.ux">UX &amp; web</button>
+      <button class="chip" type="button" data-filter="physical" data-i18n="w.f.physical">Physical &amp; interactive</button>
+      <button class="chip" type="button" data-filter="games" data-i18n="w.f.games">Games &amp; tools</button>
+      <button class="chip" type="button" data-filter="type" data-i18n="w.f.type">Typography</button>
+      <button class="chip" type="button" data-filter="vfx" data-i18n="w.f.vfx">3D &amp; VFX</button>
+      <button class="chip" type="button" data-filter="music" data-i18n="w.f.music">Music</button>
+      <button class="chip" type="button" data-filter="client" data-i18n="w.f.client">Client</button>
+    </div>
+  </div>
 
   <div id="work-all">
 

@@ -571,12 +571,15 @@ function applyLang(lang){
     else if(T.en[key]!=null)el.textContent=T.en[key];
   });
   document.querySelectorAll('.lang-sel').forEach(function(s){s.value=lang;});
+  document.documentElement.setAttribute('lang',{'zh-CN':'zh-Hans','zh-TW':'zh-Hant'}[lang]||lang);
   try{localStorage.setItem('siteLang',lang);}catch(_){}
 }
 document.querySelectorAll('.lang-sel').forEach(function(s){
   s.addEventListener('change',function(){applyLang(s.value);});
 });
 try{var _sl=localStorage.getItem('siteLang');if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
+/* the header is taller on a phone and in some languages; css/about.css reads --head-h so a link to a section stops below it */
+(function(){var h=document.getElementById('siteHeader');if(!h)return;function fit(){document.documentElement.style.setProperty('--head-h',h.offsetHeight+'px');}fit();addEventListener('resize',fit);addEventListener('load',fit);document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){setTimeout(fit,0);});});})();
 
 /* ===== Persona Swap — moved to index.html =====
 

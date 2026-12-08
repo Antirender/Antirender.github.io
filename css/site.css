@@ -5,7 +5,7 @@
   --max:1120px;--radius:14px;--measure:62ch;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:4rem}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head-h,3.5rem) + .5rem)}
 body{
   font-family:var(--font-body);color:var(--ink);background:var(--bg);
   font-size:var(--body-size);line-height:1.6;-webkit-font-smoothing:antialiased;
@@ -128,7 +128,8 @@ body:has(.music-player) footer{padding-bottom:calc(clamp(24px,4vw,40px) + 64px)}
 .hero-switch{position:absolute;bottom:-2.6rem;left:0;display:inline-flex;align-items:center;gap:.35rem;padding:.42rem .9rem;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:.84rem;font-weight:650;cursor:pointer;white-space:nowrap;box-shadow:var(--shadow);transition:border-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease),transform var(--dur-1) var(--ease)}
 @media(min-width:821px){.hero-fig-primary{left:-6%;height:90%}.hero-fig-secondary{left:calc(108% - .615 * clamp(300px,38vw,520px));height:82%}.hero{overflow-x:clip}}
 .hero-switch:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
-.pairs .pair-link{display:inline-flex;align-items:center;min-height:30px;margin:.35rem .9rem 0 0;font-size:.86rem;font-weight:700;color:var(--accent)}
+.pairs .pair-link{display:inline-flex;align-items:center;gap:.3em;min-height:30px;margin:.35rem .9rem 0 0;font-size:.86rem;font-weight:700;color:var(--accent)}
+/* gap: a flex box drops the space between a translated name and its arrow */
 .pairs>li>span{display:block}.pairs .pair-link span{color:inherit;font-size:inherit}
 @media(prefers-reduced-motion:reduce){.hero-fig img,.hero-fig-secondary.nudge img{animation:none}}
 @media(max-width:820px){
@@ -149,6 +150,8 @@ body:has(.music-player) footer{padding-bottom:calc(clamp(24px,4vw,40px) + 64px)}
 /* Reveal — progressive enhancement */
 .js .reveal{opacity:0;transform:translateY(22px);transition:opacity var(--dur-3) var(--ease),transform var(--dur-3) var(--ease)}
 .js .reveal.is-visible{opacity:1;transform:none}
+/* below the first screen: already in place (assets/site.js), no fade on the way in */
+.js .reveal.rv-now{opacity:1;transform:none;transition:none}
 
 /* Next step at the end of a list */
 .section-more{margin-top:1.4rem}
@@ -219,6 +222,12 @@ a.row:hover .row-thumb img{transform:scale(1.05)}
 .chip{padding:.4rem .85rem;border-radius:999px;border:1px solid var(--border);background:var(--bg);font-size:.84rem;font-weight:600;color:var(--sub);cursor:pointer}
 .chip:hover{border-color:var(--accent);color:var(--accent)}
 .chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* Work page filter: a strip that sticks under the header while the work scrolls past, like the section
+   strip on the music page. assets/site.js sets --head-h; narrow screens scroll the chips sideways. */
+.filter-rail{position:sticky;top:var(--head-h,61px);z-index:40;background:var(--header-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.filter-rail .chips{position:relative;flex-wrap:nowrap;gap:.45rem;max-width:var(--max);margin:0 auto;padding:.6rem clamp(16px,4vw,40px);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.filter-rail .chips::-webkit-scrollbar{display:none}
+.filter-rail .chip{flex:none;white-space:nowrap}
 [data-cat].is-hidden,[data-group].is-hidden{display:none!important}
 
 /* ===== Spotify embeds ===== */
@@ -293,6 +302,9 @@ footer{padding:clamp(24px,4vw,40px) 0;color:var(--muted);font-size:.85rem;border
   .client-split{grid-template-columns:1fr}
   .version-list{flex-direction:row;overflow-x:auto;padding-bottom:.25rem}
   .version{min-width:220px;flex-shrink:0}
+  /* each version card keeps a set width, so its text wraps inside the card and the next card peeks in */
+  .version-list{scroll-snap-type:x proximity}
+  .version{width:min(80%,300px);scroll-snap-align:start}
   .split{grid-template-columns:1fr}
   .pairs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -318,6 +330,8 @@ footer{padding:clamp(24px,4vw,40px) 0;color:var(--muted);font-size:.85rem;border
   nav.primary a::after,.theme-toggle::after,.footer-inner a::after,.footer-legal a::after,.hero-meta a::after,.chapter-nav a::after,a.back::after,.pager-all::after,.chip::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
   .lang-sel{min-height:36px}
   .theme-toggle{width:36px;height:36px}
+  /* the version list under "All versions" on the work page: each link a full row to tap */
+  .row-actions details li a{display:block;padding:.4rem 0}
 }
 /* Music player: a hop to say hello, then tucked into the right edge while reading */
 .music-player{--mp-edge:20px;transition:background var(--dur-2) var(--ease),padding var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease),transform var(--dur-3) var(--ease),opacity var(--dur-2) var(--ease)}

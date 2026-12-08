@@ -2,7 +2,7 @@
    1. Page transitions: the photo on a work card grows into the first picture of its case study,
       and shrinks back on the way out. Browsers without cross page view transitions just load the page.
    2. Key results count up from zero the first time they come on screen.
-   3. Cards in a grid rise in one after another.
+   3. Cards in a grid rise in one after another, only in a grid that is on screen when the page opens.
    4. A photo opened large grows out of its thumbnail and shrinks back into it when closed.
    5. Hero details: LED strip (AI in Motion), sun arc (Solar), flow lines (FluxMap).
    Everything stays still when the visitor asks for reduced motion.
@@ -89,11 +89,12 @@
     led();
     sun();
     flow();
-    uncover();
+    /* uncover(); removed in December 2026: a fast scroll reached pictures before they were uncovered
+       and showed empty space. Pictures further down are now simply there. */
   });
 
-  /* ---- Pictures below the first screen are uncovered from the bottom up as they scroll in.
-     Anything visible when the page opens is left alone. ---- */
+  /* ---- Not called since December 2026 (see above): pictures below the first screen were uncovered
+     from the bottom up as they scrolled in. Kept for reference. ---- */
   function uncover() {
     if (reduced || !('IntersectionObserver' in window)) return;
     var skip = '.card-media, .row-thumb, .project-hero, .hero, header, footer, .lightbox, .music-player, .sp-facade, .track-card, .pano, .alt-link';
@@ -193,7 +194,11 @@
         setTimeout(function () { g.classList.add('stg-done'); }, Math.min(kids.length * 80, 640) + tok(3) + 100);
       });
     }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
-    [].forEach.call(grids, function (g) { io.observe(g); });
+    [].forEach.call(grids, function (g) {
+      /* a grid further down is already in place, so a fast scroll never lands on empty cards */
+      if (g.getBoundingClientRect().top >= innerHeight) g.classList.add('stg-done');
+      else io.observe(g);
+    });
   }
 
   /* ---- 4. Photos grow out of their thumbnail ----

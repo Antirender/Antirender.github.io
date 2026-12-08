@@ -40,16 +40,46 @@
     var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 10); };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+    /* the header is taller on a phone (the menu wraps to a second row) and in some languages;
+       css/site.css reads --head-h so a link to a section stops below the header */
+    var fitHead = function () { root.style.setProperty('--head-h', header.offsetHeight + 'px'); };
+    fitHead();
+    window.addEventListener('resize', fitHead);
+    window.addEventListener('load', fitHead);
+    document.querySelectorAll('.lang-sel').forEach(function (s) { s.addEventListener('change', function () { setTimeout(fitHead, 0); }); });
   }
 
-  /* ---- Reveal ---- */
+  /* ---- A strip that sticks under the header (the work page filter) ----
+     It needs the header's height, which changes with the screen width and the language;
+     links to a section land below both. */
+  var strip = document.querySelector('.filter-rail');
+  if (strip && header) {
+    var fitStrip = function () {
+      var h = header.offsetHeight;
+      root.style.setProperty('--head-h', h + 'px');
+      root.style.scrollPaddingTop = (h + strip.offsetHeight + 8) + 'px';
+    };
+    fitStrip();
+    window.addEventListener('resize', fitStrip);
+    window.addEventListener('load', fitStrip);
+    document.querySelectorAll('.lang-sel').forEach(function (s) { s.addEventListener('change', function () { setTimeout(fitStrip, 0); }); });
+  }
+
+  /* ---- Reveal ----
+     Only what is on the first screen when the page opens fades up. Anything further down is shown at
+     once (rv-now), so a fast scroll never lands on empty space; it still gets is-visible on the way in,
+     which grows the short rule under a section title. */
   var items = document.querySelectorAll('.reveal');
   if (items.length && 'IntersectionObserver' in window) {
     var obs = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); } });
     /* a pixel on screen is enough: tall grids never reach a share of their own height */
     }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
-    items.forEach(function (s) { obs.observe(s); });
+    var fold = window.innerHeight;
+    items.forEach(function (s) {
+      if (s.getBoundingClientRect().top >= fold) s.classList.add('rv-now');
+      obs.observe(s);
+    });
   } else {
     items.forEach(function (s) { s.classList.add('is-visible'); });
   }
@@ -60,6 +90,20 @@
     var scope = document.querySelector(group.getAttribute('data-filter-group')) || document;
     var ready = false, pending = null;
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var rail = group.closest('.filter-rail');
+    /* once the strip is stuck under the header, a new filter starts from the top of the work,
+       so a short result never leaves the visitor looking at the footer */
+    function toTop() {
+      var headH = header ? header.offsetHeight : 0;
+      if (rail.getBoundingClientRect().top > headH + 1) return;
+      var y = scope.getBoundingClientRect().top + window.scrollY - headH - rail.offsetHeight;
+      if (y < window.scrollY) window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+    }
+    /* on a narrow screen the strip scrolls sideways: bring the chosen chip to its middle */
+    function centre(chip) {
+      if (group.scrollWidth <= group.clientWidth) return;
+      group.scrollTo({ left: chip.offsetLeft - (group.clientWidth - chip.offsetWidth) / 2, behavior: ready && !still ? 'smooth' : 'auto' });
+    }
     function shown() {
       return Array.prototype.filter.call(scope.querySelectorAll('[data-cat]'), function (el) {
         return !el.classList.contains('is-hidden') && el.offsetParent;
@@ -69,6 +113,7 @@
       chip.addEventListener('click', function () {
         var want = chip.getAttribute('data-filter');
         chips.forEach(function (c) { c.classList.toggle('active', c === chip); });
+        if (rail) { if (ready) toTop(); centre(chip); }
         function keep(el) { return want === 'all' || (el.getAttribute('data-cat') || '').split(/\s+/).indexOf(want) !== -1; }
         /* cards that stay slide to their new place; cards that leave fade first; new ones fade in */
         var animate = ready && !still && !!Element.prototype.animate;

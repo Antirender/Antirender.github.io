@@ -95,7 +95,7 @@
 .site-foot a{color:var(--muted)} .site-foot a:hover{color:var(--accent)}
 
 /* Site header, same as the other pages */
-html{scroll-padding-top:5rem}
+html{scroll-padding-top:calc(var(--head-h,4.5rem) + .5rem)}
 .site-header{position:sticky;top:0;z-index:100;background:var(--header-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
 .site-header .wrap{max-width:1120px;padding-left:clamp(16px,4vw,40px);padding-right:clamp(16px,4vw,40px)}
 .wrap > .site-tools{padding-top:0;justify-content:flex-start}
@@ -201,4 +201,18 @@ nav.primary a.active{color:var(--accent-ink);background:var(--accent-soft)}
   .rv2 li,.rv2 .rv2-item>p:not(.rv2-head):not(.rv2-sub),.rv2 .rv2-side p,.rv2 .rv2-skills dt,.rv2 .rv2-skills dd{font-size:8.6pt;line-height:1.32}
   .rv2 .rv2-skills dt{margin-top:3pt}
   .rv2 .rv2-foot{margin-top:5pt;padding-top:4pt;font-size:8.4pt;break-inside:avoid}
+}
+
+/* Resume rows on screen: the year stays at the top right beside the name and the role sits on the
+   line below, so a long role never pushes the year onto a line of its own. Print keeps the one-line row. */
+@media screen{
+  .rv2 .rv2-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline}
+  .rv2 .rv2-head .rv2-when{grid-column:2;grid-row:1;margin-left:0}
+  .rv2 .rv2-head .rv2-sub{grid-column:1/-1;grid-row:2}
+}
+/* Touch screens: the resume contact links and the footer links get room to tap */
+@media (pointer:coarse){
+  .rv2 .rv2-contact{row-gap:0}
+  .rv2 .rv2-contact a,.site-foot a{display:inline-block;padding:.35rem 0}
+  .site-foot .wrap{align-items:center}
 }

@@ -191,6 +191,9 @@ html:has(.chapter-nav){scroll-behavior:smooth;scroll-padding-top:calc(var(--head
   nav.primary a::after,.theme-toggle::after,.footer-inner a::after,.footer-legal a::after,.hero-meta a::after,.chapter-nav a::after,a.back::after,.pager-all::after,.chip::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
   .lang-sel{min-height:36px}
   .theme-toggle{width:36px;height:36px}
+  /* footer links: room to tap */
+  .site-foot a{display:inline-block;padding:.35rem 0}
+  .site-foot .wrap{align-items:center}
 }
 
 /* Key results: three outcomes right under the project header */
