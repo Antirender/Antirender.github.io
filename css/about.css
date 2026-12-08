@@ -93,8 +93,8 @@
 .site-foot a{color:var(--muted)} .site-foot a:hover{color:var(--accent)}
 
 /* Site header, same as the other pages */
-:root{--header-bg:rgba(0,183,234,.88);--accent-soft:rgba(250,244,226,.4)}
-:root[data-theme="dark"]{--header-bg:rgba(3,4,25,.86);--accent-soft:rgba(53,213,56,.16)}
+:root{--header-bg:rgba(0,183,234,.88);--accent-soft:rgba(250,165,198,.5)}
+:root[data-theme="dark"]{--header-bg:rgba(13,9,14,.86);--accent-soft:rgba(250,165,198,.16)}
 html{scroll-padding-top:5rem}
 .site-header{position:sticky;top:0;z-index:100;background:var(--header-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
 .site-header .wrap{max-width:1120px;padding-left:clamp(16px,4vw,40px);padding-right:clamp(16px,4vw,40px)}
