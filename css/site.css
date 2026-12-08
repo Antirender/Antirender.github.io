@@ -386,3 +386,5 @@ h1,h2,h3,h4,h5,h6,b,strong,th,summary,legend,label,button,.btn,.brand,.chip,nav,
 html:is([lang^="zh"],[lang="ja"]) .hero h1 .dim{font-style:normal;font-weight:400}
 .section-head h2::after{content:"";display:block;width:2.4rem;height:3px;margin-top:.7rem;border-radius:2px;background:var(--accent-3)}
 .jump-rail ol::before{background:color-mix(in srgb,var(--accent-3) 55%,var(--border))}
+/* Light mode: the big page title is cream on the sky blue, like the large "2" in the reference (Dec 2026 trial) */
+:root:not([data-theme="dark"]) .hero h1{color:var(--accent-3)}
