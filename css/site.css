@@ -146,6 +146,16 @@ body:has(.music-player) footer{padding-bottom:calc(clamp(24px,4vw,40px) + 64px)}
 .tier-label .num{font-size:.75rem;font-weight:800;color:var(--muted);letter-spacing:.02em}
 .tier-label h2,.tier-label h3{font-size:1.15rem;font-weight:750;line-height:1.3;margin:0}
 .tier-label p{color:var(--muted);font-size:.9rem;margin-left:auto}
+/* Work page: the rest of "More projects" in a fold; with a filter on, the numbers go and the cards share one list */
+.more-fold{margin-top:1.4rem;border-top:1px solid var(--border)}
+.more-fold>summary{display:flex;align-items:center;gap:.5rem;min-height:48px;padding:.6rem 0;cursor:pointer;list-style:none;font-weight:700;color:var(--ink)}
+.more-fold>summary::-webkit-details-marker{display:none}
+.more-fold>summary::after{content:"";width:.55em;height:.55em;margin-left:auto;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-25%) rotate(45deg);transition:transform var(--dur-2,.3s) var(--ease,ease)}
+.more-fold[open]>summary::after{transform:translateY(15%) rotate(-135deg)}
+.more-fold>summary:hover{color:var(--accent)}
+.more-fold .fold-n{min-width:1.6em;padding:.05em .5em;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--sub);font-size:.8rem;text-align:center}
+.more-fold>.card-grid{margin-top:.6rem}
+#work-all.is-filtered .tier-label .num{display:none}
 
 /* Reveal — progressive enhancement */
 .js .reveal{opacity:0;transform:translateY(22px);transition:opacity var(--dur-3) var(--ease),transform var(--dur-3) var(--ease)}

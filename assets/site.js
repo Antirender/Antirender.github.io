@@ -163,11 +163,36 @@
           var cats = (el.getAttribute('data-cat') || '').split(/\s+/);
           el.classList.toggle('is-hidden', want !== 'all' && cats.indexOf(want) === -1);
         });
+        if (merge) merge(want);
         /* hide groups whose every child is now hidden */
         scope.querySelectorAll('[data-group]').forEach(function (g) {
           var visible = g.querySelectorAll('[data-cat]:not(.is-hidden)').length;
           g.classList.toggle('is-hidden', visible === 0);
         });
+    }
+    /* Work page (data-merge): All keeps the numbered sections; a filter takes every matching card
+       out of its section into one list at the top, and All puts each card back where it was */
+    var merge = null;
+    if (scope.hasAttribute('data-merge')) {
+      var cards = Array.prototype.slice.call(scope.querySelectorAll('.card-grid > .card[data-cat]'));
+      var homes = cards.map(function (c) { return c.parentNode; });
+      var box = document.createElement('section');
+      box.className = 'section merged is-hidden';
+      box.setAttribute('data-group', '');
+      box.innerHTML = '<div class="wrap"><div class="card-grid card-grid--3"></div></div>';
+      scope.insertBefore(box, scope.firstChild);
+      var list = box.querySelector('.card-grid');
+      scope.querySelectorAll('.more-fold').forEach(function (d) {
+        var n = d.querySelector('.fold-n');
+        if (n) n.textContent = d.querySelectorAll('.card').length;
+      });
+      merge = function (want) {
+        scope.classList.toggle('is-filtered', want !== 'all');
+        cards.forEach(function (c, i) {
+          /* appending every card in its first order keeps both lists in that order */
+          (want !== 'all' && !c.classList.contains('is-hidden') ? list : homes[i]).appendChild(c);
+        });
+      };
     }
     /* open with the filter named in the address, if any */
     var start = null;

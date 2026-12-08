@@ -97,7 +97,7 @@
     </div>
   </div>
 
-  <div id="work-all">
+  <div id="work-all" data-merge>
 
   <!-- ===== 01 Case Studies ===== -->
   <section class="section" id="case-studies" data-group>
@@ -215,7 +215,9 @@
         <h2 data-i18n="w.tp">More projects</h2>
         <p data-i18n="w.tp.sub">Shorter projects, each with its process</p>
       </div>
-      <div class="card-grid card-grid--3 reveal" data-collapse="6">
+      <!-- <div class="card-grid card-grid--3 reveal" data-collapse="6">
+           The "Show N more" button is gone (December 2026): the first six stay out, the rest sit in the fold below -->
+      <div class="card-grid card-grid--3 reveal">
 
         <a class="card" href="work/infoviz.html" data-cat="data">
           <div class="card-media"><img width="800" height="500" src="work/infoviz/card-800.webp" srcset="work/infoviz/card-800.webp 800w, work/infoviz/card-1600.webp 1600w" sizes="(min-width: 1001px) 360px, (min-width: 641px) 50vw, 100vw" alt="Toronto’s winter-warming scatter beside the Pulse of Vancouver journey map" data-i18n-alt="alt.iv" loading="lazy"></div>
@@ -284,6 +286,12 @@
             <span class="card-foot" data-i18n="card.view">View project &rarr;</span>
           </div>
         </a>
+
+      </div>
+      <!-- In All the rest fold away here; a filter lifts every matching card into one list (assets/site.js) -->
+      <details class="more-fold">
+        <summary><span data-i18n="w.fold">Other projects</span> <span class="fold-n"></span></summary>
+        <div class="card-grid card-grid--3">
 
         <a class="card" href="work/ai-in-motion.html" data-cat="physical client">
           <div class="card-media"><img width="800" height="500" src="work/ai-in-motion/card-800.webp" alt="The AI letters in a frame, with glowing LED lines running out across the timeline wall" data-i18n-alt="alt.aim" loading="lazy"></div>
@@ -369,7 +377,8 @@
           </div>
         </a>
 
-      </div>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -828,6 +837,7 @@ en: {
 'w.f.music':'Music',
 'w.tp':'More projects',
 'w.tp.sub':'Shorter projects, each with its process',
+'w.fold':'Other projects',
 'w.tv':'3D and VFX practice',
 'w.tv.sub':'Maya, Redshift and Nuke, one skill at a time',
 'card.view':'View project →',
@@ -838,6 +848,7 @@ en: {
 'w.f.music':'音乐',
 'w.tp':'更多项目',
 'w.tp.sub':'篇幅更短的项目，同样记录过程',
+'w.fold':'其余项目',
 'w.tv':'3D 与特效练习',
 'w.tv.sub':'Maya、Redshift 和 Nuke，一次练一项',
 'card.view':'查看项目 →',
@@ -1072,6 +1083,7 @@ en: {
 'w.f.music':'音樂',
 'w.tp':'更多專案',
 'w.tp.sub':'篇幅更短的專案，同樣記錄過程',
+'w.fold':'其餘專案',
 'w.tv':'3D 與特效練習',
 'w.tv.sub':'Maya、Redshift 和 Nuke，一次練一項',
 'card.view':'查看專案 →',
@@ -1306,6 +1318,7 @@ ja: {
 'w.f.music':'音楽',
 'w.tp':'その他のプロジェクト',
 'w.tp.sub':'短めのプロジェクト、それぞれのプロセスつき',
+'w.fold':'残りのプロジェクト',
 'w.tv':'3D・VFX の練習',
 'w.tv.sub':'Maya、Redshift、Nuke をひとつずつ',
 'card.view':'プロジェクトを見る →',
@@ -1540,6 +1553,7 @@ fr: {
 'w.f.music':'Musique',
 'w.tp':'Autres projets',
 'w.tp.sub':'Des projets plus courts, chacun avec sa démarche',
+'w.fold':'Les autres projets',
 'w.tv':'Exercices 3D et effets',
 'w.tv.sub':'Maya, Redshift et Nuke, une compétence à la fois',
 'card.view':'Voir le projet →',
@@ -1774,6 +1788,7 @@ de: {
 'w.f.music':'Musik',
 'w.tp':'Weitere Projekte',
 'w.tp.sub':'Kürzere Projekte, jeweils mit Prozess',
+'w.fold':'Weitere Projekte',
 'w.tv':'3D und VFX Übungen',
 'w.tv.sub':'Maya, Redshift und Nuke, eine Fähigkeit nach der anderen',
 'card.view':'Projekt ansehen →',
@@ -2017,7 +2032,7 @@ de: {
   </aside>
   -->
   <script src="assets/site.js"></script>
-  <script src="assets/collapse.js"></script>
+  <!-- <script src="assets/collapse.js"></script>  no fold buttons left on this page -->
   <script src="assets/theme-fade.js"></script>
   <script src="assets/music-player.js"></script>
 </body>
