@@ -10,6 +10,14 @@
 (function () {
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var NAME = 'cs-media';
+  /* motion tokens from the stylesheet (--dur-1/2/3, --ease), with the same values as fallback */
+  function tok(n) {
+    var v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dur-' + n));
+    return isNaN(v) ? [0, 150, 300, 600][n] : v * 1000;
+  }
+  function curve(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name || '--ease').trim() || 'cubic-bezier(.2,.7,.2,1)';
+  }
   /* set before the body draws, so cards and key results wait hidden for their entrance */
   if (!reduced && 'IntersectionObserver' in window) document.documentElement.classList.add('mo');
 
@@ -68,7 +76,9 @@
     window.addEventListener('pageshow', unname);
   }
 
+  var readyAt = 0;
   document.addEventListener('DOMContentLoaded', function () {
+    readyAt = performance.now();
     countUp();
     stagger();
     lightboxZoom();
@@ -105,17 +115,25 @@
         return typeof p === 'string' ? p : fmt(Math.round(p.n * k), p.sep);
       }).join('');
     }
+    /* One thing moves at a time on arrival: the page transition and the hero detail
+       (LED strip, sun, flow lines) go first, and numbers already on screen start counting
+       after them. Numbers reached by scrolling count at once. */
+    var lead = document.querySelector('.fx-led, .fx-sun, .fx-flow') ? 900 : 400;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         io.unobserve(e.target);
-        var items = e.target._count;
-        var t0 = performance.now(), D = 1300;
-        (function step(now) {
-          var x = Math.min(1, (now - t0) / D), k = 1 - Math.pow(1 - x, 3);
-          items.forEach(function (it) { if (x < 1) render(it, k); else it.span.textContent = it.text; });
-          if (x < 1) requestAnimationFrame(step);
-        })(t0);
+        var box = e.target, items = box._count;
+        var wait = performance.now() - readyAt < 600 ? lead : 0;
+        setTimeout(function () {
+          box.classList.add('kc'); /* the numbers fade in from zero while they count */
+          var t0 = performance.now(), D = tok(3) * 1.5;
+          (function step(now) {
+            var x = Math.min(1, Math.max(0, now - t0) / D), k = 1 - Math.pow(1 - x, 3);
+            items.forEach(function (it) { if (x < 1) render(it, k); else it.span.textContent = it.text; });
+            if (x < 1) requestAnimationFrame(step);
+          })(t0);
+        }, wait);
       });
     }, { threshold: 0.35 });
     [].forEach.call(boxes, function (box) {
@@ -127,8 +145,7 @@
           if (it.parts.length > 1) { items.push(it); render(it, 0); }
         });
       });
-      box.classList.add('kc');
-      if (!items.length) return;
+      if (!items.length) { box.classList.add('kc'); return; }
       box._count = items;
       io.observe(box);
     });
@@ -145,7 +162,7 @@
         var g = e.target;
         var kids = [].filter.call(g.children, function (c) { return c.offsetParent; });
         kids.forEach(function (c, i) { setTimeout(function () { c.classList.add('stg-in'); }, Math.min(i * 80, 640)); });
-        setTimeout(function () { g.classList.add('stg-done'); }, Math.min(kids.length * 80, 640) + 700);
+        setTimeout(function () { g.classList.add('stg-done'); }, Math.min(kids.length * 80, 640) + tok(3) + 100);
       });
     }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
     [].forEach.call(grids, function (g) { io.observe(g); });
@@ -200,8 +217,8 @@
         if (!b.w) return;
         bigEl = b0; bigRect = b; bigSrc = b0.currentSrc || b0.src;
         b0.animate([{ transform: from(a, b), opacity: .6 }, { transform: 'none', opacity: 1 }],
-          { duration: 380, easing: 'cubic-bezier(.2,.75,.2,1)' });
-        box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+          { duration: tok(2), easing: curve() });
+        box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: tok(1), easing: curve() });
       }
       if (b0.tagName === 'IMG' && !b0.complete) {
         b0.style.opacity = '0';
@@ -228,7 +245,7 @@
         'left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.w + 'px;height:' + b.h + 'px';
       document.body.appendChild(ghost);
       var anim = ghost.animate([{ transform: 'none', opacity: 1 }, { transform: from(a, b), opacity: 0.2 }],
-        { duration: 320, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+        { duration: tok(2), easing: curve(), fill: 'forwards' });
       anim.onfinish = anim.oncancel = function () { ghost.remove(); };
       bigRect = null;
     }

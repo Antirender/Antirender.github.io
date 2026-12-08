@@ -1,5 +1,13 @@
 /* ===== Shared site behaviour: theme, i18n, header, reveal, filters ===== */
 (function () {
+  /* motion tokens from the stylesheet (--dur-1/2/3, --ease), with the same values as fallback */
+  function tok(n) {
+    var v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dur-' + n));
+    return isNaN(v) ? [0, 150, 300, 600][n] : v * 1000;
+  }
+  function curve(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name || '--ease').trim() || 'cubic-bezier(.2,.7,.2,1)';
+  }
   var root = document.documentElement;
   root.classList.add('js');
 
@@ -74,19 +82,19 @@
               var a = before.get(el), b = el.getBoundingClientRect();
               if (a) {
                 var dx = a.left - b.left, dy = a.top - b.top;
-                if (Math.abs(dx) > 1 || Math.abs(dy) > 1) el.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.2,.75,.2,1)' });
+                if (Math.abs(dx) > 1 || Math.abs(dy) > 1) el.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: tok(2), easing: curve() });
               } else if (b.bottom > 0 && b.top < innerHeight) {
-                el.animate([{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 340, delay: 140, easing: 'ease-out', fill: 'backwards' });
+                el.animate([{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: tok(2), delay: tok(1), easing: curve(), fill: 'backwards' });
               }
             });
           });
         }
         if (animate && leaving.length) {
           leaving.forEach(function (el) {
-            el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.97)' }], { duration: 170, easing: 'ease-in' });
+            el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.97)' }], { duration: tok(1), easing: curve('--ease-exit') });
             el.style.opacity = '0';
           });
-          pending = { run: run, t: setTimeout(run, 170) };
+          pending = { run: run, t: setTimeout(run, tok(1) + 20) };
         } else run();
       });
     });

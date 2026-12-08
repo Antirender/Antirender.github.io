@@ -59,7 +59,7 @@
     .node ul,.node ol{margin:.2rem 0 0!important;padding-left:1.1rem!important}
     .node ul{padding-left:0!important}
     .node li{margin:.15rem 0!important;font-size:.84rem}
-    .node.inv{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+    .node.inv{border-color:var(--accent-2);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent-2) 12%,transparent)}
     .node.grid{border-style:dashed;text-align:center}
     .n-pv{grid-area:pv}.n-inv{grid-area:inv}.n-load{grid-area:load}.n-grid{grid-area:grid}.n-bat{grid-area:bat}
     .link{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.78rem;font-weight:600;text-align:center;line-height:1.3}
@@ -74,16 +74,16 @@
     /* Sharing the surplus */
     .share{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:1rem 0 1.25rem}
     .share>div{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.9rem 1rem}
-    .share b{display:block;font-size:.8rem;font-weight:800;color:var(--accent);margin-bottom:.3rem}
+    .share b{display:block;font-size:.8rem;font-weight:800;color:var(--ink);margin-bottom:.3rem}
     .share h3{margin:0 0 .35rem!important;font-size:1rem!important;color:var(--ink)}
     .share p{font-size:.9rem;margin:0!important;line-height:1.55}
-    .share-quote{border-left:3px solid var(--accent);padding:.15rem 0 .15rem 1rem;margin:1.25rem 0!important;font-weight:600;color:var(--ink)!important}
+    .share-quote{border-left:3px solid var(--accent-2);padding:.15rem 0 .15rem 1rem;margin:1.25rem 0!important;font-weight:600;color:var(--ink)!important}
     @media(max-width:720px){.share{grid-template-columns:1fr}}
 
     /* Photos */
     .ph{margin:0}
     .ph a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:var(--card)}
-    .ph img{width:100%;height:auto;transition:opacity .15s}
+    .ph img{width:100%;height:auto;transition:opacity var(--dur-1) var(--ease)}
     .ph a:hover img{opacity:.88}
     .pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0 1.25rem}
     .pair--mixed{grid-template-columns:16fr 9fr}
@@ -94,13 +94,13 @@
     /* Timeline */
     .timeline{list-style:none;padding:0!important;margin:1rem 0 0!important;border-left:2px solid var(--border)}
     .timeline>li{position:relative;padding:0 0 1.6rem 1.25rem;margin:0!important;max-width:none!important}
-    .timeline>li::before{content:"";position:absolute;left:-7px;top:.35rem;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--bg)}
-    .timeline time{display:block;font-size:.8rem;font-weight:800;color:var(--accent)}
+    .timeline>li::before{content:"";position:absolute;left:-7px;top:.35rem;width:12px;height:12px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 3px var(--bg)}
+    .timeline time{display:block;font-size:.8rem;font-weight:800;color:var(--muted)}
     .timeline h3{margin:.15rem 0 .35rem!important}
 
     /* Bilibili embeds: cover first; the player loads (muted) only on click */
     .bili-play{position:absolute;inset:0;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
-    .bili-play img{width:100%;height:100%;object-fit:cover;transition:opacity .15s}
+    .bili-play img{width:100%;height:100%;object-fit:cover;transition:opacity var(--dur-1) var(--ease)}
     .bili-play:hover img,.bili-play:focus-visible img{opacity:.82}
     .bili-icon{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(0,0,0,.62);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;padding-left:4px}
     .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -126,13 +126,13 @@
     .chart .tick{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
     .chart .lbl{fill:var(--sub);font-size:11px;font-weight:600}
     .chart .val{fill:var(--ink);font-size:11px;font-weight:700}
-    .chart .bar{fill:var(--accent);transition:opacity .12s}
+    .chart .bar{fill:var(--accent-2);transition:opacity var(--dur-1) var(--ease)}
     .chart .hovering .bar{opacity:.4}
     .chart .hovering .bar.on{opacity:1}
     .chart .mk circle{fill:var(--bg);stroke:var(--muted);stroke-width:1}
     .chart .mk text{fill:var(--sub);font-size:10px;font-weight:700}
     .chart .hit{fill:transparent;cursor:default;outline:none}
-    .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.78rem;line-height:1.4;padding:.4rem .6rem;border-radius:8px;white-space:nowrap;transform:translate(-50%,-100%);opacity:0;transition:opacity .1s}
+    .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.78rem;line-height:1.4;padding:.4rem .6rem;border-radius:8px;white-space:nowrap;transform:translate(-50%,-100%);opacity:0;transition:opacity var(--dur-1) var(--ease)}
     .tip.show{opacity:1}
     .notes{list-style:none;padding:0!important;margin:.6rem 0 0!important;font-size:.84rem}
     .notes li{color:var(--muted);margin:.2rem 0!important}
@@ -185,9 +185,9 @@
     .chart .tick{font-size:12px}
     .chart .lbl,.chart .val{font-size:12px}
     .chart .bar.sel{fill:var(--accent-ink)}
-    .chart .line{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-    .chart .area{fill:var(--accent);opacity:.1}
-    .chart .dot{fill:var(--accent);stroke:var(--bg);stroke-width:2}
+    .chart .line{fill:none;stroke:var(--accent-2);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+    .chart .area{fill:var(--accent-2);opacity:.1}
+    .chart .dot{fill:var(--accent-2);stroke:var(--bg);stroke-width:2}
     .chart .dot.on{fill:var(--accent-ink)}
     .chart .ref{stroke:var(--sub);stroke-width:1}
     .chart .ref-solar{stroke:var(--good);stroke-width:2}
@@ -236,7 +236,7 @@
     /* Engineering decisions */
     .decision{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:clamp(16px,2.5vw,22px);margin:1rem 0}
     .decision h3{margin:0 0 .7rem!important}
-    .decision h3 small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.02em;color:var(--accent);margin-bottom:.2rem}
+    .decision h3 small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.02em;color:var(--muted);margin-bottom:.2rem}
     .decision dl{display:grid;grid-template-columns:6.5rem 1fr;gap:.45rem 1rem;margin:0}
     .decision dt{font-size:.8rem;font-weight:700;color:var(--muted);padding-top:.2rem}
     .decision dd{margin:0;color:var(--sub);font-size:.95rem;line-height:1.55}

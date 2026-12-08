@@ -2,14 +2,15 @@
    Only what is on screen animates. Animating every element on the page is what made
    long pages stutter; anything off screen simply changes at once, unseen. */
 (function () {
-  var MS = 300;
-  var LARGE = 60; /* A container with more elements than this is split into its children. */
   var root = document.documentElement;
+  /* --dur-2 from the stylesheet, 0.3 s */
+  var MS = Math.round(parseFloat(getComputedStyle(root).getPropertyValue('--dur-2')) * 1000) || 300;
+  var LARGE = 60; /* A container with more elements than this is split into its children. */
   var btn = document.getElementById('themeToggle');
   if (!btn) return;
 
   var rule = 'transition:' + ['background-color', 'color', 'border-color', 'box-shadow', 'fill', 'stroke'].map(function (p) {
-    return p + ' ' + MS + 'ms ease';
+    return p + ' ' + MS + 'ms var(--ease, ease)';
   }).join(',') + '!important';
   var style = document.createElement('style');
   style.textContent = '.tf-self,.tf-tree,.tf-tree *{' + rule + '}';

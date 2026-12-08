@@ -9,7 +9,7 @@
   /* Own styles, so the fold works even with an older cached stylesheet. */
   var css = document.createElement('style');
   css.textContent = '.is-folded{display:none!important}.fold-bar{display:flex;justify-content:center;margin-top:1.2rem}.fold-bar[hidden]{display:none}' +
-    '.fold-in{animation:foldIn .55s cubic-bezier(.2,.7,.2,1) both}.fold-out{animation:foldOut .22s ease-in both;pointer-events:none}' +
+    '.fold-in{animation:foldIn var(--dur-3,.6s) var(--ease,cubic-bezier(.2,.7,.2,1)) both}.fold-out{animation:foldOut var(--dur-1,.15s) var(--ease-exit,ease-in) both;pointer-events:none}' +
     '@keyframes foldIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}' +
     '@keyframes foldOut{to{opacity:0;transform:translateY(10px)}}' +
     '@media(prefers-reduced-motion:reduce){.fold-in,.fold-out{animation:none}}';
@@ -94,7 +94,9 @@
       if (reduced || !going.length) { close(); return; }
       busy = true;
       going.forEach(function (c) { c.style.animationDelay = ''; c.classList.remove('fold-in'); c.classList.add('fold-out'); });
-      setTimeout(close, 230);
+      /* wait for the fade out (--dur-1) before folding */
+      var out = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dur-1')) * 1000 || 150;
+      setTimeout(close, out + 30);
     });
     /* Re-count when a filter hides items or the grid is rebuilt. */
     new MutationObserver(apply).observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });

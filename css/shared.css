@@ -1,18 +1,37 @@
 /* ===== Shared Reset & Base ===== */
 :root{
-  --bg:#ffffff;--card:#f8fafc;--ink:#0f172a;--sub:#334155;--muted:#64748b;
-  --border:#e2e8f0;--accent:#2563eb;--accent-ink:#0b2a6f;
-  --shadow:rgba(15,23,42,.08);
+  /* Palette (Dec 2026): navy #1b2738, teal #39c1c7, coral #e96149, yellow #f8ce00, grey #d2dcdf, white #fffeff.
+     Teal #39c1c7 is too light for small text on white (2.2:1), so text and links use a deeper teal of the
+     same hue (--accent, 4.8:1 on cards) and #39c1c7 itself fills buttons with navy text (6.9:1).
+     --brand: the name in the header and the one line under a page title. --accent-2 coral and --accent-3
+     yellow are for drawings and charts only. */
+  /* --accent is for what can be clicked and for "you are here". --accent-2 colours illustrations,
+     charts and quote rules, so labels and drawings stop looking like links. */
+  /* Motion: three durations and one curve for the whole site.
+     1 = hover and press feedback, 2 = something opens, closes or moves, 3 = something enters. */
+  /* Type: Nunito for headings and anything bold (Metrophobic has one weight), Metrophobic for body text,
+     Alegreya Sans light italic for the one line under a title. Each falls back to Inter until its file is in
+     assets/fonts; Chinese and Japanese fall through to the system fonts. */
+  --font-head:"Nunito","Inter",system-ui,-apple-system,sans-serif;
+  --font-body:"Metrophobic","Inter",system-ui,-apple-system,sans-serif;
+  --font-tag:"Alegreya Sans","Inter",system-ui,-apple-system,sans-serif;
+  --dur-1:.15s;--dur-2:.3s;--dur-3:.6s;
+  --ease:cubic-bezier(.2,.7,.2,1);--ease-exit:cubic-bezier(.4,0,1,1);
+  --bg:#fffeff;--card:#f4f7f8;--ink:#1b2738;--sub:#3a4757;--muted:#5a6876;
+  --border:#d2dcdf;--accent-2:#e96149;--accent:#23787c;--accent-ink:#154e51;
+  --shadow:rgba(27,39,56,.08);
+  --brand:#23787c;--accent-fill:#39c1c7;--accent-fill-hover:#23787c;--on-accent:#1b2738;--on-accent-hover:#ffffff;--accent-3:#f8ce00;
 }
 :root[data-theme="dark"]{
-  --bg:#0f172a;--card:#1e293b;--ink:#e2e8f0;--sub:#94a3b8;--muted:#64748b;
-  --border:#334155;--accent:#60a5fa;--accent-ink:#bfdbfe;
-  --shadow:rgba(0,0,0,.3);
+  --bg:#101823;--card:#1b2738;--ink:#f2f5f6;--sub:#c3ced3;--muted:#98a7b1;
+  --border:#2c3b50;--accent-2:#f07a64;--accent:#39c1c7;--accent-ink:#a9e6e9;
+  --shadow:rgba(0,0,0,.4);
+  --brand:#39c1c7;--accent-fill:#39c1c7;--accent-fill-hover:#7fd8dc;--on-accent:#101823;--on-accent-hover:#101823;--accent-3:#f8ce00;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font-family:"Inter",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);
+  font-family:var(--font-body);color:var(--ink);background:var(--bg);
   line-height:1.65;-webkit-font-smoothing:antialiased;
 }
 a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
@@ -27,8 +46,8 @@ img{max-width:100%;height:auto;display:block}
 .nav-back a:hover{color:var(--ink)}
 
 /* ===== Shared Components ===== */
-.btn{display:inline-block;padding:.45rem .85rem;border-radius:8px;background:var(--accent);color:var(--bg);font-weight:700;font-size:.875rem}
-.btn:hover{filter:brightness(.92);text-decoration:none}
+.btn{display:inline-block;padding:.45rem .85rem;border-radius:8px;background:var(--accent-fill);color:var(--on-accent);font-weight:700;font-size:.875rem}
+.btn:hover{background:var(--accent-fill-hover);color:var(--on-accent-hover);text-decoration:none}
 
 .contact-list{display:flex;flex-wrap:wrap;gap:.4rem 1rem;list-style:none;font-size:.9rem}
 .contact-list a{color:var(--sub);font-weight:600} .contact-list a:hover{color:var(--accent)}
@@ -37,9 +56,12 @@ img{max-width:100%;height:auto;display:block}
 /* ===== Site Tools ===== */
 .site-tools{display:flex;align-items:center;gap:.5rem}
 .site-tools select{padding:.3rem .4rem;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--ink);font-size:.78rem;font-weight:600;cursor:pointer}
-.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink);font-size:1.1rem;cursor:pointer;transition:background .15s,color .15s;line-height:1;padding:0}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink);font-size:1.1rem;cursor:pointer;transition:background var(--dur-1) var(--ease),color var(--dur-1) var(--ease);line-height:1;padding:0}
 .theme-toggle:hover{background:var(--accent);color:var(--bg)}
 
 /* ===== Focus & Accessibility ===== */
 :focus-visible{outline:3px solid #94a3b8;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Type roles (Dec 2026) */
+h1,h2,h3,h4,h5,h6,b,strong,th,summary,legend,label,button,.btn,.brand,.chip,nav,.row-cat,.stats b{font-family:var(--font-head)}
