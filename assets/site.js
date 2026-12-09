@@ -84,6 +84,12 @@
     items.forEach(function (s) { s.classList.add('is-visible'); });
   }
 
+  /* ---- Folds of extra cards (.more-fold): the summary shows how many they hold ---- */
+  document.querySelectorAll('.more-fold').forEach(function (d) {
+    var n = d.querySelector('.fold-n');
+    if (n) n.textContent = d.querySelectorAll('.card').length;
+  });
+
   /* ---- Category filter chips ---- */
   document.querySelectorAll('[data-filter-group]').forEach(function (group) {
     var chips = group.querySelectorAll('.chip');
@@ -182,10 +188,6 @@
       box.innerHTML = '<div class="wrap"><div class="card-grid card-grid--3"></div></div>';
       scope.insertBefore(box, scope.firstChild);
       var list = box.querySelector('.card-grid');
-      scope.querySelectorAll('.more-fold').forEach(function (d) {
-        var n = d.querySelector('.fold-n');
-        if (n) n.textContent = d.querySelectorAll('.card').length;
-      });
       merge = function (want) {
         scope.classList.toggle('is-filtered', want !== 'all');
         cards.forEach(function (c, i) {

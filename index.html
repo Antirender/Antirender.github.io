@@ -106,8 +106,10 @@
         <!-- moved below the list: <a class="btn btn-outline" href="work.html" data-i18n="work.all">All work &rarr;</a> -->
       </div>
 
-      <!-- Same order as the case studies on work.html. Six show on wide screens, two on phones; collapse.js adds "Show N more". -->
+      <!-- Same order as the case studies on work.html. Six show on wide screens, two on phones; collapse.js adds "Show N more".
       <div class="card-grid card-grid--3 reveal" data-collapse="6" data-collapse-sm="2">
+           December 2026: the home page stays short. Three cards show, the other case studies sit in the fold below. -->
+      <div class="card-grid card-grid--3 reveal">
         <a class="card" href="work/solar.html">
           <div class="card-media"><picture><source type="image/avif" srcset="work/solar/card-800.avif"><img width="800" height="600" src="work/solar/card-800.webp" alt="Aerial view of the solar arrays on a farmhouse roof" data-i18n-alt="alt.solar" loading="lazy"></picture></div>
           <div class="card-body">
@@ -141,6 +143,11 @@
             <span class="card-foot" data-i18n="card.read">Read case study &rarr;</span>
           </div>
         </a>
+
+      </div>
+      <details class="more-fold">
+        <summary><span data-i18n="home.fold">More case studies</span> <span class="fold-n"></span></summary>
+        <div class="card-grid card-grid--3">
 
         <a class="card" href="work/fluxmap.html">
           <div class="card-media"><img width="800" height="500" src="work/fluxmap/card-800.webp" srcset="work/fluxmap/card-800.webp 800w, work/fluxmap/card-1600.webp 1600w" sizes="(min-width: 1001px) 360px, (min-width: 681px) 50vw, 100vw" alt="FluxMap: a news heatmap over a world map with trend and top-location panels" data-i18n-alt="alt.flux" loading="lazy"></div>
@@ -198,7 +205,8 @@
           </div>
         </a>
 
-      </div>
+        </div>
+      </details>
 
       <!-- Secondary: client work + other case studies as rows. Hidden: Comfort Lamp moved into the card grid above, and the other rows were already moved to work.html. -->
       <ul class="row-list reveal" style="margin-top:1.6rem" hidden>
@@ -353,6 +361,75 @@
     </div>
   </section>
 
+  <!-- 3D and VFX practice: three exercises, the other two in a fold (the same cards as on work.html) -->
+  <section class="section" id="practice">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 data-i18n="w.tv">3D and VFX practice</h2>
+        <p class="lede" data-i18n="w.tv.sub">Maya, Redshift and Nuke, one skill at a time</p>
+      </div>
+      <div class="card-grid card-grid--3 reveal">
+
+        <a class="card" href="work/maya-modeling.html">
+          <div class="card-media"><img width="800" height="500" src="work/maya-modeling/card-800.webp" alt="Grey render of the Street Fighter II arcade cabinet" data-i18n-alt="alt.mm" loading="lazy"></div>
+          <div class="card-body">
+            <span class="card-cat" data-i18n="w.mm.cat">3D modeling · Maya · Redshift</span>
+            <h3><span data-i18n="t.mm">Modeling in Maya</span> <span class="year">(2023)</span></h3>
+            <p data-i18n="w.mm.p">A party cup to real size, two arcade cabinets from 41 reference images and a whole arcade room laid out and rendered.</p>
+            <span class="card-foot" data-i18n="card.view">View project &rarr;</span>
+          </div>
+        </a>
+
+        <a class="card" href="work/maya-animation.html">
+          <div class="card-media"><img width="800" height="500" src="work/maya-animation/card-800.webp" alt="A desk lamp mid-hop in a room" data-i18n-alt="alt.ma" loading="lazy"></div>
+          <div class="card-body">
+            <span class="card-cat" data-i18n="w.ma.cat">Animation · Maya · Keyframes</span>
+            <h3><span data-i18n="t.ma">Animation in Maya</span> <span class="year">(2023)</span></h3>
+            <p data-i18n="w.ma.p">Six keyframe exercises at 24 fps, from a pendulum and a bouncing ball to a lamp that plays with a ball.</p>
+            <span class="card-foot" data-i18n="card.view">View project &rarr;</span>
+          </div>
+        </a>
+
+        <a class="card" href="work/compositing.html">
+          <div class="card-media"><img width="800" height="500" src="work/compositing/card-800.webp" alt="A meadow photo projected onto three cards, with a crow flying toward the lens" data-i18n-alt="alt.vx" loading="lazy"></div>
+          <div class="card-body">
+            <span class="card-cat" data-i18n="w.vx.cat">Compositing · Nuke · Camera projection</span>
+            <h3><span data-i18n="t.vx">Compositing in Nuke</span> <span class="year">(2023)</span></h3>
+            <p data-i18n="w.vx.p">A tracked insert, a colour match, paint-outs and two camera projections, built one technique at a time over six exercises.</p>
+            <span class="card-foot" data-i18n="card.view">View project &rarr;</span>
+          </div>
+        </a>
+
+      </div>
+      <details class="more-fold">
+        <summary><span data-i18n="home.vfx.fold">More exercises</span> <span class="fold-n"></span></summary>
+        <div class="card-grid card-grid--3">
+
+        <a class="card" href="work/maya-surfacing.html">
+          <div class="card-media"><img width="800" height="500" src="work/maya-surfacing/card-800.webp" alt="Textured arcade room with brick walls and neon signs" data-i18n-alt="alt.ms" loading="lazy"></div>
+          <div class="card-body">
+            <span class="card-cat" data-i18n="w.ms.cat">Surfacing · Redshift · Substance</span>
+            <h3><span data-i18n="t.ms">Surfacing in Redshift</span> <span class="year">(2023)</span></h3>
+            <p data-i18n="w.ms.p">HDR image light, a bump-mapped cup, 4K texture sets and Substance materials, ending in a textured arcade room.</p>
+            <span class="card-foot" data-i18n="card.view">View project &rarr;</span>
+          </div>
+        </a>
+
+        <a class="card" href="work/maya-lighting.html">
+          <div class="card-media"><img width="800" height="500" src="work/maya-lighting/card-800.webp" alt="Night render of a desk lit by a lamp and a monitor" data-i18n-alt="alt.ml" loading="lazy"></div>
+          <div class="card-body">
+            <span class="card-cat" data-i18n="w.ml.cat">Lighting · Redshift · Photoshop</span>
+            <h3><span data-i18n="t.ml">Lighting in Redshift</span> <span class="year">(2023)</span></h3>
+            <p data-i18n="w.ml.p">A sphere under three suns, a bedroom by day and by night, and an arcade lit to match a real one.</p>
+            <span class="card-foot" data-i18n="card.view">View project &rarr;</span>
+          </div>
+        </a>
+
+        </div>
+      </details>
+    </div>
+  </section>
+
   <!-- Contact -->
   <section class="section" id="contact">
     <div class="wrap">
@@ -401,6 +478,31 @@ en: {
 'ar.cta2':'Open on Spotify ↗'
 },
 'zh-CN': {
+'home.fold':'其余案例研究',
+'home.vfx.fold':'其余练习',
+'w.tv':'3D 与特效练习',
+'w.tv.sub':'Maya、Redshift 和 Nuke，一次练一项',
+'card.view':'查看项目 →',
+'w.mm.cat':'3D 建模 · Maya · Redshift',
+'w.ma.cat':'动画 · Maya · 关键帧',
+'w.vx.cat':'合成 · Nuke · 摄像机投射',
+'w.ms.cat':'材质 · Redshift · Substance',
+'w.ml.cat':'灯光 · Redshift · Photoshop',
+'t.mm':'Maya 建模',
+'t.ma':'Maya 动画',
+'t.vx':'Nuke 合成',
+'t.ms':'Redshift 材质',
+'t.ml':'Redshift 灯光',
+'w.mm.p':'按真实尺寸做的派对杯、参考 41 张图做的两台街机，以及一整间完成布置和渲染的街机房。',
+'w.ma.p':'六个每秒 24 帧的关键帧练习，从钟摆、弹跳球一直到和球玩耍的台灯。',
+'w.vx.p':'跟踪贴图、颜色匹配、擦除和两个摄像机投射，通过六个练习一次学一种技术。',
+'w.ms.p':'HDR 图像光照、带凹凸贴图的杯子、4K 贴图组和 Substance 材质，最后完成一间贴好材质的街机房。',
+'w.ml.p':'三种阳光下的球体、白天和夜晚的卧室，以及按真实街机厅打光的街机房。',
+'alt.mm':'《街头霸王 II》街机的灰模渲染',
+'alt.ma':'房间里正在跳起的台灯',
+'alt.vx':'一张草地照片投射到三张卡片上，一只乌鸦朝镜头飞来',
+'alt.ms':'有砖墙和霓虹灯牌、贴好材质的街机房',
+'alt.ml':'台灯和显示器照亮书桌的夜间渲染',
 'w.pc.cat':'物理计算 · Arduino',
 'w.pc.p':'放在 3D 打印场景里、由传感器驱动的氛围灯。温度、湿度和光照映射为颜色状态；配有 ProtoPie 手机界面。',
 'w.flux.cat':'数据可视化 · 实时',
@@ -508,6 +610,31 @@ en: {
 'alt.pc':'舒适灯：发出绿光的 3D 打印楼梯场景'
 },
 'zh-TW': {
+'home.fold':'其餘案例研究',
+'home.vfx.fold':'其餘練習',
+'w.tv':'3D 與特效練習',
+'w.tv.sub':'Maya、Redshift 和 Nuke，一次練一項',
+'card.view':'查看專案 →',
+'w.mm.cat':'3D 建模 · Maya · Redshift',
+'w.ma.cat':'動畫 · Maya · 關鍵影格',
+'w.vx.cat':'合成 · Nuke · 攝影機投射',
+'w.ms.cat':'材質 · Redshift · Substance',
+'w.ml.cat':'燈光 · Redshift · Photoshop',
+'t.mm':'Maya 建模',
+'t.ma':'Maya 動畫',
+'t.vx':'Nuke 合成',
+'t.ms':'Redshift 材質',
+'t.ml':'Redshift 燈光',
+'w.mm.p':'按真實尺寸做的派對杯、參考 41 張圖做的兩台街機，以及一整間完成佈置和算繪的街機房。',
+'w.ma.p':'六個每秒 24 格的關鍵影格練習，從鐘擺、彈跳球一直到和球玩耍的檯燈。',
+'w.vx.p':'追蹤貼圖、顏色匹配、擦除和兩個攝影機投射，透過六個練習一次學一種技術。',
+'w.ms.p':'HDR 影像光照、帶凹凸貼圖的杯子、4K 貼圖組和 Substance 材質，最後完成一間貼好材質的街機房。',
+'w.ml.p':'三種陽光下的球體、白天和夜晚的臥室，以及按真實街機廳打光的街機房。',
+'alt.mm':'《快打旋風 II》街機的灰模算繪',
+'alt.ma':'房間裡正在跳起的檯燈',
+'alt.vx':'一張草地照片投射到三張卡片上，一隻烏鴉朝鏡頭飛來',
+'alt.ms':'有磚牆和霓虹燈牌、貼好材質的街機房',
+'alt.ml':'檯燈和螢幕照亮書桌的夜間算繪',
 'w.pc.cat':'實體運算 · Arduino',
 'w.pc.p':'放在 3D 列印場景裡、由感測器驅動的氛圍燈。溫度、濕度和光照對應為顏色狀態；配有 ProtoPie 手機介面。',
 'w.flux.cat':'資料視覺化 · 即時',
@@ -615,6 +742,31 @@ en: {
 'how.6d':'2021 年至今的航拍、活動影片與後期。'
 },
 ja: {
+'home.fold':'その他のケーススタディ',
+'home.vfx.fold':'残りの練習',
+'w.tv':'3D・VFX の練習',
+'w.tv.sub':'Maya、Redshift、Nuke をひとつずつ',
+'card.view':'プロジェクトを見る →',
+'w.mm.cat':'3D モデリング · Maya · Redshift',
+'w.ma.cat':'アニメーション · Maya · キーフレーム',
+'w.vx.cat':'コンポジット · Nuke · カメラプロジェクション',
+'w.ms.cat':'サーフェシング · Redshift · Substance',
+'w.ml.cat':'ライティング · Redshift · Photoshop',
+'t.mm':'Maya モデリング',
+'t.ma':'Maya アニメーション',
+'t.vx':'Nuke でのコンポジット',
+'t.ms':'Redshift サーフェシング',
+'t.ml':'Redshift ライティング',
+'w.mm.p':'実寸どおりのパーティーカップ、41 枚の参考画像から作った 2 台の筐体、レイアウトからレンダリングまで仕上げたアーケードの部屋。',
+'w.ma.p':'24 fps のキーフレーム課題 6 つ。振り子と弾むボールから、ボールで遊ぶランプまで。',
+'w.vx.p':'トラッキング合成、色合わせ、ペイントによる除去、2 つのカメラプロジェクション。6 つの課題で技法を 1 つずつ身につけました。',
+'w.ms.p':'HDR 画像による照明、バンプマップ付きのカップ、4K テクスチャ一式、Substance マテリアル。最後は質感を作り込んだアーケードの部屋。',
+'w.ml.p':'3 つの太陽の下の球体、昼と夜の寝室、本物のアーケードに合わせて照らしたアーケードの部屋。',
+'alt.mm':'「ストリートファイター II」筐体のグレーモデルのレンダー',
+'alt.ma':'部屋の中で跳ねている途中のデスクランプ',
+'alt.vx':'3 枚のカードに投影した草原の写真と、レンズに向かって飛ぶカラス',
+'alt.ms':'れんがの壁とネオンサインのある、質感付きのアーケードの部屋',
+'alt.ml':'ランプとモニターに照らされた机の夜のレンダー',
 'w.pc.cat':'フィジカルコンピューティング · Arduino',
 'w.pc.p':'3D プリントの情景に収めた、センサーで動くアンビエントランプ。温度・湿度・明るさを色の状態に対応させ、ProtoPie のモバイル UI を備える。',
 'w.flux.cat':'データビジュアライゼーション · リアルタイム',
@@ -722,6 +874,31 @@ ja: {
 'ar.lede':'ケーススタディに収まらない創作のための分身：Logic Pro と Ableton Live で作曲・編曲・ミックスした、7 枚のセルフリリースアルバムと 36 曲のオリジナル曲。3D モデリング、映像編集、ゲーム、空撮、コスプレもあります。'
 },
 fr: {
+'home.fold':'Autres études de cas',
+'home.vfx.fold':'Autres exercices',
+'w.tv':'Exercices 3D et effets',
+'w.tv.sub':'Maya, Redshift et Nuke, une compétence à la fois',
+'card.view':'Voir le projet →',
+'w.mm.cat':'Modélisation 3D · Maya · Redshift',
+'w.ma.cat':'Animation · Maya · Images clés',
+'w.vx.cat':'Compositing · Nuke · Projection caméra',
+'w.ms.cat':'Surfaçage · Redshift · Substance',
+'w.ml.cat':'Éclairage · Redshift · Photoshop',
+'t.mm':'Modélisation dans Maya',
+'t.ma':'Animation dans Maya',
+'t.vx':'Compositing dans Nuke',
+'t.ms':'Surfaçage dans Redshift',
+'t.ml':'Éclairage dans Redshift',
+'w.mm.p':'Un gobelet à taille réelle, deux bornes d’arcade d’après 41 images de référence et toute une salle d’arcade agencée et rendue.',
+'w.ma.p':'Six exercices par images clés à 24 i/s, du pendule et de la balle qui rebondit à une lampe qui joue avec un ballon.',
+'w.vx.p':'Une incrustation suivie, un raccord couleur, des effacements et deux projections caméra, une technique à la fois sur six exercices.',
+'w.ms.p':'Lumière d’image HDR, un gobelet avec relief, des jeux de textures 4K et des matériaux Substance, jusqu’à une salle d’arcade texturée.',
+'w.ml.p':'Une sphère sous trois soleils, une chambre de jour et de nuit, et une arcade éclairée d’après une vraie salle.',
+'alt.mm':'Rendu gris de la borne Street Fighter II',
+'alt.ma':'Une lampe de bureau en plein saut dans une pièce',
+'alt.vx':'Une photo de prairie projetée sur trois cartes, avec un corbeau qui vole vers l’objectif',
+'alt.ms':'Salle d’arcade texturée avec murs de briques et néons',
+'alt.ml':'Rendu de nuit d’un bureau éclairé par une lampe et un écran',
 'w.pc.cat':'Informatique physique · Arduino',
 'w.pc.p':'Une lampe d’ambiance pilotée par capteurs dans une scène imprimée en 3D. Température, humidité et lumière deviennent des états de couleur ; interface mobile ProtoPie.',
 'w.flux.cat':'Visualisation de données · Temps réel',
@@ -829,6 +1006,31 @@ fr: {
 'alt.pc':'Lampe de confort : scène d’escalier imprimée en 3D, allumée en vert'
 },
 de: {
+'home.fold':'Weitere Fallstudien',
+'home.vfx.fold':'Weitere Übungen',
+'w.tv':'3D und VFX Übungen',
+'w.tv.sub':'Maya, Redshift und Nuke, eine Fähigkeit nach der anderen',
+'card.view':'Projekt ansehen →',
+'w.mm.cat':'3D-Modellierung · Maya · Redshift',
+'w.ma.cat':'Animation · Maya · Keyframes',
+'w.vx.cat':'Compositing · Nuke · Kameraprojektion',
+'w.ms.cat':'Surfacing · Redshift · Substance',
+'w.ml.cat':'Licht · Redshift · Photoshop',
+'t.mm':'Modellieren in Maya',
+'t.ma':'Animation in Maya',
+'t.vx':'Compositing in Nuke',
+'t.ms':'Surfacing in Redshift',
+'t.ml':'Licht in Redshift',
+'w.mm.p':'Ein Partybecher in Originalgröße, zwei Arcade-Automaten nach 41 Referenzbildern und ein ganzer Arcade-Raum, angeordnet und gerendert.',
+'w.ma.p':'Sechs Keyframe-Übungen mit 24 fps, vom Pendel und springenden Ball bis zur Lampe, die mit einem Ball spielt.',
+'w.vx.p':'Ein getrackter Einsatz, ein Farbabgleich, Retuschen und zwei Kameraprojektionen, Technik für Technik in sechs Übungen.',
+'w.ms.p':'Licht aus HDR-Bildern, ein Becher mit Bump-Map, 4K-Textursätze und Substance-Materialien, bis zum texturierten Arcade-Raum.',
+'w.ml.p':'Eine Kugel unter drei Sonnen, ein Schlafzimmer bei Tag und Nacht und eine Spielhalle, beleuchtet nach einer echten.',
+'alt.mm':'Graues Rendering des Street-Fighter-II-Automaten',
+'alt.ma':'Eine Schreibtischlampe mitten im Sprung in einem Raum',
+'alt.vx':'Ein Wiesenfoto, auf drei Karten projiziert, mit einer Krähe, die auf das Objektiv zufliegt',
+'alt.ms':'Texturierter Arcade-Raum mit Backsteinwänden und Leuchtschildern',
+'alt.ml':'Nachtrendering eines Schreibtischs im Licht von Lampe und Monitor',
 'w.pc.cat':'Physical Computing · Arduino',
 'w.pc.p':'Sensorgesteuerte Stimmungslampe in einer 3D-gedruckten Szene. Temperatur, Luftfeuchte und Licht werden zu Farbzuständen; mobile Oberfläche in ProtoPie.',
 'w.flux.cat':'Datenvisualisierung · Echtzeit',
@@ -948,7 +1150,7 @@ de: {
   </aside>
   -->
   <script src="assets/site.js"></script>
-  <script src="assets/collapse.js"></script>
+  <!-- <script src="assets/collapse.js"></script>  no fold buttons left on this page -->
   <script src="assets/theme-fade.js"></script>
   <script src="assets/music-player.js"></script>
   <script>
