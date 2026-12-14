@@ -1,12 +1,14 @@
-/* Process chapters on case pages open as a list of conclusions.
-   Each h3 directly inside section#process is a headline that states the result; everything after
+/* The background, research and process chapters on case pages open as a list of conclusions,
+   so a reader can skim the headlines (December 2026: background and research joined after user testing
+   said the pages were a lot of text). Each h3 directly inside one of them is a headline that states the result; everything after
    it, up to the next h3, folds into a body that opens when the headline is clicked.
    A button above the first headline opens or closes all of them.
    Folded bodies use hidden="until-found", so find in page still reaches the text and opens it.
    Links to anything inside a fold (#id) open that fold first.
    Without JavaScript nothing folds. */
 (function () {
-  var sections = document.querySelectorAll('section#process');
+  /* var sections = document.querySelectorAll('section#process'); */
+  var sections = document.querySelectorAll('section#brief, section#background, section#research, section#process');
   if (!sections.length) return;
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var untilFound = 'onbeforematch' in document.body;

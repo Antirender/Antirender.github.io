@@ -297,6 +297,7 @@
   document.querySelectorAll('.lang-sel').forEach(function (s) {
     s.addEventListener('change', function () { applyLang(s.value); });
   });
-  try { var sl = localStorage.getItem('siteLang'); if (sl && sl !== 'en' && COMMON[sl]) applyLang(sl); } catch (_) {}
+  /* no saved choice yet: follow the visitor's system language */
+  try { var sl = localStorage.getItem('siteLang') || (function(){var L=navigator.languages||[navigator.language||''];for(var i=0;i<L.length;i++){var l=(L[i]||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))return'zh-TW';if(l.indexOf('zh')===0)return'zh-CN';var b=l.slice(0,2);if(b==='en'||b==='ja'||b==='fr'||b==='de')return b;}return'en';})(); if (sl && sl !== 'en' && COMMON[sl]) applyLang(sl); } catch (_) {}
   window.siteI18n = { apply: applyLang, refresh: function () { applyLang(currentLang); }, current: function () { return currentLang; } };
 })();
