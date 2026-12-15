@@ -28,3 +28,5 @@ body :is(p,li,figcaption,td,dd,blockquote):not(footer *,header *,nav *,.hero-met
   .theme-toggle.tt-swap{animation:none}
   .mo img.im-wait{clip-path:none}
 }
+/* scramble text (assets/scramble.js): the passing glyphs take the link colour */
+.sc-g{color:var(--accent)}

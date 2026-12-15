@@ -122,7 +122,8 @@
         </a>
 
         <a class="card" href="work/nightmare-hub.html">
-          <div class="card-media"><img width="800" height="500" src="work/nightmare-hub/card-800.webp" alt="Trafalgar Labyrinth key art: a golden thread through a Greek labyrinth" data-i18n-alt="alt.nh" loading="lazy"></div>
+          <!-- <div class="card-media"><img width="800" height="500" src="work/nightmare-hub/card-800.webp" alt="Trafalgar Labyrinth key art: a golden thread through a Greek labyrinth" data-i18n-alt="alt.nh" loading="lazy"></div>  until December 2026: that cover carried the team name, Nightmare Escape, which is also the title of the visual novel -->
+          <div class="card-media"><img width="800" height="500" src="work/nightmare-hub/key-art-wide-800w.webp" alt="Trafalgar Labyrinth key art: a golden thread through a Greek labyrinth" data-i18n-alt="alt.nh" loading="lazy"></div>
           <div class="card-body">
             <!-- <span class="eyebrow" data-i18n="card.eye">Case study</span> -->
             <span class="card-cat" data-i18n="card.nh.cat">Interactive narrative · Web + AR/VR</span>
@@ -1153,6 +1154,7 @@ de: {
   <!-- <script src="assets/collapse.js"></script>  no fold buttons left on this page -->
   <script src="assets/theme-fade.js"></script>
   <script src="assets/music-player.js"></script>
+  <script src="assets/scramble.js"></script>
   <script>
 /* ===== Persona swap (moved from about.html) =====
    Text keys are swapped between the "hero.*" (designer) and "ar.*" (Antirender) i18n prefixes,
@@ -1171,8 +1173,10 @@ de: {
   };
   var primaryId='outer', swapping=false;
   function secondaryId(){return primaryId==='outer'?'inner':'outer';}
-  function applyState(){
+  /* part: 'text' changes only the words and links, 'img' only the two pictures, nothing both */
+  function applyState(part){
     var p=identities[primaryId], s=identities[secondaryId()];
+    if(part!=='img'){
     heroText.querySelectorAll('[data-i18n]').forEach(function(el){
       var k=el.getAttribute('data-i18n');
       el.setAttribute('data-i18n',p.prefix+k.slice(k.indexOf('.')+1));
@@ -1183,12 +1187,15 @@ de: {
     cta1.href=p.cta1; cta2.href=p.cta2;
     if(p.cta2dl){cta2.setAttribute('download','');cta2.removeAttribute('target');cta2.removeAttribute('rel');}
     else{cta2.removeAttribute('download');cta2.target='_blank';cta2.rel='noopener';}
+    }
+    if(part!=='text'){
     imgPrimary.src=p.img; imgPrimary.alt=p.alt;
     imgSecondary.src=s.img; imgSecondary.alt=s.alt;
+    }
   }
   function doSwap(){
     if(swapping)return; swapping=true;
-    heroText.classList.add('swapping');
+    /* heroText.classList.add('swapping');  until December 2026 the words faded out and back in; they now scramble (below) */
     var cs=getComputedStyle(figPrimary), priLeft=cs.left, priH=cs.height;
     cs=getComputedStyle(figSecondary); var secLeft=cs.left, secH=cs.height;
     var backOp=getComputedStyle(figSecondary).opacity, backFilter=getComputedStyle(figSecondary).filter;
@@ -1196,10 +1203,24 @@ de: {
     figSecondary.style.left=priLeft;figSecondary.style.height=priH;figSecondary.style.opacity='1';figSecondary.style.filter='none';
     /* change the stacking halfway, when the two figures pass each other, so neither one pops in front */
     setTimeout(function(){figPrimary.style.zIndex='1';figSecondary.style.zIndex='2';},200);
+    /* the words scramble from this identity into the other while the figures pass each other
+       (assets/scramble.js); the block keeps its taller height until every line has settled */
+    var els=[].slice.call(heroText.querySelectorAll('[data-i18n]')), swb=document.getElementById('heroSwitch');
+    if(swb)els.push(swb);
+    var before=els.map(function(el){return el.textContent;}), h0=heroText.offsetHeight;
+    primaryId=secondaryId(); applyState('text');
+    var after=els.map(function(el){return el.textContent;});
+    heroText.style.minHeight=Math.max(h0,heroText.offsetHeight)+'px';
+    var left=els.length;
+    function settled(){if(--left<=0)heroText.style.minHeight='';}
+    els.forEach(function(el,i){
+      if(window.scrambleText)window.scrambleText(el,after[i],{from:before[i],done:settled});else settled();
+    });
     setTimeout(function(){
       figPrimary.style.cssText='transition:none'; figSecondary.style.cssText='transition:none';
-      primaryId=secondaryId(); applyState();
-      heroText.classList.remove('swapping');
+      /* primaryId=secondaryId(); applyState();  the words changed at the start of the swap (above) */
+      applyState('img');
+      /* heroText.classList.remove('swapping'); */
       requestAnimationFrame(function(){figPrimary.style.cssText='';figSecondary.style.cssText='';swapping=false;});
     },420);
   }

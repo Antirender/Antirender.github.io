@@ -175,6 +175,8 @@ html:has(.chapter-nav){scroll-behavior:smooth;scroll-padding-top:calc(var(--head
 .content .chapter>.chapter-title+h3{margin-top:1.25rem}
 /* Chinese and Japanese headings wrap only between phrases (marked with <wbr> in the HTML), so a word never splits across lines */
 .content .chapter>.chapter-title [data-lang=zh],.content .chapter>.chapter-title [data-lang=tw],.content .chapter>.chapter-title [data-lang=ja]{word-break:keep-all;overflow-wrap:anywhere}
+/* the same phrase breaks for subheadings and the one-sentence finding (December 2026) */
+h3>[data-lang=zh],h3>[data-lang=tw],h3>[data-lang=ja],.cs-take-t>[data-lang=zh],.cs-take-t>[data-lang=tw],.cs-take-t>[data-lang=ja]{word-break:keep-all;overflow-wrap:anywhere}
 .content .chapter-title::before{content:none}
 .content .chapter:first-child .chapter-title{margin-top:1.75rem;padding-top:0;border-top:0}
 .content .chapter-lede{font-size:clamp(1.05rem,1rem + .35vw,1.22rem);line-height:1.55;color:var(--ink);margin:0 0 1.25rem}
@@ -207,7 +209,10 @@ html:has(.chapter-nav){scroll-behavior:smooth;scroll-padding-top:calc(var(--head
 .cs-take{margin:1.6rem 0 1.9rem;max-width:36em;display:flex;flex-direction:column;gap:.45rem}
 .cs-take-l{font-size:.86rem;font-weight:700;color:var(--muted)}
 .cs-take-t{font-size:clamp(1.2rem,2.3vw,1.5rem);font-weight:650;line-height:1.42;color:var(--ink)}
-.cs-take mark{color:inherit;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--accent) 32%,transparent) 58%);padding:0 .05em}
+/* .cs-take mark{color:inherit;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--accent) 32%,transparent) 58%);padding:0 .05em}
+   until December 2026: that band was the lower part of the line box, which hangs below the baseline, worst in Chinese and Japanese.
+   A thick underline pulled up over the letters sits on the baseline in every font. */
+.cs-take mark{color:inherit;background:none;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 30%,transparent);text-decoration-thickness:.42em;text-underline-offset:-.34em;text-decoration-skip-ink:none}
 .cs-take-a{align-self:flex-start;font-size:.92rem;font-weight:650}
 
 /* ===== Motion (assets/motion.js) ===== */
