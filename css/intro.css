@@ -12,4 +12,6 @@ h1,h2,h3,.step-tag,.skip-link{font-family:var(--font-head)}
 /* the name is the page heading */
 .scroll-visual .center-text h1{font-size:clamp(1.5rem,3vw,2.5rem);font-weight:800;margin:0 0 .3rem;transition:all .5s ease}
 .scroll-visual[data-step="0"] .center-text h1{opacity:.4}
+/* with reduced motion the name does not wait for the scroll: it rests fully opaque (40% was 2.4:1 in light mode) */
+@media (prefers-reduced-motion:reduce){.scroll-visual .center-text h1,.scroll-visual[data-step="0"] .center-text h1{opacity:1;transition:none}}
 .scroll-visual[data-step="4"] .center-text h1{color:var(--accent)}

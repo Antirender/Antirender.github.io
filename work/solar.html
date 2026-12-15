@@ -262,7 +262,7 @@
   <script src="../assets/motion.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
   <header class="site-header" id="siteHeader">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html">Yiyang Zhang <small>Interaction Design</small></a>
@@ -1773,8 +1773,12 @@
   </footer>
 
   <!-- Lightbox -->
+  <!-- until December 2026 both labels stayed English in every language:
   <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
     <button class="lb-close" id="lbClose" type="button" aria-label="Close">&times;</button>
+  -->
+  <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" data-alt-zh="图片查看器" data-alt-tw="圖片檢視器" data-alt-ja="画像ビューア" data-alt-fr="Visionneuse d’images" data-alt-de="Bildansicht" hidden>
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close" data-alt-zh="关闭" data-alt-tw="關閉" data-alt-ja="閉じる" data-alt-fr="Fermer" data-alt-de="Schließen">&times;</button>
     <picture><source id="lbSrc" type="image/avif"><img id="lbImg" src="" alt=""></picture>
     <div class="lb-cap" id="lbCap"></div>
   </div>

@@ -43,6 +43,8 @@
 
 /* ===== 3. Language ===== */
 var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
+/* the skip link speaks the page language too, with the homepage's words (site.js COMMON 'skip'), December 2026 */
+T.en.skip='Skip to content';T['zh-CN'].skip='\u8df3\u5230\u6b63\u6587';T['zh-TW'].skip='\u8df3\u5230\u6b63\u6587';T.ja.skip='\u672c\u6587\u3078\u79fb\u52d5';T.fr.skip='Aller au contenu';T.de.skip='Zum Inhalt springen';
 function applyLang(l){
   var d=T[l]||T.en;
   document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});

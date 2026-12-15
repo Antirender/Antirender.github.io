@@ -28,7 +28,7 @@
   <script>/* theme before the first paint: a saved choice, else the system setting */try{var t=localStorage.getItem('siteTheme');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t)}catch(_){}</script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
   <header class="site-header" id="siteHeader">
     <div class="wrap header-inner">
       <a class="brand" href="index.html">Yiyang Zhang <small>Interaction Design</small></a>
@@ -562,6 +562,8 @@ de:{
 'about.contact':'Kontakt'
 }
 };
+/* the skip link speaks the page language too, with the homepage's words (site.js COMMON 'skip'), December 2026 */
+T.en.skip='Skip to content';T['zh-CN'].skip='\u8df3\u5230\u6b63\u6587';T['zh-TW'].skip='\u8df3\u5230\u6b63\u6587';T.ja.skip='\u672c\u6587\u3078\u79fb\u52d5';T.fr.skip='Aller au contenu';T.de.skip='Zum Inhalt springen';
 var _curLang='en';
 function applyLang(lang){
   var dict=T[lang]||T.en;_curLang=lang;

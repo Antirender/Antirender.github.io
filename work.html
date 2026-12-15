@@ -25,6 +25,13 @@
   <link rel="stylesheet" href="css/effects.css">
   <link rel="stylesheet" href="css/site.css">
   <style>.card-lock{display:inline-block;vertical-align:-2px;margin-left:.3rem}</style>
+  <style>/* client work (December 2026): each version card has a Preview button and an Open link side by side, each at least 44px tall */
+  .version-acts{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.5rem}
+  .version .version-pick,.version .version-open{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0;border-radius:10px;font-size:.84rem;font-weight:700;line-height:1.2}
+  .version .version-pick{padding:.5rem .95rem;border:1px solid var(--border);background:var(--bg);color:var(--ink);cursor:pointer}
+  .version .version-pick:hover{border-color:var(--accent);color:var(--accent)}
+  .version .version-pick[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-blue)}
+  .version .version-open{padding:.5rem .55rem;color:var(--accent)}</style>
   <script src="assets/motion.js"></script>
 </head>
 <body>
@@ -467,6 +474,7 @@
             <div class="preview-label" id="cwLabel" data-i18n="cw.liveFinal" data-i18n-v="V3">Live preview: V3 (Final)</div>
           </div>
           <div class="version-list">
+            <!-- until December 2026 each version was one button with its Open link nested inside it; a keyboard reached the link inside the button and screen readers read them as one control, so each card now has a Preview button and an Open link side by side (below)
             <button class="version" type="button" data-src="pinzuo/index.html" data-label="V1">
               <b data-i18n="w.cw.1">V1: Foundation</b>
               <span data-i18n="w.cw.1d">Information architecture, visual identity and bilingual layout.</span>
@@ -482,6 +490,31 @@
               <span data-i18n="w.cw.3d">Finalised content, polished visuals, cross-disciplinary brand story.</span>
               <a href="pinzuoV3/index.html" target="_blank" rel="noopener" data-i18n="btn.open" data-i18n-v="V3">Open V3 ↗</a>
             </button>
+            -->
+            <div class="version" data-src="pinzuo/index.html" data-label="V1">
+              <b data-i18n="w.cw.1">V1: Foundation</b>
+              <span data-i18n="w.cw.1d">Information architecture, visual identity and bilingual layout.</span>
+              <div class="version-acts">
+                <button class="version-pick" type="button" aria-pressed="false" aria-controls="cwPreview" data-i18n="cw.pick" data-i18n-v="V1">Preview V1</button>
+                <a class="version-open" href="pinzuo/index.html" target="_blank" rel="noopener" data-i18n="btn.open" data-i18n-v="V1">Open V1 ↗</a>
+              </div>
+            </div>
+            <div class="version" data-src="pinzuoV2/index.html" data-label="V2">
+              <b data-i18n="w.cw.2">V2: Hierarchy</b>
+              <span data-i18n="w.cw.2d">Navigation flow, section rhythm and content scanability.</span>
+              <div class="version-acts">
+                <button class="version-pick" type="button" aria-pressed="false" aria-controls="cwPreview" data-i18n="cw.pick" data-i18n-v="V2">Preview V2</button>
+                <a class="version-open" href="pinzuoV2/index.html" target="_blank" rel="noopener" data-i18n="btn.open" data-i18n-v="V2">Open V2 ↗</a>
+              </div>
+            </div>
+            <div class="version active" data-src="pinzuoV3/index.html" data-label="V3" data-final>
+              <b data-i18n="w.cw.3">V3: Final</b>
+              <span data-i18n="w.cw.3d">Finalised content, polished visuals, cross-disciplinary brand story.</span>
+              <div class="version-acts">
+                <button class="version-pick" type="button" aria-pressed="true" aria-controls="cwPreview" data-i18n="cw.pick" data-i18n-v="V3">Preview V3</button>
+                <a class="version-open" href="pinzuoV3/index.html" target="_blank" rel="noopener" data-i18n="btn.open" data-i18n-v="V3">Open V3 ↗</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -842,6 +875,7 @@ en: {
 'w.tv':'3D and VFX practice',
 'w.tv.sub':'Maya, Redshift and Nuke, one skill at a time',
 'card.view':'View project →',
+'cw.pick':'Preview {v}',
 'cw.live':'Live preview: {v}',
 'cw.liveFinal':'Live preview: {v} (Final)'
 },
@@ -980,6 +1014,7 @@ en: {
 'w.client.eye':'品作设计（南京）有限公司',
 'w.client.h':'企业官网：设计与开发',
 'w.client.iframe':'品作设计：实时预览',
+'cw.pick':'预览 {v}',
 'cw.live':'实时预览：{v}',
 'cw.liveFinal':'实时预览：{v}（最终版）',
 'w.cw.1':'V1：基础',
@@ -1212,6 +1247,7 @@ en: {
 'w.client.eye':'品作設計（南京）有限公司',
 'w.client.h':'企業官網：設計與開發',
 'w.client.iframe':'品作設計：即時預覽',
+'cw.pick':'預覽 {v}',
 'cw.live':'即時預覽：{v}',
 'cw.liveFinal':'即時預覽：{v}（最終版）',
 'w.cw.1':'V1：基礎',
@@ -1450,6 +1486,7 @@ ja: {
 'w.client.eye':'品作設計（南京）有限公司 · Pinzuo Design',
 'w.client.h':'コーポレートサイト：デザインと開発',
 'w.client.iframe':'品作設計：ライブプレビュー',
+'cw.pick':'{v} をプレビュー',
 'cw.live':'ライブプレビュー：{v}',
 'cw.liveFinal':'ライブプレビュー：{v}（最終版）',
 'w.cw.1':'V1：基盤',
@@ -1685,6 +1722,7 @@ fr: {
 'w.client.eye':'Pinzuo Design (Nankin) Co., Ltd. · 品作设计',
 'w.client.h':'Site institutionnel : design et développement',
 'w.client.iframe':'Pinzuo Design : aperçu en direct',
+'cw.pick':'Aperçu de {v}',
 'cw.live':'Aperçu en direct : {v}',
 'cw.liveFinal':'Aperçu en direct : {v} (finale)',
 'w.cw.1':'V1 : Fondations',
@@ -1920,6 +1958,7 @@ de: {
 'w.client.eye':'Pinzuo Design (Nanjing) Co., Ltd. · 品作设计',
 'w.client.h':'Unternehmenswebsite: Design & Entwicklung',
 'w.client.iframe':'Pinzuo Design: Live-Vorschau',
+'cw.pick':'Vorschau {v}',
 'cw.live':'Live-Vorschau: {v}',
 'cw.liveFinal':'Live-Vorschau: {v} (Endfassung)',
 'w.cw.1':'V1: Grundlage',

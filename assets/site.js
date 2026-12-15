@@ -118,7 +118,9 @@
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
         var want = chip.getAttribute('data-filter');
-        chips.forEach(function (c) { c.classList.toggle('active', c === chip); });
+        /* chips.forEach(function (c) { c.classList.toggle('active', c === chip); });  until December 2026 only the look changed */
+        /* the chosen chip is pressed for screen readers too, like the Quick look and Full read buttons */
+        chips.forEach(function (c) { c.classList.toggle('active', c === chip); c.setAttribute('aria-pressed', String(c === chip)); });
         if (rail) { if (ready) toTop(); centre(chip); }
         function keep(el) { return want === 'all' || (el.getAttribute('data-cat') || '').split(/\s+/).indexOf(want) !== -1; }
         /* cards that stay slide to their new place; cards that leave fade first; new ones fade in */
@@ -196,6 +198,7 @@
         });
       };
     }
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.classList.contains('active'))); });
     /* open with the filter named in the address, if any */
     var start = null;
     try { start = new URL(location.href).searchParams.get('cat'); } catch (_) {}
@@ -208,11 +211,31 @@
   if (iframe) {
     var label = document.getElementById('cwLabel');
     var vers = document.querySelectorAll('.version[data-src]');
+    /* until December 2026 the whole card was a button with the Open link inside it:
     vers.forEach(function (v) {
       v.addEventListener('click', function (e) {
         if (e.target.closest('a')) return;
         vers.forEach(function (b) { b.classList.remove('active'); });
         v.classList.add('active');
+        iframe.src = v.getAttribute('data-src');
+        if (label) {
+          label.setAttribute('data-i18n', v.hasAttribute('data-final') ? 'cw.liveFinal' : 'cw.live');
+          label.setAttribute('data-i18n-v', v.getAttribute('data-label'));
+          translate(label, dict(currentLang));
+        }
+      });
+    });
+    */
+    /* each card now has a Preview button and an Open link side by side: the button (or a click on the rest
+       of the card) switches the preview and is pressed while its version shows; the link only opens a tab */
+    vers.forEach(function (v) {
+      v.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;
+        vers.forEach(function (b) {
+          b.classList.toggle('active', b === v);
+          var pick = b.querySelector('.version-pick');
+          if (pick) pick.setAttribute('aria-pressed', String(b === v));
+        });
         iframe.src = v.getAttribute('data-src');
         if (label) {
           label.setAttribute('data-i18n', v.hasAttribute('data-final') ? 'cw.liveFinal' : 'cw.live');
