@@ -170,7 +170,11 @@ html:has(.chapter-nav){scroll-behavior:smooth;scroll-padding-top:calc(var(--head
 @media(max-width:420px){.chapter-nav{gap:.3rem}.chapter-nav a{padding:.32rem .6rem;font-size:.82rem}}
 .chapter{scroll-margin-top:118px}
 /* .chapter> lifts this rule above ".content h2:first-child", which used to cancel the gap and the rule between chapters (December 2026) */
-.content .chapter>.chapter-title{font-size:clamp(1.65rem,1.3rem + 1.3vw,2.2rem);font-weight:800;letter-spacing:-.01em;margin:3.25rem 0 .55rem;padding-top:2rem;border-top:2px solid var(--ink);counter-increment:none}
+/* each chapter now opens with one sentence that says its point; the tab bar above already names the chapter (December 2026) */
+.content .chapter>.chapter-title{font-size:clamp(1.35rem,1.12rem + 1vw,1.8rem);line-height:1.25;font-weight:800;letter-spacing:-.01em;margin:3.25rem 0 1rem;padding-top:2rem;border-top:2px solid var(--ink);counter-increment:none}
+.content .chapter>.chapter-title+h3{margin-top:1.25rem}
+/* Chinese and Japanese headings wrap only between phrases (marked with <wbr> in the HTML), so a word never splits across lines */
+.content .chapter>.chapter-title [data-lang=zh],.content .chapter>.chapter-title [data-lang=tw],.content .chapter>.chapter-title [data-lang=ja]{word-break:keep-all;overflow-wrap:anywhere}
 .content .chapter-title::before{content:none}
 .content .chapter:first-child .chapter-title{margin-top:1.75rem;padding-top:0;border-top:0}
 .content .chapter-lede{font-size:clamp(1.05rem,1rem + .35vw,1.22rem);line-height:1.55;color:var(--ink);margin:0 0 1.25rem}
