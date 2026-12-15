@@ -56,7 +56,9 @@ function applyLang(l){
   document.querySelectorAll('[data-alt-zh]').forEach(function(el){var a=el.tagName==='IMG'?'alt':'aria-label';if(!el.hasAttribute('data-alt-en'))el.setAttribute('data-alt-en',el.getAttribute(a));el.setAttribute(a,(ak&&el.getAttribute('data-alt-'+ak))||el.getAttribute('data-alt-en'));});
   document.querySelectorAll('[data-t-zh]').forEach(function(el){if(!el.hasAttribute('data-t-en'))el.setAttribute('data-t-en',el.textContent);el.textContent=(ak&&el.getAttribute('data-t-'+ak))||el.getAttribute('data-t-en');});
   if(window.demoRefresh)window.demoRefresh();
-  if(window.solarRefresh)window.solarRefresh();
+  /* if(window.solarRefresh)window.solarRefresh();  until December 2026 the charts were redrawn in the same task, so the new language waited for them */
+  /* the charts redraw after the next paint: the new language shows first. solarQueued keeps the page's own fallback from drawing twice */
+  if(window.solarRefresh&&!window.solarQueued){window.solarQueued=true;requestAnimationFrame(function(){requestAnimationFrame(function(){window.solarQueued=false;window.solarRefresh();});});}
   try{localStorage.setItem('siteLang',l);}catch(_){}
 }
 document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});

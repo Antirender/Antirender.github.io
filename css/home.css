@@ -1,0 +1,60 @@
+/* ===== Home page only (December 2026), after teacher feedback =====
+   Loaded after site.css on index.html. site.css and motion.js stay as they are; every home page
+   change lives here, so removing this one link brings the old look back.
+   1. Buttons: the main button is blue, pink steps back to a supporting colour.
+   2. Portraits: the front figure fades out at the bottom over a pale blue backlight, and the other
+      identity waits behind it as a dark silhouette, so the hero no longer reads as two stacked photos.
+   3. Work cards: no border, no fill and no frame round the picture; the pictures are bigger.
+      Music tracks lose their outer box and the contact band its outline. */
+
+/* 1. Buttons. Light: white on deep blue (5.2:1), darker blue on hover (9.3:1).
+   Dark: navy on sky blue (7.6:1), paler blue on hover. The outline button turns pink on hover. */
+.btn{background:var(--accent);border-color:var(--accent);color:var(--on-blue)}
+.btn:hover{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--on-blue)}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-outline:hover{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--on-accent)}
+
+/* 2. Portraits */
+:root{--hero-glow:rgba(0,150,214,.3);--hero-shade:.3}
+:root[data-theme="dark"]{--hero-glow:rgba(0,183,234,.3);--hero-shade:.72}
+/* the backlight: a soft pale blue oval behind both figures (the hero clips it, so a phone never scrolls sideways) */
+.hero{overflow-x:clip}
+.hero-figures::before{content:"";position:absolute;left:-16%;right:-12%;top:2%;bottom:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 58% 62% at 44% 62%,var(--hero-glow) 0%,transparent 72%)}
+/* both photos fade out toward the bottom and toward the right, where they were cut, so no straight edge shows;
+   the persona swap moves the figures and the fade goes with them */
+.hero-fig img{
+  -webkit-mask-image:linear-gradient(to bottom,#000 52%,transparent 95%),linear-gradient(to left,transparent 0,#000 20%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,#000 52%,transparent 95%),linear-gradient(to left,transparent 0,#000 20%);
+  mask-composite:intersect}
+/* the other identity: a dark silhouette until hovered; the swap animation reads these values and
+   turns the front figure into the silhouette while the back one comes forward in colour */
+.hero-fig-secondary{opacity:var(--hero-shade);filter:brightness(0)}
+.hero-fig-secondary:hover{opacity:.9;filter:none}
+
+/* 3. Work cards on this page */
+.card{background:none;border:0;border-radius:0;overflow:visible}
+a.card:hover,a.card:focus-visible{transform:none;box-shadow:none}
+.card-media{padding:0;border-radius:var(--radius);overflow:hidden;transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-1) var(--ease)}
+.card-media img{border-radius:0;box-shadow:none}
+a.card:hover .card-media,a.card:focus-visible .card-media{transform:translateY(-3px);box-shadow:0 14px 30px var(--shadow)}
+.card-body{padding:.95rem 0 0}
+a.card:hover h3,a.card:focus-visible h3{color:var(--accent)}
+.card-body h3{transition:color var(--dur-1) var(--ease)}
+/* selected work: two columns instead of three, the first case study across the full width */
+@media(min-width:681px){
+  #work>.wrap>.card-grid.reveal{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,40px);row-gap:clamp(28px,4vw,52px)}
+  #work>.wrap>.card-grid.reveal>.card:first-child{grid-column:1/-1}
+}
+@media(min-width:821px){
+  #work>.wrap>.card-grid.reveal>.card:first-child{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(22px,3.4vw,48px);align-items:center}
+  #work>.wrap>.card-grid.reveal>.card:first-child .card-body{padding:0}
+  #work>.wrap>.card-grid.reveal>.card:first-child h3{font-size:clamp(1.3rem,.9rem + 1vw,1.65rem)}
+  #work>.wrap>.card-grid.reveal>.card:first-child p{font-size:1rem}
+}
+/* music: each track was a box inside a box; the outer box goes, the player keeps its one frame */
+.track-card{background:none;border:0;border-radius:0;padding:0}
+/* contact: the band keeps its tint, without the outline */
+.cta{border-color:transparent}
+@media(prefers-reduced-motion:reduce){.card-media{transition:none}a.card:hover .card-media,a.card:focus-visible .card-media{transform:none}}

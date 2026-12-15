@@ -4,6 +4,7 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Solar + Storage for AI Compute | Yiyang Zhang</title>
+  <script>/* the saved language is set on <html> before the first paint: case pages show it at once, pages translated by script switch their text when it runs (December 2026) */(function(){try{var l=localStorage.getItem('siteLang');if(!l){var L=navigator.languages||[navigator.language||''];for(var i=0;i<L.length&&!l;i++){var s=(L[i]||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(s))l='zh-TW';else if(s.indexOf('zh')===0)l='zh-CN';else if(/^(en|ja|fr|de)/.test(s))l=s.slice(0,2);}}if(l&&/^(en|zh-CN|zh-TW|ja|fr|de)$/.test(l))document.documentElement.setAttribute('lang',{'zh-CN':'zh-Hans','zh-TW':'zh-Hant'}[l]||l);}catch(_){}})();</script>
   <meta name="description" content="A 49 kWp solar array and 180 kWh battery bank on a rented farmhouse roof in Liuhe, Nanjing, built to power AI pretraining and inference, with surplus power shared with the farm and the village."/>
   <link rel="canonical" href="https://antirender.github.io/work/solar.html"/>
   <meta property="og:type" content="article"/>
@@ -2531,7 +2532,8 @@
      until December 2026 the charts were drawn here in English and again moments later, when case.js applied the saved language.
      case.js now draws them once, in the right language; the listener below is the fallback if case.js never runs. */
   var drawn = false;
-  document.addEventListener('DOMContentLoaded', function () { if (!drawn) refresh(); });
+  /* document.addEventListener('DOMContentLoaded', function () { if (!drawn) refresh(); });  until December 2026, when case.js drew in the same task */
+  document.addEventListener('DOMContentLoaded', function () { if (!drawn && !window.solarQueued) refresh(); });
   /* var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { drawGen(); drawZones(); drawCells(); drawDaily(); }, 120); }); */
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { readWidths(); drawGen(); drawZones(); drawCells(); drawDaily(); CW = null; }, 120); });
   window.solarRefresh = refresh;

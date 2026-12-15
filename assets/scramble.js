@@ -82,7 +82,8 @@
 
   /* entrance: the music page headline settles out of noise, one line after the other */
   [].forEach.call(document.querySelectorAll('[data-scramble-in]'), function (el, k) {
-    scramble(el, el.textContent, { noise: true, duration: 750 + k * 250 });
+    /* scramble(el, el.textContent, { noise: true, duration: 750 + k * 250 });  until December 2026: 0.75 s and 1 s */
+    scramble(el, el.textContent, { noise: true, duration: 450 + k * 150 });
   });
 
   /* a language change rewrites the words; stop every scramble so none writes the old words back */
