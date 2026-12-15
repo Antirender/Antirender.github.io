@@ -24,28 +24,11 @@
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/effects.css">
   <link rel="stylesheet" href="style.css">
-  <style>
-    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
-    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
-    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
-    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
-    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
-    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
-    html:not([lang="de"]) [data-lang="de"]{display:none!important}
-    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
-    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
-  </style>
+  <!-- Language rules: moved to style.css in December 2026 -->
   <style>
     /* Latest version */
     .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
     @media(max-width:560px){.project-hero .meta{grid-template-columns:1fr}}
-    .content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
-    .content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}
-    .content ol.parts{margin:1rem 0 1.5rem}
-    .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr))}
-    @media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:560px){.content ol.parts.parts--three,.content ol.parts.parts--two{grid-template-columns:1fr}}
     .sc-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem}
     .sc-figs--narrow{max-width:680px}
     .sc-fig{margin:0}
@@ -136,11 +119,12 @@
         <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">UX research, interaction design, coded prototype</span><span data-lang="zh">UX 研究、交互设计、代码原型</span><span data-lang="tw">UX 研究、互動設計、程式原型</span><span data-lang="ja">UX リサーチ、インタラクションデザイン、コードによるプロトタイプ</span><span data-lang="fr">Recherche UX, design d’interaction, prototype codé</span><span data-lang="de">UX-Research, Interaction Design, programmierter Prototyp</span></span>
         <span><strong><span data-lang="en">Methods</span><span data-lang="zh">方法</span><span data-lang="tw">方法</span><span data-lang="ja">手法</span><span data-lang="fr">Méthodes</span><span data-lang="de">Methoden</span></strong> <span data-lang="en">Heuristic evaluation, comparative analysis, interviews, diary study, user testing</span><span data-lang="zh">启发式评估、竞品对比、访谈、日记研究、用户测试</span><span data-lang="tw">啟發式評估、競品比較、訪談、日記研究、使用者測試</span><span data-lang="ja">ヒューリスティック評価、比較分析、インタビュー、日記調査、ユーザーテスト</span><span data-lang="fr">Évaluation heuristique, analyse comparative, entretiens, étude de journal, tests utilisateurs</span><span data-lang="de">Heuristische Evaluation, Vergleichsanalyse, Interviews, Tagebuchstudie, Nutzertests</span></span>
         <span><strong><span data-lang="en">Course</span><span data-lang="zh">课程</span><span data-lang="tw">課程</span><span data-lang="ja">授業</span><span data-lang="fr">Cours</span><span data-lang="de">Kurs</span></strong> <span data-lang="en">DESN 10799, Winter 2025</span><span data-lang="zh">DESN 10799，2025 年冬季学期</span><span data-lang="tw">DESN 10799，2025 年冬季學期</span><span data-lang="ja">DESN 10799、2025 年冬学期</span><span data-lang="fr">DESN 10799, hiver 2025</span><span data-lang="de">DESN 10799, Winter 2025</span></span>
-        <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">A working web prototype in seven coded versions, from a cookie manager to the final privacy flow</span><span data-lang="zh">七个代码版本的可运行网页原型，从 Cookie 管理器一路做到最终的隐私流程</span><span data-lang="tw">七個程式版本的可執行網頁原型，從 Cookie 管理器一路做到最終的隱私流程</span><span data-lang="ja">Cookie 管理画面から最終的なプライバシーフローまで、7 つのコード版を重ねた動く Web プロトタイプ</span><span data-lang="fr">Un prototype web fonctionnel en sept versions codées, d’un gestionnaire de cookies au parcours de confidentialité final</span><span data-lang="de">Ein funktionierender Web-Prototyp in sieben programmierten Versionen, vom Cookie-Manager bis zum finalen Datenschutz-Ablauf</span></span>
+        <!-- Outcome row, December 2026: dropped because the summary above and the finding below say the same: <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">A working web prototype in seven coded versions, from a cookie manager to the final privacy flow</span><span data-lang="zh">七个代码版本的可运行网页原型，从 Cookie 管理器一路做到最终的隐私流程</span><span data-lang="tw">七個程式版本的可執行網頁原型，從 Cookie 管理器一路做到最終的隱私流程</span><span data-lang="ja">Cookie 管理画面から最終的なプライバシーフローまで、7 つのコード版を重ねた動く Web プロトタイプ</span><span data-lang="fr">Un prototype web fonctionnel en sept versions codées, d’un gestionnaire de cookies au parcours de confidentialité final</span><span data-lang="de">Ein funktionierender Web-Prototyp in sieben programmierten Versionen, vom Cookie-Manager bis zum finalen Datenschutz-Ablauf</span></span> -->
       </div>
       <p class="cs-read"><span data-lang="en">About 11 min read</span><span data-lang="zh">约 11 分钟读完</span><span data-lang="tw">約 11 分鐘讀完</span><span data-lang="ja">約 11 分で読めます</span><span data-lang="fr">Environ 11 min de lecture</span><span data-lang="de">Etwa 11 Min. Lesezeit</span><span aria-hidden="true"> · </span><a href="#outcome"><span data-lang="en">Jump to the outcome ↓</span><span data-lang="zh">直接看结果 ↓</span><span data-lang="tw">直接看結果 ↓</span><span data-lang="ja">結果へ移動 ↓</span><span data-lang="fr">Aller au résultat ↓</span><span data-lang="de">Zum Ergebnis ↓</span></a></p>
     </div>
 
+    <!-- Key result cards, replaced by one finding in December 2026 because three boxes read as a template:
     <section class="cs-keys-wrap" aria-label="Key results">
       <h2 class="cs-keys-h"><span data-lang="en">Key results</span><span data-lang="zh">关键结果</span><span data-lang="tw">關鍵結果</span><span data-lang="ja">主な成果</span><span data-lang="fr">Résultats clés</span><span data-lang="de">Wichtigste Ergebnisse</span></h2>
       <ul class="cs-keys">
@@ -149,6 +133,10 @@
         <li><b class="k"><span data-lang="en">3 layers</span><span data-lang="zh">3 层信息</span><span data-lang="tw">3 層資訊</span><span data-lang="ja">3 層の情報</span><span data-lang="fr">3 niveaux</span><span data-lang="de">3 Ebenen</span></b><span class="d"><span data-lang="en">glance, explain, detail: a label, one line, then the full policy</span><span data-lang="zh">一眼、解释、细节：标签、一句话，再到完整条款</span><span data-lang="tw">一眼、解釋、細節：標籤、一句話，再到完整條款</span><span data-lang="ja">ひと目、説明、詳細。ラベル、1 行、そして規約全文</span><span data-lang="fr">coup d’œil, explication, détail : une étiquette, une ligne, puis la politique complète</span><span data-lang="de">Blick, Erklärung, Detail: ein Label, eine Zeile, dann die ganze Richtlinie</span></span></li>
       </ul>
     </section>
+    -->
+    <p class="cs-take"><span class="cs-take-l"><span data-lang="en">What changed for users</span><span data-lang="zh">对用户的改变</span><span data-lang="tw">對使用者的改變</span><span data-lang="ja">利用者にとっての変化</span><span data-lang="fr">Ce qui change pour les gens</span><span data-lang="de">Was sich für Nutzer ändert</span></span>
+      <span class="cs-take-t"><span data-lang="en">Friends Only Location now takes <mark>one screen, down from five steps</mark>, and testers felt much clearer about how the app uses their location.</span><span data-lang="zh">“仅好友可见位置”<mark>从五步缩短到一个页面</mark>，测试者也说对应用怎样使用位置清楚多了。</span><span data-lang="tw">「僅好友可見位置」<mark>從五步縮短到一個頁面</mark>，測試者也說對應用程式怎樣使用位置清楚多了。</span><span data-lang="ja">「友だちのみに位置を表示」は<mark>5 ステップから 1 画面に</mark>減り、テスターもアプリが位置情報をどう使うかがずっとわかりやすくなったと答えました。</span><span data-lang="fr">La position pour les amis seulement <mark>tient sur un écran, contre cinq étapes avant</mark>, et les testeurs comprenaient bien mieux l’usage de leur position.</span><span data-lang="de">„Standort nur für Freunde“ <mark>braucht jetzt einen Screen, vorher fünf Schritte</mark>, und die Testpersonen verstanden viel besser, wie die App ihren Standort nutzt.</span></span>
+      <a class="cs-take-a" href="#location-test"><span data-lang="en">See the testing ↓</span><span data-lang="zh">看测试 ↓</span><span data-lang="tw">看測試 ↓</span><span data-lang="ja">テストを見る ↓</span><span data-lang="fr">Voir les tests ↓</span><span data-lang="de">Die Tests ansehen ↓</span></a></p>
     <div class="ver-toggle" role="group" aria-label="Page version"><button type="button" data-v="latest" aria-pressed="true"><span data-lang="en">Latest version</span><span data-lang="zh">最新版</span><span data-lang="tw">最新版</span><span data-lang="ja">最新版</span><span data-lang="fr">Version actuelle</span><span data-lang="de">Neue Fassung</span></button><button type="button" data-v="previous" aria-pressed="false"><span data-lang="en">Previous version</span><span data-lang="zh">上一版</span><span data-lang="tw">上一版</span><span data-lang="ja">前の版</span><span data-lang="fr">Version précédente</span><span data-lang="de">Vorherige Fassung</span></button></div>
 
 
@@ -350,7 +338,7 @@
         <p data-lang="ja">ハイファイ版では、色と Font Awesome のアイコンを加えました。スイッチのすぐ下に短い説明を置き、オプトインとオプトアウトの結果がすぐに分かるようにしています。「詳しく見る」リンクを開くと、利用規約やプライバシーポリシーの実際の抜粋が表示されます。両文書の簡略版は、プロジェクトの AI 利用記録にあるとおり、ChatGPT で原文を短くしてつくりました。</p>
         <p data-lang="fr">La version haute fidélité ajoutait couleurs et icônes Font Awesome. De courtes notes se placent juste sous les interrupteurs, pour voir aussitôt l’effet d’accepter ou de refuser. Un lien « En savoir plus » ouvre un extrait réel des conditions d’utilisation ou de la politique de confidentialité. Les versions simplifiées des deux documents ont été obtenues en raccourcissant les originaux avec ChatGPT, comme le consigne le journal d’IA du projet.</p>
         <p data-lang="de">Die High-Fidelity-Version brachte Farbe und Icons von Font Awesome. Kurze Hinweise stehen direkt unter den Schaltern, sodass die Wirkung von Zustimmen oder Ablehnen sofort sichtbar ist. Ein Link „Mehr erfahren“ öffnet einen echten Auszug aus Nutzungsbedingungen oder Datenschutzrichtlinie. Die vereinfachten Fassungen beider Dokumente entstanden, indem die Originale mit ChatGPT gekürzt wurden, wie das KI-Protokoll des Projekts festhält.</p>
-        <h3><span data-lang="en">Testers found location clearer, but asked for a step-by-step tutorial</span><span data-lang="zh">测试者觉得位置说明更清楚了，但要求一个分步教程</span><span data-lang="tw">測試者覺得位置說明更清楚了，但要求一個分步教學</span><span data-lang="ja">位置情報は分かりやすくなったが、ステップごとのチュートリアルを求められた</span><span data-lang="fr">Les testeurs comprenaient mieux la position, mais voulaient un tutoriel pas à pas</span><span data-lang="de">Testpersonen verstanden den Standort besser, wünschten aber ein Schritt-für-Schritt-Tutorial</span></h3>
+        <h3 id="location-test"><span data-lang="en">, but asked for a step-by-step tutorial</span><span data-lang="zh">测试者觉得位置说明更清楚了，但要求一个分步教程</span><span data-lang="tw">測試者覺得位置說明更清楚了，但要求一個分步教學</span><span data-lang="ja">位置情報は分かりやすくなったが、ステップごとのチュートリアルを求められた</span><span data-lang="fr">Les testeurs comprenaient mieux la position, mais voulaient un tutoriel pas à pas</span><span data-lang="de">Testpersonen verstanden den Standort besser, wünschten aber ein Schritt-für-Schritt-Tutorial</span></h3>
         <p data-lang="en">In testing, participants felt much clearer about how the app uses location and liked seeing the disappearing-content disclaimers from the first day. They also said the tutorial was unclear and asked for a step-by-step one. Version 7 answered with a three-step privacy tutorial (location, appearing in Find Friends, snaps and Memories), a confirmation that explains contact access once granted, and a “Try It Out” example of a permission request.</p>
         <p data-lang="zh">测试中，参与者对 App 如何使用位置清楚多了，也喜欢从第一天起就能看到关于阅后即焚内容的说明。同时他们说教程不够清楚，要求一个分步版本。版本 7 的回应是：三步隐私教程（位置、是否出现在“寻找好友”中、快照与回忆）、授权通讯录后说明用途的确认提示，以及“试一试”的权限请求示例。</p>
         <p data-lang="tw">測試中，參與者對 App 如何使用位置清楚多了，也喜歡從第一天起就能看到關於閱後即焚內容的說明。同時他們說教學不夠清楚，要求一個分步版本。版本 7 的回應是：三步隱私教學（位置、是否出現在「尋找好友」中、快照與回憶）、授權通訊錄後說明用途的確認提示，以及「試一試」的權限請求範例。</p>
@@ -703,26 +691,12 @@
   sel.addEventListener('change', function () { render(true); });
   window.demoRefresh = function () { render(false); };
 })();
-
-/* ===== Theme Toggle ===== */
-(function(){
-  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
-  function apply(t,save){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';if(save)try{localStorage.setItem(KEY,t);}catch(_){}}
-  var s;try{s=localStorage.getItem(KEY);}catch(_){}
-  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
-  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark',1);});
-  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
-})();
-/* ===== i18n ===== */
-var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
-function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('img[data-alt-zh]').forEach(function(im){if(!im.hasAttribute('data-alt-en'))im.setAttribute('data-alt-en',im.alt);im.alt=(ak&&im.getAttribute('data-alt-'+ak))||im.getAttribute('data-alt-en');});if(window.demoRefresh)window.demoRefresh();try{localStorage.setItem('siteLang',l);}catch(_){}}
-document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
-/* no saved choice yet: follow the visitor's system language */
-try{var _sl=localStorage.getItem('siteLang')||(function(){var L=navigator.languages||[navigator.language||''];for(var i=0;i<L.length;i++){var l=(L[i]||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))return'zh-TW';if(l.indexOf('zh')===0)return'zh-CN';var b=l.slice(0,2);if(b==='en'||b==='ja'||b==='fr'||b==='de')return b;}return'en';})();if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
   </script>
+<script src="../assets/case.js"></script>
 <script src="../assets/version-toggle.js"></script>
 <script src="../assets/chapter-nav.js"></script>
-<script src="../assets/fold.js"></script>
+<!-- <script src="../assets/fold.js"></script>  replaced by quick.js in December 2026 -->
+<script src="../assets/quick.js"></script>
 <script src="../assets/theme-fade.js"></script>
 </body>
 </html>

@@ -24,68 +24,9 @@
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/effects.css">
   <link rel="stylesheet" href="style.css">
-  <style>
-    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
-    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
-    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
-    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
-    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
-    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
-    html:not([lang="de"]) [data-lang="de"]{display:none!important}
-    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
-    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
-  </style>
-  <style>
-    /* Latest version: four chapters */
-    .cs-latest .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
-    @media(max-width:560px){.cs-latest .project-hero .meta{grid-template-columns:1fr}}
-    .content ol.parts{margin:1rem 0 1.5rem}
-    .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr))}
-    @media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:560px){.content ol.parts.parts--three,.content ol.parts.parts--two{grid-template-columns:1fr}}
-    .cs-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem;align-items:start}
-    .cs-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .cs-figs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .cs-figs--narrow{max-width:560px}
-    .cs-figs--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
-    @media(max-width:640px){.cs-figs--2{grid-template-columns:1fr}.cs-figs--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    .cs-fig{margin:0}
-    .cs-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
-    .cs-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
-    .cs-table{margin:1rem 0 1.5rem}
-    .cs-table table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
-    .cs-table th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
-    .cs-table td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
-    .cs-table td.k{font-weight:750;color:var(--ink);white-space:nowrap}
-    @media(max-width:640px){
-      .cs-table table,.cs-table tbody,.cs-table tr,.cs-table td{display:block;width:auto}
-      .cs-table thead{display:none}
-      .cs-table tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
-      .cs-table td{border:0;padding:.2rem 0}
-    }
-    .content blockquote.cs-quote{margin:1rem 0 1.25rem;padding:.8rem 1rem;border-left:3px solid var(--accent-2);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);font-size:.98rem;line-height:1.55}
-    .content blockquote.cs-quote p{margin:0}
-    .cs-flow{display:flex;gap:.4rem;align-items:stretch;margin:1rem 0 1.5rem}
-    .cs-flow .node{flex:1 1 0;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.65rem .7rem;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;line-height:1.45;color:var(--sub)}
-    .cs-flow .node b{color:var(--ink);font-size:.95rem}
-    .cs-flow .arr{align-self:center;flex:0 0 auto;font-size:1.1rem;font-weight:700;color:var(--muted)}
-    @media(max-width:760px){.cs-flow{flex-direction:column}.cs-flow .arr{transform:rotate(90deg);line-height:1}}
-    .cs-vers{list-style:none;padding:0;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
-    .content ol.cs-vers li{margin:0;max-width:none;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem}
-    .cs-vers b{color:var(--ink);font-size:.98rem}
-    .cs-vers .why{font-size:.9rem;color:var(--sub);line-height:1.5}
-    .cs-latest .links{margin-top:0}
-    .content .cs-note{font-size:.82rem;color:var(--muted);line-height:1.5}
-    .content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
-    .content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}
-  </style>
-  <style>
-    .cs-cover{margin:1.5rem 0 2rem}
-    .cs-cover img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--border)}
-    .cs-cover figcaption{font-size:.82rem;color:var(--muted);margin-top:.45rem;line-height:1.45}
-    .cs-vid video{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#000}
-  </style>
+  <!-- Language rules: moved to style.css in December 2026 -->
+  <!-- Chapter pieces shared by the case studies: moved to style.css in December 2026 -->
+  <!-- Cover and video frames: moved to style.css in December 2026 -->
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Surfacing in Redshift", "description": "Seven weeks of shading in Maya and Redshift: HDR image light, a bump-mapped cup, 4K texture sets on wood, Substance materials and a finished arcade room in three renders.", "url": "https://antirender.github.io/work/maya-surfacing.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/maya-surfacing/og.jpg"}</script>
   <script src="../assets/motion.js"></script>
 </head>
@@ -136,12 +77,12 @@
         <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">Shading, texturing and rendering</span><span data-lang="zh">着色、贴图和渲染</span><span data-lang="tw">著色、貼圖和算繪</span><span data-lang="ja">シェーディング、テクスチャ、レンダリング</span><span data-lang="fr">Shading, texturage et rendu</span><span data-lang="de">Shading, Texturierung und Rendering</span></span>
         <span><strong><span data-lang="en">Tools</span><span data-lang="zh">工具</span><span data-lang="tw">工具</span><span data-lang="ja">ツール</span><span data-lang="fr">Outils</span><span data-lang="de">Werkzeuge</span></strong> Maya · Redshift · Substance · Poly Haven</span>
         <span><strong><span data-lang="en">Timeline</span><span data-lang="zh">时间</span><span data-lang="tw">時間</span><span data-lang="ja">期間</span><span data-lang="fr">Durée</span><span data-lang="de">Zeitraum</span></strong> <span data-lang="en">Seven weeks, June to August 2023</span><span data-lang="zh">七周，2023 年 6 月至 8 月</span><span data-lang="tw">七週，2023 年 6 月至 8 月</span><span data-lang="ja">7 週間、2023 年 6〜8 月</span><span data-lang="fr">Sept semaines, juin à août 2023</span><span data-lang="de">Sieben Wochen, Juni bis August 2023</span></span>
-        <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">5 shading exercises · 3 final renders of the arcade room</span><span data-lang="zh">5 个材质练习 · 街机房 3 张最终渲染</span><span data-lang="tw">5 個材質練習 · 街機房 3 張最終算繪</span><span data-lang="ja">シェーディング課題 5 つ · アーケードの部屋の最終レンダー 3 枚</span><span data-lang="fr">5 exercices de shading · 3 rendus finaux de la salle</span><span data-lang="de">5 Shading-Übungen · 3 finale Renderings des Raums</span></span>
+        <!-- Outcome row, December 2026: dropped because the summary above and the finding below say the same: <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">5 shading exercises · 3 final renders of the arcade room</span><span data-lang="zh">5 个材质练习 · 街机房 3 张最终渲染</span><span data-lang="tw">5 個材質練習 · 街機房 3 張最終算繪</span><span data-lang="ja">シェーディング課題 5 つ · アーケードの部屋の最終レンダー 3 枚</span><span data-lang="fr">5 exercices de shading · 3 rendus finaux de la salle</span><span data-lang="de">5 Shading-Übungen · 3 finale Renderings des Raums</span></span> -->
       </div>
       <p class="cs-read"><span data-lang="en">About 3 min read</span><span data-lang="zh">约 3 分钟读完</span><span data-lang="tw">約 3 分鐘讀完</span><span data-lang="ja">約 3 分で読めます</span><span data-lang="fr">Environ 3 min de lecture</span><span data-lang="de">Etwa 3 Min. Lesezeit</span><span aria-hidden="true"> · </span><a href="#outcome"><span data-lang="en">Jump to the outcome ↓</span><span data-lang="zh">直接看结果 ↓</span><span data-lang="tw">直接看結果 ↓</span><span data-lang="ja">結果へ移動 ↓</span><span data-lang="fr">Aller au résultat ↓</span><span data-lang="de">Zum Ergebnis ↓</span></a></p>
     </div>
 
-    <!-- Key results, added December 2026 after user testing: the facts come from this page's own summary and chapters -->
+    <!-- Key result cards (added December 2026 after user testing), replaced by one finding in December 2026 because three boxes read as a template:
     <section class="cs-keys-wrap" aria-label="Key results">
       <h2 class="cs-keys-h"><span data-lang="en">Key results</span><span data-lang="zh">关键结果</span><span data-lang="tw">關鍵結果</span><span data-lang="ja">主な成果</span><span data-lang="fr">Résultats clés</span><span data-lang="de">Wichtigste Ergebnisse</span></h2>
       <ul class="cs-keys">
@@ -150,6 +91,10 @@
         <li><b class="k"><span data-lang="en">3 final renders</span><span data-lang="zh">3 张最终渲染</span><span data-lang="tw">3 張最終算圖</span><span data-lang="ja">3 枚の最終レンダー</span><span data-lang="fr">3 rendus finaux</span><span data-lang="de">3 finale Renderings</span></b><span class="d"><span data-lang="en">of the arcade room from the modeling course, fully textured</span><span data-lang="zh">建模课的街机房，材质全部完成</span><span data-lang="tw">建模課的街機房，材質全部完成</span><span data-lang="ja">モデリング課題のアーケードの部屋を、質感まで仕上げて</span><span data-lang="fr">de la salle d’arcade du cours de modélisation, entièrement texturée</span><span data-lang="de">des Arcade Raums aus dem Modellierkurs, vollständig texturiert</span></span></li>
       </ul>
     </section>
+    -->
+    <p class="cs-take"><span class="cs-take-l"><span data-lang="en">One idea</span><span data-lang="zh">一个概念</span><span data-lang="tw">一個概念</span><span data-lang="ja">ひとつの考え方</span><span data-lang="fr">Une idée</span><span data-lang="de">Eine Idee</span></span>
+      <span class="cs-take-t"><span data-lang="en">A texture set is four maps for one surface, <mark>colour, small dents, shine and shape</mark>; by the last week they cover a whole arcade room.</span><span data-lang="zh">一套纹理就是描述同一个表面的四张贴图，<mark>颜色、细小凹痕、光泽和形状</mark>；到最后一周，它们铺满了整间街机房。</span><span data-lang="tw">一套材質就是描述同一個表面的四張貼圖，<mark>顏色、細小凹痕、光澤和形狀</mark>；到最後一週，它們鋪滿了整間街機房。</span><span data-lang="ja">テクスチャセットは、1 つの表面を表す 4 枚のマップです。<mark>色、小さなへこみ、つや、形</mark>。最後の週には、アーケードの部屋全体を覆います。</span><span data-lang="fr">Un jeu de textures, ce sont quatre cartes pour une seule surface, <mark>couleur, petits creux, brillance et forme</mark> ; à la dernière semaine, elles couvrent toute une salle d’arcade.</span><span data-lang="de">Ein Texturset besteht aus vier Maps für eine Oberfläche, <mark>Farbe, kleine Dellen, Glanz und Form</mark>; in der letzten Woche bedecken sie eine ganze Spielhalle.</span></span>
+      <a class="cs-take-a" href="#outcome"><span data-lang="en">See the renders ↓</span><span data-lang="zh">看最终渲染 ↓</span><span data-lang="tw">看最終渲染 ↓</span><span data-lang="ja">レンダーを見る ↓</span><span data-lang="fr">Voir les rendus ↓</span><span data-lang="de">Die Renderings ansehen ↓</span></a></p>
 
     <figure class="cs-cover"><img src="maya-surfacing/cover.webp" srcset="maya-surfacing/cover-800w.webp 800w, maya-surfacing/cover.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="900" alt="Textured arcade room with brick walls, a wooden floor, cabinets and a pink neon sign" data-alt-zh="贴好材质的街机房：砖墙、木地板、街机和粉色霓虹灯牌" data-alt-tw="貼好材質的街機房：磚牆、木地板、街機和粉色霓虹燈牌" data-alt-ja="れんがの壁、木の床、筐体、ピンクのネオンサインがある質感付きのアーケードの部屋" data-alt-fr="Salle d’arcade texturée : murs de briques, parquet, bornes et néon rose" data-alt-de="Texturierter Arcade-Raum mit Backsteinwänden, Holzboden, Automaten und rosa Leuchtschild"><figcaption><span data-lang="en">One of the three final renders of the arcade room, 16 August 2023.</span><span data-lang="zh">街机房三张最终渲染之一，2023 年 8 月 16 日。</span><span data-lang="tw">街機房三張最終算繪之一，2023 年 8 月 16 日。</span><span data-lang="ja">アーケードの部屋の最終レンダー 3 枚のうち 1 枚、2023 年 8 月 16 日。</span><span data-lang="fr">L’un des trois rendus finaux de la salle, 16 août 2023.</span><span data-lang="de">Eines der drei finalen Renderings des Raums, 16. August 2023.</span></figcaption></figure>
 
@@ -274,49 +219,10 @@
     </div>
   </footer>
 
-  <script>
-(function () {
-  var sel = document.getElementById('ver');
-  if (!sel) return;
-  var link = document.getElementById('openLink');
-  var box = document.getElementById('previewBox');
-  var TXT = {
-    en: { open: 'Open ↗', live: 'Live preview · {v}' },
-    zh: { open: '打开 ↗', live: '实时预览 · {v}' },
-    tw: { open: '開啟 ↗', live: '即時預覽 · {v}' },
-    ja: { open: '開く ↗', live: 'ライブプレビュー · {v}' },
-    fr: { open: 'Ouvrir ↗', live: 'Aperçu en direct · {v}' },
-    de: { open: 'Öffnen ↗', live: 'Live-Vorschau · {v}' }
-  };
-  function lang() { var l = document.documentElement.getAttribute('lang'); return l === 'zh-Hans' ? 'zh' : l === 'zh-Hant' ? 'tw' : TXT[l] ? l : 'en'; }
-  function render(load) {
-    var o = sel.options[sel.selectedIndex], t = TXT[lang()];
-    link.href = sel.value; link.textContent = t.open;
-    box.querySelector('.preview-label').textContent = t.live.replace('{v}', o.textContent);
-    if (load) box.querySelector('iframe').src = sel.value;
-  }
-  sel.addEventListener('change', function () { render(true); });
-  window.demoRefresh = function () { render(false); };
-})();
-
-/* ===== Theme Toggle ===== */
-(function(){
-  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
-  function apply(t,save){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';if(save)try{localStorage.setItem(KEY,t);}catch(_){}}
-  var s;try{s=localStorage.getItem(KEY);}catch(_){}
-  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
-  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark',1);});
-  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
-})();
-/* ===== i18n ===== */
-var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
-function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('[data-alt-zh]').forEach(function(el){var a=el.tagName==='IMG'?'alt':'aria-label';if(!el.hasAttribute('data-alt-en'))el.setAttribute('data-alt-en',el.getAttribute(a));el.setAttribute(a,(ak&&el.getAttribute('data-alt-'+ak))||el.getAttribute('data-alt-en'));});document.querySelectorAll('[data-t-zh]').forEach(function(el){if(!el.hasAttribute('data-t-en'))el.setAttribute('data-t-en',el.textContent);el.textContent=(ak&&el.getAttribute('data-t-'+ak))||el.getAttribute('data-t-en');});if(window.demoRefresh)window.demoRefresh();try{localStorage.setItem('siteLang',l);}catch(_){}}
-document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
-/* no saved choice yet: follow the visitor's system language */
-try{var _sl=localStorage.getItem('siteLang')||(function(){var L=navigator.languages||[navigator.language||''];for(var i=0;i<L.length;i++){var l=(L[i]||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))return'zh-TW';if(l.indexOf('zh')===0)return'zh-CN';var b=l.slice(0,2);if(b==='en'||b==='ja'||b==='fr'||b==='de')return b;}return'en';})();if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
-  </script>
+  <script src="../assets/case.js"></script>
 <script src="../assets/chapter-nav.js"></script>
-<script src="../assets/fold.js"></script>
+<!-- <script src="../assets/fold.js"></script>  replaced by quick.js in December 2026 -->
+<script src="../assets/quick.js"></script>
 <script src="../assets/theme-fade.js"></script>
 </body>
 </html>

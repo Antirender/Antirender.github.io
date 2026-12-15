@@ -24,68 +24,9 @@
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/effects.css">
   <link rel="stylesheet" href="style.css">
-  <style>
-    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
-    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
-    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
-    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
-    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
-    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
-    html:not([lang="de"]) [data-lang="de"]{display:none!important}
-    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
-    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
-  </style>
-  <style>
-    /* Latest version: four chapters */
-    .cs-latest .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
-    @media(max-width:560px){.cs-latest .project-hero .meta{grid-template-columns:1fr}}
-    .content ol.parts{margin:1rem 0 1.5rem}
-    .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr))}
-    @media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:560px){.content ol.parts.parts--three,.content ol.parts.parts--two{grid-template-columns:1fr}}
-    .cs-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem;align-items:start}
-    .cs-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .cs-figs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .cs-figs--narrow{max-width:560px}
-    .cs-figs--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
-    @media(max-width:640px){.cs-figs--2{grid-template-columns:1fr}.cs-figs--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    .cs-fig{margin:0}
-    .cs-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
-    .cs-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
-    .cs-table{margin:1rem 0 1.5rem}
-    .cs-table table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
-    .cs-table th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
-    .cs-table td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
-    .cs-table td.k{font-weight:750;color:var(--ink);white-space:nowrap}
-    @media(max-width:640px){
-      .cs-table table,.cs-table tbody,.cs-table tr,.cs-table td{display:block;width:auto}
-      .cs-table thead{display:none}
-      .cs-table tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
-      .cs-table td{border:0;padding:.2rem 0}
-    }
-    .content blockquote.cs-quote{margin:1rem 0 1.25rem;padding:.8rem 1rem;border-left:3px solid var(--accent-2);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);font-size:.98rem;line-height:1.55}
-    .content blockquote.cs-quote p{margin:0}
-    .cs-flow{display:flex;gap:.4rem;align-items:stretch;margin:1rem 0 1.5rem}
-    .cs-flow .node{flex:1 1 0;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.65rem .7rem;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;line-height:1.45;color:var(--sub)}
-    .cs-flow .node b{color:var(--ink);font-size:.95rem}
-    .cs-flow .arr{align-self:center;flex:0 0 auto;font-size:1.1rem;font-weight:700;color:var(--muted)}
-    @media(max-width:760px){.cs-flow{flex-direction:column}.cs-flow .arr{transform:rotate(90deg);line-height:1}}
-    .cs-vers{list-style:none;padding:0;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
-    .content ol.cs-vers li{margin:0;max-width:none;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem}
-    .cs-vers b{color:var(--ink);font-size:.98rem}
-    .cs-vers .why{font-size:.9rem;color:var(--sub);line-height:1.5}
-    .cs-latest .links{margin-top:0}
-    .content .cs-note{font-size:.82rem;color:var(--muted);line-height:1.5}
-    .content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
-    .content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}
-  </style>
-  <style>
-    .cs-cover{margin:1.5rem 0 2rem}
-    .cs-cover img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--border)}
-    .cs-cover figcaption{font-size:.82rem;color:var(--muted);margin-top:.45rem;line-height:1.45}
-    .cs-vid video{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#000}
-  </style>
+  <!-- Language rules: moved to style.css in December 2026 -->
+  <!-- Chapter pieces shared by the case studies: moved to style.css in December 2026 -->
+  <!-- Cover and video frames: moved to style.css in December 2026 -->
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Ride Readout", "description": "A local-first browser tool that turns one ride file into a short plain-language readout: how hard it was, where it got hard and how it compares with the last ride. Built by a team of three across Oakville and Nanjing.", "url": "https://antirender.github.io/work/ride-readout.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/ride-readout/og.jpg"}</script>
   <script src="../assets/motion.js"></script>
 </head>
@@ -141,6 +82,7 @@
       <p class="cs-read"><span data-lang="en">About 7 min read</span><span data-lang="zh">约 7 分钟读完</span><span data-lang="tw">約 7 分鐘讀完</span><span data-lang="ja">約 7 分で読めます</span><span data-lang="fr">Environ 7 min de lecture</span><span data-lang="de">Etwa 7 Min. Lesezeit</span><span aria-hidden="true"> · </span><a href="#outcome"><span data-lang="en">Jump to the outcome ↓</span><span data-lang="zh">直接看结果 ↓</span><span data-lang="tw">直接看結果 ↓</span><span data-lang="ja">結果へ移動 ↓</span><span data-lang="fr">Aller au résultat ↓</span><span data-lang="de">Zum Ergebnis ↓</span></a></p>
     </div>
 
+    <!-- Key result cards, replaced by one finding in December 2026 because three boxes read as a template:
     <section class="cs-keys-wrap" aria-label="Key results">
       <h2 class="cs-keys-h"><span data-lang="en">Key results</span><span data-lang="zh">关键结果</span><span data-lang="tw">關鍵結果</span><span data-lang="ja">主な成果</span><span data-lang="fr">Résultats clés</span><span data-lang="de">Wichtigste Ergebnisse</span></h2>
       <ul class="cs-keys">
@@ -149,6 +91,10 @@
         <li><b class="k"><span data-lang="en">On the device</span><span data-lang="zh">留在设备上</span><span data-lang="tw">留在裝置上</span><span data-lang="ja">端末の中だけ</span><span data-lang="fr">Sur l’appareil</span><span data-lang="de">Auf dem Gerät</span></b><span class="d"><span data-lang="en">no account and no server; rides never leave the rider’s device</span><span data-lang="zh">没有账号也没有服务器，骑行数据从不离开设备</span><span data-lang="tw">沒有帳號也沒有伺服器，騎行資料從不離開裝置</span><span data-lang="ja">アカウントもサーバーもなく、走行データは端末から出ない</span><span data-lang="fr">ni compte ni serveur : les sorties ne quittent jamais l’appareil</span><span data-lang="de">kein Konto und kein Server; Fahrten verlassen das Gerät nie</span></span></li>
       </ul>
     </section>
+    -->
+    <p class="cs-take"><span class="cs-take-l"><span data-lang="en">What riders said</span><span data-lang="zh">骑行者的反馈</span><span data-lang="tw">騎行者的回饋</span><span data-lang="ja">ライダーの声</span><span data-lang="fr">Ce qu’ont dit les cyclistes</span><span data-lang="de">Was die Fahrer sagten</span></span>
+      <span class="cs-take-t"><span data-lang="en">All three riders who tried it said <mark>the readout matched how the ride felt</mark>, and a 1 GB Apple export is read in the browser in about 2.5 seconds on a Mac.</span><span data-lang="zh">试用的三位骑行者都说<mark>解读和骑行时的感觉一致</mark>；1 GB 的 Apple 导出文件，在 Mac 的浏览器里大约 2.5 秒就能读完。</span><span data-lang="tw">試用的三位騎行者都說<mark>解讀和騎行時的感覺一致</mark>；1 GB 的 Apple 匯出檔，在 Mac 的瀏覽器裡大約 2.5 秒就能讀完。</span><span data-lang="ja">試した 3 人のライダー全員が、<mark>読み上げは走ったときの感覚と合っている</mark>と答えました。1 GB の Apple の書き出しも、Mac のブラウザで約 2.5 秒で読み込めます。</span><span data-lang="fr">Les trois cyclistes qui l’ont essayé ont dit que <mark>le compte rendu collait à leurs sensations</mark>, et un export Apple de 1 Go se lit dans le navigateur en 2,5 secondes environ sur un Mac.</span><span data-lang="de">Alle drei Fahrer, die es testeten, sagten, <mark>die Auswertung passe zum Gefühl der Fahrt</mark>, und ein Export aus Apple Health mit 1 GB wird auf einem Mac in etwa 2,5 Sekunden im Browser gelesen.</span></span>
+      <a class="cs-take-a" href="#riders"><span data-lang="en">Read what riders said ↓</span><span data-lang="zh">看骑行者怎么说 ↓</span><span data-lang="tw">看騎行者怎麼說 ↓</span><span data-lang="ja">ライダーの声を読む ↓</span><span data-lang="fr">Lire leurs retours ↓</span><span data-lang="de">Was die Fahrer sagten ↓</span></a></p>
 
 
         <ul class="links">
@@ -274,7 +220,7 @@
           <figure class="cs-fig"><a href="ride-readout/readout.webp" target="_blank" rel="noopener"><img src="ride-readout/readout.webp" srcset="ride-readout/readout-800w.webp 800w, ride-readout/readout.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="777" loading="lazy" alt="A readout: one summary sentence, effort in heart rate ranges with a bar, and a comparison with the last ride on the same route" data-alt-zh="一份解读：一句总结、按心率区间显示的强度和色条，以及与同一路线上一次骑行的比较" data-alt-tw="一份解讀：一句總結、按心率區間顯示的強度和色條，以及與同一路線上一次騎行的比較" data-alt-ja="読み解き：要約の 1 文、心拍数の区分で示す強度とバー、同じルートの前回との比較" data-alt-fr="Un compte rendu : une phrase de résumé, l’effort par zones cardiaques avec une barre, et la comparaison avec la sortie précédente sur le même parcours" data-alt-de="Eine Auswertung: ein Satz als Zusammenfassung, die Belastung in Herzfrequenzbereichen mit Balken und der Vergleich mit der letzten Fahrt auf derselben Route"></a><figcaption><span data-lang="en">A readout of a made-up sample ride, compared with the earlier ride on the same route.</span><span data-lang="zh">一份虚构示例骑行的解读，与同一路线上一次骑行做比较。</span><span data-lang="tw">一份虛構範例騎行的解讀，與同一路線上一次騎行做比較。</span><span data-lang="ja">架空のサンプルライドの読み解き。同じルートの前回と比較。</span><span data-lang="fr">Le compte rendu d’une sortie d’exemple inventée, comparée à la précédente sur le même parcours.</span><span data-lang="de">Die Auswertung einer erfundenen Beispielfahrt, verglichen mit der früheren Fahrt auf derselben Route.</span></figcaption></figure>
           <figure class="cs-fig"><a href="ride-readout/charts.webp" target="_blank" rel="noopener"><img src="ride-readout/charts.webp" srcset="ride-readout/charts-800w.webp 800w, ride-readout/charts.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="595" loading="lazy" alt="Elevation and heart rate charts on one distance axis, climbs in orange and the highest heart rate stretch shaded" data-alt-zh="海拔和心率两张图共用一条距离轴，爬坡标成橙色，心率最高的一段加了阴影" data-alt-tw="海拔和心率兩張圖共用一條距離軸，爬坡標成橘色，心率最高的一段加了陰影" data-alt-ja="標高と心拍数の 2 つのグラフが同じ距離軸を共有し、上りはオレンジ、心拍数が最も高い区間に網掛け" data-alt-fr="Graphiques d’altitude et de fréquence cardiaque sur le même axe de distance, montées en orange, tronçon le plus intense ombré" data-alt-de="Höhen- und Herzfrequenzdiagramm auf derselben Distanzachse, Anstiege in Orange, der Abschnitt mit der höchsten Herzfrequenz schattiert"></a><figcaption><span data-lang="en">Two charts, one distance axis: they are there to check the sentences.</span><span data-lang="zh">两张图，一条距离轴：用来核对文字。</span><span data-lang="tw">兩張圖，一條距離軸：用來核對文字。</span><span data-lang="ja">2 つのグラフに 1 つの距離軸。文章を確かめるためのもの。</span><span data-lang="fr">Deux graphiques, un axe de distance : ils servent à vérifier les phrases.</span><span data-lang="de">Zwei Diagramme, eine Distanzachse: Sie prüfen die Sätze.</span></figcaption></figure>
         </div>
-        <h3><span data-lang="en">What three riders said</span><span data-lang="zh">三位骑行者怎么说</span><span data-lang="tw">三位騎行者怎麼說</span><span data-lang="ja">3 人のライダーの声</span><span data-lang="fr">Ce qu’ont dit trois cyclistes</span><span data-lang="de">Was drei Radfahrende sagten</span></h3>
+        <h3 id="riders"><span data-lang="en"></span><span data-lang="zh">三位骑行者怎么说</span><span data-lang="tw">三位騎行者怎麼說</span><span data-lang="ja">3 人のライダーの声</span><span data-lang="fr">Ce qu’ont dit trois cyclistes</span><span data-lang="de">Was drei Radfahrende sagten</span></h3>
         <p data-lang="en">Three riders tried the working build with the same interview guide. All three found the stretch with the highest heart rate on the chart, called the comparison with an earlier ride useful and said the readout matched how the ride felt. Two of the three thought their file had been uploaded, though nothing leaves the device, and all three tried to click the data check row. Asked what they would change, they wanted shorter, keyword-style headings and the key numbers picked out. One of them would not use it again because it felt too simple.</p>
         <p data-lang="zh">三位骑行者按同一份访谈提纲试用了可用版本。三人都能在图上找到心率最高的那一段，都觉得和之前骑行的比较有用，也都说解读和骑的时候的感觉一致。三人中有两人以为自己的文件被上传了，其实数据从没离开设备；三人都试着去点“数据检查”那一行。问到想改什么，他们希望标题更短、改成关键词式，并把关键数字突出出来。其中一人说不会再用，因为太简单了。</p>
         <p data-lang="tw">三位騎行者按同一份訪談提綱試用了可用版本。三人都能在圖上找到心率最高的那一段，都覺得和之前騎行的比較有用，也都說解讀和騎的時候的感覺一致。三人中有兩人以為自己的檔案被上傳了，其實資料從沒離開裝置；三人都試著去點「資料檢查」那一列。問到想改什麼，他們希望標題更短、改成關鍵詞式，並把關鍵數字突顯出來。其中一人說不會再用，因為太簡單了。</p>
@@ -324,49 +270,10 @@
     </div>
   </footer>
 
-  <script>
-(function () {
-  var sel = document.getElementById('ver');
-  if (!sel) return;
-  var link = document.getElementById('openLink');
-  var box = document.getElementById('previewBox');
-  var TXT = {
-    en: { open: 'Open ↗', live: 'Live preview · {v}' },
-    zh: { open: '打开 ↗', live: '实时预览 · {v}' },
-    tw: { open: '開啟 ↗', live: '即時預覽 · {v}' },
-    ja: { open: '開く ↗', live: 'ライブプレビュー · {v}' },
-    fr: { open: 'Ouvrir ↗', live: 'Aperçu en direct · {v}' },
-    de: { open: 'Öffnen ↗', live: 'Live-Vorschau · {v}' }
-  };
-  function lang() { var l = document.documentElement.getAttribute('lang'); return l === 'zh-Hans' ? 'zh' : l === 'zh-Hant' ? 'tw' : TXT[l] ? l : 'en'; }
-  function render(load) {
-    var o = sel.options[sel.selectedIndex], t = TXT[lang()];
-    link.href = sel.value; link.textContent = t.open;
-    box.querySelector('.preview-label').textContent = t.live.replace('{v}', o.textContent);
-    if (load) box.querySelector('iframe').src = sel.value;
-  }
-  sel.addEventListener('change', function () { render(true); });
-  window.demoRefresh = function () { render(false); };
-})();
-
-/* ===== Theme Toggle ===== */
-(function(){
-  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
-  function apply(t,save){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';if(save)try{localStorage.setItem(KEY,t);}catch(_){}}
-  var s;try{s=localStorage.getItem(KEY);}catch(_){}
-  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
-  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark',1);});
-  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
-})();
-/* ===== i18n ===== */
-var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
-function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('[data-alt-zh]').forEach(function(el){var a=el.tagName==='IMG'?'alt':'aria-label';if(!el.hasAttribute('data-alt-en'))el.setAttribute('data-alt-en',el.getAttribute(a));el.setAttribute(a,(ak&&el.getAttribute('data-alt-'+ak))||el.getAttribute('data-alt-en'));});document.querySelectorAll('[data-t-zh]').forEach(function(el){if(!el.hasAttribute('data-t-en'))el.setAttribute('data-t-en',el.textContent);el.textContent=(ak&&el.getAttribute('data-t-'+ak))||el.getAttribute('data-t-en');});if(window.demoRefresh)window.demoRefresh();try{localStorage.setItem('siteLang',l);}catch(_){}}
-document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
-/* no saved choice yet: follow the visitor's system language */
-try{var _sl=localStorage.getItem('siteLang')||(function(){var L=navigator.languages||[navigator.language||''];for(var i=0;i<L.length;i++){var l=(L[i]||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))return'zh-TW';if(l.indexOf('zh')===0)return'zh-CN';var b=l.slice(0,2);if(b==='en'||b==='ja'||b==='fr'||b==='de')return b;}return'en';})();if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
-  </script>
+  <script src="../assets/case.js"></script>
 <script src="../assets/chapter-nav.js"></script>
-<script src="../assets/fold.js"></script>
+<!-- <script src="../assets/fold.js"></script>  replaced by quick.js in December 2026 -->
+<script src="../assets/quick.js"></script>
 <script src="../assets/theme-fade.js"></script>
 </body>
 </html>

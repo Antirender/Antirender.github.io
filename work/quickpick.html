@@ -24,62 +24,8 @@
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/effects.css">
   <link rel="stylesheet" href="style.css">
-  <style>
-    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
-    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
-    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
-    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
-    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
-    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
-    html:not([lang="de"]) [data-lang="de"]{display:none!important}
-    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
-    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
-  </style>
-  <style>
-    /* Latest version: four chapters */
-    .cs-latest .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
-    @media(max-width:560px){.cs-latest .project-hero .meta{grid-template-columns:1fr}}
-    .content ol.parts{margin:1rem 0 1.5rem}
-    .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr))}
-    @media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:560px){.content ol.parts.parts--three,.content ol.parts.parts--two{grid-template-columns:1fr}}
-    .cs-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem;align-items:start}
-    .cs-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .cs-figs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .cs-figs--narrow{max-width:560px}
-    .cs-figs--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
-    @media(max-width:640px){.cs-figs--2{grid-template-columns:1fr}.cs-figs--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    .cs-fig{margin:0}
-    .cs-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
-    .cs-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
-    .cs-table{margin:1rem 0 1.5rem}
-    .cs-table table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
-    .cs-table th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
-    .cs-table td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
-    .cs-table td.k{font-weight:750;color:var(--ink);white-space:nowrap}
-    @media(max-width:640px){
-      .cs-table table,.cs-table tbody,.cs-table tr,.cs-table td{display:block;width:auto}
-      .cs-table thead{display:none}
-      .cs-table tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
-      .cs-table td{border:0;padding:.2rem 0}
-    }
-    .content blockquote.cs-quote{margin:1rem 0 1.25rem;padding:.8rem 1rem;border-left:3px solid var(--accent-2);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);font-size:.98rem;line-height:1.55}
-    .content blockquote.cs-quote p{margin:0}
-    .cs-flow{display:flex;gap:.4rem;align-items:stretch;margin:1rem 0 1.5rem}
-    .cs-flow .node{flex:1 1 0;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.65rem .7rem;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;line-height:1.45;color:var(--sub)}
-    .cs-flow .node b{color:var(--ink);font-size:.95rem}
-    .cs-flow .arr{align-self:center;flex:0 0 auto;font-size:1.1rem;font-weight:700;color:var(--muted)}
-    @media(max-width:760px){.cs-flow{flex-direction:column}.cs-flow .arr{transform:rotate(90deg);line-height:1}}
-    .cs-vers{list-style:none;padding:0;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
-    .content ol.cs-vers li{margin:0;max-width:none;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem}
-    .cs-vers b{color:var(--ink);font-size:.98rem}
-    .cs-vers .why{font-size:.9rem;color:var(--sub);line-height:1.5}
-    .cs-latest .links{margin-top:0}
-    .content .cs-note{font-size:.82rem;color:var(--muted);line-height:1.5}
-    .content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
-    .content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}
-  </style>
+  <!-- Language rules: moved to style.css in December 2026 -->
+  <!-- Chapter pieces shared by the case studies: moved to style.css in December 2026 -->
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "QuickPick", "description": "QuickPick, DESN 18654 Project 1: one tap picks what to eat, drink or do, with a live Unsplash photo. Personas, empathy map, user flow, three versions, hand-coded with no AI.", "url": "https://antirender.github.io/work/quickpick.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/quickpick/og.jpg"}</script>
   <script src="../assets/motion.js"></script>
 </head>
@@ -120,22 +66,30 @@
       <!-- <h1><span data-lang="en">QuickPick: one tap picks what to eat, drink or do</span><span data-lang="zh">QuickPick：点一下，替你决定吃什么、喝什么、玩什么</span><span data-lang="tw">QuickPick：點一下，替你決定吃什麼、喝什麼、玩什麼</span><span data-lang="ja">QuickPick：ワンタップで、食べるもの、飲むもの、することを選ぶ</span><span data-lang="fr">QuickPick : un toucher choisit quoi manger, boire ou faire</span><span data-lang="de">QuickPick: ein Tippen entscheidet, was man isst, trinkt oder unternimmt</span></h1> -->
       <h1><span data-lang="en">QuickPick</span><span data-lang="zh">QuickPick</span><span data-lang="tw">QuickPick</span><span data-lang="ja">QuickPick</span><span data-lang="fr">QuickPick</span><span data-lang="de">QuickPick</span></h1>
       <p class="cs-tagline"><span data-lang="en">One tap picks what to eat, drink or do</span><span data-lang="zh">点一下，替你决定吃什么、喝什么、玩什么</span><span data-lang="tw">點一下，替你決定吃什麼、喝什麼、玩什麼</span><span data-lang="ja">ワンタップで、食べるもの、飲むもの、することを選ぶ</span><span data-lang="fr">Un toucher choisit quoi manger, boire ou faire</span><span data-lang="de">Ein Tippen entscheidet, was man isst, trinkt oder unternimmt</span></p>
+      <!-- Summary before December 2026; the course and dates now sit only in the facts below:
       <p data-lang="en">Project 1 of DESN 18654 Interaction Design: Behaviours, Winter 2025. QuickPick settles small everyday choices: tap Food, Drink, Dessert or Entertainment, and it picks one option at random and shows it with a photo from the Unsplash API. Every line of the code is written by hand, with no AI.</p>
       <p data-lang="zh">2025 年冬季课程 DESN 18654 Interaction Design: Behaviours 的项目一。QuickPick 帮人解决日常的小选择：点“食物”“饮品”“甜点”或“娱乐”，它会随机选出一项，并配上一张来自 Unsplash API 的照片。每一行代码都是手写的，零 AI。</p>
       <p data-lang="tw">2025 年冬季課程 DESN 18654 Interaction Design: Behaviours 的專案一。QuickPick 幫人解決日常的小選擇：點「食物」「飲品」「甜點」或「娛樂」，它會隨機選出一項，並配上一張來自 Unsplash API 的照片。每一行程式碼都是手寫的，零 AI。</p>
       <p data-lang="ja">2025 年冬学期の授業 DESN 18654 Interaction Design: Behaviours のプロジェクト 1 です。QuickPick は日々の小さな選択を引き受けます。Food、Drink、Dessert、Entertainment のどれかをタップすると、ランダムに 1 つを選び、Unsplash API の写真と一緒に見せます。コードは 1 行残らず手書きで、AI は使っていません。</p>
       <p data-lang="fr">Projet 1 de DESN 18654 Interaction Design: Behaviours, hiver 2025. QuickPick tranche les petits choix du quotidien : touchez Food, Drink, Dessert ou Entertainment, et l’app choisit une option au hasard et l’illustre d’une photo de l’API Unsplash. Chaque ligne de code est écrite à la main, sans IA.</p>
       <p data-lang="de">Projekt 1 von DESN 18654 Interaction Design: Behaviours, Winter 2025. QuickPick nimmt kleine Alltagsentscheidungen ab: Food, Drink, Dessert oder Entertainment antippen, und die App wählt zufällig eine Option und zeigt sie mit einem Foto aus der Unsplash-API. Jede Codezeile ist von Hand geschrieben, ohne KI.</p>
+      -->
+      <p data-lang="en">QuickPick settles small everyday choices: tap Food, Drink, Dessert or Entertainment, and it picks one option at random and shows it with a photo from the Unsplash API. Every line of the code is written by hand, with no AI.</p>
+      <p data-lang="zh">QuickPick 帮人解决日常的小选择：点“食物”“饮品”“甜点”或“娱乐”，它会随机选出一项，并配上一张来自 Unsplash API 的照片。每一行代码都是手写的，零 AI。</p>
+      <p data-lang="tw">QuickPick 幫人解決日常的小選擇：點「食物」「飲品」「甜點」或「娛樂」，它會隨機選出一項，並配上一張來自 Unsplash API 的照片。每一行程式碼都是手寫的，零 AI。</p>
+      <p data-lang="ja">QuickPick は日々の小さな選択を引き受けます。Food、Drink、Dessert、Entertainment のどれかをタップすると、ランダムに 1 つを選び、Unsplash API の写真と一緒に見せます。コードは 1 行残らず手書きで、AI は使っていません。</p>
+      <p data-lang="fr">QuickPick tranche les petits choix du quotidien : touchez Food, Drink, Dessert ou Entertainment, et l’app choisit une option au hasard et l’illustre d’une photo de l’API Unsplash. Chaque ligne de code est écrite à la main, sans IA.</p>
+      <p data-lang="de">QuickPick nimmt kleine Alltagsentscheidungen ab: Food, Drink, Dessert oder Entertainment antippen, und die App wählt zufällig eine Option und zeigt sie mit einem Foto aus der Unsplash-API. Jede Codezeile ist von Hand geschrieben, ohne KI.</p>
       <div class="meta">
         <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">Solo: research, personas, interaction design, front-end</span><span data-lang="zh">独立完成：研究、用户画像、交互设计、前端</span><span data-lang="tw">獨立完成：研究、使用者輪廓、互動設計、前端</span><span data-lang="ja">単独：リサーチ、ペルソナ、インタラクションデザイン、フロントエンド</span><span data-lang="fr">Seul : recherche, personas, design d’interaction, front-end</span><span data-lang="de">Allein: Recherche, Personas, Interaktionsdesign, Frontend</span></span>
         <span><strong><span data-lang="en">Tools</span><span data-lang="zh">工具</span><span data-lang="tw">工具</span><span data-lang="ja">ツール</span><span data-lang="fr">Outils</span><span data-lang="de">Werkzeuge</span></strong> HTML · CSS · JavaScript · Unsplash API · Figma</span>
         <span><strong><span data-lang="en">Course</span><span data-lang="zh">课程</span><span data-lang="tw">課程</span><span data-lang="ja">授業</span><span data-lang="fr">Cours</span><span data-lang="de">Kurs</span></strong> <span data-lang="en">DESN 18654 Interaction Design: Behaviours, Sheridan College, Winter 2025</span><span data-lang="zh">DESN 18654 Interaction Design: Behaviours，谢尔丹学院，2025 年冬季</span><span data-lang="tw">DESN 18654 Interaction Design: Behaviours，謝爾丹學院，2025 年冬季</span><span data-lang="ja">DESN 18654 Interaction Design: Behaviours、シェリダン・カレッジ、2025 年冬学期</span><span data-lang="fr">DESN 18654 Interaction Design: Behaviours, Sheridan College, hiver 2025</span><span data-lang="de">DESN 18654 Interaction Design: Behaviours, Sheridan College, Winter 2025</span></span>
-        <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">3 versions · hand-coded, no AI</span><span data-lang="zh">3 个版本 · 全部手写，零 AI</span><span data-lang="tw">3 個版本 · 全部手寫，零 AI</span><span data-lang="ja">3 バージョン · 手書きのコード、AI 不使用</span><span data-lang="fr">3 versions · codé à la main, sans IA</span><span data-lang="de">3 Versionen · von Hand programmiert, ohne KI</span></span>
+        <!-- Outcome row, December 2026: dropped because the summary above and the finding below say the same: <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">3 versions · hand-coded, no AI</span><span data-lang="zh">3 个版本 · 全部手写，零 AI</span><span data-lang="tw">3 個版本 · 全部手寫，零 AI</span><span data-lang="ja">3 バージョン · 手書きのコード、AI 不使用</span><span data-lang="fr">3 versions · codé à la main, sans IA</span><span data-lang="de">3 Versionen · von Hand programmiert, ohne KI</span></span> -->
       </div>
       <p class="cs-read"><span data-lang="en">About 6 min read</span><span data-lang="zh">约 6 分钟读完</span><span data-lang="tw">約 6 分鐘讀完</span><span data-lang="ja">約 6 分で読めます</span><span data-lang="fr">Environ 6 min de lecture</span><span data-lang="de">Etwa 6 Min. Lesezeit</span><span aria-hidden="true"> · </span><a href="#outcome"><span data-lang="en">Jump to the outcome ↓</span><span data-lang="zh">直接看结果 ↓</span><span data-lang="tw">直接看結果 ↓</span><span data-lang="ja">結果へ移動 ↓</span><span data-lang="fr">Aller au résultat ↓</span><span data-lang="de">Zum Ergebnis ↓</span></a></p>
     </div>
 
-    <!-- Key results, added December 2026 after user testing: the facts come from this page's own summary and chapters -->
+    <!-- Key result cards (added December 2026 after user testing), replaced by one finding in December 2026 because three boxes read as a template:
     <section class="cs-keys-wrap" aria-label="Key results">
       <h2 class="cs-keys-h"><span data-lang="en">Key results</span><span data-lang="zh">关键结果</span><span data-lang="tw">關鍵結果</span><span data-lang="ja">主な成果</span><span data-lang="fr">Résultats clés</span><span data-lang="de">Wichtigste Ergebnisse</span></h2>
       <ul class="cs-keys">
@@ -144,6 +98,10 @@
         <li><b class="k"><span data-lang="en">3 versions</span><span data-lang="zh">3 个版本</span><span data-lang="tw">3 個版本</span><span data-lang="ja">3 つの版</span><span data-lang="fr">3 versions</span><span data-lang="de">3 Versionen</span></b><span class="d"><span data-lang="en">every line of the code written by hand, with no AI</span><span data-lang="zh">每一行代码都是手写的，零 AI</span><span data-lang="tw">每一行程式碼都是手寫的，零 AI</span><span data-lang="ja">コードはすべて手書き、AI なし</span><span data-lang="fr">chaque ligne de code écrite à la main, sans IA</span><span data-lang="de">jede Codezeile von Hand, ohne KI</span></span></li>
       </ul>
     </section>
+    -->
+    <p class="cs-take"><span class="cs-take-l"><span data-lang="en">One limit, one rule</span><span data-lang="zh">一个限制，一条规则</span><span data-lang="tw">一個限制，一條規則</span><span data-lang="ja">1 つの制限、1 つのルール</span><span data-lang="fr">Une limite, une règle</span><span data-lang="de">Eine Grenze, eine Regel</span></span>
+      <span class="cs-take-t"><span data-lang="en">The free photo key allows 50 requests an hour, so <mark>every tap makes exactly one</mark>, and the answer waits until its photo has loaded.</span><span data-lang="zh">免费的图片密钥每小时只能请求 50 次，所以<mark>每点一次只发一个请求</mark>，答案要等照片加载好才一起出现。</span><span data-lang="tw">免費的圖片金鑰每小時只能請求 50 次，所以<mark>每點一次只發一個請求</mark>，答案要等照片載入好才一起出現。</span><span data-lang="ja">無料の写真キーは 1 時間に 50 リクエストまで。だから<mark>1 回のタップで送るのは 1 リクエストだけ</mark>で、答えは写真の読み込みを待ってから現れます。</span><span data-lang="fr">La clé photo gratuite permet 50 requêtes par heure, donc <mark>chaque tap en envoie exactement une</mark>, et la réponse attend que sa photo soit chargée.</span><span data-lang="de">Der kostenlose Fotoschlüssel erlaubt 50 Anfragen pro Stunde, also <mark>sendet jedes Tippen genau eine</mark>, und die Antwort wartet, bis ihr Foto geladen ist.</span></span>
+      <a class="cs-take-a" href="#one-request"><span data-lang="en">See how it works ↓</span><span data-lang="zh">看它怎么做到 ↓</span><span data-lang="tw">看它怎麼做到 ↓</span><span data-lang="ja">しくみを見る ↓</span><span data-lang="fr">Voir comment ↓</span><span data-lang="de">So funktioniert es ↓</span></a></p>
 
     <img class="cover-img" src="quickpick/cover.webp" srcset="quickpick/cover-800w.webp 800w, quickpick/cover-1200w.webp 1200w, quickpick/cover.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="750" alt="QuickPick on a phone showing a burger, and on desktop showing tea" data-alt-zh="手机上的 QuickPick 选出了汉堡，桌面版选出了茶" data-alt-tw="手機上的 QuickPick 選出了漢堡，桌面版選出了茶" data-alt-ja="スマートフォンの QuickPick はハンバーガー、デスクトップは紅茶を選んでいる" data-alt-fr="QuickPick sur téléphone avec un burger, et sur ordinateur avec du thé" data-alt-de="QuickPick auf dem Handy mit einem Burger und am Desktop mit Tee">
 
@@ -252,7 +210,7 @@
           <figure class="cs-fig"><a href="quickpick/v1.webp" target="_blank" rel="noopener"><img src="quickpick/v1.webp" srcset="quickpick/v1-800w.webp 800w, quickpick/v1.webp 1250w" sizes="(max-width: 900px) 100vw, 840px" width="1250" height="545" loading="lazy" alt="Version 1: plain white cards with four purple buttons and a result showing only the name" data-alt-zh="第 1 版：白色卡片、四个紫色按钮，结果只显示名称" data-alt-tw="第 1 版：白色卡片、四個紫色按鈕，結果只顯示名稱" data-alt-ja="バージョン 1：白いカードと 4 つの紫のボタン。結果は名前だけ" data-alt-fr="Version 1 : cartes blanches, quatre boutons violets, résultat limité au nom" data-alt-de="Version 1: weiße Karten mit vier violetten Buttons und einem Ergebnis nur mit Namen"></a><figcaption><span data-lang="en">V1: the randomiser works; the photo does not load yet.</span><span data-lang="zh">V1：随机选择可用，照片还加载不出来。</span><span data-lang="tw">V1：隨機選擇可用，照片還載入不出來。</span><span data-lang="ja">V1：抽選は動くが、写真はまだ読み込まれない。</span><span data-lang="fr">V1 : le tirage marche, la photo ne charge pas encore.</span><span data-lang="de">V1: Die Zufallswahl funktioniert, das Foto lädt noch nicht.</span></figcaption></figure>
           <figure class="cs-fig"><a href="quickpick/v2.webp" target="_blank" rel="noopener"><img src="quickpick/v2.webp" srcset="quickpick/v2-800w.webp 800w, quickpick/v2.webp 1230w" sizes="(max-width: 900px) 100vw, 840px" width="1230" height="673" loading="lazy" alt="Version 2: a result card with an emoji label and the loading state with flashing dots" data-alt-zh="第 2 版：带表情符号的结果卡片，以及闪烁圆点的加载状态" data-alt-tw="第 2 版：帶表情符號的結果卡片，以及閃爍圓點的載入狀態" data-alt-ja="バージョン 2：絵文字つきの結果カードと、点滅ドットの読み込み表示" data-alt-fr="Version 2 : carte de résultat avec emoji et état de chargement à points" data-alt-de="Version 2: Ergebniskarte mit Emoji und Ladezustand mit blinkenden Punkten"></a><figcaption><span data-lang="en">V2: emoji labels and a loading state.</span><span data-lang="zh">V2：表情符号标签和加载状态。</span><span data-lang="tw">V2：表情符號標籤和載入狀態。</span><span data-lang="ja">V2：絵文字のラベルと読み込み表示。</span><span data-lang="fr">V2 : emoji et état de chargement.</span><span data-lang="de">V2: Emoji-Beschriftung und Ladezustand.</span></figcaption></figure>
         </div>
-        <h3><span data-lang="en">The demo key allows 50 requests an hour, so each tap makes exactly one</span><span data-lang="zh">Demo 密钥每小时只有 50 次请求，所以每次点击只发一次</span><span data-lang="tw">Demo 金鑰每小時只有 50 次請求，所以每次點擊只發一次</span><span data-lang="ja">デモキーは 1 時間に 50 リクエストまで。だから 1 回のタップで 1 回だけ</span><span data-lang="fr">La clé de démo permet 50 requêtes par heure : chaque toucher en fait une seule</span><span data-lang="de">Der Demo-Schlüssel erlaubt 50 Anfragen pro Stunde, also genau eine pro Tippen</span></h3>
+        <h3 id="one-request"><span data-lang="en">, so each tap makes exactly one</span><span data-lang="zh">Demo 密钥每小时只有 50 次请求，所以每次点击只发一次</span><span data-lang="tw">Demo 金鑰每小時只有 50 次請求，所以每次點擊只發一次</span><span data-lang="ja">デモキーは 1 時間に 50 リクエストまで。だから 1 回のタップで 1 回だけ</span><span data-lang="fr">La clé de démo permet 50 requêtes par heure : chaque toucher en fait une seule</span><span data-lang="de">Der Demo-Schlüssel erlaubt 50 Anfragen pro Stunde, also genau eine pro Tippen</span></h3>
         <p data-lang="en">Unsplash demo access is limited to 50 requests per hour, as the submission notes. The code sends one request per pick and keeps the loading state on screen until the photo has loaded, then reveals the emoji and the name together.</p>
         <p data-lang="zh">正如提交文档里注明的，Unsplash 的 demo 权限每小时只有 50 次请求。代码每次选择只发一次请求，照片加载完成之前一直显示加载状态，加载完再同时揭晓表情符号和名称。</p>
         <p data-lang="tw">正如提交文件裡註明的，Unsplash 的 demo 權限每小時只有 50 次請求。程式碼每次選擇只發一次請求，照片載入完成之前一直顯示載入狀態，載入完再同時揭曉表情符號和名稱。</p>
@@ -260,12 +218,20 @@
         <p data-lang="fr">Comme l’indique le rendu, l’accès de démo d’Unsplash est limité à 50 requêtes par heure. Le code envoie une requête par tirage et garde l’état de chargement jusqu’à l’arrivée de la photo, puis révèle l’emoji et le nom ensemble.</p>
         <p data-lang="de">Wie die Abgabe vermerkt, ist der Demo-Zugang von Unsplash auf 50 Anfragen pro Stunde begrenzt. Der Code sendet eine Anfrage pro Wahl und zeigt den Ladezustand, bis das Foto geladen ist, dann erscheinen Emoji und Name zusammen.</p>
         <h3><span data-lang="en">Every line was written by hand</span><span data-lang="zh">每一行代码都是手写的</span><span data-lang="tw">每一行程式碼都是手寫的</span><span data-lang="ja">コードは 1 行残らず手書き</span><span data-lang="fr">Chaque ligne écrite à la main</span><span data-lang="de">Jede Zeile von Hand geschrieben</span></h3>
+        <!-- Before December 2026; the summary and the heading already say the code is hand written:
         <p data-lang="en">The code is written by hand, with no AI. Two short blocks are marked in comments with their sources: the fetch call from the Unsplash documentation, and the random pick from the weekly class tutorials.</p>
         <p data-lang="zh">代码全部手写，零 AI。只有两小段在注释里标明了来源：fetch 调用来自 Unsplash 官方文档，随机选择来自课程每周的教程。</p>
         <p data-lang="tw">程式碼全部手寫，零 AI。只有兩小段在註解裡標明了來源：fetch 呼叫來自 Unsplash 官方文件，隨機選擇來自課程每週的教學。</p>
         <p data-lang="ja">コードはすべて手書きで、AI は使っていません。出典をコメントで示した短いブロックが 2 つあり、fetch の呼び出しは Unsplash のドキュメントから、ランダムな選択は毎週の授業のチュートリアルからです。</p>
         <p data-lang="fr">Le code est écrit à la main, sans IA. Deux courts blocs sont signalés en commentaire avec leur source : l’appel fetch, tiré de la documentation Unsplash, et le tirage aléatoire, tiré des tutoriels hebdomadaires du cours.</p>
         <p data-lang="de">Der Code ist von Hand geschrieben, ohne KI. Zwei kurze Blöcke sind in Kommentaren mit Quelle markiert: der fetch-Aufruf aus der Unsplash-Dokumentation und die Zufallswahl aus den wöchentlichen Kurs-Tutorials.</p>
+        -->
+        <p data-lang="en">Two short blocks are marked in comments with their sources: the fetch call from the Unsplash documentation, and the random pick from the weekly class tutorials.</p>
+        <p data-lang="zh">只有两小段在注释里标明了来源：fetch 调用来自 Unsplash 官方文档，随机选择来自课程每周的教程。</p>
+        <p data-lang="tw">只有兩小段在註解裡標明了來源：fetch 呼叫來自 Unsplash 官方文件，隨機選擇來自課程每週的教學。</p>
+        <p data-lang="ja">出典をコメントで示した短いブロックが 2 つあり、fetch の呼び出しは Unsplash のドキュメントから、ランダムな選択は毎週の授業のチュートリアルからです。</p>
+        <p data-lang="fr">Deux courts blocs sont signalés en commentaire avec leur source : l’appel fetch, tiré de la documentation Unsplash, et le tirage aléatoire, tiré des tutoriels hebdomadaires du cours.</p>
+        <p data-lang="de">Zwei kurze Blöcke sind in Kommentaren mit Quelle markiert: der fetch-Aufruf aus der Unsplash-Dokumentation und die Zufallswahl aus den wöchentlichen Kurs-Tutorials.</p>
       </section>
       <section class="chapter" id="outcome">
         <h2 class="chapter-title"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></h2>
@@ -351,49 +317,10 @@
     </div>
   </footer>
 
-  <script>
-(function () {
-  var sel = document.getElementById('ver');
-  if (!sel) return;
-  var link = document.getElementById('openLink');
-  var box = document.getElementById('previewBox');
-  var TXT = {
-    en: { open: 'Open ↗', live: 'Live preview · {v}' },
-    zh: { open: '打开 ↗', live: '实时预览 · {v}' },
-    tw: { open: '開啟 ↗', live: '即時預覽 · {v}' },
-    ja: { open: '開く ↗', live: 'ライブプレビュー · {v}' },
-    fr: { open: 'Ouvrir ↗', live: 'Aperçu en direct · {v}' },
-    de: { open: 'Öffnen ↗', live: 'Live-Vorschau · {v}' }
-  };
-  function lang() { var l = document.documentElement.getAttribute('lang'); return l === 'zh-Hans' ? 'zh' : l === 'zh-Hant' ? 'tw' : TXT[l] ? l : 'en'; }
-  function render(load) {
-    var o = sel.options[sel.selectedIndex], t = TXT[lang()];
-    link.href = sel.value; link.textContent = t.open;
-    box.querySelector('.preview-label').textContent = t.live.replace('{v}', o.textContent);
-    if (load) box.querySelector('iframe').src = sel.value;
-  }
-  sel.addEventListener('change', function () { render(true); });
-  window.demoRefresh = function () { render(false); };
-})();
-
-/* ===== Theme Toggle ===== */
-(function(){
-  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
-  function apply(t,save){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';if(save)try{localStorage.setItem(KEY,t);}catch(_){}}
-  var s;try{s=localStorage.getItem(KEY);}catch(_){}
-  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
-  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark',1);});
-  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
-})();
-/* ===== i18n ===== */
-var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
-function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('[data-alt-zh]').forEach(function(el){var a=el.tagName==='IMG'?'alt':'aria-label';if(!el.hasAttribute('data-alt-en'))el.setAttribute('data-alt-en',el.getAttribute(a));el.setAttribute(a,(ak&&el.getAttribute('data-alt-'+ak))||el.getAttribute('data-alt-en'));});document.querySelectorAll('[data-t-zh]').forEach(function(el){if(!el.hasAttribute('data-t-en'))el.setAttribute('data-t-en',el.textContent);el.textContent=(ak&&el.getAttribute('data-t-'+ak))||el.getAttribute('data-t-en');});if(window.demoRefresh)window.demoRefresh();try{localStorage.setItem('siteLang',l);}catch(_){}}
-document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
-/* no saved choice yet: follow the visitor's system language */
-try{var _sl=localStorage.getItem('siteLang')||(function(){var L=navigator.languages||[navigator.language||''];for(var i=0;i<L.length;i++){var l=(L[i]||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))return'zh-TW';if(l.indexOf('zh')===0)return'zh-CN';var b=l.slice(0,2);if(b==='en'||b==='ja'||b==='fr'||b==='de')return b;}return'en';})();if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
-  </script>
+  <script src="../assets/case.js"></script>
 <script src="../assets/chapter-nav.js"></script>
-<script src="../assets/fold.js"></script>
+<!-- <script src="../assets/fold.js"></script>  replaced by quick.js in December 2026 -->
+<script src="../assets/quick.js"></script>
 <script src="../assets/theme-fade.js"></script>
 </body>
 </html>

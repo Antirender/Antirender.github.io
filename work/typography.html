@@ -25,66 +25,14 @@
   <link rel="stylesheet" href="../css/effects.css">
   <link rel="stylesheet" href="style.css">
   <style>
-    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
-    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
-    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
-    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
-    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
-    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
-    html:not([lang="de"]) [data-lang="de"]{display:none!important}
-    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
-    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
+    /* language rules shared by every case study live in style.css */
     .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem;margin:1rem 0 1.75rem;align-items:start}
     .shots--wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
     .shots figure{margin:0}
     .shots img{width:100%;height:auto;border-radius:10px;border:1px solid var(--border)}
     .shots figcaption{font-size:.8rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
   </style>
-  <style>
-    /* Latest version: four chapters */
-    .cs-latest .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
-    @media(max-width:560px){.cs-latest .project-hero .meta{grid-template-columns:1fr}}
-    .content ol.parts{margin:1rem 0 1.5rem}
-    .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr))}
-    @media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:560px){.content ol.parts.parts--three,.content ol.parts.parts--two{grid-template-columns:1fr}}
-    .cs-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem;align-items:start}
-    .cs-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .cs-figs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .cs-figs--narrow{max-width:560px}
-    .cs-figs--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
-    @media(max-width:640px){.cs-figs--2{grid-template-columns:1fr}.cs-figs--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    .cs-fig{margin:0}
-    .cs-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
-    .cs-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
-    .cs-table{margin:1rem 0 1.5rem}
-    .cs-table table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
-    .cs-table th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
-    .cs-table td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
-    .cs-table td.k{font-weight:750;color:var(--ink);white-space:nowrap}
-    @media(max-width:640px){
-      .cs-table table,.cs-table tbody,.cs-table tr,.cs-table td{display:block;width:auto}
-      .cs-table thead{display:none}
-      .cs-table tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
-      .cs-table td{border:0;padding:.2rem 0}
-    }
-    .content blockquote.cs-quote{margin:1rem 0 1.25rem;padding:.8rem 1rem;border-left:3px solid var(--accent-2);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);font-size:.98rem;line-height:1.55}
-    .content blockquote.cs-quote p{margin:0}
-    .cs-flow{display:flex;gap:.4rem;align-items:stretch;margin:1rem 0 1.5rem}
-    .cs-flow .node{flex:1 1 0;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.65rem .7rem;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;line-height:1.45;color:var(--sub)}
-    .cs-flow .node b{color:var(--ink);font-size:.95rem}
-    .cs-flow .arr{align-self:center;flex:0 0 auto;font-size:1.1rem;font-weight:700;color:var(--muted)}
-    @media(max-width:760px){.cs-flow{flex-direction:column}.cs-flow .arr{transform:rotate(90deg);line-height:1}}
-    .cs-vers{list-style:none;padding:0;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
-    .content ol.cs-vers li{margin:0;max-width:none;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem}
-    .cs-vers b{color:var(--ink);font-size:.98rem}
-    .cs-vers .why{font-size:.9rem;color:var(--sub);line-height:1.5}
-    .cs-latest .links{margin-top:0}
-    .content .cs-note{font-size:.82rem;color:var(--muted);line-height:1.5}
-    .content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
-    .content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}
-  </style>
+  <!-- Chapter pieces shared by the case studies: moved to style.css in December 2026 -->
   <style>
     .cs-latest .preview{margin-top:.5rem}
   </style>
@@ -140,12 +88,12 @@
         <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">Solo: lettering, layout, research, front-end</span><span data-lang="zh">独立完成：字母书写、版式、研究、前端</span><span data-lang="tw">獨立完成：字母書寫、版式、研究、前端</span><span data-lang="ja">単独：レタリング、レイアウト、リサーチ、フロントエンド</span><span data-lang="fr">Seul : lettrage, mise en page, recherche, front-end</span><span data-lang="de">Allein: Lettering, Layout, Recherche, Frontend</span></span>
         <span><strong><span data-lang="en">Tools</span><span data-lang="zh">工具</span><span data-lang="tw">工具</span><span data-lang="ja">ツール</span><span data-lang="fr">Outils</span><span data-lang="de">Werkzeuge</span></strong> Illustrator · InDesign · HTML/CSS (Grid, Flexbox) · @font-face · GSAP</span>
         <span><strong><span data-lang="en">Course</span><span data-lang="zh">课程</span><span data-lang="tw">課程</span><span data-lang="ja">授業</span><span data-lang="fr">Cours</span><span data-lang="de">Kurs</span></strong> <span data-lang="en">VDES 15738 Design and Typography, Sheridan College, Winter 2025</span><span data-lang="zh">VDES 15738 Design and Typography，谢尔丹学院，2025 年冬季</span><span data-lang="tw">VDES 15738 Design and Typography，謝爾丹學院，2025 年冬季</span><span data-lang="ja">VDES 15738 Design and Typography、シェリダン・カレッジ、2025 年冬学期</span><span data-lang="fr">VDES 15738 Design and Typography, Sheridan College, hiver 2025</span><span data-lang="de">VDES 15738 Design and Typography, Sheridan College, Winter 2025</span></span>
-        <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">3 live projects · 12 HTML layouts · 6 website variants</span><span data-lang="zh">3 个在线项目 · 12 个 HTML 版式 · 6 个网站变体</span><span data-lang="tw">3 個線上專案 · 12 個 HTML 版式 · 6 個網站變體</span><span data-lang="ja">公開中のプロジェクト 3 つ · HTML レイアウト 12 種 · ウェブサイト 6 バリエーション</span><span data-lang="fr">3 projets en ligne · 12 mises en page HTML · 6 variantes de site</span><span data-lang="de">3 Live-Projekte · 12 HTML-Layouts · 6 Website-Varianten</span></span>
+        <!-- Outcome row, December 2026: dropped because the summary above and the finding below say the same: <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">3 live projects · 12 HTML layouts · 6 website variants</span><span data-lang="zh">3 个在线项目 · 12 个 HTML 版式 · 6 个网站变体</span><span data-lang="tw">3 個線上專案 · 12 個 HTML 版式 · 6 個網站變體</span><span data-lang="ja">公開中のプロジェクト 3 つ · HTML レイアウト 12 種 · ウェブサイト 6 バリエーション</span><span data-lang="fr">3 projets en ligne · 12 mises en page HTML · 6 variantes de site</span><span data-lang="de">3 Live-Projekte · 12 HTML-Layouts · 6 Website-Varianten</span></span> -->
       </div>
       <p class="cs-read"><span data-lang="en">About 11 min read</span><span data-lang="zh">约 11 分钟读完</span><span data-lang="tw">約 11 分鐘讀完</span><span data-lang="ja">約 11 分で読めます</span><span data-lang="fr">Environ 11 min de lecture</span><span data-lang="de">Etwa 11 Min. Lesezeit</span><span aria-hidden="true"> · </span><a href="#outcome"><span data-lang="en">Jump to the outcome ↓</span><span data-lang="zh">直接看结果 ↓</span><span data-lang="tw">直接看結果 ↓</span><span data-lang="ja">結果へ移動 ↓</span><span data-lang="fr">Aller au résultat ↓</span><span data-lang="de">Zum Ergebnis ↓</span></a></p>
     </div>
 
-    <!-- Key results, added December 2026 after user testing: the facts come from this page's own summary and chapters -->
+    <!-- Key result cards (added December 2026 after user testing), replaced by one finding in December 2026 because three boxes read as a template:
     <section class="cs-keys-wrap" aria-label="Key results">
       <h2 class="cs-keys-h"><span data-lang="en">Key results</span><span data-lang="zh">关键结果</span><span data-lang="tw">關鍵結果</span><span data-lang="ja">主な成果</span><span data-lang="fr">Résultats clés</span><span data-lang="de">Wichtigste Ergebnisse</span></h2>
       <ul class="cs-keys">
@@ -154,6 +102,10 @@
         <li><b class="k"><span data-lang="en">6 variants</span><span data-lang="zh">6 个版本</span><span data-lang="tw">6 個版本</span><span data-lang="ja">6 つのバリエーション</span><span data-lang="fr">6 variantes</span><span data-lang="de">6 Varianten</span></b><span class="d"><span data-lang="en">of the Rod McDonald website, each adding one decision</span><span data-lang="zh">Rod McDonald 网站的六版，每版增加一个决定</span><span data-lang="tw">Rod McDonald 網站的六版，每版增加一個決定</span><span data-lang="ja">Rod McDonald のサイト。1 版ごとに判断を 1 つ追加</span><span data-lang="fr">du site sur Rod McDonald, chacune ajoutant une décision</span><span data-lang="de">der Website über Rod McDonald, jede mit einer neuen Entscheidung</span></span></li>
       </ul>
     </section>
+    -->
+    <p class="cs-take"><span class="cs-take-l"><span data-lang="en">The lesson that carried over</span><span data-lang="zh">带到之后工作的一课</span><span data-lang="tw">帶到之後工作的一課</span><span data-lang="ja">その後に生きた教訓</span><span data-lang="fr">La leçon qui est restée</span><span data-lang="de">Die Lehre, die blieb</span></span>
+      <span class="cs-take-t"><span data-lang="en">With one face, one size and only black, <mark>position and white space alone carried the order</mark>; weight and colour came later.</span><span data-lang="zh">只用一种字体、一个字号和纯黑，<mark>光靠位置和留白就撑起了层级</mark>；字重和颜色是后来才加的。</span><span data-lang="tw">只用一種字體、一個字級和純黑，<mark>光靠位置和留白就撐起了層級</mark>；字重和顏色是後來才加的。</span><span data-lang="ja">書体 1 つ、サイズ 1 つ、黒だけでも、<mark>位置と余白だけで順序が伝わりました</mark>。ウェイトと色は後から足したものです。</span><span data-lang="fr">Avec une seule police, une seule taille et du noir, <mark>la position et le blanc portaient déjà tout l’ordre</mark> ; la graisse et la couleur sont venues ensuite.</span><span data-lang="de">Mit einer Schrift, einer Größe und nur Schwarz <mark>trugen Position und Weißraum allein die Ordnung</mark>; Gewicht und Farbe kamen später.</span></span>
+      <a class="cs-take-a" href="#three-layouts"><span data-lang="en">See the three layouts ↓</span><span data-lang="zh">看三个版面 ↓</span><span data-lang="tw">看三個版面 ↓</span><span data-lang="ja">3 つのレイアウトを見る ↓</span><span data-lang="fr">Voir les trois mises en page ↓</span><span data-lang="de">Die drei Layouts ansehen ↓</span></a></p>
     <div class="ver-toggle" role="group" aria-label="Page version"><button type="button" data-v="latest" aria-pressed="true"><span data-lang="en">Latest version</span><span data-lang="zh">最新版</span><span data-lang="tw">最新版</span><span data-lang="ja">最新版</span><span data-lang="fr">Version actuelle</span><span data-lang="de">Neue Fassung</span></button><button type="button" data-v="previous" aria-pressed="false"><span data-lang="en">Previous version</span><span data-lang="zh">上一版</span><span data-lang="tw">上一版</span><span data-lang="ja">前の版</span><span data-lang="fr">Version précédente</span><span data-lang="de">Vorherige Fassung</span></button></div>
 
 
@@ -307,7 +259,7 @@
           <figure class="cs-fig"><a href="typography/p1-trial-ubuntu.webp" target="_blank" rel="noopener"><img src="typography/p1-trial-ubuntu.webp" width="725" height="1290" loading="lazy" alt="Paragraph trial set in Ubuntu" data-alt-zh="用 Ubuntu 排的段落试验" data-alt-tw="用 Ubuntu 排的段落試驗" data-alt-ja="Ubuntu で組んだ段落の試作" data-alt-fr="Essai de paragraphe en Ubuntu" data-alt-de="Absatzversuch in Ubuntu"></a><figcaption><span data-lang="en">Trial 1: Ubuntu.</span><span data-lang="zh">试验 1：Ubuntu。</span><span data-lang="tw">試驗 1：Ubuntu。</span><span data-lang="ja">試作 1：Ubuntu。</span><span data-lang="fr">Essai 1 : Ubuntu.</span><span data-lang="de">Versuch 1: Ubuntu.</span></figcaption></figure>
           <figure class="cs-fig"><a href="typography/p1-trial-abril.webp" target="_blank" rel="noopener"><img src="typography/p1-trial-abril.webp" width="725" height="1290" loading="lazy" alt="Paragraph trial set in Abril Fatface" data-alt-zh="用 Abril Fatface 排的段落试验" data-alt-tw="用 Abril Fatface 排的段落試驗" data-alt-ja="Abril Fatface で組んだ段落の試作" data-alt-fr="Essai de paragraphe en Abril Fatface" data-alt-de="Absatzversuch in Abril Fatface"></a><figcaption><span data-lang="en">Trial 2: Abril Fatface.</span><span data-lang="zh">试验 2：Abril Fatface。</span><span data-lang="tw">試驗 2：Abril Fatface。</span><span data-lang="ja">試作 2：Abril Fatface。</span><span data-lang="fr">Essai 2 : Abril Fatface.</span><span data-lang="de">Versuch 2: Abril Fatface.</span></figcaption></figure>
         </div>
-        <h3><span data-lang="en">One text, three sets of rules, three layouts</span><span data-lang="zh">同一份文字，三套规则，三个版式</span><span data-lang="tw">同一份文字，三套規則，三個版式</span><span data-lang="ja">同じテキストを、3 つのルールで 3 つのレイアウトに</span><span data-lang="fr">Un seul texte, trois jeux de règles, trois mises en page</span><span data-lang="de">Ein Text, drei Regelwerke, drei Layouts</span></h3>
+        <h3 id="three-layouts"><span data-lang="en"></span><span data-lang="zh">同一份文字，三套规则，三个版式</span><span data-lang="tw">同一份文字，三套規則，三個版式</span><span data-lang="ja">同じテキストを、3 つのルールで 3 つのレイアウトに</span><span data-lang="fr">Un seul texte, trois jeux de règles, trois mises en page</span><span data-lang="de">Ein Text, drei Regelwerke, drei Layouts</span></h3>
         <p data-lang="en">All three layouts use every word of the wrapper in English and French inside the same 7 × 7 inch square. Only the rules change.</p>
         <p data-lang="zh">三个版式都在同一个 7 × 7 英寸方形里，用上包装的全部英法文字，变的只有规则。</p>
         <p data-lang="tw">三個版式都在同一個 7 × 7 英寸方形裡，用上包裝的全部英法文字，變的只有規則。</p>
@@ -903,26 +855,12 @@
   sel.addEventListener('change', function () { render(true); });
   window.demoRefresh = function () { render(false); };
 })();
-
-/* ===== Theme Toggle ===== */
-(function(){
-  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
-  function apply(t,save){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';if(save)try{localStorage.setItem(KEY,t);}catch(_){}}
-  var s;try{s=localStorage.getItem(KEY);}catch(_){}
-  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
-  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark',1);});
-  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
-})();
-/* ===== i18n ===== */
-var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
-function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('[data-alt-zh]').forEach(function(el){var a=el.tagName==='IMG'?'alt':'aria-label';if(!el.hasAttribute('data-alt-en'))el.setAttribute('data-alt-en',el.getAttribute(a));el.setAttribute(a,(ak&&el.getAttribute('data-alt-'+ak))||el.getAttribute('data-alt-en'));});document.querySelectorAll('[data-t-zh]').forEach(function(el){if(!el.hasAttribute('data-t-en'))el.setAttribute('data-t-en',el.textContent);el.textContent=(ak&&el.getAttribute('data-t-'+ak))||el.getAttribute('data-t-en');});if(window.demoRefresh)window.demoRefresh();try{localStorage.setItem('siteLang',l);}catch(_){}}
-document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
-/* no saved choice yet: follow the visitor's system language */
-try{var _sl=localStorage.getItem('siteLang')||(function(){var L=navigator.languages||[navigator.language||''];for(var i=0;i<L.length;i++){var l=(L[i]||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))return'zh-TW';if(l.indexOf('zh')===0)return'zh-CN';var b=l.slice(0,2);if(b==='en'||b==='ja'||b==='fr'||b==='de')return b;}return'en';})();if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
   </script>
+<script src="../assets/case.js"></script>
 <script src="../assets/version-toggle.js"></script>
 <script src="../assets/chapter-nav.js"></script>
-<script src="../assets/fold.js"></script>
+<!-- <script src="../assets/fold.js"></script>  replaced by quick.js in December 2026 -->
+<script src="../assets/quick.js"></script>
 <script src="../assets/theme-fade.js"></script>
 </body>
 </html>

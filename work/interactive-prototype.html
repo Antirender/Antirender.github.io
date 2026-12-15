@@ -40,26 +40,12 @@
     .lb [hidden]{display:none}
     .lb-cap{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);color:#fff;font-size:.85rem;max-width:80vw;text-align:center;line-height:1.5}
   </style>
-  <style>
-    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
-    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
-    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
-    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
-    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
-    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
-    html:not([lang="de"]) [data-lang="de"]{display:none!important}
-    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
-    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
-  </style>
+  <!-- Language rules: moved to style.css in December 2026 -->
   <style>
     /* Latest version */
     .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
     @media(max-width:560px){.project-hero .meta{grid-template-columns:1fr}}
     .ip-cover{aspect-ratio:4/3;object-fit:cover}
-    .content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
-    .content ol.parts{margin:1rem 0 1.5rem}
-    .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
-    @media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:560px){.content ol.parts.parts--three{grid-template-columns:1fr}}
     .ip-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem}
     .ip-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -140,12 +126,12 @@
         <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">Hardware and creative-coding prototyping</span><span data-lang="zh">硬件与创意编程原型制作</span><span data-lang="tw">硬體與創意程式設計原型製作</span><span data-lang="ja">ハードウェアとクリエイティブコーディングのプロトタイピング</span><span data-lang="fr">Prototypage matériel et creative coding</span><span data-lang="de">Hardware- und Creative-Coding-Prototyping</span></span>
         <span><strong><span data-lang="en">Tools</span><span data-lang="zh">工具</span><span data-lang="tw">工具</span><span data-lang="ja">ツール</span><span data-lang="fr">Outils</span><span data-lang="de">Tools</span></strong> <span data-lang="en">Copper tape, Makey Makey, capacitive touch sensor, p5.js, p5.sound, WebGL</span><span data-lang="zh">铜箔胶带、Makey Makey、电容式触摸传感器、p5.js、p5.sound、WebGL</span><span data-lang="tw">銅箔膠帶、Makey Makey、電容式觸控感測器、p5.js、p5.sound、WebGL</span><span data-lang="ja">銅テープ、Makey Makey、静電容量式タッチセンサー、p5.js、p5.sound、WebGL</span><span data-lang="fr">Ruban de cuivre, Makey Makey, capteur tactile capacitif, p5.js, p5.sound, WebGL</span><span data-lang="de">Kupferband, Makey Makey, kapazitiver Touch-Sensor, p5.js, p5.sound, WebGL</span></span>
         <span><strong><span data-lang="en">Course</span><span data-lang="zh">课程</span><span data-lang="tw">課程</span><span data-lang="ja">授業</span><span data-lang="fr">Cours</span><span data-lang="de">Kurs</span></strong> <span data-lang="en">DESN 22848, Winter 2025, 13 weeks</span><span data-lang="zh">DESN 22848，2025 年冬季学期，13 周</span><span data-lang="tw">DESN 22848，2025 年冬季學期，13 週</span><span data-lang="ja">DESN 22848、2025 年冬学期、13 週間</span><span data-lang="fr">DESN 22848, hiver 2025, 13 semaines</span><span data-lang="de">DESN 22848, Winter 2025, 13 Wochen</span></span>
-        <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">A touch drum kit, a lit cycling helmet, a phone holder alert and a sound-reactive web header</span><span data-lang="zh">一台触摸鼓机、一顶会亮的骑行头盔、一个带提醒灯的手机支架和一个随声音变化的网页头图</span><span data-lang="tw">一台觸控鼓機、一頂會亮的自行車安全帽、一個帶提醒燈的手機支架和一個隨聲音變化的網頁頁首</span><span data-lang="ja">タッチで鳴らすドラムキット、光るサイクリングヘルメット、アラート付きスマホスタンド、音に反応する Web ヘッダー</span><span data-lang="fr">Une batterie tactile, un casque de vélo lumineux, un support de téléphone avertisseur et un en-tête web réactif au son</span><span data-lang="de">Ein Touch-Drumkit, ein leuchtender Fahrradhelm, ein Handyhalter mit Hinweislicht und ein klangreaktiver Web-Header</span></span>
+        <!-- Outcome row, December 2026: dropped because the summary above and the finding below say the same: <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">A touch drum kit, a lit cycling helmet, a phone holder alert and a sound-reactive web header</span><span data-lang="zh">一台触摸鼓机、一顶会亮的骑行头盔、一个带提醒灯的手机支架和一个随声音变化的网页头图</span><span data-lang="tw">一台觸控鼓機、一頂會亮的自行車安全帽、一個帶提醒燈的手機支架和一個隨聲音變化的網頁頁首</span><span data-lang="ja">タッチで鳴らすドラムキット、光るサイクリングヘルメット、アラート付きスマホスタンド、音に反応する Web ヘッダー</span><span data-lang="fr">Une batterie tactile, un casque de vélo lumineux, un support de téléphone avertisseur et un en-tête web réactif au son</span><span data-lang="de">Ein Touch-Drumkit, ein leuchtender Fahrradhelm, ein Handyhalter mit Hinweislicht und ein klangreaktiver Web-Header</span></span> -->
       </div>
       <p class="cs-read"><span data-lang="en">About 13 min read</span><span data-lang="zh">约 13 分钟读完</span><span data-lang="tw">約 13 分鐘讀完</span><span data-lang="ja">約 13 分で読めます</span><span data-lang="fr">Environ 13 min de lecture</span><span data-lang="de">Etwa 13 Min. Lesezeit</span><span aria-hidden="true"> · </span><a href="#outcome"><span data-lang="en">Jump to the outcome ↓</span><span data-lang="zh">直接看结果 ↓</span><span data-lang="tw">直接看結果 ↓</span><span data-lang="ja">結果へ移動 ↓</span><span data-lang="fr">Aller au résultat ↓</span><span data-lang="de">Zum Ergebnis ↓</span></a></p>
     </div>
 
-    <!-- Key results, added December 2026 after user testing: the facts come from this page's own summary and chapters -->
+    <!-- Key result cards (added December 2026 after user testing), replaced by one finding in December 2026 because three boxes read as a template:
     <section class="cs-keys-wrap" aria-label="Key results">
       <h2 class="cs-keys-h"><span data-lang="en">Key results</span><span data-lang="zh">关键结果</span><span data-lang="tw">關鍵結果</span><span data-lang="ja">主な成果</span><span data-lang="fr">Résultats clés</span><span data-lang="de">Wichtigste Ergebnisse</span></h2>
       <ul class="cs-keys">
@@ -154,6 +140,10 @@
         <li><b class="k"><span data-lang="en">5 pads</span><span data-lang="zh">5 个鼓垫</span><span data-lang="tw">5 個鼓墊</span><span data-lang="ja">5 つのパッド</span><span data-lang="fr">5 pads</span><span data-lang="de">5 Pads</span></b><span class="d"><span data-lang="en">five drums and five colours, played by tapping copper on a cardboard box</span><span data-lang="zh">五种鼓声和五种颜色，敲纸箱上的铜箔就能演奏</span><span data-lang="tw">五種鼓聲和五種顏色，敲紙箱上的銅箔就能演奏</span><span data-lang="ja">5 つのドラムと 5 つの色。段ボール箱の銅テープを叩いて演奏</span><span data-lang="fr">cinq tambours et cinq couleurs, joués en tapant le cuivre d’une boîte en carton</span><span data-lang="de">fünf Trommeln und fünf Farben, gespielt durch Tippen auf Kupfer an einem Karton</span></span></li>
       </ul>
     </section>
+    -->
+    <p class="cs-take"><span class="cs-take-l"><span data-lang="en">What testing showed</span><span data-lang="zh">测试发现</span><span data-lang="tw">測試發現</span><span data-lang="ja">テストでわかったこと</span><span data-lang="fr">Ce que les tests ont montré</span><span data-lang="de">Was die Tests zeigten</span></span>
+      <span class="cs-take-t"><span data-lang="en">Five copper pads on a cardboard box play drums in the browser, and tests showed that <mark>grounding decides whether a tap counts</mark>.</span><span data-lang="zh">纸箱上的五块铜箔能在浏览器里打鼓；测试发现，<mark>接地决定了一次触碰算不算数</mark>。</span><span data-lang="tw">紙箱上的五塊銅箔能在瀏覽器裡打鼓；測試發現，<mark>接地決定了一次觸碰算不算數</mark>。</span><span data-lang="ja">段ボール箱の上の 5 枚の銅箔で、ブラウザのドラムが鳴ります。テストでわかったのは、<mark>タップが届くかどうかはアースで決まる</mark>ことでした。</span><span data-lang="fr">Cinq pastilles de cuivre sur une boîte en carton jouent de la batterie dans le navigateur, et les tests ont montré que <mark>la mise à la terre décide si une touche compte</mark>.</span><span data-lang="de">Fünf Kupferflächen auf einem Karton spielen Schlagzeug im Browser, und die Tests zeigten: <mark>Die Erdung entscheidet, ob ein Tippen zählt</mark>.</span></span>
+      <a class="cs-take-a" href="#drum-tests"><span data-lang="en">See the drum kit tests ↓</span><span data-lang="zh">看鼓组测试 ↓</span><span data-lang="tw">看鼓組測試 ↓</span><span data-lang="ja">ドラムのテストを見る ↓</span><span data-lang="fr">Voir les tests de la batterie ↓</span><span data-lang="de">Die Schlagzeugtests ansehen ↓</span></a></p>
     <div class="ver-toggle" role="group" aria-label="Page version"><button type="button" data-v="latest" aria-pressed="true"><span data-lang="en">Latest version</span><span data-lang="zh">最新版</span><span data-lang="tw">最新版</span><span data-lang="ja">最新版</span><span data-lang="fr">Version actuelle</span><span data-lang="de">Neue Fassung</span></button><button type="button" data-v="previous" aria-pressed="false"><span data-lang="en">Previous version</span><span data-lang="zh">上一版</span><span data-lang="tw">上一版</span><span data-lang="ja">前の版</span><span data-lang="fr">Version précédente</span><span data-lang="de">Vorherige Fassung</span></button></div>
 
 
@@ -354,7 +344,7 @@
           <figure class="ip-fig"><img src="interactive-prototype/touch-tests.webp" srcset="interactive-prototype/touch-tests-800w.webp 800w, interactive-prototype/touch-tests.webp 1200w" sizes="(max-width: 900px) 100vw, 840px" width="1200" height="1069" loading="lazy" alt="Second round: copper tape on paper, wired to the Makey Makey, driving p5.js scenes" data-alt-zh="第二轮：贴在纸上的铜箔胶带接到 Makey Makey，驱动 p5.js 画面" data-alt-tw="第二輪：貼在紙上的銅箔膠帶接到 Makey Makey，驅動 p5.js 畫面" data-alt-ja="2 回目：紙に貼った銅テープを Makey Makey につなぎ、p5.js の画面を動かす" data-alt-fr="Deuxième série : du ruban de cuivre sur papier, relié au Makey Makey, pilote des scènes p5.js" data-alt-de="Zweite Runde: Kupferband auf Papier, verbunden mit dem Makey Makey, steuert p5.js-Szenen" onclick="lb(this)"><figcaption><span data-lang="en">Second round: copper tape on paper, wired to the Makey Makey, driving p5.js scenes</span><span data-lang="zh">第二轮：贴在纸上的铜箔胶带接到 Makey Makey，驱动 p5.js 画面</span><span data-lang="tw">第二輪：貼在紙上的銅箔膠帶接到 Makey Makey，驅動 p5.js 畫面</span><span data-lang="ja">2 回目：紙に貼った銅テープを Makey Makey につなぎ、p5.js の画面を動かす</span><span data-lang="fr">Deuxième série : du ruban de cuivre sur papier, relié au Makey Makey, pilote des scènes p5.js</span><span data-lang="de">Zweite Runde: Kupferband auf Papier, verbunden mit dem Makey Makey, steuert p5.js-Szenen</span></figcaption></figure>
         </div>
         <p class="ip-more"><a href="../DESN22848V3/index.html" target="_blank" rel="noopener"><span data-lang="en">Try the touch experiments ↗</span><span data-lang="zh">试玩触摸实验 ↗</span><span data-lang="tw">試玩觸摸實驗 ↗</span><span data-lang="ja">タッチの実験を試す ↗</span><span data-lang="fr">Essayer les expériences tactiles ↗</span><span data-lang="de">Die Touch-Experimente ausprobieren ↗</span></a></p>
-        <h3><span data-lang="en">Drum kit tests: grounding and pad shape decided whether touch worked</span><span data-lang="zh">鼓机测试：接地和垫子形状决定了触摸灵不灵</span><span data-lang="tw">鼓機測試：接地和墊子形狀決定了觸摸靈不靈</span><span data-lang="ja">ドラムキットのテスト：タッチが効くかどうかは、アースとパッドの形で決まった</span><span data-lang="fr">Tests de la batterie : la mise à la terre et la forme des pads décidaient si le toucher marchait</span><span data-lang="de">Drumkit-Tests: Erdung und Padform entschieden, ob Berührung funktionierte</span></h3>
+        <h3 id="drum-tests"><span data-lang="en">: grounding and pad shape decided whether touch worked</span><span data-lang="zh">鼓机测试：接地和垫子形状决定了触摸灵不灵</span><span data-lang="tw">鼓機測試：接地和墊子形狀決定了觸摸靈不靈</span><span data-lang="ja">ドラムキットのテスト：タッチが効くかどうかは、アースとパッドの形で決まった</span><span data-lang="fr">Tests de la batterie : la mise à la terre et la forme des pads décidaient si le toucher marchait</span><span data-lang="de">Drumkit-Tests: Erdung und Padform entschieden, ob Berührung funktionierte</span></h3>
         <p data-lang="en">The final design moved from the keyboard to five copper pads on a cardboard box, wired through the capacitive sensor to the Makey Makey. Tests showed the sensor is very sensitive to grounding: with an unstable ground, touches were missed. The shape and size of the copper foil also changed how well each pad responded, so many versions were tried before the pads felt right. Sound in p5.js lagged by 10 to 300 milliseconds, which shaped the next step.</p>
         <p data-lang="zh">最终设计从键盘转到纸盒上的五块铜箔垫，经过电容式传感器接到 Makey Makey。测试发现，传感器对接地非常敏感：接地不稳，触摸就会漏掉。铜箔的形状和大小也会改变每块垫子的灵敏度，所以试了很多版本，垫子的手感才对。p5.js 里的声音有 10 到 300 毫秒的延迟，这也决定了下一步的方向。</p>
         <p data-lang="tw">最終設計從鍵盤轉到紙盒上的五塊銅箔墊，經過電容式感測器接到 Makey Makey。測試發現，感測器對接地非常敏感：接地不穩，觸摸就會漏掉。銅箔的形狀和大小也會改變每塊墊子的靈敏度，所以試了很多版本，墊子的手感才對。p5.js 裡的聲音有 10 到 300 毫秒的延遲，這也決定了下一步的方向。</p>
@@ -720,26 +710,12 @@ if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)')
   document.querySelectorAll('.img-grid video').forEach(function (v) { clipObserver.observe(v); });
 }
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
-
-/* ===== Theme Toggle ===== */
-(function(){
-  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
-  function apply(t,save){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';if(save)try{localStorage.setItem(KEY,t);}catch(_){}}
-  var s;try{s=localStorage.getItem(KEY);}catch(_){}
-  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
-  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark',1);});
-  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
-})();
-/* ===== i18n ===== */
-var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
-function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('[data-alt-zh]').forEach(function(el){var a=el.tagName==='IMG'?'alt':'aria-label';if(!el.hasAttribute('data-alt-en'))el.setAttribute('data-alt-en',el.getAttribute(a));el.setAttribute(a,(ak&&el.getAttribute('data-alt-'+ak))||el.getAttribute('data-alt-en'));});document.querySelectorAll('[data-t-zh]').forEach(function(el){if(!el.hasAttribute('data-t-en'))el.setAttribute('data-t-en',el.textContent);el.textContent=(ak&&el.getAttribute('data-t-'+ak))||el.getAttribute('data-t-en');});if(window.demoRefresh)window.demoRefresh();try{localStorage.setItem('siteLang',l);}catch(_){}}
-document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
-/* no saved choice yet: follow the visitor's system language */
-try{var _sl=localStorage.getItem('siteLang')||(function(){var L=navigator.languages||[navigator.language||''];for(var i=0;i<L.length;i++){var l=(L[i]||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))return'zh-TW';if(l.indexOf('zh')===0)return'zh-CN';var b=l.slice(0,2);if(b==='en'||b==='ja'||b==='fr'||b==='de')return b;}return'en';})();if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
   </script>
+<script src="../assets/case.js"></script>
 <script src="../assets/version-toggle.js"></script>
 <script src="../assets/chapter-nav.js"></script>
-<script src="../assets/fold.js"></script>
+<!-- <script src="../assets/fold.js"></script>  replaced by quick.js in December 2026 -->
+<script src="../assets/quick.js"></script>
 <script src="../assets/theme-fade.js"></script>
 <script src="../assets/autoplay.js"></script>
 </body>

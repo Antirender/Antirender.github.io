@@ -24,62 +24,8 @@
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/effects.css">
   <link rel="stylesheet" href="style.css">
-  <style>
-    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
-    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
-    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
-    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
-    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
-    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
-    html:not([lang="de"]) [data-lang="de"]{display:none!important}
-    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
-    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
-  </style>
-  <style>
-    /* Latest version: four chapters */
-    .cs-latest .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
-    @media(max-width:560px){.cs-latest .project-hero .meta{grid-template-columns:1fr}}
-    .content ol.parts{margin:1rem 0 1.5rem}
-    .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr))}
-    @media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:560px){.content ol.parts.parts--three,.content ol.parts.parts--two{grid-template-columns:1fr}}
-    .cs-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem;align-items:start}
-    .cs-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .cs-figs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .cs-figs--narrow{max-width:560px}
-    .cs-figs--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
-    @media(max-width:640px){.cs-figs--2{grid-template-columns:1fr}.cs-figs--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    .cs-fig{margin:0}
-    .cs-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
-    .cs-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
-    .cs-table{margin:1rem 0 1.5rem}
-    .cs-table table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
-    .cs-table th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
-    .cs-table td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
-    .cs-table td.k{font-weight:750;color:var(--ink);white-space:nowrap}
-    @media(max-width:640px){
-      .cs-table table,.cs-table tbody,.cs-table tr,.cs-table td{display:block;width:auto}
-      .cs-table thead{display:none}
-      .cs-table tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
-      .cs-table td{border:0;padding:.2rem 0}
-    }
-    .content blockquote.cs-quote{margin:1rem 0 1.25rem;padding:.8rem 1rem;border-left:3px solid var(--accent-2);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);font-size:.98rem;line-height:1.55}
-    .content blockquote.cs-quote p{margin:0}
-    .cs-flow{display:flex;gap:.4rem;align-items:stretch;margin:1rem 0 1.5rem}
-    .cs-flow .node{flex:1 1 0;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.65rem .7rem;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;line-height:1.45;color:var(--sub)}
-    .cs-flow .node b{color:var(--ink);font-size:.95rem}
-    .cs-flow .arr{align-self:center;flex:0 0 auto;font-size:1.1rem;font-weight:700;color:var(--muted)}
-    @media(max-width:760px){.cs-flow{flex-direction:column}.cs-flow .arr{transform:rotate(90deg);line-height:1}}
-    .cs-vers{list-style:none;padding:0;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
-    .content ol.cs-vers li{margin:0;max-width:none;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem}
-    .cs-vers b{color:var(--ink);font-size:.98rem}
-    .cs-vers .why{font-size:.9rem;color:var(--sub);line-height:1.5}
-    .cs-latest .links{margin-top:0}
-    .content .cs-note{font-size:.82rem;color:var(--muted);line-height:1.5}
-    .content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
-    .content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}
-  </style>
+  <!-- Language rules: moved to style.css in December 2026 -->
+  <!-- Chapter pieces shared by the case studies: moved to style.css in December 2026 -->
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Design and Visual Language", "description": "Design and Visual Language, VDES 19798: seven black and white contrast studies, two opposite mood compositions, The Tea Pot logo drawn from a real teapot, and a 29-page graphics standards manual.", "url": "https://antirender.github.io/work/visual-language.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/visual-language/og.jpg"}</script>
   <script src="../assets/motion.js"></script>
 </head>
@@ -120,22 +66,30 @@
       <!-- <h1><span data-lang="en">Design and Visual Language: from seven contrasts to a tea brand identity</span><span data-lang="zh">设计与视觉语言：从七种对比到一个茶具品牌的视觉识别</span><span data-lang="tw">設計與視覺語言：從七種對比到一個茶具品牌的視覺識別</span><span data-lang="ja">デザインとビジュアルランゲージ：7 つのコントラストから、茶器ブランドのアイデンティティまで</span><span data-lang="fr">Design et langage visuel : de sept contrastes à l’identité d’une marque de thé</span><span data-lang="de">Design und visuelle Sprache: von sieben Kontrasten zur Identität einer Teemarke</span></h1> -->
       <h1><span data-lang="en">Design and Visual Language</span><span data-lang="zh">设计与视觉语言</span><span data-lang="tw">設計與視覺語言</span><span data-lang="ja">デザインとビジュアルランゲージ</span><span data-lang="fr">Design et langage visuel</span><span data-lang="de">Design und visuelle Sprache</span></h1>
       <p class="cs-tagline"><span data-lang="en">From seven contrasts to a tea brand identity</span><span data-lang="zh">从七种对比到一个茶具品牌的视觉识别</span><span data-lang="tw">從七種對比到一個茶具品牌的視覺識別</span><span data-lang="ja">7 つのコントラストから、茶器ブランドのアイデンティティまで</span><span data-lang="fr">De sept contrastes à l’identité d’une marque de thé</span><span data-lang="de">Von sieben Kontrasten zur Identität einer Teemarke</span></p>
+      <!-- Summary before December 2026; the course and dates now sit only in the facts below:
       <p data-lang="en">Four projects from VDES 19798 Design and Visual Language, Sheridan College, Fall 2024, each building on the last. Seven black and white compositions made of circles, squares and triangles each show one contrast. Two colour compositions express opposite moods. A logo for The Tea Pot, an invented teapot brand, grows from photos and drawings of a real teapot. A 26-section graphics standards manual then sets the rules for using it, from grid and colours to trucks and packaging.</p>
       <p data-lang="zh">来自谢尔丹学院 2024 年秋季课程 VDES 19798 Design and Visual Language 的四个项目，一个接一个往上搭。七幅只用圆形、方形和三角形的黑白构图，每幅表现一种对比；两幅彩色构图表达相反的情绪；为虚构的茶壶品牌 The Tea Pot 设计的标志，从一把真实茶壶的照片和绘画出发；最后，一本 26 节的视觉规范手册定下使用规则，从网格、颜色一直到货车和包装。</p>
       <p data-lang="tw">來自謝爾丹學院 2024 年秋季課程 VDES 19798 Design and Visual Language 的四個專案，一個接一個往上搭。七幅只用圓形、方形和三角形的黑白構圖，每幅表現一種對比；兩幅彩色構圖表達相反的情緒；為虛構的茶壺品牌 The Tea Pot 設計的標誌，從一把真實茶壺的照片和繪畫出發；最後，一本 26 節的視覺規範手冊定下使用規則，從網格、顏色一直到貨車和包裝。</p>
       <p data-lang="ja">シェリダン・カレッジの 2024 年秋学期の授業 VDES 19798 Design and Visual Language から生まれた 4 つのプロジェクトで、それぞれが前の課題の上に積み重なります。円、四角、三角だけの白黒の 7 つの構成が、それぞれ 1 つのコントラストを示します。2 つのカラーの構成が正反対の気分を表します。架空の茶器ブランド The Tea Pot のロゴは、実際の急須の写真と描画から生まれました。最後に 26 項目のグラフィック基準マニュアルが、グリッドや色からトラック、パッケージまでの使い方を定めます。</p>
       <p data-lang="fr">Quatre projets du cours VDES 19798 Design and Visual Language, Sheridan College, automne 2024, chacun s’appuyant sur le précédent. Sept compositions noir et blanc en cercles, carrés et triangles montrent chacune un contraste. Deux compositions en couleur expriment des humeurs opposées. Un logo pour The Tea Pot, une marque de théières inventée, naît de photos et de dessins d’une vraie théière. Un manuel de normes graphiques en 26 sections fixe ensuite ses règles d’usage, de la grille et des couleurs jusqu’aux camions et aux emballages.</p>
       <p data-lang="de">Vier Projekte aus VDES 19798 Design and Visual Language, Sheridan College, Herbst 2024, jedes baut auf dem vorigen auf. Sieben Schwarz-Weiß-Kompositionen aus Kreisen, Quadraten und Dreiecken zeigen je einen Kontrast. Zwei Farbkompositionen drücken gegensätzliche Stimmungen aus. Ein Logo für The Tea Pot, eine erfundene Teekannenmarke, entsteht aus Fotos und Zeichnungen einer echten Teekanne. Ein Handbuch mit 26 Abschnitten legt dann die Regeln fest, vom Raster und den Farben bis zu Lastwagen und Verpackung.</p>
+      -->
+      <p data-lang="en">Four projects, each building on the last. Seven black and white compositions made of circles, squares and triangles each show one contrast. Two colour compositions express opposite moods. A logo for The Tea Pot, an invented teapot brand, grows from photos and drawings of a real teapot. A 26-section graphics standards manual then sets the rules for using it, from grid and colours to trucks and packaging.</p>
+      <p data-lang="zh">四个项目，一个接一个往上搭。七幅只用圆形、方形和三角形的黑白构图，每幅表现一种对比；两幅彩色构图表达相反的情绪；为虚构的茶壶品牌 The Tea Pot 设计的标志，从一把真实茶壶的照片和绘画出发；最后，一本 26 节的视觉规范手册定下使用规则，从网格、颜色一直到货车和包装。</p>
+      <p data-lang="tw">四個專案，一個接一個往上搭。七幅只用圓形、方形和三角形的黑白構圖，每幅表現一種對比；兩幅彩色構圖表達相反的情緒；為虛構的茶壺品牌 The Tea Pot 設計的標誌，從一把真實茶壺的照片和繪畫出發；最後，一本 26 節的視覺規範手冊定下使用規則，從網格、顏色一直到貨車和包裝。</p>
+      <p data-lang="ja">4 つのプロジェクトが、それぞれ前の課題の上に積み重なります。円、四角、三角だけの白黒の 7 つの構成が、それぞれ 1 つのコントラストを示します。2 つのカラーの構成が正反対の気分を表します。架空の茶器ブランド The Tea Pot のロゴは、実際の急須の写真と描画から生まれました。最後に 26 項目のグラフィック基準マニュアルが、グリッドや色からトラック、パッケージまでの使い方を定めます。</p>
+      <p data-lang="fr">Quatre projets, chacun s’appuyant sur le précédent. Sept compositions noir et blanc en cercles, carrés et triangles montrent chacune un contraste. Deux compositions en couleur expriment des humeurs opposées. Un logo pour The Tea Pot, une marque de théières inventée, naît de photos et de dessins d’une vraie théière. Un manuel de normes graphiques en 26 sections fixe ensuite ses règles d’usage, de la grille et des couleurs jusqu’aux camions et aux emballages.</p>
+      <p data-lang="de">Vier Projekte, jedes baut auf dem vorigen auf. Sieben Schwarz-Weiß-Kompositionen aus Kreisen, Quadraten und Dreiecken zeigen je einen Kontrast. Zwei Farbkompositionen drücken gegensätzliche Stimmungen aus. Ein Logo für The Tea Pot, eine erfundene Teekannenmarke, entsteht aus Fotos und Zeichnungen einer echten Teekanne. Ein Handbuch mit 26 Abschnitten legt dann die Regeln fest, vom Raster und den Farben bis zu Lastwagen und Verpackung.</p>
       <div class="meta">
         <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">Solo: composition, colour, logo design, brand standards</span><span data-lang="zh">独立完成：构图、色彩、标志设计、品牌规范</span><span data-lang="tw">獨立完成：構圖、色彩、標誌設計、品牌規範</span><span data-lang="ja">単独：構成、色彩、ロゴデザイン、ブランド基準</span><span data-lang="fr">Seul : composition, couleur, logo, normes de marque</span><span data-lang="de">Allein: Komposition, Farbe, Logodesign, Markenrichtlinien</span></span>
         <span><strong><span data-lang="en">Tools</span><span data-lang="zh">工具</span><span data-lang="tw">工具</span><span data-lang="ja">ツール</span><span data-lang="fr">Outils</span><span data-lang="de">Werkzeuge</span></strong> Illustrator · InDesign · HTML/CSS</span>
         <span><strong><span data-lang="en">Course</span><span data-lang="zh">课程</span><span data-lang="tw">課程</span><span data-lang="ja">授業</span><span data-lang="fr">Cours</span><span data-lang="de">Kurs</span></strong> <span data-lang="en">VDES 19798 Design and Visual Language, Sheridan College, Fall 2024</span><span data-lang="zh">VDES 19798 Design and Visual Language，谢尔丹学院，2024 年秋季</span><span data-lang="tw">VDES 19798 Design and Visual Language，謝爾丹學院，2024 年秋季</span><span data-lang="ja">VDES 19798 Design and Visual Language、シェリダン・カレッジ、2024 年秋学期</span><span data-lang="fr">VDES 19798 Design and Visual Language, Sheridan College, automne 2024</span><span data-lang="de">VDES 19798 Design and Visual Language, Sheridan College, Herbst 2024</span></span>
-        <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">9 compositions · 1 logo system · a 29-page standards manual</span><span data-lang="zh">9 幅构图 · 1 套标志系统 · 29 页规范手册</span><span data-lang="tw">9 幅構圖 · 1 套標誌系統 · 29 頁規範手冊</span><span data-lang="ja">構成 9 点 · ロゴシステム 1 つ · 29 ページの基準マニュアル</span><span data-lang="fr">9 compositions · 1 système de logo · un manuel de 29 pages</span><span data-lang="de">9 Kompositionen · 1 Logosystem · ein Handbuch mit 29 Seiten</span></span>
+        <!-- Outcome row, December 2026: dropped because the summary above and the finding below say the same: <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">9 compositions · 1 logo system · a 29-page standards manual</span><span data-lang="zh">9 幅构图 · 1 套标志系统 · 29 页规范手册</span><span data-lang="tw">9 幅構圖 · 1 套標誌系統 · 29 頁規範手冊</span><span data-lang="ja">構成 9 点 · ロゴシステム 1 つ · 29 ページの基準マニュアル</span><span data-lang="fr">9 compositions · 1 système de logo · un manuel de 29 pages</span><span data-lang="de">9 Kompositionen · 1 Logosystem · ein Handbuch mit 29 Seiten</span></span> -->
       </div>
       <p class="cs-read"><span data-lang="en">About 9 min read</span><span data-lang="zh">约 9 分钟读完</span><span data-lang="tw">約 9 分鐘讀完</span><span data-lang="ja">約 9 分で読めます</span><span data-lang="fr">Environ 9 min de lecture</span><span data-lang="de">Etwa 9 Min. Lesezeit</span><span aria-hidden="true"> · </span><a href="#outcome"><span data-lang="en">Jump to the outcome ↓</span><span data-lang="zh">直接看结果 ↓</span><span data-lang="tw">直接看結果 ↓</span><span data-lang="ja">結果へ移動 ↓</span><span data-lang="fr">Aller au résultat ↓</span><span data-lang="de">Zum Ergebnis ↓</span></a></p>
     </div>
 
-    <!-- Key results, added December 2026 after user testing: the facts come from this page's own summary and chapters -->
+    <!-- Key result cards (added December 2026 after user testing), replaced by one finding in December 2026 because three boxes read as a template:
     <section class="cs-keys-wrap" aria-label="Key results">
       <h2 class="cs-keys-h"><span data-lang="en">Key results</span><span data-lang="zh">关键结果</span><span data-lang="tw">關鍵結果</span><span data-lang="ja">主な成果</span><span data-lang="fr">Résultats clés</span><span data-lang="de">Wichtigste Ergebnisse</span></h2>
       <ul class="cs-keys">
@@ -144,6 +98,10 @@
         <li><b class="k"><span data-lang="en">29 pages</span><span data-lang="zh">29 页</span><span data-lang="tw">29 頁</span><span data-lang="ja">29 ページ</span><span data-lang="fr">29 pages</span><span data-lang="de">29 Seiten</span></b><span class="d"><span data-lang="en">a standards manual that fixes colours, type and every application</span><span data-lang="zh">一本规范手册，定下颜色、字体和每一种应用</span><span data-lang="tw">一本規範手冊，定下顏色、字型和每一種應用</span><span data-lang="ja">色、書体、すべての使い方を決めるガイドライン</span><span data-lang="fr">un manuel de normes qui fixe couleurs, typographie et chaque application</span><span data-lang="de">ein Handbuch, das Farben, Schrift und jede Anwendung festlegt</span></span></li>
       </ul>
     </section>
+    -->
+    <p class="cs-take"><span class="cs-take-l"><span data-lang="en">From object to system</span><span data-lang="zh">从物件到系统</span><span data-lang="tw">從物件到系統</span><span data-lang="ja">モノからシステムへ</span><span data-lang="fr">De l’objet au système</span><span data-lang="de">Vom Gegenstand zum System</span></span>
+      <span class="cs-take-t"><span data-lang="en">One real teapot became <mark>a logo with rules you can measure</mark>: in the 29-page manual, every proportion is a multiple of one unit.</span><span data-lang="zh">一只真实的茶壶，变成了<mark>一套量得出来的标志规范</mark>：29 页手册里的每个比例，都是同一个单位的倍数。</span><span data-lang="tw">一隻真實的茶壺，變成了<mark>一套量得出來的標誌規範</mark>：29 頁手冊裡的每個比例，都是同一個單位的倍數。</span><span data-lang="ja">実在のティーポット 1 つが、<mark>測れるルールを持つロゴ</mark>になりました。29 ページのマニュアルでは、すべての比率が 1 つの単位の倍数です。</span><span data-lang="fr">Une vraie théière est devenue <mark>un logo aux règles mesurables</mark> : dans le manuel de 29 pages, chaque proportion est un multiple d’une seule unité.</span><span data-lang="de">Aus einer echten Teekanne wurde <mark>ein Logo mit messbaren Regeln</mark>: Im Handbuch mit 29 Seiten ist jede Proportion ein Vielfaches einer Einheit.</span></span>
+      <a class="cs-take-a" href="#manual"><span data-lang="en">See the manual ↓</span><span data-lang="zh">看手册 ↓</span><span data-lang="tw">看手冊 ↓</span><span data-lang="ja">マニュアルを見る ↓</span><span data-lang="fr">Voir le manuel ↓</span><span data-lang="de">Das Handbuch ansehen ↓</span></a></p>
 
     <img class="cover-img" src="visual-language/cover.webp" srcset="visual-language/cover-800w.webp 800w, visual-language/cover-1200w.webp 1200w, visual-language/cover.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" width="1600" height="750" alt="A black and white form composition, the apprehension composition in colour, and the green The Tea Pot logo" data-alt-zh="黑白的“形状”构图、彩色的“忧虑”构图，以及绿色的 The Tea Pot 标志" data-alt-tw="黑白的「形狀」構圖、彩色的「憂慮」構圖，以及綠色的 The Tea Pot 標誌" data-alt-ja="白黒の「形」の構成、カラーの「不安」の構成、緑の The Tea Pot のロゴ" data-alt-fr="Une composition noir et blanc sur la forme, la composition « appréhension » en couleur et le logo vert The Tea Pot" data-alt-de="Eine Schwarz-Weiß-Komposition zur Form, die Farbkomposition „Beklommenheit“ und das grüne Logo von The Tea Pot">
 
@@ -159,12 +117,20 @@
         <p class="chapter-lede" data-lang="fr">Un cours, quatre sujets, une couche de plus à chaque fois : contraste, humeur, symbole, règles.</p>
         <p class="chapter-lede" data-lang="de">Ein Kurs, vier Aufgaben, jede mit einer Schicht mehr: Kontrast, Stimmung, Zeichen, Regeln.</p>
         <h3><span data-lang="en">Four projects build a visual language, from shapes to a full identity</span><span data-lang="zh">四个项目搭起一套视觉语言，从形状一直到完整的品牌识别</span><span data-lang="tw">四個專案搭起一套視覺語言，從形狀一直到完整的品牌識別</span><span data-lang="ja">4 つのプロジェクトで、形から完全なアイデンティティまでビジュアルランゲージを組み立てる</span><span data-lang="fr">Quatre projets construisent un langage visuel, des formes à une identité complète</span><span data-lang="de">Vier Projekte bauen eine visuelle Sprache auf, von Formen bis zur vollständigen Identität</span></h3>
-        <p data-lang="en">The course ran from September to December 2024 under Darren Wilson. Each brief adds one layer: contrast, then mood and colour, then a symbol, then the rules that keep the symbol consistent.</p>
-        <p data-lang="zh">这门课由 Darren Wilson 讲授，时间是 2024 年 9 月到 12 月。每个题目都多加一层：先是对比，再是情绪和色彩，然后是标志，最后是让标志保持一致的规则。</p>
-        <p data-lang="tw">這門課由 Darren Wilson 講授，時間是 2024 年 9 月到 12 月。每個題目都多加一層：先是對比，再是情緒和色彩，然後是標誌，最後是讓標誌保持一致的規則。</p>
-        <p data-lang="ja">授業は Darren Wilson が担当し、2024 年 9 月から 12 月まで行われました。課題ごとに 1 層ずつ加わります。まずコントラスト、次に気分と色、次にシンボル、最後にシンボルを一貫させるルールです。</p>
-        <p data-lang="fr">Le cours, donné par Darren Wilson, s’est déroulé de septembre à décembre 2024. Chaque sujet ajoute une couche : le contraste, puis l’humeur et la couleur, puis un symbole, puis les règles qui le gardent cohérent.</p>
-        <p data-lang="de">Der Kurs lief von September bis Dezember 2024 bei Darren Wilson. Jede Aufgabe fügt eine Schicht hinzu: Kontrast, dann Stimmung und Farbe, dann ein Zeichen, dann die Regeln, die es einheitlich halten.</p>
+        <!-- Before December 2026; the instructor name came out because names of instructors stay off the site, and the dates already sit in the facts above:
+        <p data-lang="en">The course ran from September to December 2024 under [instructor]. Each brief adds one layer: contrast, then mood and colour, then a symbol, then the rules that keep the symbol consistent.</p>
+        <p data-lang="zh">这门课由 [instructor] 讲授，时间是 2024 年 9 月到 12 月。每个题目都多加一层：先是对比，再是情绪和色彩，然后是标志，最后是让标志保持一致的规则。</p>
+        <p data-lang="tw">這門課由 [instructor] 講授，時間是 2024 年 9 月到 12 月。每個題目都多加一層：先是對比，再是情緒和色彩，然後是標誌，最後是讓標誌保持一致的規則。</p>
+        <p data-lang="ja">授業は [instructor] が担当し、2024 年 9 月から 12 月まで行われました。課題ごとに 1 層ずつ加わります。まずコントラスト、次に気分と色、次にシンボル、最後にシンボルを一貫させるルールです。</p>
+        <p data-lang="fr">Le cours, donné par [instructor], s’est déroulé de septembre à décembre 2024. Chaque sujet ajoute une couche : le contraste, puis l’humeur et la couleur, puis un symbole, puis les règles qui le gardent cohérent.</p>
+        <p data-lang="de">Der Kurs lief von September bis Dezember 2024 bei [instructor]. Jede Aufgabe fügt eine Schicht hinzu: Kontrast, dann Stimmung und Farbe, dann ein Zeichen, dann die Regeln, die es einheitlich halten.</p>
+        -->
+        <p data-lang="en">Each brief adds one layer: contrast, then mood and colour, then a symbol, then the rules that keep the symbol consistent.</p>
+        <p data-lang="zh">每个题目都多加一层：先是对比，再是情绪和色彩，然后是标志，最后是让标志保持一致的规则。</p>
+        <p data-lang="tw">每個題目都多加一層：先是對比，再是情緒和色彩，然後是標誌，最後是讓標誌保持一致的規則。</p>
+        <p data-lang="ja">課題ごとに 1 層ずつ加わります。まずコントラスト、次に気分と色、次にシンボル、最後にシンボルを一貫させるルールです。</p>
+        <p data-lang="fr">Chaque sujet ajoute une couche : le contraste, puis l’humeur et la couleur, puis un symbole, puis les règles qui le gardent cohérent.</p>
+        <p data-lang="de">Jede Aufgabe fügt eine Schicht hinzu: Kontrast, dann Stimmung und Farbe, dann ein Zeichen, dann die Regeln, die es einheitlich halten.</p>
         <ol class="parts parts--two">
           <li><b><span data-lang="en">1A · Seven contrasts · 20%</span><span data-lang="zh">1A · 七种对比 · 20%</span><span data-lang="tw">1A · 七種對比 · 20%</span><span data-lang="ja">1A · 7 つのコントラスト · 20%</span><span data-lang="fr">1A · Sept contrastes · 20 %</span><span data-lang="de">1A · Sieben Kontraste · 20 %</span></b><span class="pd"><span data-lang="en">Seven compositions using only circles, squares and triangles, one each for form, scale, weight, space, direction, texture, and pattern and rhythm.</span><span data-lang="zh">七幅只用圆形、方形和三角形的构图，分别表现形状、尺度、分量、空间、方向、质感，以及图案与节奏。</span><span data-lang="tw">七幅只用圓形、方形和三角形的構圖，分別表現形狀、尺度、分量、空間、方向、質感，以及圖案與節奏。</span><span data-lang="ja">円、四角、三角だけを使った 7 つの構成で、形、スケール、ウェイト、空間、方向、テクスチャー、パターンとリズムを 1 つずつ表す。</span><span data-lang="fr">Sept compositions avec seulement des cercles, carrés et triangles, une par contraste : forme, échelle, poids, espace, direction, texture, motif et rythme.</span><span data-lang="de">Sieben Kompositionen nur aus Kreisen, Quadraten und Dreiecken, je eine für Form, Maßstab, Gewicht, Raum, Richtung, Textur sowie Muster und Rhythmus.</span></span></li>
           <li><b><span data-lang="en">1B · Two opposite moods · 15%</span><span data-lang="zh">1B · 两种相反的情绪 · 15%</span><span data-lang="tw">1B · 兩種相反的情緒 · 15%</span><span data-lang="ja">1B · 正反対の 2 つの気分 · 15%</span><span data-lang="fr">1B · Deux humeurs opposées · 15 %</span><span data-lang="de">1B · Zwei gegensätzliche Stimmungen · 15 %</span></b><span class="pd"><span data-lang="en">Two colour compositions from basic geometry and lines, each conveying one of a pair of opposite feelings, with no shapes arranged into pictures of objects.</span><span data-lang="zh">用基本几何形和线条做两幅彩色构图，各自传达一对相反感受中的一种，形状只做抽象构成，不拼成具体物体。</span><span data-lang="tw">用基本幾何形和線條做兩幅彩色構圖，各自傳達一對相反感受中的一種，形狀只做抽象構成，不拼成具體物體。</span><span data-lang="ja">基本的な幾何形と線で 2 つのカラーの構成を作り、正反対の感情のどちらかを伝える。形で物の絵を描いてはいけない。</span><span data-lang="fr">Deux compositions en couleur faites de géométrie et de lignes, chacune exprimant l’un de deux sentiments opposés, sans représenter d’objets.</span><span data-lang="de">Zwei Farbkompositionen aus Grundformen und Linien, jede für eines von zwei gegensätzlichen Gefühlen, ohne Bilder von Gegenständen.</span></span></li>
@@ -318,7 +284,7 @@
           <figure class="cs-fig"><a href="visual-language/logo-lockups.webp" target="_blank" rel="noopener"><img src="visual-language/logo-lockups.webp" width="760" height="545" loading="lazy" alt="Vertical and horizontal lockups of the symbol with the wordmark" data-alt-zh="标志与字标的竖版和横版组合" data-alt-tw="標誌與字標的直版和橫版組合" data-alt-ja="シンボルとワードマークの縦組みと横組み" data-alt-fr="Versions verticale et horizontale du symbole avec le logotype" data-alt-de="Vertikale und horizontale Anordnung von Zeichen und Wortmarke"></a><figcaption><span data-lang="en">Lockups.</span><span data-lang="zh">组合版本。</span><span data-lang="tw">組合版本。</span><span data-lang="ja">ロックアップ。</span><span data-lang="fr">Versions combinées.</span><span data-lang="de">Anordnungen.</span></figcaption></figure>
           <figure class="cs-fig"><a href="visual-language/logo-sizes.webp" target="_blank" rel="noopener"><img src="visual-language/logo-sizes.webp" width="410" height="675" loading="lazy" alt="HTML logo sizing page showing the symbol and lockups at large, medium and small sizes" data-alt-zh="HTML 标志尺寸页面：标志和组合版本的大、中、小尺寸" data-alt-tw="HTML 標誌尺寸頁面：標誌和組合版本的大、中、小尺寸" data-alt-ja="シンボルとロックアップを大・中・小で並べた HTML のサイズ確認ページ" data-alt-fr="Page HTML de dimensionnement : symbole et versions en grand, moyen et petit" data-alt-de="HTML-Seite mit Zeichen und Anordnungen in groß, mittel und klein"></a><figcaption><span data-lang="en">The HTML sizing page.</span><span data-lang="zh">HTML 尺寸页面。</span><span data-lang="tw">HTML 尺寸頁面。</span><span data-lang="ja">HTML のサイズ確認ページ。</span><span data-lang="fr">La page HTML de tailles.</span><span data-lang="de">Die HTML-Größenseite.</span></figcaption></figure>
         </div>
-        <h3><span data-lang="en">A 29-page manual fixes colours, type and every application</span><span data-lang="zh">一本 29 页的手册，定下颜色、字体和每一种应用</span><span data-lang="tw">一本 29 頁的手冊，定下顏色、字體和每一種應用</span><span data-lang="ja">29 ページのマニュアルが、色、書体、すべてのアプリケーションを定める</span><span data-lang="fr">Un manuel de 29 pages fixe couleurs, typographie et applications</span><span data-lang="de">Ein Handbuch mit 29 Seiten legt Farben, Schrift und alle Anwendungen fest</span></h3>
+        <h3 id="manual"><span data-lang="en"></span><span data-lang="zh">一本 29 页的手册，定下颜色、字体和每一种应用</span><span data-lang="tw">一本 29 頁的手冊，定下顏色、字體和每一種應用</span><span data-lang="ja">29 ページのマニュアルが、色、書体、すべてのアプリケーションを定める</span><span data-lang="fr">Un manuel de 29 pages fixe couleurs, typographie et applications</span><span data-lang="de">Ein Handbuch mit 29 Seiten legt Farben, Schrift und alle Anwendungen fest</span></h3>
         <p data-lang="en">The manual opens with the brand story: a tea set brand rooted in traditional tea culture, offering people a place to slow down in a fast-paced life. It then sets two primary greens with black, and grey and orange as secondary colours. HGXY_CNKI is the logo face and HGXT_CNKI sets explanatory text.</p>
         <p data-lang="zh">手册以品牌故事开篇：扎根于传统茶文化的茶具品牌，在快节奏的生活里给人一个慢下来的地方。接着定下两种主绿色加黑色，以及灰色和橙色两种辅助色。标志字体是 HGXY_CNKI，说明文字用 HGXT_CNKI。</p>
         <p data-lang="tw">手冊以品牌故事開篇：紮根於傳統茶文化的茶具品牌，在快節奏的生活裡給人一個慢下來的地方。接著定下兩種主綠色加黑色，以及灰色和橙色兩種輔助色。標誌字體是 HGXY_CNKI，說明文字用 HGXT_CNKI。</p>
@@ -357,12 +323,20 @@
           <li><b><span data-lang="en">Start a symbol from a real object</span><span data-lang="zh">标志从真实的物体开始</span><span data-lang="tw">標誌從真實的物體開始</span><span data-lang="ja">シンボルは本物の物から始める</span><span data-lang="fr">Partir d’un vrai objet</span><span data-lang="de">Ein Zeichen bei einem echten Gegenstand beginnen</span></b><span class="pd"><span data-lang="en">Photos and blind contours of one teapot gave the logo its proportions before any vector work began.</span><span data-lang="zh">一把茶壶的照片和盲画轮廓，在动手做矢量图之前就给了标志它的比例。</span><span data-lang="tw">一把茶壺的照片和盲畫輪廓，在動手做向量圖之前就給了標誌它的比例。</span><span data-lang="ja">1 つの急須の写真とブラインドコンターが、ベクターの作業より先にロゴの比率を決めた。</span><span data-lang="fr">Les photos et contours à l’aveugle d’une théière ont donné ses proportions au logo avant tout vectoriel.</span><span data-lang="de">Fotos und Blindkonturen einer Kanne gaben dem Logo seine Proportionen, bevor die Vektorarbeit begann.</span></span></li>
           <li><b><span data-lang="en">Write the rules down</span><span data-lang="zh">把规则写下来</span><span data-lang="tw">把規則寫下來</span><span data-lang="ja">ルールを書き残す</span><span data-lang="fr">Écrire les règles</span><span data-lang="de">Die Regeln aufschreiben</span></b><span class="pd"><span data-lang="en">Units, clear space and a brightness rule let anyone reproduce the logo the same way on a card or a truck.</span><span data-lang="zh">单位、留白区和明度规则，让任何人在名片或卡车上都能以同样方式复现这个标志。</span><span data-lang="tw">單位、留白區和明度規則，讓任何人在名片或卡車上都能以同樣方式重現這個標誌。</span><span data-lang="ja">単位、余白、明度のルールがあれば、名刺でもトラックでも誰でも同じようにロゴを再現できる。</span><span data-lang="fr">Unités, zone de protection et règle de luminosité permettent à chacun de reproduire le logo à l’identique, sur une carte ou un camion.</span><span data-lang="de">Einheiten, Schutzzone und Helligkeitsregel lassen jeden das Logo gleich wiedergeben, auf einer Karte wie auf einem Lastwagen.</span></span></li>
         </ol>
+        <!-- Before December 2026; the reference manuals are listed once, under research:
         <p class="cs-note" data-lang="en">Fonts in the manual: HGXY_CNKI and HGXT_CNKI. Reference manuals: NASA Graphics Standards Manual (1976), Federal Identity Program manual (Government of Canada), Sheridan College brand guidelines, Delve style guide.</p>
         <p class="cs-note" data-lang="zh">手册中的字体：HGXY_CNKI 和 HGXT_CNKI。参考手册：NASA《图形标准手册》（1976）、加拿大政府联邦识别计划手册、谢尔丹学院品牌指南、Delve 风格指南。</p>
         <p class="cs-note" data-lang="tw">手冊中的字體：HGXY_CNKI 和 HGXT_CNKI。參考手冊：NASA《圖形標準手冊》（1976）、加拿大政府聯邦識別計畫手冊、謝爾丹學院品牌指南、Delve 風格指南。</p>
         <p class="cs-note" data-lang="ja">マニュアルの書体：HGXY_CNKI と HGXT_CNKI。参考資料：NASA Graphics Standards Manual（1976）、カナダ政府 Federal Identity Program のマニュアル、シェリダン・カレッジのブランドガイドライン、Delve のスタイルガイド。</p>
         <p class="cs-note" data-lang="fr">Polices du manuel : HGXY_CNKI et HGXT_CNKI. Manuels de référence : NASA Graphics Standards Manual (1976), manuel du Programme de coordination de l’image de marque (gouvernement du Canada), lignes directrices du Sheridan College, guide de style Delve.</p>
         <p class="cs-note" data-lang="de">Schriften im Handbuch: HGXY_CNKI und HGXT_CNKI. Referenzhandbücher: NASA Graphics Standards Manual (1976), Handbuch des Federal Identity Program (Regierung von Kanada), Markenrichtlinien des Sheridan College, Delve-Styleguide.</p>
+        -->
+        <p class="cs-note" data-lang="en">Fonts in the manual: HGXY_CNKI and HGXT_CNKI.</p>
+        <p class="cs-note" data-lang="zh">手册中的字体：HGXY_CNKI 和 HGXT_CNKI。</p>
+        <p class="cs-note" data-lang="tw">手冊中的字體：HGXY_CNKI 和 HGXT_CNKI。</p>
+        <p class="cs-note" data-lang="ja">マニュアルの書体：HGXY_CNKI と HGXT_CNKI。</p>
+        <p class="cs-note" data-lang="fr">Polices du manuel : HGXY_CNKI et HGXT_CNKI.</p>
+        <p class="cs-note" data-lang="de">Schriften im Handbuch: HGXY_CNKI und HGXT_CNKI.</p>
       </section>
       </div>
     </div>
@@ -389,49 +363,10 @@
     </div>
   </footer>
 
-  <script>
-(function () {
-  var sel = document.getElementById('ver');
-  if (!sel) return;
-  var link = document.getElementById('openLink');
-  var box = document.getElementById('previewBox');
-  var TXT = {
-    en: { open: 'Open ↗', live: 'Live preview · {v}' },
-    zh: { open: '打开 ↗', live: '实时预览 · {v}' },
-    tw: { open: '開啟 ↗', live: '即時預覽 · {v}' },
-    ja: { open: '開く ↗', live: 'ライブプレビュー · {v}' },
-    fr: { open: 'Ouvrir ↗', live: 'Aperçu en direct · {v}' },
-    de: { open: 'Öffnen ↗', live: 'Live-Vorschau · {v}' }
-  };
-  function lang() { var l = document.documentElement.getAttribute('lang'); return l === 'zh-Hans' ? 'zh' : l === 'zh-Hant' ? 'tw' : TXT[l] ? l : 'en'; }
-  function render(load) {
-    var o = sel.options[sel.selectedIndex], t = TXT[lang()];
-    link.href = sel.value; link.textContent = t.open;
-    box.querySelector('.preview-label').textContent = t.live.replace('{v}', o.textContent);
-    if (load) box.querySelector('iframe').src = sel.value;
-  }
-  sel.addEventListener('change', function () { render(true); });
-  window.demoRefresh = function () { render(false); };
-})();
-
-/* ===== Theme Toggle ===== */
-(function(){
-  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
-  function apply(t,save){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';if(save)try{localStorage.setItem(KEY,t);}catch(_){}}
-  var s;try{s=localStorage.getItem(KEY);}catch(_){}
-  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
-  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark',1);});
-  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
-})();
-/* ===== i18n ===== */
-var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
-function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('[data-alt-zh]').forEach(function(el){var a=el.tagName==='IMG'?'alt':'aria-label';if(!el.hasAttribute('data-alt-en'))el.setAttribute('data-alt-en',el.getAttribute(a));el.setAttribute(a,(ak&&el.getAttribute('data-alt-'+ak))||el.getAttribute('data-alt-en'));});document.querySelectorAll('[data-t-zh]').forEach(function(el){if(!el.hasAttribute('data-t-en'))el.setAttribute('data-t-en',el.textContent);el.textContent=(ak&&el.getAttribute('data-t-'+ak))||el.getAttribute('data-t-en');});if(window.demoRefresh)window.demoRefresh();try{localStorage.setItem('siteLang',l);}catch(_){}}
-document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
-/* no saved choice yet: follow the visitor's system language */
-try{var _sl=localStorage.getItem('siteLang')||(function(){var L=navigator.languages||[navigator.language||''];for(var i=0;i<L.length;i++){var l=(L[i]||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))return'zh-TW';if(l.indexOf('zh')===0)return'zh-CN';var b=l.slice(0,2);if(b==='en'||b==='ja'||b==='fr'||b==='de')return b;}return'en';})();if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
-  </script>
+  <script src="../assets/case.js"></script>
 <script src="../assets/chapter-nav.js"></script>
-<script src="../assets/fold.js"></script>
+<!-- <script src="../assets/fold.js"></script>  replaced by quick.js in December 2026 -->
+<script src="../assets/quick.js"></script>
 <script src="../assets/theme-fade.js"></script>
 </body>
 </html>

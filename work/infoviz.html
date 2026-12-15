@@ -25,15 +25,7 @@
   <link rel="stylesheet" href="../css/effects.css">
   <link rel="stylesheet" href="style.css">
   <style>
-    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
-    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
-    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
-    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
-    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
-    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
-    html:not([lang="de"]) [data-lang="de"]{display:none!important}
-    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
-    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
+    /* language rules shared by every case study live in style.css */
     .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem;margin:1rem 0 1.75rem;align-items:start}
     .shots--wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
     .shots figure{margin:0}
@@ -51,51 +43,7 @@
       .cmp td{display:block;border:0;padding:.12rem 0}
     }
   </style>
-  <style>
-    /* Latest version: four chapters */
-    .cs-latest .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
-    @media(max-width:560px){.cs-latest .project-hero .meta{grid-template-columns:1fr}}
-    .content ol.parts{margin:1rem 0 1.5rem}
-    .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr))}
-    @media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:560px){.content ol.parts.parts--three,.content ol.parts.parts--two{grid-template-columns:1fr}}
-    .cs-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem;align-items:start}
-    .cs-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .cs-figs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .cs-figs--narrow{max-width:560px}
-    .cs-figs--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
-    @media(max-width:640px){.cs-figs--2{grid-template-columns:1fr}.cs-figs--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    .cs-fig{margin:0}
-    .cs-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
-    .cs-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
-    .cs-table{margin:1rem 0 1.5rem}
-    .cs-table table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
-    .cs-table th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
-    .cs-table td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
-    .cs-table td.k{font-weight:750;color:var(--ink);white-space:nowrap}
-    @media(max-width:640px){
-      .cs-table table,.cs-table tbody,.cs-table tr,.cs-table td{display:block;width:auto}
-      .cs-table thead{display:none}
-      .cs-table tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
-      .cs-table td{border:0;padding:.2rem 0}
-    }
-    .content blockquote.cs-quote{margin:1rem 0 1.25rem;padding:.8rem 1rem;border-left:3px solid var(--accent-2);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);font-size:.98rem;line-height:1.55}
-    .content blockquote.cs-quote p{margin:0}
-    .cs-flow{display:flex;gap:.4rem;align-items:stretch;margin:1rem 0 1.5rem}
-    .cs-flow .node{flex:1 1 0;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.65rem .7rem;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;line-height:1.45;color:var(--sub)}
-    .cs-flow .node b{color:var(--ink);font-size:.95rem}
-    .cs-flow .arr{align-self:center;flex:0 0 auto;font-size:1.1rem;font-weight:700;color:var(--muted)}
-    @media(max-width:760px){.cs-flow{flex-direction:column}.cs-flow .arr{transform:rotate(90deg);line-height:1}}
-    .cs-vers{list-style:none;padding:0;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
-    .content ol.cs-vers li{margin:0;max-width:none;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem}
-    .cs-vers b{color:var(--ink);font-size:.98rem}
-    .cs-vers .why{font-size:.9rem;color:var(--sub);line-height:1.5}
-    .cs-latest .links{margin-top:0}
-    .content .cs-note{font-size:.82rem;color:var(--muted);line-height:1.5}
-    .content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
-    .content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}
-  </style>
+  <!-- Chapter pieces shared by the case studies: moved to style.css in December 2026 -->
   <style>
     .content ol.parts.parts--three li:last-child:nth-child(3n+2){grid-column:span 2}
     @media(max-width:760px){.content ol.parts.parts--three li:last-child:nth-child(3n+2){grid-column:auto}}
@@ -143,22 +91,30 @@
       <!-- <h1><span data-lang="en">Information Graphics: Toronto’s warming winters in six charts, and one Vancouver ride as a sensory map</span><span data-lang="zh">信息图表：用六张图讲多伦多变暖的冬天，用一张感官地图讲一次温哥华骑行</span><span data-lang="tw">資訊圖表：用六張圖講多倫多變暖的冬天，用一張感官地圖講一次溫哥華騎行</span><span data-lang="ja">インフォメーション・グラフィックス：6 枚のチャートで語るトロントの暖かくなる冬と、1 枚の感覚マップで語るバンクーバーのライド</span><span data-lang="fr">Infographies : l’hiver qui se réchauffe à Toronto en six graphiques, et une sortie à vélo à Vancouver en carte sensorielle</span><span data-lang="de">Informationsgrafiken: Torontos wärmer werdende Winter in sechs Diagrammen und eine Radtour durch Vancouver als Sinneskarte</span></h1> -->
       <h1><span data-lang="en">Information Graphics</span><span data-lang="zh">信息图表</span><span data-lang="tw">資訊圖表</span><span data-lang="ja">インフォメーション・グラフィックス</span><span data-lang="fr">Infographies</span><span data-lang="de">Informationsgrafiken</span></h1>
       <p class="cs-tagline"><span data-lang="en">Toronto’s warming winters in six charts, and one Vancouver ride as a sensory map</span><span data-lang="zh">用六张图讲多伦多变暖的冬天，用一张感官地图讲一次温哥华骑行</span><span data-lang="tw">用六張圖講多倫多變暖的冬天，用一張感官地圖講一次溫哥華騎行</span><span data-lang="ja">6 枚のチャートで語るトロントの暖かくなる冬と、1 枚の感覚マップで語るバンクーバーのライド</span><span data-lang="fr">L’hiver qui se réchauffe à Toronto en six graphiques, et une sortie à vélo à Vancouver en carte sensorielle</span><span data-lang="de">Torontos wärmer werdende Winter in sechs Diagrammen und eine Radtour durch Vancouver als Sinneskarte</span></p>
+      <!-- Summary before December 2026; the course and dates now sit only in the facts below:
       <p data-lang="en">Two projects from the course VDES 12550 Visualizing Information: Data, Fall 2025. The first turns 77 years of monthly temperatures at Toronto Pearson into a six-chart Tableau story for city planners. The second turns a 53.8 km ride around Vancouver, with heart rate, route and sensory notes, into a one-page journey map. One answers with statistics, the other with qualitative encoding.</p>
       <p data-lang="zh">来自 2025 年秋季课程 VDES 12550 Visualizing Information: Data 的两个项目。第一个把多伦多皮尔逊机场 77 年的月均气温做成一组写给城市规划者的六图 Tableau 叙事。第二个把一次 53.8 公里的温哥华骑行，连同心率、路线和感官笔记，做成一张单页旅程地图。一个用统计作答，一个用定性编码作答。</p>
       <p data-lang="tw">來自 2025 年秋季課程 VDES 12550 Visualizing Information: Data 的兩個專案。第一個把多倫多皮爾森機場 77 年的月均氣溫做成一組寫給城市規劃者的六圖 Tableau 敘事。第二個把一次 53.8 公里的溫哥華騎行，連同心率、路線和感官筆記，做成一張單頁旅程地圖。一個用統計作答，一個用定性編碼作答。</p>
       <p data-lang="ja">2025 年秋学期の授業 VDES 12550 Visualizing Information: Data から生まれた 2 つのプロジェクトです。1 つ目は、トロント・ピアソン空港の 77 年分の月平均気温を、都市計画の担当者に向けた 6 枚の Tableau ストーリーにまとめたもの。2 つ目は、バンクーバーを走った 53.8 km のライドを、心拍、ルート、感覚のメモとともに 1 枚の旅のマップにしたものです。片方は統計で、もう片方は定性的なエンコーディングで答えます。</p>
       <p data-lang="fr">Deux projets du cours VDES 12550 Visualizing Information: Data, automne 2025. Le premier transforme 77 ans de températures mensuelles à Toronto Pearson en un récit Tableau de six graphiques destiné aux urbanistes. Le second transforme une sortie de 53,8 km à Vancouver, avec fréquence cardiaque, itinéraire et notes sensorielles, en une carte de parcours d’une page. L’un répond par la statistique, l’autre par un encodage qualitatif.</p>
       <p data-lang="de">Zwei Projekte aus dem Kurs VDES 12550 Visualizing Information: Data, Herbst 2025. Das erste macht aus 77 Jahren Monatstemperaturen am Flughafen Toronto Pearson eine Tableau-Story in sechs Diagrammen für Stadtplaner. Das zweite macht aus einer 53,8 km langen Radtour durch Vancouver mit Herzfrequenz, Route und Sinnesnotizen eine einseitige Reisekarte. Die eine antwortet mit Statistik, die andere mit qualitativer Kodierung.</p>
+      -->
+      <p data-lang="en">The first project turns 77 years of monthly temperatures at Toronto Pearson into a six-chart Tableau story for city planners. The second turns a 53.8 km ride around Vancouver, with heart rate, route and sensory notes, into a one-page journey map. One answers with statistics, the other with qualitative encoding.</p>
+      <p data-lang="zh">第一个项目把多伦多皮尔逊机场 77 年的月均气温做成一组写给城市规划者的六图 Tableau 叙事。第二个把一次 53.8 公里的温哥华骑行，连同心率、路线和感官笔记，做成一张单页旅程地图。一个用统计作答，一个用定性编码作答。</p>
+      <p data-lang="tw">第一個專案把多倫多皮爾森機場 77 年的月均氣溫做成一組寫給城市規劃者的六圖 Tableau 敘事。第二個把一次 53.8 公里的溫哥華騎行，連同心率、路線和感官筆記，做成一張單頁旅程地圖。一個用統計作答，一個用定性編碼作答。</p>
+      <p data-lang="ja">1 つ目のプロジェクトは、トロント・ピアソン空港の 77 年分の月平均気温を、都市計画の担当者に向けた 6 枚の Tableau ストーリーにまとめたもの。2 つ目は、バンクーバーを走った 53.8 km のライドを、心拍、ルート、感覚のメモとともに 1 枚の旅のマップにしたものです。片方は統計で、もう片方は定性的なエンコーディングで答えます。</p>
+      <p data-lang="fr">Le premier projet transforme 77 ans de températures mensuelles à Toronto Pearson en un récit Tableau de six graphiques destiné aux urbanistes. Le second transforme une sortie de 53,8 km à Vancouver, avec fréquence cardiaque, itinéraire et notes sensorielles, en une carte de parcours d’une page. L’un répond par la statistique, l’autre par un encodage qualitatif.</p>
+      <p data-lang="de">Das erste Projekt macht aus 77 Jahren Monatstemperaturen am Flughafen Toronto Pearson eine Tableau-Story in sechs Diagrammen für Stadtplaner. Das zweite macht aus einer 53,8 km langen Radtour durch Vancouver mit Herzfrequenz, Route und Sinnesnotizen eine einseitige Reisekarte. Die eine antwortet mit Statistik, die andere mit qualitativer Kodierung.</p>
       <div class="meta">
         <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">Solo: research, data cleaning, chart design, layout</span><span data-lang="zh">独立完成：研究、数据清洗、图表设计、版式</span><span data-lang="tw">獨立完成：研究、資料清理、圖表設計、版面</span><span data-lang="ja">単独：リサーチ、データクリーニング、チャートデザイン、レイアウト</span><span data-lang="fr">Seul : recherche, nettoyage des données, conception des graphiques, mise en page</span><span data-lang="de">Allein: Recherche, Datenbereinigung, Diagrammgestaltung, Layout</span></span>
         <span><strong><span data-lang="en">Tools</span><span data-lang="zh">工具</span><span data-lang="tw">工具</span><span data-lang="ja">ツール</span><span data-lang="fr">Outils</span><span data-lang="de">Werkzeuge</span></strong> Tableau · Orange · Python (pandas) · Figma · Apple Health · GPX</span>
         <span><strong><span data-lang="en">Course</span><span data-lang="zh">课程</span><span data-lang="tw">課程</span><span data-lang="ja">授業</span><span data-lang="fr">Cours</span><span data-lang="de">Kurs</span></strong> <span data-lang="en">VDES 12550 Visualizing Information: Data, Sheridan College, Fall 2025</span><span data-lang="zh">VDES 12550 Visualizing Information: Data，谢尔丹学院，2025 年秋季</span><span data-lang="tw">VDES 12550 Visualizing Information: Data，謝爾丹學院，2025 年秋季</span><span data-lang="ja">VDES 12550 Visualizing Information: Data、シェリダン・カレッジ、2025 年秋学期</span><span data-lang="fr">VDES 12550 Visualizing Information: Data, Sheridan College, automne 2025</span><span data-lang="de">VDES 12550 Visualizing Information: Data, Sheridan College, Herbst 2025</span></span>
-        <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">Graded 86.5% (Toronto) and 87% (Vancouver)</span><span data-lang="zh">成绩 86.5%（多伦多）和 87%（温哥华）</span><span data-lang="tw">成績 86.5%（多倫多）和 87%（溫哥華）</span><span data-lang="ja">評価 86.5%（トロント）と 87%（バンクーバー）</span><span data-lang="fr">Notes : 86,5 % (Toronto) et 87 % (Vancouver)</span><span data-lang="de">Bewertet mit 86,5 % (Toronto) und 87 % (Vancouver)</span></span>
+        <!-- Outcome row, December 2026: dropped because the summary above and the finding below say the same: <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">Graded 86.5% (Toronto) and 87% (Vancouver)</span><span data-lang="zh">成绩 86.5%（多伦多）和 87%（温哥华）</span><span data-lang="tw">成績 86.5%（多倫多）和 87%（溫哥華）</span><span data-lang="ja">評価 86.5%（トロント）と 87%（バンクーバー）</span><span data-lang="fr">Notes : 86,5 % (Toronto) et 87 % (Vancouver)</span><span data-lang="de">Bewertet mit 86,5 % (Toronto) und 87 % (Vancouver)</span></span> -->
       </div>
       <p class="cs-read"><span data-lang="en">About 10 min read</span><span data-lang="zh">约 10 分钟读完</span><span data-lang="tw">約 10 分鐘讀完</span><span data-lang="ja">約 10 分で読めます</span><span data-lang="fr">Environ 10 min de lecture</span><span data-lang="de">Etwa 10 Min. Lesezeit</span><span aria-hidden="true"> · </span><a href="#outcome"><span data-lang="en">Jump to the outcome ↓</span><span data-lang="zh">直接看结果 ↓</span><span data-lang="tw">直接看結果 ↓</span><span data-lang="ja">結果へ移動 ↓</span><span data-lang="fr">Aller au résultat ↓</span><span data-lang="de">Zum Ergebnis ↓</span></a></p>
     </div>
 
-    <!-- Key results, added December 2026 after user testing: the facts come from this page's own summary and chapters -->
+    <!-- Key result cards (added December 2026 after user testing), replaced by one finding in December 2026 because three boxes read as a template:
     <section class="cs-keys-wrap" aria-label="Key results">
       <h2 class="cs-keys-h"><span data-lang="en">Key results</span><span data-lang="zh">关键结果</span><span data-lang="tw">關鍵結果</span><span data-lang="ja">主な成果</span><span data-lang="fr">Résultats clés</span><span data-lang="de">Wichtigste Ergebnisse</span></h2>
       <ul class="cs-keys">
@@ -167,6 +123,10 @@
         <li><b class="k"><span data-lang="en">86.5% and 87%</span><span data-lang="zh">86.5% 和 87%</span><span data-lang="tw">86.5% 和 87%</span><span data-lang="ja">86.5% と 87%</span><span data-lang="fr">86,5 % et 87 %</span><span data-lang="de">86,5 % und 87 %</span></b><span class="d"><span data-lang="en">the grades for the Toronto and the Vancouver projects</span><span data-lang="zh">多伦多和温哥华两个项目的成绩</span><span data-lang="tw">多倫多和溫哥華兩個專案的成績</span><span data-lang="ja">トロントとバンクーバー、2 つの課題の評価</span><span data-lang="fr">les notes des projets Toronto et Vancouver</span><span data-lang="de">die Noten für das Toronto und das Vancouver Projekt</span></span></li>
       </ul>
     </section>
+    -->
+    <p class="cs-take"><span class="cs-take-l"><span data-lang="en">What the data shows</span><span data-lang="zh">数据显示</span><span data-lang="tw">資料顯示</span><span data-lang="ja">データが示すこと</span><span data-lang="fr">Ce que montrent les données</span><span data-lang="de">Was die Daten zeigen</span></span>
+      <span class="cs-take-t"><span data-lang="en">77 years of Toronto Pearson temperatures answer the planners’ question: <mark>January warms fastest</mark>, and by the 2010s some winter months sit more than 3 °C above the baseline.</span><span data-lang="zh">多伦多皮尔逊机场 77 年的气温回答了规划者的问题：<mark>一月升温最快</mark>，到 2010 年代，有些冬季月份比基准高出 3 °C 以上。</span><span data-lang="tw">多倫多皮爾遜機場 77 年的氣溫回答了規劃者的問題：<mark>一月升溫最快</mark>，到 2010 年代，有些冬季月份比基準高出 3 °C 以上。</span><span data-lang="ja">トロント・ピアソン空港の 77 年分の気温が、計画担当者の問いに答えます。<mark>いちばん早く暖まっているのは 1 月</mark>で、2010 年代には基準より 3 °C 以上高い冬の月もあります。</span><span data-lang="fr">77 ans de températures à Toronto Pearson répondent à la question des urbanistes : <mark>janvier se réchauffe le plus vite</mark>, et dans les années 2010 certains mois d’hiver dépassent la référence de plus de 3 °C.</span><span data-lang="de">77 Jahre Temperaturen am Flughafen Toronto Pearson beantworten die Frage der Planer: <mark>Der Januar erwärmt sich am schnellsten</mark>, und in den 2010er Jahren liegen manche Wintermonate mehr als 3 °C über dem Referenzwert.</span></span>
+      <a class="cs-take-a" href="#january"><span data-lang="en">See the final chart ↓</span><span data-lang="zh">看最后一张图 ↓</span><span data-lang="tw">看最後一張圖 ↓</span><span data-lang="ja">最後のグラフを見る ↓</span><span data-lang="fr">Voir le dernier graphique ↓</span><span data-lang="de">Das letzte Diagramm ansehen ↓</span></a></p>
     <div class="ver-toggle" role="group" aria-label="Page version"><button type="button" data-v="latest" aria-pressed="true"><span data-lang="en">Latest version</span><span data-lang="zh">最新版</span><span data-lang="tw">最新版</span><span data-lang="ja">最新版</span><span data-lang="fr">Version actuelle</span><span data-lang="de">Neue Fassung</span></button><button type="button" data-v="previous" aria-pressed="false"><span data-lang="en">Previous version</span><span data-lang="zh">上一版</span><span data-lang="tw">上一版</span><span data-lang="ja">前の版</span><span data-lang="fr">Version précédente</span><span data-lang="de">Vorherige Fassung</span></button></div>
 
 
@@ -363,7 +323,7 @@
         <p class="chapter-lede" data-lang="ja">成果は、計画担当者への明確な答えで締めくくる 6 枚の Tableau ストーリーと、独自のエンコーディングを持つ 1 枚の旅のマップです。</p>
         <p class="chapter-lede" data-lang="fr">Le résultat : un récit Tableau en six graphiques qui se termine par une réponse claire pour les urbanistes, et une carte de parcours d’une page avec son propre système d’encodage.</p>
         <p class="chapter-lede" data-lang="de">Das Ergebnis: eine Tableau-Story in sechs Diagrammen, die mit einer klaren Antwort für Planer endet, und eine einseitige Reisekarte mit eigenem Kodiersystem.</p>
-        <h3><span data-lang="en">January warms fastest: the final chart answers the planners’ question</span><span data-lang="zh">一月升温最快：最后一张图回答了规划者的问题</span><span data-lang="tw">一月升溫最快：最後一張圖回答了規劃者的問題</span><span data-lang="ja">最も速く暖かくなるのは 1 月：最後のチャートが計画担当者の問いに答える</span><span data-lang="fr">Janvier se réchauffe le plus vite : le dernier graphique répond aux urbanistes</span><span data-lang="de">Der Januar erwärmt sich am schnellsten: Das letzte Diagramm beantwortet die Frage der Planer</span></h3>
+        <h3 id="january"><span data-lang="en">: the final chart answers the planners’ question</span><span data-lang="zh">一月升温最快：最后一张图回答了规划者的问题</span><span data-lang="tw">一月升溫最快：最後一張圖回答了規劃者的問題</span><span data-lang="ja">最も速く暖かくなるのは 1 月：最後のチャートが計画担当者の問いに答える</span><span data-lang="fr">Janvier se réchauffe le plus vite : le dernier graphique répond aux urbanistes</span><span data-lang="de">Der Januar erwärmt sich am schnellsten: Das letzte Diagramm beantwortet die Frage der Planer</span></h3>
         <p data-lang="en">The final submission, The impact of global warming, asks which winter month warmed most in Toronto. Its answer: all winter months warm, and January and February show the steepest slopes.</p>
         <p data-lang="zh">最终提交的《The impact of global warming》问的是：多伦多哪个冬季月份升温最多。答案是：所有冬季月份都在变暖，一月和二月的斜率最陡。</p>
         <p data-lang="tw">最終提交的《The impact of global warming》問的是：多倫多哪個冬季月份升溫最多。答案是：所有冬季月份都在變暖，一月和二月的斜率最陡。</p>
@@ -764,26 +724,11 @@
     </div>
   </footer>
 
-  <script>
-/* ===== Theme Toggle ===== */
-(function(){
-  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
-  function apply(t,save){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';if(save)try{localStorage.setItem(KEY,t);}catch(_){}}
-  var s;try{s=localStorage.getItem(KEY);}catch(_){}
-  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
-  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark',1);});
-  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
-})();
-/* ===== i18n ===== */
-var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
-function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('img[data-alt-zh]').forEach(function(im){if(!im.hasAttribute('data-alt-en'))im.setAttribute('data-alt-en',im.alt);im.alt=(ak&&im.getAttribute('data-alt-'+ak))||im.getAttribute('data-alt-en');});if(window.demoRefresh)window.demoRefresh();try{localStorage.setItem('siteLang',l);}catch(_){}}
-document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
-/* no saved choice yet: follow the visitor's system language */
-try{var _sl=localStorage.getItem('siteLang')||(function(){var L=navigator.languages||[navigator.language||''];for(var i=0;i<L.length;i++){var l=(L[i]||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))return'zh-TW';if(l.indexOf('zh')===0)return'zh-CN';var b=l.slice(0,2);if(b==='en'||b==='ja'||b==='fr'||b==='de')return b;}return'en';})();if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
-  </script>
+  <script src="../assets/case.js"></script>
 <script src="../assets/version-toggle.js"></script>
 <script src="../assets/chapter-nav.js"></script>
-<script src="../assets/fold.js"></script>
+<!-- <script src="../assets/fold.js"></script>  replaced by quick.js in December 2026 -->
+<script src="../assets/quick.js"></script>
 <script src="../assets/theme-fade.js"></script>
 </body>
 </html>

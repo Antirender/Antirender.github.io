@@ -24,62 +24,8 @@
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/effects.css">
   <link rel="stylesheet" href="style.css">
-  <style>
-    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
-    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
-    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
-    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
-    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
-    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
-    html:not([lang="de"]) [data-lang="de"]{display:none!important}
-    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
-    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
-  </style>
-  <style>
-    /* Latest version: four chapters */
-    .cs-latest .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
-    @media(max-width:560px){.cs-latest .project-hero .meta{grid-template-columns:1fr}}
-    .content ol.parts{margin:1rem 0 1.5rem}
-    .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr))}
-    @media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:560px){.content ol.parts.parts--three,.content ol.parts.parts--two{grid-template-columns:1fr}}
-    .cs-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem;align-items:start}
-    .cs-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .cs-figs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .cs-figs--narrow{max-width:560px}
-    .cs-figs--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
-    @media(max-width:640px){.cs-figs--2{grid-template-columns:1fr}.cs-figs--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    .cs-fig{margin:0}
-    .cs-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
-    .cs-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
-    .cs-table{margin:1rem 0 1.5rem}
-    .cs-table table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
-    .cs-table th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
-    .cs-table td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
-    .cs-table td.k{font-weight:750;color:var(--ink);white-space:nowrap}
-    @media(max-width:640px){
-      .cs-table table,.cs-table tbody,.cs-table tr,.cs-table td{display:block;width:auto}
-      .cs-table thead{display:none}
-      .cs-table tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
-      .cs-table td{border:0;padding:.2rem 0}
-    }
-    .content blockquote.cs-quote{margin:1rem 0 1.25rem;padding:.8rem 1rem;border-left:3px solid var(--accent-2);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);font-size:.98rem;line-height:1.55}
-    .content blockquote.cs-quote p{margin:0}
-    .cs-flow{display:flex;gap:.4rem;align-items:stretch;margin:1rem 0 1.5rem}
-    .cs-flow .node{flex:1 1 0;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.65rem .7rem;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;line-height:1.45;color:var(--sub)}
-    .cs-flow .node b{color:var(--ink);font-size:.95rem}
-    .cs-flow .arr{align-self:center;flex:0 0 auto;font-size:1.1rem;font-weight:700;color:var(--muted)}
-    @media(max-width:760px){.cs-flow{flex-direction:column}.cs-flow .arr{transform:rotate(90deg);line-height:1}}
-    .cs-vers{list-style:none;padding:0;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
-    .content ol.cs-vers li{margin:0;max-width:none;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem}
-    .cs-vers b{color:var(--ink);font-size:.98rem}
-    .cs-vers .why{font-size:.9rem;color:var(--sub);line-height:1.5}
-    .cs-latest .links{margin-top:0}
-    .content .cs-note{font-size:.82rem;color:var(--muted);line-height:1.5}
-    .content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
-    .content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}
-  </style>
+  <!-- Language rules: moved to style.css in December 2026 -->
+  <!-- Chapter pieces shared by the case studies: moved to style.css in December 2026 -->
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Green Sheridan Garden Club", "description": "A six-page website for a Sheridan gardening club: personas, site map and user flow, greyscale wireframes on a 12-column grid, then a finished responsive site in HTML and CSS.", "url": "https://antirender.github.io/work/gsgc.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/gsgc/og.jpg"}</script>
   <script src="../assets/motion.js"></script>
 </head>
@@ -132,12 +78,12 @@
         <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">Research, information architecture, wireframes, visual design, HTML and CSS</span><span data-lang="zh">研究、信息架构、线框图、视觉设计、HTML 与 CSS</span><span data-lang="tw">研究、資訊架構、線框圖、視覺設計、HTML 與 CSS</span><span data-lang="ja">リサーチ、情報設計、ワイヤーフレーム、ビジュアルデザイン、HTML と CSS</span><span data-lang="fr">Recherche, architecture de l’information, maquettes, design visuel, HTML et CSS</span><span data-lang="de">Recherche, Informationsarchitektur, Wireframes, visuelles Design, HTML und CSS</span></span>
         <span><strong><span data-lang="en">Methods</span><span data-lang="zh">方法</span><span data-lang="tw">方法</span><span data-lang="ja">手法</span><span data-lang="fr">Méthodes</span><span data-lang="de">Methoden</span></strong> <span data-lang="en">Personas, empathy maps, site map, content analysis, user flow, sketching, wireframes</span><span data-lang="zh">人物画像、同理心地图、站点地图、内容分析、用户流程、手绘草图、线框图</span><span data-lang="tw">人物誌、同理心地圖、網站地圖、內容分析、使用者流程、手繪草圖、線框圖</span><span data-lang="ja">ペルソナ、共感マップ、サイトマップ、コンテンツ分析、ユーザーフロー、スケッチ、ワイヤーフレーム</span><span data-lang="fr">Personas, cartes d’empathie, plan du site, analyse de contenu, parcours utilisateur, croquis, maquettes</span><span data-lang="de">Personas, Empathy Maps, Sitemap, Inhaltsanalyse, User Flow, Skizzen, Wireframes</span></span>
         <span><strong><span data-lang="en">Course</span><span data-lang="zh">课程</span><span data-lang="tw">課程</span><span data-lang="ja">授業</span><span data-lang="fr">Cours</span><span data-lang="de">Kurs</span></strong> <span data-lang="en">DESN 19428 Interaction Design Methods, Fall 2024</span><span data-lang="zh">DESN 19428《交互设计方法》，2024 年秋季学期</span><span data-lang="tw">DESN 19428《互動設計方法》，2024 年秋季學期</span><span data-lang="ja">DESN 19428「インタラクションデザインの手法」、2024 年秋学期</span><span data-lang="fr">DESN 19428 Interaction Design Methods, automne 2024</span><span data-lang="de">DESN 19428 Interaction Design Methods, Herbst 2024</span></span>
-        <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">A responsive six-page site in HTML and CSS, in seven coded versions</span><span data-lang="zh">一个用 HTML 和 CSS 做的六页响应式网站，共七个代码版本</span><span data-lang="tw">一個用 HTML 和 CSS 做的六頁響應式網站，共七個程式版本</span><span data-lang="ja">HTML と CSS で作った 6 ページのレスポンシブサイト。コードは 7 バージョン</span><span data-lang="fr">Un site responsive de six pages en HTML et CSS, en sept versions codées</span><span data-lang="de">Eine responsive Website mit sechs Seiten in HTML und CSS, in sieben programmierten Versionen</span></span>
+        <!-- Outcome row, December 2026: dropped because the summary above and the finding below say the same: <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">A responsive six-page site in HTML and CSS, in seven coded versions</span><span data-lang="zh">一个用 HTML 和 CSS 做的六页响应式网站，共七个代码版本</span><span data-lang="tw">一個用 HTML 和 CSS 做的六頁響應式網站，共七個程式版本</span><span data-lang="ja">HTML と CSS で作った 6 ページのレスポンシブサイト。コードは 7 バージョン</span><span data-lang="fr">Un site responsive de six pages en HTML et CSS, en sept versions codées</span><span data-lang="de">Eine responsive Website mit sechs Seiten in HTML und CSS, in sieben programmierten Versionen</span></span> -->
       </div>
       <p class="cs-read"><span data-lang="en">About 10 min read</span><span data-lang="zh">约 10 分钟读完</span><span data-lang="tw">約 10 分鐘讀完</span><span data-lang="ja">約 10 分で読めます</span><span data-lang="fr">Environ 10 min de lecture</span><span data-lang="de">Etwa 10 Min. Lesezeit</span><span aria-hidden="true"> · </span><a href="#outcome"><span data-lang="en">Jump to the outcome ↓</span><span data-lang="zh">直接看结果 ↓</span><span data-lang="tw">直接看結果 ↓</span><span data-lang="ja">結果へ移動 ↓</span><span data-lang="fr">Aller au résultat ↓</span><span data-lang="de">Zum Ergebnis ↓</span></a></p>
     </div>
 
-    <!-- Key results, added December 2026 after user testing: the facts come from this page's own summary and chapters -->
+    <!-- Key result cards (added December 2026 after user testing), replaced by one finding in December 2026 because three boxes read as a template:
     <section class="cs-keys-wrap" aria-label="Key results">
       <h2 class="cs-keys-h"><span data-lang="en">Key results</span><span data-lang="zh">关键结果</span><span data-lang="tw">關鍵結果</span><span data-lang="ja">主な成果</span><span data-lang="fr">Résultats clés</span><span data-lang="de">Wichtigste Ergebnisse</span></h2>
       <ul class="cs-keys">
@@ -146,6 +92,10 @@
         <li><b class="k"><span data-lang="en">7 coded versions</span><span data-lang="zh">7 个编码版本</span><span data-lang="tw">7 個程式版本</span><span data-lang="ja">7 つのコード版</span><span data-lang="fr">7 versions codées</span><span data-lang="de">7 programmierte Versionen</span></b><span class="d"><span data-lang="en">from plain HTML to the finished site, every version still live</span><span data-lang="zh">从纯 HTML 到完成的网站，每一版都仍在线</span><span data-lang="tw">從純 HTML 到完成的網站，每一版都仍在線</span><span data-lang="ja">素の HTML から完成サイトまで、どの版も公開中</span><span data-lang="fr">du HTML brut au site fini, chaque version toujours en ligne</span><span data-lang="de">von reinem HTML bis zur fertigen Website, jede Version weiter online</span></span></li>
       </ul>
     </section>
+    -->
+    <p class="cs-take"><span class="cs-take-l"><span data-lang="en">What feedback changed</span><span data-lang="zh">反馈带来的改变</span><span data-lang="tw">回饋帶來的改變</span><span data-lang="ja">講評で変わったこと</span><span data-lang="fr">Ce que les retours ont changé</span><span data-lang="de">Was die Rückmeldung änderte</span></span>
+      <span class="cs-take-t"><span data-lang="en">Feedback asked why a garden club would never meet in person, so in the finished site <mark>the club works on campus</mark>, with a planting workshop, a garden tour and a seminar.</span><span data-lang="zh">反馈问道：园艺社团为什么从不线下见面？于是在完整网站里，<mark>社团在校园里活动</mark>，还有种植工作坊、花园参观和一场讲座。</span><span data-lang="tw">回饋問道：園藝社團為什麼從不實體見面？於是在完整網站裡，<mark>社團在校園裡活動</mark>，還有種植工作坊、花園參觀和一場講座。</span><span data-lang="ja">講評は、なぜ園芸クラブが一度も対面で集まらないのかを問いました。そこで完成版では<mark>クラブがキャンパスで活動し</mark>、植え付けのワークショップ、庭の見学、セミナーを用意しています。</span><span data-lang="fr">Les retours demandaient pourquoi un club de jardinage ne se réunirait jamais en personne ; dans le site fini, <mark>le club agit sur le campus</mark>, avec un atelier de plantation, une visite de jardin et un séminaire.</span><span data-lang="de">Die Rückmeldung fragte, warum sich ein Gartenclub nie persönlich trifft; auf der fertigen Website <mark>ist der Club auf dem Campus aktiv</mark>, mit einem Pflanzworkshop, einer Gartenführung und einem Seminar.</span></span>
+      <a class="cs-take-a" href="#club-feedback"><span data-lang="en">Read the feedback ↓</span><span data-lang="zh">看这条反馈 ↓</span><span data-lang="tw">看這條回饋 ↓</span><span data-lang="ja">講評を読む ↓</span><span data-lang="fr">Lire les retours ↓</span><span data-lang="de">Die Rückmeldung lesen ↓</span></a></p>
     <div class="ver-toggle" role="group" aria-label="Page version"><button type="button" data-v="latest" aria-pressed="true"><span data-lang="en">Latest version</span><span data-lang="zh">最新版</span><span data-lang="tw">最新版</span><span data-lang="ja">最新版</span><span data-lang="fr">Version actuelle</span><span data-lang="de">Neue Fassung</span></button><button type="button" data-v="previous" aria-pressed="false"><span data-lang="en">Previous version</span><span data-lang="zh">上一版</span><span data-lang="tw">上一版</span><span data-lang="ja">前の版</span><span data-lang="fr">Version précédente</span><span data-lang="de">Vorherige Fassung</span></button></div>
 
 
@@ -188,12 +138,20 @@
         <p data-lang="fr">Les cartes d’empathie derrière les personas montrent toujours les mêmes obstacles : trop de conseils contradictoires, la peur de dépenser pour des plantes qui risquent de mourir, peu de temps pour un club en présentiel, et des ressources écologiques trop générales ou trop pointues.</p>
         <p data-lang="de">Die Empathy Maps hinter den Personas zeigten immer wieder dieselben Hürden: zu viele widersprüchliche Ratschläge, die Angst, Geld für Pflanzen auszugeben, die eingehen könnten, zu wenig Zeit für Clubtreffen vor Ort und umweltfreundliche Quellen, die zu allgemein oder zu fortgeschritten sind.</p>
         <h3><span data-lang="en">The intended experience: one click to the main tasks from any page</span><span data-lang="zh">预期体验：从任何页面一步就能到达主要任务</span><span data-lang="tw">預期體驗：從任何頁面一步就能到達主要任務</span><span data-lang="ja">目指した体験：どのページからも、主な用事へ 1 クリックで</span><span data-lang="fr">L’expérience visée : les tâches principales à un clic de n’importe quelle page</span><span data-lang="de">Das angestrebte Erlebnis: die wichtigsten Aufgaben mit einem Klick von jeder Seite</span></h3>
+        <!-- Before December 2026; the menu sentence now appears once, with the wireframes:
         <p data-lang="en">A visitor lands on the home page and reaches membership, the gallery and resources through quick links. The same menu sits on every page and marks where the visitor is. Joining takes one short form.</p>
         <p data-lang="zh">访客来到首页，通过快捷链接就能进入会员、图库和资源。每个页面都有同样的菜单，并标出当前所在的位置。加入社团只需要填一张简短的表单。</p>
         <p data-lang="tw">訪客來到首頁，透過快捷連結就能進入會員、圖庫和資源。每個頁面都有同樣的選單，並標出目前所在的位置。加入社團只需要填一張簡短的表單。</p>
         <p data-lang="ja">訪問者はトップページに着くと、クイックリンクから会員登録、ギャラリー、リソースへ進めます。どのページにも同じメニューがあり、今いる場所が示されます。入会は短いフォーム 1 つで済みます。</p>
         <p data-lang="fr">Le visiteur arrive sur l’accueil et rejoint l’adhésion, la galerie et les ressources par des liens rapides. Le même menu figure sur chaque page et indique où l’on se trouve. Adhérer prend un court formulaire.</p>
         <p data-lang="de">Besucher landen auf der Startseite und erreichen Mitgliedschaft, Galerie und Ressourcen über Schnelllinks. Dasselbe Menü steht auf jeder Seite und zeigt, wo man sich befindet. Beitreten braucht ein kurzes Formular.</p>
+        -->
+        <p data-lang="en">A visitor lands on the home page and reaches membership, the gallery and resources through quick links. Joining takes one short form.</p>
+        <p data-lang="zh">访客来到首页，通过快捷链接就能进入会员、图库和资源。加入社团只需要填一张简短的表单。</p>
+        <p data-lang="tw">訪客來到首頁，透過快捷連結就能進入會員、圖庫和資源。加入社團只需要填一張簡短的表單。</p>
+        <p data-lang="ja">訪問者はトップページに着くと、クイックリンクから会員登録、ギャラリー、リソースへ進めます。入会は短いフォーム 1 つで済みます。</p>
+        <p data-lang="fr">Le visiteur arrive sur l’accueil et rejoint l’adhésion, la galerie et les ressources par des liens rapides. Adhérer prend un court formulaire.</p>
+        <p data-lang="de">Besucher landen auf der Startseite und erreichen Mitgliedschaft, Galerie und Ressourcen über Schnelllinks. Beitreten braucht ein kurzes Formular.</p>
         <h3><span data-lang="en">Why it matters: clear, simple advice makes gardening easier to start</span><span data-lang="zh">为什么重要：清楚、简单的建议让园艺更容易开始</span><span data-lang="tw">為什麼重要：清楚、簡單的建議讓園藝更容易開始</span><span data-lang="ja">なぜ大切か：はっきりした簡単な助言があれば、園芸は始めやすい</span><span data-lang="fr">Pourquoi c’est important : des conseils clairs et simples rendent le jardinage plus facile à commencer</span><span data-lang="de">Warum es wichtig ist: klare, einfache Ratschläge machen den Einstieg ins Gärtnern leichter</span></h3>
         <p data-lang="en">What each persona wanted most was clear, concise guidance and a supportive group to stay motivated. This project plays a role in gathering that guidance and that group in one calm place to begin.</p>
         <p data-lang="zh">每个人物最想要的，都是清楚简洁的指导，以及一个能让自己坚持下去的互助群体。这个项目的作用，是把这些指导和这群人集中到一个安静的起点。</p>
@@ -334,7 +292,7 @@
           <figure class="cs-fig"><a href="gsgc/v4.webp" target="_blank" rel="noopener"><img src="gsgc/v4.webp" width="1000" height="641" loading="lazy" alt="V4: the greyscale layout with sketch-style type and image placeholders" data-alt-zh="V4：手写风格字体和图片占位框的灰度版面" data-alt-tw="V4：手寫風格字型和圖片佔位框的灰階版面" data-alt-ja="V4：手書き風の文字と画像の仮枠があるグレースケールのレイアウト" data-alt-fr="V4 : la mise en page grise avec une typo esquissée et des cadres d’image" data-alt-de="V4: das Graustufen-Layout mit Skizzenschrift und Bildplatzhaltern"></a><figcaption><span data-lang="en">V4</span><span data-lang="zh">V4</span><span data-lang="tw">V4</span><span data-lang="ja">V4</span><span data-lang="fr">V4</span><span data-lang="de">V4</span></figcaption></figure>
           <figure class="cs-fig"><a href="gsgc/v7.webp" target="_blank" rel="noopener"><img src="gsgc/v7.webp" width="1000" height="641" loading="lazy" alt="V7: the finished home page in mint and butter yellow" data-alt-zh="V7：薄荷绿和奶油黄的完整首页" data-alt-tw="V7：薄荷綠和奶油黃的完整首頁" data-alt-ja="V7：ミントとバターイエローの完成版トップページ" data-alt-fr="V7 : l’accueil fini en menthe et jaune beurre" data-alt-de="V7: die fertige Startseite in Mint und Buttergelb"></a><figcaption><span data-lang="en">V7</span><span data-lang="zh">V7</span><span data-lang="tw">V7</span><span data-lang="ja">V7</span><span data-lang="fr">V7</span><span data-lang="de">V7</span></figcaption></figure>
         </div>
-        <h3><span data-lang="en">Feedback on the documentation, and where the club ended up</span><span data-lang="zh">对文档的反馈，以及社团最后的样子</span><span data-lang="tw">對文件的回饋，以及社團最後的樣子</span><span data-lang="ja">ドキュメントへの講評と、クラブの最終的な姿</span><span data-lang="fr">Les retours sur la documentation, et ce qu’est devenu le club</span><span data-lang="de">Rückmeldungen zur Dokumentation und wohin der Club sich entwickelte</span></h3>
+        <h3 id="club-feedback"><span data-lang="en"></span><span data-lang="zh">对文档的反馈，以及社团最后的样子</span><span data-lang="tw">對文件的回饋，以及社團最後的樣子</span><span data-lang="ja">ドキュメントへの講評と、クラブの最終的な姿</span><span data-lang="fr">Les retours sur la documentation, et ce qu’est devenu le club</span><span data-lang="de">Rückmeldungen zur Dokumentation und wohin der Club sich entwickelte</span></h3>
         <p data-lang="en">The instructor’s feedback on the documentation asked why a gardening club would never meet in person while showing a gallery of past events, and noted that none of the personas were identified as part of the Sheridan community. In the finished site the club works on campus: its community projects run with Sheridan College, and Resources lists a planting workshop, a garden tour and a seminar.</p>
         <p data-lang="zh">老师对文档的反馈问道：园艺社团既然展示过去活动的图库，为什么从不线下见面？还指出没有一个人物画像被写成谢尔丹社群的一员。在完整网站里，社团在校园里活动：社区项目和谢尔丹学院合作开展，资源页列出了种植工作坊、花园参观和一场讲座。</p>
         <p data-lang="tw">老師對文件的回饋問道：園藝社團既然展示過去活動的圖庫，為什麼從不實體見面？還指出沒有一個人物誌被寫成謝爾丹社群的一員。在完整網站裡，社團在校園裡活動：社區專案和謝爾丹學院合作進行，資源頁列出了種植工作坊、花園參觀和一場講座。</p>
@@ -634,26 +592,12 @@
   window.demoRefresh = function () { render(false); };
   render(false);
 })();
-
-/* ===== Theme Toggle ===== */
-(function(){
-  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
-  function apply(t,save){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';if(save)try{localStorage.setItem(KEY,t);}catch(_){}}
-  var s;try{s=localStorage.getItem(KEY);}catch(_){}
-  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
-  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark',1);});
-  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
-})();
-/* ===== i18n ===== */
-var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
-function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('img[data-alt-zh]').forEach(function(im){if(!im.hasAttribute('data-alt-en'))im.setAttribute('data-alt-en',im.alt);im.alt=(ak&&im.getAttribute('data-alt-'+ak))||im.getAttribute('data-alt-en');});if(window.demoRefresh)window.demoRefresh();try{localStorage.setItem('siteLang',l);}catch(_){}}
-document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
-/* no saved choice yet: follow the visitor's system language */
-try{var _sl=localStorage.getItem('siteLang')||(function(){var L=navigator.languages||[navigator.language||''];for(var i=0;i<L.length;i++){var l=(L[i]||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))return'zh-TW';if(l.indexOf('zh')===0)return'zh-CN';var b=l.slice(0,2);if(b==='en'||b==='ja'||b==='fr'||b==='de')return b;}return'en';})();if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
   </script>
+<script src="../assets/case.js"></script>
 <script src="../assets/version-toggle.js"></script>
 <script src="../assets/chapter-nav.js"></script>
-<script src="../assets/fold.js"></script>
+<!-- <script src="../assets/fold.js"></script>  replaced by quick.js in December 2026 -->
+<script src="../assets/quick.js"></script>
 <script src="../assets/theme-fade.js"></script>
 </body>
 </html>

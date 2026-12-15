@@ -41,17 +41,7 @@
     .lb [hidden]{display:none}
     .lb-cap{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);color:#fff;font-size:.85rem;max-width:80vw;text-align:center;line-height:1.5}
   </style>
-  <style>
-    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
-    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
-    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
-    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
-    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
-    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
-    html:not([lang="de"]) [data-lang="de"]{display:none!important}
-    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
-    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
-  </style>
+  <!-- Language rules: moved to style.css in December 2026 -->
   <style>
     /* Chapters: Background, Research, Process, Outcome. Each chapter title is followed by one sentence that states its point */
     .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -77,6 +67,8 @@
       .concepts td.cn::before{content:"#"}
     }
     /* Exploded view and parts */
+    /* the parts list inside the exploded view sits flush with the drawing */
+    .content .explode ol.parts{margin:0}
     .explode{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:center;margin:1rem 0 1.5rem}
     .lx{width:100%;max-width:420px;height:auto;justify-self:center}
     .lx-shell{fill:var(--card);stroke:var(--ink);stroke-width:2}
@@ -170,11 +162,12 @@
         <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">Arduino logic, sensor tiers, 3D-printed enclosure</span><span data-lang="zh">Arduino 逻辑、传感器分级、3D 打印外壳</span><span data-lang="tw">Arduino 邏輯、感測器分級、3D 列印外殼</span><span data-lang="ja">Arduino のロジック、センサーの段階設定、3D プリントの筐体</span><span data-lang="fr">Logique Arduino, paliers des capteurs, boîtier imprimé en 3D</span><span data-lang="de">Arduino-Logik, Sensorstufen, 3D-gedrucktes Gehäuse</span></span>
         <span><strong><span data-lang="en">Team</span><span data-lang="zh">团队</span><span data-lang="tw">團隊</span><span data-lang="ja">チーム</span><span data-lang="fr">Équipe</span><span data-lang="de">Team</span></strong> <span data-lang="en">Group project. Minh built the ProtoPie phone app; Haoxiong researched a weather API</span><span data-lang="zh">小组项目。Minh 制作 ProtoPie 手机应用，Haoxiong 调研天气 API</span><span data-lang="tw">小組專案。Minh 製作 ProtoPie 手機應用程式，Haoxiong 調研天氣 API</span><span data-lang="ja">グループ制作。Minh が ProtoPie のスマホアプリ、Haoxiong が天気 API の調査を担当</span><span data-lang="fr">Projet de groupe. Minh a conçu l’application mobile ProtoPie ; Haoxiong a étudié une API météo</span><span data-lang="de">Gruppenprojekt. Minh baute die ProtoPie-App fürs Handy, Haoxiong recherchierte eine Wetter-API</span></span>
         <span><strong><span data-lang="en">Tools</span><span data-lang="zh">工具</span><span data-lang="tw">工具</span><span data-lang="ja">ツール</span><span data-lang="fr">Outils</span><span data-lang="de">Tools</span></strong> <span data-lang="en">Arduino, DHT11, LDR, NeoPixel, ProtoPie, TouchDesigner, Logic Pro, CAD, 3D printing</span><span data-lang="zh">Arduino、DHT11、LDR、NeoPixel、ProtoPie、TouchDesigner、Logic Pro、CAD、3D 打印</span><span data-lang="tw">Arduino、DHT11、LDR、NeoPixel、ProtoPie、TouchDesigner、Logic Pro、CAD、3D 列印</span><span data-lang="ja">Arduino、DHT11、LDR、NeoPixel、ProtoPie、TouchDesigner、Logic Pro、CAD、3D プリント</span><span data-lang="fr">Arduino, DHT11, LDR, NeoPixel, ProtoPie, TouchDesigner, Logic Pro, CAO, impression 3D</span><span data-lang="de">Arduino, DHT11, LDR, NeoPixel, ProtoPie, TouchDesigner, Logic Pro, CAD, 3D-Druck</span></span>
-        <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">A working lamp: a lit 3D-printed staircase scene with four colour tiers, a touch switch and a phone app</span><span data-lang="zh">可运行的灯：内部发光的 3D 打印楼梯场景，四档颜色、触摸开关和手机应用</span><span data-lang="tw">可運作的燈：內部發光的 3D 列印樓梯場景，四檔顏色、觸控開關和手機應用程式</span><span data-lang="ja">動作するランプ：内側から光る 3D プリントの階段シーン、4 段階の色、タッチスイッチ、スマホアプリ</span><span data-lang="fr">Une lampe qui fonctionne : une scène d’escalier imprimée en 3D éclairée de l’intérieur, quatre paliers de couleur, un interrupteur tactile et une application mobile</span><span data-lang="de">Eine funktionierende Lampe: eine von innen beleuchtete 3D-gedruckte Treppenszene mit vier Farbstufen, Touch-Schalter und Handy-App</span></span>
+        <!-- Outcome row, December 2026: dropped because the summary above and the finding below say the same: <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">A working lamp: a lit 3D-printed staircase scene with four colour tiers, a touch switch and a phone app</span><span data-lang="zh">可运行的灯：内部发光的 3D 打印楼梯场景，四档颜色、触摸开关和手机应用</span><span data-lang="tw">可運作的燈：內部發光的 3D 列印樓梯場景，四檔顏色、觸控開關和手機應用程式</span><span data-lang="ja">動作するランプ：内側から光る 3D プリントの階段シーン、4 段階の色、タッチスイッチ、スマホアプリ</span><span data-lang="fr">Une lampe qui fonctionne : une scène d’escalier imprimée en 3D éclairée de l’intérieur, quatre paliers de couleur, un interrupteur tactile et une application mobile</span><span data-lang="de">Eine funktionierende Lampe: eine von innen beleuchtete 3D-gedruckte Treppenszene mit vier Farbstufen, Touch-Schalter und Handy-App</span></span> -->
       </div>
       <p class="cs-read"><span data-lang="en">About 13 min read</span><span data-lang="zh">约 13 分钟读完</span><span data-lang="tw">約 13 分鐘讀完</span><span data-lang="ja">約 13 分で読めます</span><span data-lang="fr">Environ 13 min de lecture</span><span data-lang="de">Etwa 13 Min. Lesezeit</span><span aria-hidden="true"> · </span><a href="#outcome"><span data-lang="en">Jump to the outcome ↓</span><span data-lang="zh">直接看结果 ↓</span><span data-lang="tw">直接看結果 ↓</span><span data-lang="ja">結果へ移動 ↓</span><span data-lang="fr">Aller au résultat ↓</span><span data-lang="de">Zum Ergebnis ↓</span></a></p>
     </div>
 
+    <!-- Key result cards, replaced by one finding in December 2026 because three boxes read as a template:
     <section class="cs-keys-wrap" aria-label="Key results">
       <h2 class="cs-keys-h"><span data-lang="en">Key results</span><span data-lang="zh">关键结果</span><span data-lang="tw">關鍵結果</span><span data-lang="ja">主な成果</span><span data-lang="fr">Résultats clés</span><span data-lang="de">Wichtigste Ergebnisse</span></h2>
       <ul class="cs-keys">
@@ -183,6 +176,10 @@
         <li><b class="k"><span data-lang="en">A working lamp</span><span data-lang="zh">已完成实物</span><span data-lang="tw">已完成實物</span><span data-lang="ja">実機が完成</span><span data-lang="fr">Lampe fonctionnelle</span><span data-lang="de">Funktionierende Lampe</span></b><span class="d"><span data-lang="en">a lit 3D printed staircase scene with a touch switch, plus a phone app for the exact readings</span><span data-lang="zh">一个会发光的 3D 打印楼梯场景，带触摸开关，手机应用显示具体读数</span><span data-lang="tw">一個會發光的 3D 列印樓梯場景，帶觸控開關，手機應用程式顯示具體讀數</span><span data-lang="ja">タッチスイッチ付きの光る 3D プリントの階段シーンと、正確な値を見るスマホアプリ</span><span data-lang="fr">une scène d’escalier imprimée en 3D et éclairée, avec un interrupteur tactile et une appli mobile pour les valeurs exactes</span><span data-lang="de">eine beleuchtete 3D gedruckte Treppenszene mit Berührungsschalter und eine Handy App für die genauen Werte</span></span></li>
       </ul>
     </section>
+    -->
+    <p class="cs-take"><span class="cs-take-l"><span data-lang="en">What feedback changed</span><span data-lang="zh">反馈带来的改变</span><span data-lang="tw">回饋帶來的改變</span><span data-lang="ja">フィードバックで変わったこと</span><span data-lang="fr">Ce que les retours ont changé</span><span data-lang="de">Was die Rückmeldungen änderten</span></span>
+      <span class="cs-take-t"><span data-lang="en">Peer feedback moved the numbers to a phone app, so <mark>the lamp answers one question at a glance</mark>: is the room comfortable?</span><span data-lang="zh">同学的反馈把数字挪到了手机应用里，于是<mark>台灯一眼只回答一个问题</mark>：这个房间舒服吗？</span><span data-lang="tw">同學的回饋把數字移到了手機應用程式裡，於是<mark>檯燈一眼只回答一個問題</mark>：這個房間舒服嗎？</span><span data-lang="ja">仲間からのフィードバックで数値はスマホアプリに移り、<mark>ランプはひと目で 1 つの問いに答えます</mark>。この部屋は快適か。</span><span data-lang="fr">Les retours des pairs ont déplacé les chiffres dans une appli, et <mark>la lampe répond d’un coup d’œil à une seule question</mark> : la pièce est-elle confortable ?</span><span data-lang="de">Rückmeldungen aus der Gruppe verlegten die Zahlen in eine App, und <mark>die Lampe beantwortet auf einen Blick eine Frage</mark>: Ist der Raum angenehm?</span></span>
+      <a class="cs-take-a" href="#phone"><span data-lang="en">See the change ↓</span><span data-lang="zh">看这次调整 ↓</span><span data-lang="tw">看這次調整 ↓</span><span data-lang="ja">変更を見る ↓</span><span data-lang="fr">Voir le changement ↓</span><span data-lang="de">Die Änderung ansehen ↓</span></a></p>
     <div class="ver-toggle" role="group" aria-label="Page version"><button type="button" data-v="latest" aria-pressed="true"><span data-lang="en">Latest version</span><span data-lang="zh">最新版</span><span data-lang="tw">最新版</span><span data-lang="ja">最新版</span><span data-lang="fr">Version actuelle</span><span data-lang="de">Neue Fassung</span></button><button type="button" data-v="previous" aria-pressed="false"><span data-lang="en">Previous version</span><span data-lang="zh">上一版</span><span data-lang="tw">上一版</span><span data-lang="ja">前の版</span><span data-lang="fr">Version précédente</span><span data-lang="de">Vorherige Fassung</span></button></div>
 
 
@@ -372,7 +369,7 @@
           <img width="2000" height="1500" src="../DESN30146P2/images/ActionResearch/004.webp" srcset="../DESN30146P2/images/ActionResearch/004-800w.webp 800w, ../DESN30146P2/images/ActionResearch/004-1200w.webp 1200w, ../DESN30146P2/images/ActionResearch/004.webp 2000w" sizes="(max-width: 900px) 100vw, 840px" alt="LED cues live: tier colours" data-alt-zh="LED 实时提示：档位颜色" data-alt-tw="LED 即時提示：檔位顏色" data-alt-ja="LED によるリアルタイムの合図：段階ごとの色" data-alt-fr="Signaux LED en direct : couleurs des paliers" onclick="lb(this)" data-alt-de="LED-Signale live: Farben der Stufen" loading="lazy">
           <img width="2000" height="1500" src="../DESN30146P2/images/ActionResearch/005.webp" srcset="../DESN30146P2/images/ActionResearch/005-800w.webp 800w, ../DESN30146P2/images/ActionResearch/005-1200w.webp 1200w, ../DESN30146P2/images/ActionResearch/005.webp 2000w" sizes="(max-width: 900px) 100vw, 840px" alt="LCD readout: T, H, and tier label" data-alt-zh="LCD 显示：温度、湿度和档位标签" data-alt-tw="LCD 顯示：溫度、濕度和檔位標籤" data-alt-ja="LCD の表示：温度、湿度、段階のラベル" data-alt-fr="Affichage LCD : T, H et nom du palier" onclick="lb(this)" data-alt-de="LCD-Anzeige: T, H und Stufenname" loading="lazy">
         </div>
-        <h3><span data-lang="en">Peer feedback moved the interface onto the phone</span><span data-lang="zh">同学反馈把界面移到了手机上</span><span data-lang="tw">同學回饋把介面移到了手機上</span><span data-lang="ja">仲間のフィードバックで、インターフェースをスマホへ移した</span><span data-lang="fr">Les retours des pairs ont déplacé l’interface sur le téléphone</span><span data-lang="de">Peer-Feedback verlegte die Oberfläche aufs Handy</span></h3>
+        <h3 id="phone"><span data-lang="en"></span><span data-lang="zh">同学反馈把界面移到了手机上</span><span data-lang="tw">同學回饋把介面移到了手機上</span><span data-lang="ja">仲間のフィードバックで、インターフェースをスマホへ移した</span><span data-lang="fr">Les retours des pairs ont déplacé l’interface sur le téléphone</span><span data-lang="de">Peer-Feedback verlegte die Oberfläche aufs Handy</span></h3>
         <p data-lang="en">Peers asked for a knob for brightness, a button to cycle colours and ambient sound. Audio from an Arduino is low in quality, so the plan moved the interface and the sound to ProtoPie on a phone and kept the lamp itself simple.</p>
         <p data-lang="zh">同学希望加入调亮度的旋钮、切换颜色的按钮和环境音。Arduino 的音质很低，于是计划把界面和声音移到手机上的 ProtoPie，让灯本身保持简单。</p>
         <p data-lang="tw">同學希望加入調亮度的旋鈕、切換顏色的按鈕和環境音。Arduino 的音質很低，於是計畫把介面和聲音移到手機上的 ProtoPie，讓燈本身保持簡單。</p>
@@ -862,26 +859,12 @@ if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)')
   }, { rootMargin: '200px' });
   document.querySelectorAll('.img-grid video, .final-gallery video').forEach(function (v) { clipObserver.observe(v); });
 }
-
-/* ===== Theme Toggle ===== */
-(function(){
-  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
-  function apply(t,save){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';if(save)try{localStorage.setItem(KEY,t);}catch(_){}}
-  var s;try{s=localStorage.getItem(KEY);}catch(_){}
-  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
-  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark',1);});
-  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
-})();
-/* ===== i18n ===== */
-var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
-function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('[data-alt-zh]').forEach(function(el){var a=el.tagName==='IMG'?'alt':'aria-label';if(!el.hasAttribute('data-alt-en'))el.setAttribute('data-alt-en',el.getAttribute(a));el.setAttribute(a,(ak&&el.getAttribute('data-alt-'+ak))||el.getAttribute('data-alt-en'));});document.querySelectorAll('[data-t-zh]').forEach(function(el){if(!el.hasAttribute('data-t-en'))el.setAttribute('data-t-en',el.textContent);el.textContent=(ak&&el.getAttribute('data-t-'+ak))||el.getAttribute('data-t-en');});if(window.demoRefresh)window.demoRefresh();try{localStorage.setItem('siteLang',l);}catch(_){}}
-document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
-/* no saved choice yet: follow the visitor's system language */
-try{var _sl=localStorage.getItem('siteLang')||(function(){var L=navigator.languages||[navigator.language||''];for(var i=0;i<L.length;i++){var l=(L[i]||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))return'zh-TW';if(l.indexOf('zh')===0)return'zh-CN';var b=l.slice(0,2);if(b==='en'||b==='ja'||b==='fr'||b==='de')return b;}return'en';})();if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
   </script>
+<script src="../assets/case.js"></script>
 <script src="../assets/version-toggle.js"></script>
 <script src="../assets/chapter-nav.js"></script>
-<script src="../assets/fold.js"></script>
+<!-- <script src="../assets/fold.js"></script>  replaced by quick.js in December 2026 -->
+<script src="../assets/quick.js"></script>
 <script src="../assets/theme-fade.js"></script>
 <script src="../assets/autoplay.js"></script>
 </body>

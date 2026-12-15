@@ -169,7 +169,8 @@ html:has(.chapter-nav){scroll-behavior:smooth;scroll-padding-top:calc(var(--head
 .chapter-nav a.on{background:var(--accent);border-color:var(--accent);color:var(--on-blue)}
 @media(max-width:420px){.chapter-nav{gap:.3rem}.chapter-nav a{padding:.32rem .6rem;font-size:.82rem}}
 .chapter{scroll-margin-top:118px}
-.content .chapter-title{font-size:clamp(1.65rem,1.3rem + 1.3vw,2.2rem);font-weight:800;letter-spacing:-.01em;margin:3.25rem 0 .55rem;padding-top:2rem;border-top:2px solid var(--ink);counter-increment:none}
+/* .chapter> lifts this rule above ".content h2:first-child", which used to cancel the gap and the rule between chapters (December 2026) */
+.content .chapter>.chapter-title{font-size:clamp(1.65rem,1.3rem + 1.3vw,2.2rem);font-weight:800;letter-spacing:-.01em;margin:3.25rem 0 .55rem;padding-top:2rem;border-top:2px solid var(--ink);counter-increment:none}
 .content .chapter-title::before{content:none}
 .content .chapter:first-child .chapter-title{margin-top:1.75rem;padding-top:0;border-top:0}
 .content .chapter-lede{font-size:clamp(1.05rem,1rem + .35vw,1.22rem);line-height:1.55;color:var(--ink);margin:0 0 1.25rem}
@@ -196,15 +197,14 @@ html:has(.chapter-nav){scroll-behavior:smooth;scroll-padding-top:calc(var(--head
   .site-foot .wrap{align-items:center}
 }
 
-/* Key results: three outcomes right under the project header */
-.cs-keys-wrap{margin:1.4rem 0 1.8rem}
-.cs-keys-h{margin:0 0 .6rem;font-size:.9rem;font-weight:800;color:var(--ink);border:0;padding:0}
-.cs-keys-h::before{content:none}
-.cs-keys{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
-.cs-keys li{margin:0;max-width:none;display:flex;flex-direction:column;gap:.3rem;padding:.85rem 1rem;border:1px solid var(--border);border-radius:12px;background:var(--card)}
-.cs-keys .k{font-size:1.2rem;font-weight:800;line-height:1.2;color:var(--ink)}
-.cs-keys .d{font-size:.88rem;line-height:1.45;color:var(--sub)}
-@media(max-width:640px){.cs-keys{grid-template-columns:1fr}}
+/* The key result cards (December 2026) gave way to one finding (.cs-take) the same month; their layout rules are in the git history. Their motion rules stay below, with the rest of the page-open animation. */
+
+/* One finding: a single sentence in place of the key result cards (December 2026) */
+.cs-take{margin:1.6rem 0 1.9rem;max-width:36em;display:flex;flex-direction:column;gap:.45rem}
+.cs-take-l{font-size:.86rem;font-weight:700;color:var(--muted)}
+.cs-take-t{font-size:clamp(1.2rem,2.3vw,1.5rem);font-weight:650;line-height:1.42;color:var(--ink)}
+.cs-take mark{color:inherit;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--accent) 32%,transparent) 58%);padding:0 .05em}
+.cs-take-a{align-self:flex-start;font-size:.92rem;font-weight:650}
 
 /* ===== Motion (assets/motion.js) ===== */
 @media (prefers-reduced-motion:no-preference){
@@ -267,7 +267,7 @@ a.card:focus-visible{transform:translateY(-3px);box-shadow:0 12px 28px var(--sha
 .cs-read a{font-weight:650}
 
 /* Phones: the project facts (role, time, tools) become a short two column list
-   with no boxes, and the key results get tighter, so the first picture comes sooner.
+   with no boxes, so the first picture comes sooner.
    display:block also turns off the grid columns some pages set in their own <style>. */
 @media(max-width:560px){
   .project-hero .meta{display:block;margin:1rem 0 0;font-size:.86rem}
@@ -275,15 +275,11 @@ a.card:focus-visible{transform:translateY(-3px);box-shadow:0 12px 28px var(--sha
   .project-hero .meta>span:last-of-type{border-bottom:1px solid var(--border)}
   .project-hero .meta>span>strong{position:absolute;left:0;top:.5rem;width:6rem;margin:0;font-size:.8rem;line-height:1.45}
   .project-hero{padding-bottom:1.1rem}
-  .cs-keys-wrap{margin:1rem 0 1.2rem}
-  .cs-keys{gap:.5rem}
-  .cs-keys li{flex-direction:row;align-items:baseline;gap:.8rem;padding:.6rem .85rem}
-  .cs-keys .k{flex:0 0 32%;font-size:1.05rem}
-  .cs-keys .d{font-size:.86rem}
   .ver-toggle{margin:.8rem 0 1.2rem}
 }
 
-/* Folded process steps (assets/fold.js): the headline is a button, the details open under it */
+/* Folded process steps (assets/fold.js): the headline is a button, the details open under it.
+   Retired in December 2026 for quick look (assets/quick.js); kept so the folds can come back by restoring the fold.js script tag. */
 .content .chapter>h3.fold-head{margin:0;padding:0;border-top:1px solid var(--border);max-width:none}
 .content .chapter>.fold-body.fold-end{border-bottom:1px solid var(--border);margin-bottom:1.6rem}
 .content .chapter>.fold-body+h3.fold-head{margin-top:0}
@@ -320,3 +316,85 @@ html:is([lang^="zh"],[lang="ja"]) .project-hero .cs-tagline{font-style:normal;fo
 
 /* Phones: long labels in case tables (German especially) wrap inside their card */
 @media(max-width:640px){.cs-table table td.k{white-space:normal;overflow-wrap:anywhere}}
+
+/* ===== Shared by the case studies (moved from each page, December 2026) ===== */
+/* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
+html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
+html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
+html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
+html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
+/* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
+html:not([lang="de"]) [data-lang="de"]{display:none!important}
+html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
+.project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
+
+/* Latest version: four chapters */
+.cs-latest .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.cs-latest .project-hero .meta{grid-template-columns:1fr}}
+/* Three facts sit in one row (December 2026: the Outcome row was dropped because the summary and the finding say the same; the archived versions keep theirs) */
+@media(min-width:561px){:not([data-version="previous"])>.project-hero .meta:has(>span:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+.content ol.parts{margin:1rem 0 1.5rem}
+.content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.content ol.parts.parts--three,.content ol.parts.parts--two{grid-template-columns:1fr}}
+.cs-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem;align-items:start}
+.cs-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cs-figs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cs-figs--narrow{max-width:560px}
+.cs-figs--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
+@media(max-width:640px){.cs-figs--2{grid-template-columns:1fr}.cs-figs--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cs-fig{margin:0}
+.cs-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
+.cs-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
+.cs-table{margin:1rem 0 1.5rem}
+.cs-table table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
+.cs-table th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
+.cs-table td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
+.cs-table td.k{font-weight:750;color:var(--ink);white-space:nowrap}
+@media(max-width:640px){
+  .cs-table table,.cs-table tbody,.cs-table tr,.cs-table td{display:block;width:auto}
+  .cs-table thead{display:none}
+  .cs-table tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
+  .cs-table td{border:0;padding:.2rem 0}
+}
+.content blockquote.cs-quote{margin:1rem 0 1.25rem;padding:.8rem 1rem;border-left:3px solid var(--accent-2);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);font-size:.98rem;line-height:1.55}
+.content blockquote.cs-quote p{margin:0}
+.cs-flow{display:flex;gap:.4rem;align-items:stretch;margin:1rem 0 1.5rem}
+.cs-flow .node{flex:1 1 0;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.65rem .7rem;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;line-height:1.45;color:var(--sub)}
+.cs-flow .node b{color:var(--ink);font-size:.95rem}
+.cs-flow .arr{align-self:center;flex:0 0 auto;font-size:1.1rem;font-weight:700;color:var(--muted)}
+@media(max-width:760px){.cs-flow{flex-direction:column}.cs-flow .arr{transform:rotate(90deg);line-height:1}}
+.cs-vers{list-style:none;padding:0;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+.content ol.cs-vers li{margin:0;max-width:none;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem}
+.cs-vers b{color:var(--ink);font-size:.98rem}
+.cs-vers .why{font-size:.9rem;color:var(--sub);line-height:1.5}
+.cs-latest .links{margin-top:0}
+.content .cs-note{font-size:.82rem;color:var(--muted);line-height:1.5}
+.content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
+.content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}
+
+/* Cover and video frames */
+.cs-cover{margin:1.5rem 0 2rem}
+.cs-cover img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--border)}
+.cs-cover figcaption{font-size:.82rem;color:var(--muted);margin-top:.45rem;line-height:1.45}
+.cs-vid video{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#000}
+
+/* ===== Quick look and full story (assets/quick.js, December 2026) ===== */
+.cs-mode{display:inline-flex;gap:4px;max-width:100%;margin:1rem 0 0;padding:4px;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+.cs-mode button{appearance:none;-webkit-appearance:none;border:0;border-radius:9px;background:transparent;color:var(--muted);font:inherit;font-size:.9rem;font-weight:650;line-height:1.3;padding:.55rem .9rem;cursor:pointer;white-space:nowrap}
+.cs-mode button:hover{color:var(--ink)}
+.cs-mode button[aria-pressed="true"]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px var(--shadow),0 0 0 1px var(--border)}
+.cs-mode button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cs-mode .m-t{font-weight:500}
+@media(max-width:420px){.cs-mode{display:flex}.cs-mode button{flex:1 1 0;font-size:.84rem;padding:.55rem .4rem}}
+.cs-read.q-off{display:none}
+.q-more{display:none}
+@media screen{
+  .cs-quick .q-hide{display:none!important}
+  .cs-quick .q-more{display:flex;align-items:center;gap:.35rem;width:fit-content;min-height:40px;margin:.1rem 0 1.5rem;padding:.45rem .85rem;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:.88rem;font-weight:650;line-height:1.3;cursor:pointer}
+}
+.q-more:hover{border-color:var(--accent);color:var(--accent)}
+.q-more:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.q-more[aria-expanded="true"] .q-o,.q-more[aria-expanded="false"] .q-c{display:none}
+@media print{.cs-mode{display:none}}

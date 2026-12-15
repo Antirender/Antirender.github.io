@@ -25,15 +25,7 @@
   <link rel="stylesheet" href="../css/effects.css">
   <link rel="stylesheet" href="style.css">
   <style>
-    /* Language blocks: one copy per language shows (EN / 简中 / 繁中 / 日本語 / FR) */
-    html:not([lang="zh-Hans"]) [data-lang="zh"], html:not([lang="zh-Hant"]) [data-lang="tw"],
-    html:not([lang="ja"]) [data-lang="ja"], html:not([lang="fr"]) [data-lang="fr"],
-    html[lang="zh-Hans"] [data-lang="en"], html[lang="zh-Hant"] [data-lang="en"],
-    html[lang="ja"] [data-lang="en"], html[lang="fr"] [data-lang="en"]{display:none!important}
-    /* DE: a [data-lang="de"] twin replaces the English one; pages without German copy keep English */
-    html:not([lang="de"]) [data-lang="de"]{display:none!important}
-    html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
-    .project-hero .meta span span{display:inline;padding:0;background:none;border:0;border-radius:0}
+    /* language rules shared by every case study live in style.css */
     .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem;margin:1rem 0 1.75rem;align-items:start}
     .shots--wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
     .shots figure{margin:0}
@@ -52,46 +44,9 @@
   </style>
   <style>
     /* Latest version: four chapters */
-    .cs-latest .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
-    @media(max-width:560px){.cs-latest .project-hero .meta{grid-template-columns:1fr}}
-    .content ol.parts{margin:1rem 0 1.5rem}
-    .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr))}
-    @media(max-width:760px){.content ol.parts.parts--three{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:560px){.content ol.parts.parts--three,.content ol.parts.parts--two{grid-template-columns:1fr}}
-    .cs-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem;align-items:start}
-    .cs-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .cs-figs--3{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .cs-figs--narrow{max-width:560px}
-    .cs-figs--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px}
-    @media(max-width:640px){.cs-figs--2{grid-template-columns:1fr}.cs-figs--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    .cs-fig{margin:0}
-    .cs-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
-    .cs-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
-    .cs-table{margin:1rem 0 1.5rem}
-    .cs-table table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
-    .cs-table th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
-    .cs-table td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
-    .cs-table td.k{font-weight:750;color:var(--ink);white-space:nowrap}
     @media(max-width:640px){
-      .cs-table table,.cs-table tbody,.cs-table tr,.cs-table td{display:block;width:auto}
-      .cs-table thead{display:none}
-      .cs-table tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
-      .cs-table td{border:0;padding:.2rem 0}
     }
-    .content blockquote.cs-quote{margin:1rem 0 1.25rem;padding:.8rem 1rem;border-left:3px solid var(--accent-2);background:var(--card);border-radius:0 10px 10px 0;color:var(--ink);font-size:.98rem;line-height:1.55}
-    .content blockquote.cs-quote p{margin:0}
-    .cs-flow{display:flex;gap:.4rem;align-items:stretch;margin:1rem 0 1.5rem}
-    .cs-flow .node{flex:1 1 0;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.65rem .7rem;display:flex;flex-direction:column;gap:.2rem;font-size:.84rem;line-height:1.45;color:var(--sub)}
-    .cs-flow .node b{color:var(--ink);font-size:.95rem}
-    .cs-flow .arr{align-self:center;flex:0 0 auto;font-size:1.1rem;font-weight:700;color:var(--muted)}
-    @media(max-width:760px){.cs-flow{flex-direction:column}.cs-flow .arr{transform:rotate(90deg);line-height:1}}
-    .cs-vers{list-style:none;padding:0;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.6rem}
-    .content ol.cs-vers li{margin:0;max-width:none;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem}
-    .cs-vers b{color:var(--ink);font-size:.98rem}
-    .cs-vers .why{font-size:.9rem;color:var(--sub);line-height:1.5}
     .cs-vers .tag{font-size:.75rem;font-weight:700;color:var(--muted)}
-    .cs-latest .links{margin-top:0}
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "FluxMap", "description": "FluxMap is a live news heatmap: three news APIs, four linked views and a five-layer fallback that keeps the map working when a source fails.", "url": "https://antirender.github.io/work/fluxmap.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/fluxmap/og.jpg"}</script>
   <script src="../assets/motion.js"></script>
@@ -146,11 +101,12 @@
         <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">Research, UX, data pipeline, front-end, deployment</span><span data-lang="zh">研究、UX、数据管线、前端、部署</span><span data-lang="tw">研究、UX、資料管線、前端、部署</span><span data-lang="ja">リサーチ、UX、データパイプライン、フロントエンド、デプロイ</span><span data-lang="fr">Recherche, UX, pipeline de données, front-end, déploiement</span><span data-lang="de">Recherche, UX, Datenpipeline, Frontend, Deployment</span></span>
         <span><strong><span data-lang="en">Stack</span><span data-lang="zh">技术栈</span><span data-lang="tw">技術棧</span><span data-lang="ja">技術スタック</span><span data-lang="fr">Technologies</span><span data-lang="de">Tech-Stack</span></strong> React 19 · TypeScript · deck.gl · MapLibre · Zustand · Vercel</span>
         <span><strong><span data-lang="en">Course</span><span data-lang="zh">课程</span><span data-lang="tw">課程</span><span data-lang="ja">授業</span><span data-lang="fr">Cours</span><span data-lang="de">Kurs</span></strong> <span data-lang="en">VDES 39915 Visualizing Information: Dynamic Data Models, Winter 2026</span><span data-lang="zh">VDES 39915《信息可视化：动态数据模型》，2026 年冬季学期</span><span data-lang="tw">VDES 39915《資訊視覺化：動態資料模型》，2026 年冬季學期</span><span data-lang="ja">VDES 39915「情報の可視化：動的データモデル」、2026 年冬学期</span><span data-lang="fr">VDES 39915 Visualizing Information: Dynamic Data Models, hiver 2026</span><span data-lang="de">VDES 39915 Visualizing Information: Dynamic Data Models, Winter 2026</span></span>
-        <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">A live app with three pages, four linked views, 8 topic channels and 5 time windows</span><span data-lang="zh">一个已上线的应用：三个页面、四个联动视图、8 个主题频道和 5 个时间窗口</span><span data-lang="tw">一個已上線的應用：三個頁面、四個連動視圖、8 個主題頻道和 5 個時間視窗</span><span data-lang="ja">公開中のアプリ。3 ページ、4 つの連動ビュー、8 つのトピックチャンネル、5 つの時間幅</span><span data-lang="fr">Une appli en ligne : trois pages, quatre vues liées, 8 canaux thématiques et 5 fenêtres de temps</span><span data-lang="de">Eine veröffentlichte App: drei Seiten, vier verknüpfte Ansichten, 8 Themenkanäle und 5 Zeitfenster</span></span>
+        <!-- Outcome row, December 2026: dropped because the summary above and the finding below say the same: <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">A live app with three pages, four linked views, 8 topic channels and 5 time windows</span><span data-lang="zh">一个已上线的应用：三个页面、四个联动视图、8 个主题频道和 5 个时间窗口</span><span data-lang="tw">一個已上線的應用：三個頁面、四個連動視圖、8 個主題頻道和 5 個時間視窗</span><span data-lang="ja">公開中のアプリ。3 ページ、4 つの連動ビュー、8 つのトピックチャンネル、5 つの時間幅</span><span data-lang="fr">Une appli en ligne : trois pages, quatre vues liées, 8 canaux thématiques et 5 fenêtres de temps</span><span data-lang="de">Eine veröffentlichte App: drei Seiten, vier verknüpfte Ansichten, 8 Themenkanäle und 5 Zeitfenster</span></span> -->
       </div>
       <p class="cs-read"><span data-lang="en">About 11 min read</span><span data-lang="zh">约 11 分钟读完</span><span data-lang="tw">約 11 分鐘讀完</span><span data-lang="ja">約 11 分で読めます</span><span data-lang="fr">Environ 11 min de lecture</span><span data-lang="de">Etwa 11 Min. Lesezeit</span><span aria-hidden="true"> · </span><a href="#outcome"><span data-lang="en">Jump to the outcome ↓</span><span data-lang="zh">直接看结果 ↓</span><span data-lang="tw">直接看結果 ↓</span><span data-lang="ja">結果へ移動 ↓</span><span data-lang="fr">Aller au résultat ↓</span><span data-lang="de">Zum Ergebnis ↓</span></a></p>
     </div>
 
+    <!-- Key result cards, replaced by one finding in December 2026 because three boxes read as a template:
     <section class="cs-keys-wrap" aria-label="Key results">
       <h2 class="cs-keys-h"><span data-lang="en">Key results</span><span data-lang="zh">关键结果</span><span data-lang="tw">關鍵結果</span><span data-lang="ja">主な成果</span><span data-lang="fr">Résultats clés</span><span data-lang="de">Wichtigste Ergebnisse</span></h2>
       <ul class="cs-keys">
@@ -159,6 +115,10 @@
         <li><b class="k"><span data-lang="en">5 fallback layers</span><span data-lang="zh">5 层备援</span><span data-lang="tw">5 層備援</span><span data-lang="ja">5 段のフォールバック</span><span data-lang="fr">5 couches de secours</span><span data-lang="de">5 Ausweichebenen</span></b><span class="d"><span data-lang="en">three live sources, a cache and demo data, so the map never goes blank</span><span data-lang="zh">三个实时数据源、缓存和示例数据，地图永远有内容</span><span data-lang="tw">三個即時資料源、快取和範例資料，地圖永遠有內容</span><span data-lang="ja">3 つのライブソース、キャッシュ、デモデータで、地図が空になることはない</span><span data-lang="fr">trois sources en direct, un cache et des données de démo : la carte ne reste jamais vide</span><span data-lang="de">drei Live Quellen, ein Cache und Demodaten, damit die Karte nie leer bleibt</span></span></li>
       </ul>
     </section>
+    -->
+    <p class="cs-take"><span class="cs-take-l"><span data-lang="en">What testing broke</span><span data-lang="zh">测试暴露的问题</span><span data-lang="tw">測試暴露的問題</span><span data-lang="ja">テストで壊れたもの</span><span data-lang="fr">Ce que les tests ont cassé</span><span data-lang="de">Was der Test aufdeckte</span></span>
+      <span class="cs-take-t"><span data-lang="en">In testing, one news source fed error text straight into the map. Data now passes through <mark>five fallback layers</mark>, and the map keeps running even with every live source down.</span><span data-lang="zh">测试时，一个新闻源把报错文字直接送进了地图。现在数据要经过<mark>五层后备</mark>，就算所有实时数据源都断了，地图照样能用。</span><span data-lang="tw">測試時，一個新聞來源把錯誤文字直接送進了地圖。現在資料要經過<mark>五層備援</mark>，就算所有即時資料來源都斷了，地圖照樣能用。</span><span data-lang="ja">テストでは、あるニュースソースがエラーの文字列をそのまま地図に流し込みました。いまのデータは<mark>5 層のフォールバック</mark>を通り、ライブのソースがすべて止まっても地図は動き続けます。</span><span data-lang="fr">En test, une source d’actualités envoyait du texte d’erreur directement sur la carte. Les données passent désormais par <mark>cinq couches de secours</mark>, et la carte tourne même quand toutes les sources en direct tombent.</span><span data-lang="de">Im Test schickte eine Nachrichtenquelle Fehlertext direkt in die Karte. Jetzt laufen die Daten durch <mark>fünf Rückfallebenen</mark>, und die Karte funktioniert auch, wenn alle Livequellen ausfallen.</span></span>
+      <a class="cs-take-a" href="#five-layers"><span data-lang="en">See the five layers ↓</span><span data-lang="zh">看这五层 ↓</span><span data-lang="tw">看這五層 ↓</span><span data-lang="ja">5 つの層を見る ↓</span><span data-lang="fr">Voir les cinq couches ↓</span><span data-lang="de">Die fünf Ebenen ansehen ↓</span></a></p>
     <div class="ver-toggle" role="group" aria-label="Page version"><button type="button" data-v="latest" aria-pressed="true"><span data-lang="en">Latest version</span><span data-lang="zh">最新版</span><span data-lang="tw">最新版</span><span data-lang="ja">最新版</span><span data-lang="fr">Version actuelle</span><span data-lang="de">Neue Fassung</span></button><button type="button" data-v="previous" aria-pressed="false"><span data-lang="en">Previous version</span><span data-lang="zh">上一版</span><span data-lang="tw">上一版</span><span data-lang="ja">前の版</span><span data-lang="fr">Version précédente</span><span data-lang="de">Vorherige Fassung</span></button></div>
 
 
@@ -377,7 +337,7 @@
           <li><b><span data-lang="en">Explore</span><span data-lang="zh">探索</span><span data-lang="tw">探索</span><span data-lang="ja">Explore</span><span data-lang="fr">Explore</span><span data-lang="de">Explore</span></b><span class="pd"><span data-lang="en">The dashboard: four linked views, auto-refresh every 60 seconds, a source switcher and a five-step tour on the first visit.</span><span data-lang="zh">主仪表盘：四个联动视图，每 60 秒自动刷新，来源切换，首次访问时有五步导览。</span><span data-lang="tw">主儀表板：四個連動視圖，每 60 秒自動更新，來源切換，首次造訪時有五步導覽。</span><span data-lang="ja">メインのダッシュボード。4 つの連動ビュー、60 秒ごとの自動更新、ソースの切り替え、初回の 5 ステップのツアー。</span><span data-lang="fr">Le tableau de bord : quatre vues liées, mise à jour toutes les 60 secondes, sélecteur de source et visite en cinq étapes à la première visite.</span><span data-lang="de">Das Dashboard: vier verknüpfte Ansichten, Aktualisierung alle 60 Sekunden, Quellenwechsler und eine fünfstufige Tour beim ersten Besuch.</span></span></li>
           <li><b><span data-lang="en">About</span><span data-lang="zh">关于</span><span data-lang="tw">關於</span><span data-lang="ja">About</span><span data-lang="fr">À propos</span><span data-lang="de">Über</span></b><span class="pd"><span data-lang="en">Data sources, methods, limitations and the technology behind the map.</span><span data-lang="zh">数据来源、方法、局限，以及地图背后的技术。</span><span data-lang="tw">資料來源、方法、限制，以及地圖背後的技術。</span><span data-lang="ja">データの出どころ、手法、限界、地図を支える技術。</span><span data-lang="fr">Sources, méthodes, limites et technique derrière la carte.</span><span data-lang="de">Datenquellen, Methoden, Grenzen und die Technik hinter der Karte.</span></span></li>
         </ol>
-        <h3><span data-lang="en">Five layers keep the map from ever going blank</span><span data-lang="zh">五层机制让地图永远不会空白</span><span data-lang="tw">五層機制讓地圖永遠不會空白</span><span data-lang="ja">5 つの層で、地図は決して空にならない</span><span data-lang="fr">Cinq niveaux empêchent la carte d’être vide</span><span data-lang="de">Fünf Stufen verhindern, dass die Karte je leer ist</span></h3>
+        <h3 id="five-layers"><span data-lang="en"></span><span data-lang="zh">五层机制让地图永远不会空白</span><span data-lang="tw">五層機制讓地圖永遠不會空白</span><span data-lang="ja">5 つの層で、地図は決して空にならない</span><span data-lang="fr">Cinq niveaux empêchent la carte d’être vide</span><span data-lang="de">Fünf Stufen verhindern, dass die Karte je leer ist</span></h3>
         <p data-lang="en">Each layer takes over when the one above fails or returns too little. Automation never hides the source: a banner and the source switcher say whether the data is live, cached or demo, and a last updated clock shows the cadence.</p>
         <p data-lang="zh">上一层失败或返回的数据太少时，下一层就接手。自动化从不隐藏来源：横幅和来源切换器会说明数据是实时的、缓存的还是演示的，“最后更新”时钟显示刷新节奏。</p>
         <p data-lang="tw">上一層失敗或回傳的資料太少時，下一層就接手。自動化從不隱藏來源：橫幅和來源切換器會說明資料是即時的、快取的還是示範的，「最後更新」時鐘顯示更新節奏。</p>
@@ -980,26 +940,11 @@
     </div>
   </footer>
 
-  <script>
-/* ===== Theme Toggle ===== */
-(function(){
-  var root=document.documentElement;var btn=document.getElementById('themeToggle');var KEY='siteTheme';
-  function apply(t,save){root.setAttribute('data-theme',t);if(btn)btn.textContent=t==='dark'?'\u2600':'\u263E';if(save)try{localStorage.setItem(KEY,t);}catch(_){}}
-  var s;try{s=localStorage.getItem(KEY);}catch(_){}
-  if(s){apply(s);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){apply('dark');}
-  if(btn)btn.addEventListener('click',function(){apply(root.getAttribute('data-theme')==='dark'?'light':'dark',1);});
-  try{window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(e){if(!localStorage.getItem(KEY))apply(e.matches?'dark':'light');});}catch(_){}
-})();
-/* ===== i18n ===== */
-var T={en:{'work.back':'\u2190 All work','nav.work':'Work','nav.music':'Beyond design','nav.about':'About','nav.contact':'Contact','nav.resume':'Resume'},'zh-CN':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8bbe\u8ba1\u4e4b\u5916','nav.about':'\u5173\u4e8e','nav.contact':'\u8054\u7cfb','nav.resume':'\u7b80\u5386'},'zh-TW':{'work.back':'\u2190 \u5168\u90e8\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u8a2d\u8a08\u4e4b\u5916','nav.about':'\u95dc\u65bc','nav.contact':'\u806f\u7d61','nav.resume':'\u5c65\u6b77'},ja:{'work.back':'\u2190 \u3059\u3079\u3066\u306e\u4f5c\u54c1','nav.work':'\u4f5c\u54c1','nav.music':'\u30c7\u30b6\u30a4\u30f3\u306e\u5916','nav.about':'\u7d39\u4ecb','nav.contact':'\u9023\u7d61','nav.resume':'\u5c65\u6b74\u66f8'},fr:{'work.back':'\u2190 Tous les travaux','nav.work':'Travaux','nav.music':'Hors design','nav.about':'\u00c0 propos','nav.contact':'Contact','nav.resume':'CV'},de:{'work.back':'← Alle Arbeiten','nav.work':'Arbeiten','nav.music':'Jenseits des Designs','nav.about':'Über mich','nav.contact':'Kontakt','nav.resume':'Lebenslauf'}};
-function applyLang(l){var d=T[l]||T.en;document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});var tag=l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l;document.documentElement.setAttribute('lang',tag);var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];document.querySelectorAll('img[data-alt-zh]').forEach(function(im){if(!im.hasAttribute('data-alt-en'))im.setAttribute('data-alt-en',im.alt);im.alt=(ak&&im.getAttribute('data-alt-'+ak))||im.getAttribute('data-alt-en');});try{localStorage.setItem('siteLang',l);}catch(_){}}
-document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
-/* no saved choice yet: follow the visitor's system language */
-try{var _sl=localStorage.getItem('siteLang')||(function(){var L=navigator.languages||[navigator.language||''];for(var i=0;i<L.length;i++){var l=(L[i]||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))return'zh-TW';if(l.indexOf('zh')===0)return'zh-CN';var b=l.slice(0,2);if(b==='en'||b==='ja'||b==='fr'||b==='de')return b;}return'en';})();if(_sl&&T[_sl])applyLang(_sl);}catch(_){}
-  </script>
+  <script src="../assets/case.js"></script>
 <script src="../assets/version-toggle.js"></script>
 <script src="../assets/chapter-nav.js"></script>
-<script src="../assets/fold.js"></script>
+<!-- <script src="../assets/fold.js"></script>  replaced by quick.js in December 2026 -->
+<script src="../assets/quick.js"></script>
 <script src="../assets/theme-fade.js"></script>
 </body>
 </html>
