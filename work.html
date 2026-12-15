@@ -33,6 +33,19 @@
   .version .version-pick:hover{border-color:var(--accent);color:var(--accent)}
   .version .version-pick[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-blue)}
   .version .version-open{padding:.5rem .55rem;color:var(--accent)}</style>
+  <style>/* archive (December 2026): every row has a small picture, so a project is found by sight before its name is read.
+     The picture opens the same page as the row's main button; it stays out of the tab order, since that button is already there */
+  #archive .row{grid-template-columns:150px minmax(0,1fr) auto 7rem}
+  #archive .row-side{justify-content:flex-end}
+  #archive .row-thumb{display:block;align-self:start;margin-top:.1rem}
+  #archive .row-thumb img{display:block}
+  #archive .row-thumb:hover img{transform:scale(1.05)}
+  @media(max-width:680px){
+    #archive .row{grid-template-columns:minmax(0,1fr) 96px;column-gap:1rem}
+    #archive .row>*{grid-column:1}
+    #archive .row>.row-thumb{grid-column:2;grid-row:1 / span 3;width:96px}
+    #archive .row-side{justify-content:flex-start}
+  }</style>
   <script src="assets/motion.js"></script>
 </head>
 <body>
@@ -548,6 +561,7 @@
                 </ul></details>
               </div>
             </div>
+            <a class="row-thumb" href="DESN18654V17/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="work/learn-code/thumb-336.webp" alt="" width="168" height="105" loading="lazy"></a>
             <span class="row-side"><span class="year">2025</span></span>
           </li>
 
@@ -564,6 +578,7 @@
                 </ul></details>
               </div>
             </div>
+            <a class="row-thumb" href="DESN10799P3/index7.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="work/snapchat/thumb-336.webp" alt="" width="168" height="105" loading="lazy"></a>
             <span class="row-side"><span class="year">2025</span></span>
           </li>
 
@@ -580,6 +595,7 @@
                 </ul></details>
               </div>
             </div>
+            <a class="row-thumb" href="DESN10799/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="work/deceptive-ux/thumb-336.webp" alt="" width="168" height="105" loading="lazy"></a>
             <span class="row-side"><span class="year">2025</span></span>
           </li>
 
@@ -602,6 +618,7 @@
                 </ul></details>
               </div>
             </div>
+            <a class="row-thumb" href="GSGC/v7/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="work/gsgc/thumb-336.webp" alt="" width="168" height="105" loading="lazy"></a>
             <span class="row-side"><span class="year">2024</span></span>
           </li>
 
@@ -616,6 +633,7 @@
                 <a class="btn-link" href="https://github.com/Antirender/FluxMap" target="_blank" rel="noopener">GitHub ↗</a>
               </div>
             </div>
+            <a class="row-thumb" href="https://fluxmap.vercel.app/explore" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="work/fluxmap/thumb-336.webp" alt="" width="168" height="105" loading="lazy"></a>
             <span class="row-side"><span class="year">2026</span></span>
           </li>
 
@@ -630,6 +648,7 @@
                 <a class="btn-link" href="https://github.com/Antirender/farewind" target="_blank" rel="noopener">GitHub ↗</a>
               </div>
             </div>
+            <a class="row-thumb" href="https://farewind.vercel.app" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="work/farewind/thumb-336.webp" alt="" width="168" height="105" loading="lazy"></a>
             <span class="row-side"><span class="year">2026</span></span>
           </li>
 
@@ -646,6 +665,7 @@
                 </ul></details>
               </div>
             </div>
+            <a class="row-thumb" href="DESN31927P1V2/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="work/weather-advisor/thumb-336.webp" alt="" width="168" height="105" loading="lazy"></a>
             <span class="row-side"><span class="year">2025</span></span>
           </li>
 
@@ -662,6 +682,7 @@
                 </ul></details>
               </div>
             </div>
+            <a class="row-thumb" href="DESN18654V7/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="work/sleep-tracker/thumb-336.webp" alt="" width="168" height="105" loading="lazy"></a>
             <span class="row-side"><span class="year">2025</span></span>
           </li>
 
@@ -678,6 +699,7 @@
                 </ul></details>
               </div>
             </div>
+            <a class="row-thumb" href="DESN18654V3/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="work/quickpick/thumb-336.webp" alt="" width="168" height="105" loading="lazy"></a>
             <span class="row-side"><span class="year">2025</span></span>
           </li>
         </ul>
@@ -702,6 +724,7 @@
                 </ul></details>
               </div>
             </div>
+            <a class="row-thumb" href="DESN30146P3/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="work/physical-computing/thumb-336.webp" alt="" width="168" height="105" loading="lazy"></a>
             <span class="row-side"><span class="year">2025</span></span>
           </li>
 
@@ -724,6 +747,7 @@
                 </ul></details>
               </div>
             </div>
+            <a class="row-thumb" href="DESN22848P3/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="work/interactive-prototype/thumb-336.webp" alt="" width="168" height="105" loading="lazy"></a>
             <span class="row-side"><span class="year">2025</span></span>
           </li>
         </ul>
@@ -745,6 +769,7 @@
                 </ul></details>
               </div>
             </div>
+            <a class="row-thumb" href="g4v7/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="work/nightmare-escape/thumb-336.webp" alt="" width="168" height="105" loading="lazy"></a>
             <span class="row-side"><span class="year" data-i18n="yr.2226">2022 to 2026</span></span>
           </li>
           <li class="row" data-cat="games">
@@ -754,6 +779,7 @@
               <p data-i18n="a.fbr.p">Manage a reactor: breeding rate, coolant, fuel input and time scale, while random events push it toward meltdown.</p>
               <div class="row-actions"><a class="btn btn-sm" href="g3/index.html" target="_blank" rel="noopener" data-i18n="btn.sim">Open simulator ↗</a></div>
             </div>
+            <a class="row-thumb" href="g3/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="image/archive/reactor-336.webp" alt="" width="168" height="105" loading="lazy"></a>
             <span class="row-side"><span class="year">2026</span></span>
           </li>
           <li class="row" data-cat="games">
@@ -763,6 +789,7 @@
               <p data-i18n="a.quiz.p">Quiz / assessment tool with dark-light mode, custom typography and responsive layout.</p>
               <div class="row-actions"><a class="btn btn-sm" href="DESN18654V15/index.html" target="_blank" rel="noopener" data-i18n="btn.quiz">Open quiz ↗</a></div>
             </div>
+            <a class="row-thumb" href="DESN18654V15/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="image/archive/quiz-336.webp" alt="" width="168" height="105" loading="lazy"></a>
             <span class="row-side"><span class="year">2026</span></span>
           </li>
           <li class="row" data-cat="games">
@@ -776,6 +803,7 @@
                 <a class="btn btn-sm btn-outline" href="Milk/index.html" target="_blank" rel="noopener" data-i18n="btn.milk">Milk ↗</a>
               </div>
             </div>
+            <a class="row-thumb" href="Rocket-Calculator/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="image/archive/calculators-336.webp" alt="" width="168" height="105" loading="lazy"></a>
             <span class="row-side"><span class="year">2025</span></span>
           </li>
           <li class="row" data-cat="games">
@@ -790,6 +818,7 @@
                 <a class="btn-link" href="mytw.html" target="_blank" rel="noopener">Nightmare Escape ↗</a>
               </div>
             </div>
+            <a class="row-thumb" href="Lak-crest/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="image/archive/experiments-336.webp" alt="" width="168" height="105" loading="lazy"></a>
             <span class="row-side"><span class="year" data-i18n="yr.2526">2025 to 2026</span></span>
           </li>
         </ul>
@@ -806,6 +835,7 @@
               <p data-i18n="a.p1.p">Letterform construction, paragraph typesetting and type-classification logic on the web.</p>
               <div class="row-actions"><a class="btn btn-sm" href="VDES15738P1/index.html" target="_blank" rel="noopener" data-i18n="btn.go">Open ↗</a><a class="btn-link" href="work/typography.html" data-i18n="row.case">Case study</a></div>
             </div>
+            <a class="row-thumb" href="VDES15738P1/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="work/typography/p1-thumb-336.webp" alt="" width="168" height="105" loading="lazy"></a>
             <span class="row-side"><span class="year">2025</span></span>
           </li>
           <li class="row" data-cat="type">
@@ -815,6 +845,7 @@
               <p data-i18n="a.p2.p">Packaging text and layout hierarchy built around grid systems and bilingual content.</p>
               <div class="row-actions"><a class="btn btn-sm" href="VDES15738P2/index.html" target="_blank" rel="noopener" data-i18n="btn.go">Open ↗</a><a class="btn-link" href="work/typography.html" data-i18n="row.case">Case study</a></div>
             </div>
+            <a class="row-thumb" href="VDES15738P2/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="work/typography/p2-thumb-336.webp" alt="" width="168" height="105" loading="lazy"></a>
             <span class="row-side"><span class="year">2025</span></span>
           </li>
           <li class="row" data-cat="type">
@@ -830,6 +861,7 @@
                 </ul></details>
               </div>
             </div>
+            <a class="row-thumb" href="VDES15738P3V5/index.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="work/typography/p3-thumb-336.webp" alt="" width="168" height="105" loading="lazy"></a>
             <span class="row-side"><span class="year">2025</span></span>
           </li>
         </ul>
