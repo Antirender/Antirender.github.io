@@ -313,14 +313,20 @@
     });
     if (!root.hasAttribute('data-title-en')) root.setAttribute('data-title-en', document.title);
     document.title = d['page.title'] != null ? d['page.title'] : root.getAttribute('data-title-en');
+    /* in assets/lang.js since December 2026:
     document.querySelectorAll('.lang-sel').forEach(function (s) { s.value = lang; });
     root.setAttribute('lang', tag);
-    try { localStorage.setItem('siteLang', lang); } catch (_) {}
+    try { localStorage.setItem('siteLang', lang); } catch (_) {} */
   }
+  /* until December 2026 this file kept its own menu, saved choice and first guess:
   document.querySelectorAll('.lang-sel').forEach(function (s) {
     s.addEventListener('change', function () { applyLang(s.value); });
   });
-  /* no saved choice yet: follow the visitor's system language */
+  /* no saved choice yet: follow the visitor's system language * /
   try { var sl = localStorage.getItem('siteLang') || (function(){var L=navigator.languages||[navigator.language||''];for(var i=0;i<L.length;i++){var l=(L[i]||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))return'zh-TW';if(l.indexOf('zh')===0)return'zh-CN';var b=l.slice(0,2);if(b==='en'||b==='ja'||b==='fr'||b==='de')return b;}return'en';})(); if (sl && sl !== 'en' && COMMON[sl]) applyLang(sl); } catch (_) {}
-  window.siteI18n = { apply: applyLang, refresh: function () { applyLang(currentLang); }, current: function () { return currentLang; } };
+  window.siteI18n = { apply: applyLang, refresh: function () { applyLang(currentLang); }, current: function () { return currentLang; } }; */
+  /* assets/lang.js keeps the menu, the saved choice and <html lang>; this file translates. The markup is English,
+     so a first view in English has nothing to do */
+  SiteLang.on(function (l, first) { if (!(first && l === 'en')) applyLang(l); });
+  window.siteI18n = { apply: SiteLang.set, refresh: function () { applyLang(currentLang); }, current: function () { return currentLang; } };
 })();

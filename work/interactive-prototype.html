@@ -28,18 +28,18 @@
   <style>
     .phase{margin:2.5rem 0 0;padding:2rem 0 0;border-top:2px solid var(--border)}
     .phase-label{display:inline-block;padding:.2rem .6rem;border-radius:6px;font-size:.8rem;font-weight:700;margin-bottom:.5rem}
-    .img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.75rem;margin:1rem 0 1.5rem}
-    .img-grid img,.img-grid video{border-radius:8px;cursor:pointer;transition:opacity var(--dur-1) var(--ease)}
+    /* in work/style.css since December 2026: .img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.75rem;margin:1rem 0 1.5rem} */
+    /* in work/style.css since December 2026: .img-grid img,.img-grid video{border-radius:8px;cursor:pointer;transition:opacity var(--dur-1) var(--ease)} */
     .img-grid video{display:block;width:100%;height:auto}
-    .img-grid img:hover,.img-grid video:hover{opacity:.85}
-    .final-gallery{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+    /* in work/style.css since December 2026: .img-grid img:hover,.img-grid video:hover{opacity:.85} */
+    /* in work/style.css since December 2026: .final-gallery{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0} */
     .final-gallery img{border-radius:10px}
-    @media(max-width:560px){.final-gallery{grid-template-columns:1fr}}
-    .lb{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.85);align-items:center;justify-content:center;cursor:zoom-out}
-    .lb.open{display:flex}
+    @media(max-width:560px){/* in work/style.css since December 2026: .final-gallery{grid-template-columns:1fr} */}
+    .lb{display:none;position:fixed;inset:0;z-index:999;background:var(--overlay)/* was rgba(0,0,0,.85) */;align-items:center;justify-content:center;cursor:zoom-out}
+    /* in work/style.css since December 2026: .lb.open{display:flex} */
     .lb img,.lb video{max-width:92vw;max-height:90vh;border-radius:8px}
     .lb [hidden]{display:none}
-    .lb-cap{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);color:#fff;font-size:.85rem;max-width:80vw;text-align:center;line-height:1.5}
+    .lb-cap{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);color:var(--on-media)/* was #fff */;font-size:.85rem;max-width:80vw;text-align:center;line-height:1.5}
   </style>
   <!-- Language rules: moved to style.css in December 2026 -->
   <style>
@@ -55,7 +55,7 @@
     @media(max-width:760px){.ip-figs--3{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:560px){.ip-figs--2,.ip-figs--3{grid-template-columns:1fr}}
     .ip-fig{margin:0}
-    .ip-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff;cursor:zoom-in}
+    .ip-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:var(--shot-bg)/* was #fff */;cursor:zoom-in}
     .ip-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
     .ip-more{margin:.25rem 0 0}
     .ip-more a{font-weight:650}
@@ -493,7 +493,8 @@
       <!-- ===== MODULE 1 ===== -->
       <div class="phase">
         <span class="phase-label phase-label--p1"><span data-lang="en">Module 1: Circuits &amp; formstorming</span><span data-lang="zh">模块 1：电路与形态风暴</span><span data-lang="tw">模組 1：電路與形態風暴</span><span data-lang="ja">モジュール 1：回路とフォームストーミング</span><span data-lang="fr">Module 1 : Circuits et formstorming</span><span data-lang="de">Modul 1: Schaltungen &amp; Formstorming</span></span>
-        <h2 style="border:0;padding:0;margin:.25rem 0 .5rem"><span data-lang="en">Copper Tape, LEDs &amp; Conductive Materials</span><span data-lang="zh">铜箔胶带、LED 与导电材料</span><span data-lang="tw">銅箔膠帶、LED 與導電材料</span><span data-lang="ja">銅テープ、LED、導電素材</span><span data-lang="fr">Ruban de cuivre, LED et matériaux conducteurs</span><span data-lang="de">Kupferband, LEDs &amp; leitfähige Materialien</span></h2>
+        <!-- style="border:0;padding:0;margin:.25rem 0 .5rem" moved to work/style.css .h2-plain (December 2026) -->
+        <h2 class="h2-plain"><span data-lang="en">Copper Tape, LEDs &amp; Conductive Materials</span><span data-lang="zh">铜箔胶带、LED 与导电材料</span><span data-lang="tw">銅箔膠帶、LED 與導電材料</span><span data-lang="ja">銅テープ、LED、導電素材</span><span data-lang="fr">Ruban de cuivre, LED et matériaux conducteurs</span><span data-lang="de">Kupferband, LEDs &amp; leitfähige Materialien</span></h2>
         <p data-lang="en">Explored copper tape, conductive thread, and conductive fabric to build simple circuits. The goal: make the normally hidden wiring and connections visible, turning electronic circuits into a visual and interaction language.</p>
         <p data-lang="zh">用铜箔胶带、导电线和导电布搭建简单电路。目标是：让平时藏起来的走线和连接变得可见，把电子电路变成一种视觉语言和交互语言。</p>
         <p data-lang="tw">用銅箔膠帶、導電線和導電布搭建簡單電路。目標是：讓平時藏起來的走線和連接變得可見，把電子電路變成一種視覺語言和互動語言。</p>
@@ -548,7 +549,8 @@
       <!-- ===== MODULE 2 ===== -->
       <div class="phase">
         <span class="phase-label phase-label--p2"><span data-lang="en">Module 2: Sound &amp; visualisation</span><span data-lang="zh">模块 2：声音与可视化</span><span data-lang="tw">模組 2：聲音與視覺化</span><span data-lang="ja">モジュール 2：音とビジュアライゼーション</span><span data-lang="fr">Module 2 : Son et visualisation</span><span data-lang="de">Modul 2: Klang &amp; Visualisierung</span></span>
-        <h2 style="border:0;padding:0;margin:.25rem 0 .5rem"><span data-lang="en">Sound as Input, Visuals as Feedback</span><span data-lang="zh">声音作为输入，视觉作为反馈</span><span data-lang="tw">聲音作為輸入，視覺作為回饋</span><span data-lang="ja">音を入力に、映像をフィードバックに</span><span data-lang="fr">Le son en entrée, l’image en retour</span><span data-lang="de">Klang als Eingabe, Bild als Feedback</span></h2>
+        <!-- style="border:0;padding:0;margin:.25rem 0 .5rem" moved to work/style.css .h2-plain (December 2026) -->
+        <h2 class="h2-plain"><span data-lang="en">Sound as Input, Visuals as Feedback</span><span data-lang="zh">声音作为输入，视觉作为反馈</span><span data-lang="tw">聲音作為輸入，視覺作為回饋</span><span data-lang="ja">音を入力に、映像をフィードバックに</span><span data-lang="fr">Le son en entrée, l’image en retour</span><span data-lang="de">Klang als Eingabe, Bild als Feedback</span></h2>
         <p data-lang="en">Collected 25 sound recordings to build a personal sound library, then created 25 real-time sound visualizations in p5.js. The module culminated in an interactive audio-reactive web header.</p>
         <p data-lang="zh">收集了 25 段录音，建立个人声音库，然后用 p5.js 做了 25 个实时声音可视化。这个模块最后完成了一个随声音变化的交互式网页头图。</p>
         <p data-lang="tw">收集了 25 段錄音，建立個人聲音庫，然後用 p5.js 做了 25 個即時聲音視覺化。這個模組最後完成了一個隨聲音變化的互動式網頁頁首。</p>
@@ -591,7 +593,8 @@
       <!-- ===== MODULE 3 ===== -->
       <div class="phase">
         <span class="phase-label phase-label--p3"><span data-lang="en">Module 3: Touch-to-digital</span><span data-lang="zh">模块 3：从触摸到数字</span><span data-lang="tw">模組 3：從觸控到數位</span><span data-lang="ja">モジュール 3：タッチからデジタルへ</span><span data-lang="fr">Module 3 : Du toucher au numérique</span><span data-lang="de">Modul 3: vom Berühren zum Digitalen</span></span>
-        <h2 style="border:0;padding:0;margin:.25rem 0 .5rem"><span data-lang="en">Makey Makey &amp; Real-Time Digital Output</span><span data-lang="zh">Makey Makey 与实时数字输出</span><span data-lang="tw">Makey Makey 與即時數位輸出</span><span data-lang="ja">Makey Makey とリアルタイムのデジタル出力</span><span data-lang="fr">Makey Makey et sortie numérique en temps réel</span><span data-lang="de">Makey Makey &amp; digitale Echtzeit-Ausgabe</span></h2>
+        <!-- style="border:0;padding:0;margin:.25rem 0 .5rem" moved to work/style.css .h2-plain (December 2026) -->
+        <h2 class="h2-plain"><span data-lang="en">Makey Makey &amp; Real-Time Digital Output</span><span data-lang="zh">Makey Makey 与实时数字输出</span><span data-lang="tw">Makey Makey 與即時數位輸出</span><span data-lang="ja">Makey Makey とリアルタイムのデジタル出力</span><span data-lang="fr">Makey Makey et sortie numérique en temps réel</span><span data-lang="de">Makey Makey &amp; digitale Echtzeit-Ausgabe</span></h2>
         <p data-lang="en">Mapped analogue-world touch (copper foil, conductive materials, Makey Makey) into real-time p5.js visuals. Explored 50 experiments across two activities, then built a final drum machine.</p>
         <p data-lang="zh">把模拟世界里的触摸（铜箔、导电材料、Makey Makey）映射为实时的 p5.js 视觉。在两个活动中完成了 50 个实验，最后做出一台鼓机。</p>
         <p data-lang="tw">把類比世界裡的觸控（銅箔、導電材料、Makey Makey）對應為即時的 p5.js 視覺。在兩個活動中完成了 50 個實驗，最後做出一台鼓機。</p>
@@ -720,6 +723,7 @@ if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)')
 }
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
   </script>
+<script src="../assets/lang.js"></script>
 <script src="../assets/case.js"></script>
 <script src="../assets/version-toggle.js"></script>
 <script src="../assets/chapter-nav.js"></script>

@@ -15,3 +15,5 @@ h1,h2,h3,.step-tag,.skip-link{font-family:var(--font-head)}
 /* with reduced motion the name does not wait for the scroll: it rests fully opaque (40% was 2.4:1 in light mode) */
 @media (prefers-reduced-motion:reduce){.scroll-visual .center-text h1,.scroll-visual[data-step="0"] .center-text h1{opacity:1;transition:none}}
 .scroll-visual[data-step="4"] .center-text h1{color:var(--accent)}
+/* the language and theme menus stay in the top corner (an inline style until December 2026) */
+.site-tools--fixed{position:fixed;top:1rem;right:1rem;z-index:100}

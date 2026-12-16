@@ -107,11 +107,11 @@
     .bili-play{position:absolute;inset:0;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
     .bili-play img{width:100%;height:100%;object-fit:cover;transition:opacity var(--dur-1) var(--ease)}
     .bili-play:hover img,.bili-play:focus-visible img{opacity:.82}
-    .bili-icon{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(0,0,0,.62);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;padding-left:4px}
+    .bili-icon{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:color-mix(in srgb,var(--media-bg) 62%,transparent)/* was rgba(0,0,0,.62) */;color:var(--on-media)/* was #fff */;display:flex;align-items:center;justify-content:center;font-size:1.3rem;padding-left:4px}
     .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
     .bili-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.5rem 0 0}
     @media(max-width:560px){.bili-row{grid-template-columns:1fr}}
-    .bili-frame{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:#000}
+    .bili-frame{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:var(--media-bg)/* was #000 */}
     .bili-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
     .bili-cap{font-size:.84rem!important;color:var(--sub);margin:.45rem 0 0!important}
 
@@ -149,8 +149,10 @@
     details.data th:first-child,details.data td:first-child{text-align:left}
 
     /* Status colours (validation, checker) */
+    /* status colours: in css/tokens.css since December 2026, same values
     :root{--good:#15803d;--warn:#b45309;--bad:#b91c1c;--bad-soft:rgba(185,28,28,.12)}
     :root[data-theme="dark"]{--good:#4ade80;--warn:#fbbf24;--bad:#f87171;--bad-soft:rgba(248,113,113,.18)}
+    */
 
     /* Info tips */
     .info{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:.35rem;padding:0;border:1px solid var(--muted);border-radius:50%;background:transparent;color:var(--sub);font:700 12px/1 "Inter",system-ui,sans-serif;letter-spacing:0;text-transform:none;cursor:help;vertical-align:.15em;flex:0 0 auto;position:relative}
@@ -233,7 +235,7 @@
     .meter.warn i{background:var(--warn)}
     .meter.bad i{background:var(--bad)}
     .status{font-size:.84rem!important;margin:0!important;color:var(--ink)!important;line-height:1.45}
-    .status b{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;margin-right:.35rem;border-radius:50%;font-size:.75rem;color:#fff}
+    .status b{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;margin-right:.35rem;border-radius:50%;font-size:.75rem;color:var(--on-blue)/* was #fff */}
     .status.good b{background:var(--good)}
     .status.warn b{background:var(--warn)}
     .status.bad b{background:var(--bad)}
@@ -248,11 +250,11 @@
     @media(max-width:560px){.decision dl{grid-template-columns:1fr}.decision dd{margin-bottom:.4rem}}
 
     /* Lightbox */
-    .lb{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.8rem;padding:1rem;cursor:zoom-out}
+    .lb{position:fixed;inset:0;z-index:999;background:var(--overlay)/* was rgba(0,0,0,.88) */;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.8rem;padding:1rem;cursor:zoom-out}
     .lb[hidden]{display:none}
     .lb img{max-width:94vw;max-height:84vh;width:auto;border-radius:8px}
-    .lb-cap{color:#fff;font-size:.86rem;max-width:80ch;text-align:center;line-height:1.5}
-    .lb-close{position:absolute;top:.8rem;right:.8rem;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.4);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer}
+    .lb-cap{color:var(--on-media)/* was #fff */;font-size:.86rem;max-width:80ch;text-align:center;line-height:1.5}
+    .lb-close{position:absolute;top:.8rem;right:.8rem;width:40px;height:40px;border-radius:50%;border:1px solid color-mix(in srgb,var(--on-media) 40%,transparent)/* was 1px solid rgba(255,255,255,.4) */;background:color-mix(in srgb,var(--media-bg) 40%,transparent)/* was rgba(0,0,0,.4) */;color:var(--on-media)/* was #fff */;font-size:1.4rem;line-height:1;cursor:pointer}
   </style>
   <style>
     /* Latest version */
@@ -2542,6 +2544,7 @@
 var CASE_TITLE={en:'Solar + Storage for AI Compute | Yiyang Zhang',fr:'Solaire + stockage pour le calcul IA | Yiyang Zhang','zh-CN':'为 AI 算力供电的光伏储能电站 | Yiyang Zhang','zh-TW':'為 AI 算力供電的光伏儲能電站 | Yiyang Zhang',ja:'AI コンピューティングのための太陽光 + 蓄電 | Yiyang Zhang',de:'Solar + Speicher für KI-Rechenleistung | Yiyang Zhang'};
 
   </script>
+<script src="../assets/lang.js"></script>
 <script src="../assets/case.js"></script>
 <script src="../assets/version-toggle.js"></script>
 <script src="../assets/chapter-nav.js"></script>

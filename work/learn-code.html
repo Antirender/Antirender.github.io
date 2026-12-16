@@ -37,11 +37,11 @@
     .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
     @media(max-width:560px){.project-hero .meta{grid-template-columns:1fr}}
     /* Open the app sits under the intro; the version picker sits with the live preview */
-    .app-links{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 1.5rem}
-    .app-links a{display:inline-block;padding:.5rem .95rem;border:1px solid var(--ink);border-radius:8px;font-weight:700;font-size:.875rem}
-    .app-links a:hover{text-decoration:none;background:var(--accent);border-color:var(--accent);color:#fff}
-    .app-links .app-main{background:var(--ink);color:var(--bg)}
-    .app-links .app-alt{background:transparent;color:var(--ink)}
+    /* in work/style.css since December 2026: .app-links{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 1.5rem} */
+    /* in work/style.css since December 2026: .app-links a{display:inline-block;padding:.5rem .95rem;border:1px solid var(--ink);border-radius:8px;font-weight:700;font-size:.875rem} */
+    /* in work/style.css since December 2026: .app-links a:hover{text-decoration:none;background:var(--accent);border-color:var(--accent);color:var(--on-blue)/* was #fff * /} */
+    /* in work/style.css since December 2026: .app-links .app-main{background:var(--ink);color:var(--bg)} */
+    /* in work/style.css since December 2026: .app-links .app-alt{background:transparent;color:var(--ink)} */
     .content .version-bar + .preview{margin-top:0}
     .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1rem;margin:1rem 0 1.75rem;align-items:start}
     .shots--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:720px}
@@ -56,24 +56,24 @@
     .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr));margin:1rem 0 1.5rem}
     .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr));margin:1rem 0 1.5rem}
     @media(max-width:560px){.content ol.parts.parts--two,.content ol.parts.parts--three{grid-template-columns:1fr}}
-    .content .chapter .app-links{margin:1.25rem 0 0}
+    /* in work/style.css since December 2026: .content .chapter .app-links{margin:1.25rem 0 0} */
     .findings{margin:1rem 0 1.5rem}
-    .findings table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
-    .findings th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
-    .findings td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
+    /* in work/style.css since December 2026: .findings table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5} */
+    /* in work/style.css since December 2026: .findings th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)} */
+    /* in work/style.css since December 2026: .findings td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)} */
     .findings td:nth-child(3){color:var(--ink);font-weight:650}
     @media(max-width:640px){
-      .findings table,.findings tbody,.findings tr,.findings td{display:block;width:auto}
-      .findings thead{display:none}
-      .findings tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
-      .findings td{border:0;padding:.2rem 0}
+      /* in work/style.css since December 2026: .findings table,.findings tbody,.findings tr,.findings td{display:block;width:auto} */
+      /* in work/style.css since December 2026: .findings thead{display:none} */
+      /* in work/style.css since December 2026: .findings tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)} */
+      /* in work/style.css since December 2026: .findings td{border:0;padding:.2rem 0} */
     }
     .aflow{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1fr) auto minmax(0,1.2fr) auto minmax(0,1fr);gap:.5rem;align-items:center;margin:1rem 0 1.5rem}
     .aflow-col{display:grid;gap:.45rem}
     .aflow .node{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.6rem .75rem;display:flex;flex-direction:column;gap:.15rem;font-size:.86rem;line-height:1.4;color:var(--sub)}
     .aflow .node b{color:var(--ink);font-size:.95rem}
-    .aflow .node-ok{border-color:rgba(34,197,94,.55)}
-    .aflow .node-no{border-color:rgba(239,68,68,.5)}
+    .aflow .node-ok{border-color:color-mix(in srgb,var(--good) 55%,transparent)/* was rgba(34,197,94,.55) */}
+    .aflow .node-no{border-color:color-mix(in srgb,var(--bad) 50%,transparent)/* was rgba(239,68,68,.5) */}
     .aflow .arr{font-size:1.2rem;font-weight:700;color:var(--muted);justify-self:center}
     @media(max-width:760px){
       .aflow{grid-template-columns:1fr}
@@ -735,6 +735,7 @@
   window.demoRefresh = function () { sets.forEach(function (s) { render(s, false); }); };
 })();
   </script>
+<script src="../assets/lang.js"></script>
 <script src="../assets/case.js"></script>
 <script src="../assets/version-toggle.js"></script>
 <script src="../assets/chapter-nav.js"></script>

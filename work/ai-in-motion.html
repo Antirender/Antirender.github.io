@@ -28,12 +28,14 @@
   <!-- Language rules: moved to style.css in December 2026 -->
   <!-- Chapter pieces shared by the case studies: moved to style.css in December 2026 -->
   <style>
+    /* the renovation video (an inline style until December 2026) */
+    .cs-fig>video{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:var(--media-bg)}
     .aim-hero{margin:1.5rem 0 2rem}
     .aim-hero img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--border)}
     .cs-figs--tall{grid-template-columns:repeat(3,minmax(0,1fr))}
     @media(max-width:640px){.cs-figs--tall{grid-template-columns:repeat(2,minmax(0,1fr))}}
     .aim-vid{max-width:360px}
-    .aim-vid video{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#000}
+    .aim-vid video{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:var(--media-bg)/* was #000 */}
     .aim-split{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:1.25rem;align-items:start;margin:1rem 0 1.5rem}
     .aim-split .cs-figs{margin:0}
     @media(max-width:760px){.aim-split{grid-template-columns:1fr}.aim-vid{max-width:320px}}
@@ -252,7 +254,8 @@
         <p data-lang="de">Die fertige Wand verbindet eine visuelle Zeitleiste, Licht, das auf Gesten antwortet, Lüfter, die auf Anwesenheit reagieren, und einen physischen Besucherzähler. Der Eingang des Lernzentrums wird zu einem Ort, an dem Schüler der KI über Information und über ihre eigene Bewegung begegnen, und die Geschichte des Fachs wird zu etwas, das man sehen, auslösen und durchschreiten kann.</p>
         <div class="cs-figs cs-figs--2">
           <figure class="cs-fig"><a href="ai-in-motion/before-after.webp" target="_blank" rel="noopener"><img src="ai-in-motion/before-after.webp" width="1280" height="496" loading="lazy" alt="The lobby before the renovation, a bare tiled room, beside the finished lobby with the lit timeline wall" data-alt-zh="改造前的大厅，一间空荡的瓷砖房间，旁边是完工后亮着时间线墙的大厅" data-alt-tw="改造前的大廳，一間空蕩的磁磚房間，旁邊是完工後亮著時間線牆的大廳" data-alt-ja="改装前のタイル張りのがらんとしたロビーと、光る年表の壁がある完成後のロビー" data-alt-fr="Le hall avant la rénovation, une pièce carrelée vide, à côté du hall terminé avec le mur éclairé" data-alt-de="Die Halle vor dem Umbau, ein leerer gefliester Raum, neben der fertigen Halle mit der beleuchteten Wand"></a><figcaption><span data-lang="en">The lobby before and after the renovation. Image: Pinzuo Design.</span><span data-lang="zh">改造前后的大厅。图片：品作设计。</span><span data-lang="tw">改造前後的大廳。圖片：品作設計。</span><span data-lang="ja">改装前と改装後のロビー。画像：品作設計。</span><span data-lang="fr">Le hall avant et après la rénovation. Image : Pinzuo Design.</span><span data-lang="de">Die Halle vor und nach dem Umbau. Bild: Pinzuo Design.</span></figcaption></figure>
-          <figure class="cs-fig"><video data-autoplay muted loop playsinline controls preload="none" poster="ai-in-motion/renovation.jpg" width="640" height="480" src="ai-in-motion/renovation.mp4" aria-label="The lobby changing in stages, from a bare tiled room through construction to the finished wall" data-alt-zh="大厅一步步改变：从空荡的瓷砖房间，经过施工，到完工的墙" data-alt-tw="大廳一步步改變：從空蕩的磁磚房間，經過施工，到完工的牆" data-alt-ja="何もないタイル張りの部屋から工事を経て完成した壁まで、段階的に変わるロビー" data-alt-fr="Le hall qui change par étapes, d’une pièce carrelée vide au mur terminé, en passant par le chantier" data-alt-de="Die Halle verändert sich schrittweise, vom leeren gefliesten Raum über die Baustelle zur fertigen Wand" style="display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#000"></video><figcaption><span data-lang="en">The renovation in stages. Clip: Pinzuo Design.</span><span data-lang="zh">改造的几个阶段。视频：品作设计。</span><span data-lang="tw">改造的幾個階段。影片：品作設計。</span><span data-lang="ja">改装の段階。映像：品作設計。</span><span data-lang="fr">La rénovation par étapes. Clip : Pinzuo Design.</span><span data-lang="de">Der Umbau in Etappen. Clip: Pinzuo Design.</span></figcaption></figure>
+          <!-- style="display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#000" moved to the page style block (December 2026) -->
+          <figure class="cs-fig"><video data-autoplay muted loop playsinline controls preload="none" poster="ai-in-motion/renovation.jpg" width="640" height="480" src="ai-in-motion/renovation.mp4" aria-label="The lobby changing in stages, from a bare tiled room through construction to the finished wall" data-alt-zh="大厅一步步改变：从空荡的瓷砖房间，经过施工，到完工的墙" data-alt-tw="大廳一步步改變：從空蕩的磁磚房間，經過施工，到完工的牆" data-alt-ja="何もないタイル張りの部屋から工事を経て完成した壁まで、段階的に変わるロビー" data-alt-fr="Le hall qui change par étapes, d’une pièce carrelée vide au mur terminé, en passant par le chantier" data-alt-de="Die Halle verändert sich schrittweise, vom leeren gefliesten Raum über die Baustelle zur fertigen Wand"></video><figcaption><span data-lang="en">The renovation in stages. Clip: Pinzuo Design.</span><span data-lang="zh">改造的几个阶段。视频：品作设计。</span><span data-lang="tw">改造的幾個階段。影片：品作設計。</span><span data-lang="ja">改装の段階。映像：品作設計。</span><span data-lang="fr">La rénovation par étapes. Clip : Pinzuo Design.</span><span data-lang="de">Der Umbau in Etappen. Clip: Pinzuo Design.</span></figcaption></figure>
         </div>
         <p class="cs-note" data-lang="en">Project by Pinzuo Design (Nanjing). Photos and the LED test video by Yiyang Zhang; the wall elevation, the before and after image and the renovation clip by Pinzuo Design.</p>
         <p class="cs-note" data-lang="zh">项目由品作设计（南京）完成。照片和灯带测试视频由 Yiyang Zhang 拍摄；墙面立面图、改造前后对比图和改造视频来自品作设计。</p>
@@ -286,7 +289,8 @@
     </div>
   </footer>
 
-  <script src="../assets/case.js"></script>
+  <script src="../assets/lang.js"></script>
+<script src="../assets/case.js"></script>
 <script src="../assets/chapter-nav.js"></script>
 <script src="../assets/quick.js"></script>
 <script src="../assets/autoplay.js"></script>

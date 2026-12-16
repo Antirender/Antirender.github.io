@@ -39,11 +39,11 @@
     .content ul{list-style:none;padding-left:0}
     .content li{margin:.6rem 0}
     /* Open the app sits under the intro; the demo picker sits with the live preview */
-    .app-links{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 1.5rem}
-    .app-links a{display:inline-block;padding:.5rem .95rem;border:1px solid var(--ink);border-radius:8px;font-weight:700;font-size:.875rem}
-    .app-links a:hover{text-decoration:none;background:var(--accent);border-color:var(--accent);color:#fff}
-    .app-links .app-main{background:var(--ink);color:var(--bg)}
-    .app-links .app-alt{background:transparent;color:var(--ink)}
+    /* in work/style.css since December 2026: .app-links{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 1.5rem} */
+    /* in work/style.css since December 2026: .app-links a{display:inline-block;padding:.5rem .95rem;border:1px solid var(--ink);border-radius:8px;font-weight:700;font-size:.875rem} */
+    /* in work/style.css since December 2026: .app-links a:hover{text-decoration:none;background:var(--accent);border-color:var(--accent);color:var(--on-blue)/* was #fff * /} */
+    /* in work/style.css since December 2026: .app-links .app-main{background:var(--ink);color:var(--bg)} */
+    /* in work/style.css since December 2026: .app-links .app-alt{background:transparent;color:var(--ink)} */
     .content .version-bar + .preview{margin-top:0}
   </style>
   <style>
@@ -55,21 +55,21 @@
     .mp-figs--2{grid-template-columns:repeat(2,minmax(0,1fr))}
     @media(max-width:640px){.mp-figs--2{grid-template-columns:1fr}}
     .mp-fig{margin:0}
-    .mp-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
+    .mp-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:var(--shot-bg)/* was #fff */}
     .mp-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
     .mp-more{margin:.25rem 0 0}
     .mp-more a{font-weight:650}
-    .content .chapter .app-links{margin:1.25rem 0 0}
+    /* in work/style.css since December 2026: .content .chapter .app-links{margin:1.25rem 0 0} */
     .findings{margin:1rem 0 1.25rem}
-    .findings table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5}
-    .findings th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
-    .findings td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
+    /* in work/style.css since December 2026: .findings table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5} */
+    /* in work/style.css since December 2026: .findings th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)} */
+    /* in work/style.css since December 2026: .findings td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)} */
     .findings td.app{font-weight:750;color:var(--ink);white-space:nowrap}
     @media(max-width:640px){
-      .findings table,.findings tbody,.findings tr,.findings td{display:block;width:auto}
-      .findings thead{display:none}
-      .findings tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
-      .findings td{border:0;padding:.2rem 0}
+      /* in work/style.css since December 2026: .findings table,.findings tbody,.findings tr,.findings td{display:block;width:auto} */
+      /* in work/style.css since December 2026: .findings thead{display:none} */
+      /* in work/style.css since December 2026: .findings tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)} */
+      /* in work/style.css since December 2026: .findings td{border:0;padding:.2rem 0} */
     }
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "MoodPeek Pro", "description": "MoodPeek Pro: Visualizing daily emotion through time with calendar-centered habit structure, multi-user isolation, and iCal export.", "url": "https://antirender.github.io/work/moodpeek.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/moodpeek/og.jpg"}</script>
@@ -590,6 +590,7 @@
   window.demoRefresh = function () { render(false); };
 })();
   </script>
+<script src="../assets/lang.js"></script>
 <script src="../assets/case.js"></script>
 <script src="../assets/version-toggle.js"></script>
 <script src="../assets/chapter-nav.js"></script>

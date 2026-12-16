@@ -28,19 +28,19 @@
   <style>
     .phase{margin:2.5rem 0 0;padding:2rem 0 0;border-top:2px solid var(--border)}
     .phase-label{display:inline-block;padding:.2rem .6rem;border-radius:6px;font-size:.8rem;font-weight:700;margin-bottom:.5rem}
-    .img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.75rem;margin:1rem 0 1.5rem}
-    .img-grid img,.img-grid video{border-radius:8px;cursor:pointer;transition:opacity var(--dur-1) var(--ease)}
+    /* in work/style.css since December 2026: .img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.75rem;margin:1rem 0 1.5rem} */
+    /* in work/style.css since December 2026: .img-grid img,.img-grid video{border-radius:8px;cursor:pointer;transition:opacity var(--dur-1) var(--ease)} */
     .img-grid video,.final-gallery video{display:block;width:100%;height:auto}
-    .img-grid img:hover,.img-grid video:hover{opacity:.85}
-    .final-gallery{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+    /* in work/style.css since December 2026: .img-grid img:hover,.img-grid video:hover{opacity:.85} */
+    /* in work/style.css since December 2026: .final-gallery{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0} */
     .final-gallery img,.final-gallery video{border-radius:10px}
-    @media(max-width:560px){.final-gallery{grid-template-columns:1fr}}
+    @media(max-width:560px){/* in work/style.css since December 2026: .final-gallery{grid-template-columns:1fr} */}
     /* Lightbox */
-    .lb{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.85);align-items:center;justify-content:center;cursor:zoom-out}
-    .lb.open{display:flex}
+    .lb{display:none;position:fixed;inset:0;z-index:999;background:var(--overlay)/* was rgba(0,0,0,.85) */;align-items:center;justify-content:center;cursor:zoom-out}
+    /* in work/style.css since December 2026: .lb.open{display:flex} */
     .lb img,.lb video{max-width:92vw;max-height:90vh;border-radius:8px}
     .lb [hidden]{display:none}
-    .lb-cap{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);color:#fff;font-size:.85rem;max-width:80vw;text-align:center;line-height:1.5}
+    .lb-cap{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);color:var(--on-media)/* was #fff */;font-size:.85rem;max-width:80vw;text-align:center;line-height:1.5}
   </style>
   <!-- Language rules: moved to style.css in December 2026 -->
   <style>
@@ -55,11 +55,11 @@
     .concepts td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
     .concepts td.cn{font-weight:800;color:var(--ink);width:2rem}
     .dec{display:inline-block;padding:.15rem .55rem;border-radius:999px;font-size:.82rem;font-weight:700;white-space:normal}
-    .dec-keep{background:rgba(34,197,94,.14);color:#166534}
-    .dec-fav{background:rgba(234,179,8,.18);color:#854d0e}
+    .dec-keep{background:var(--good-soft)/* was rgba(34,197,94,.14) */;color:var(--good-ink)/* was #166534 */}
+    .dec-fav{background:var(--warn-soft)/* was rgba(234,179,8,.18) */;color:var(--warn-ink)/* was #854d0e */}
     .dec-drop{background:var(--card);color:var(--muted);border:1px solid var(--border)}
-    :root[data-theme="dark"] .dec-keep{color:#4ade80}
-    :root[data-theme="dark"] .dec-fav{color:#facc15}
+    /* :root[data-theme="dark"] .dec-keep{color:#4ade80}  the dark value now comes from --good-ink */
+    /* :root[data-theme="dark"] .dec-fav{color:#facc15}  the dark value now comes from --warn-ink */
     @media(max-width:640px){
       .concepts table,.concepts tbody,.concepts tr,.concepts td{display:block;width:auto}
       .concepts thead{display:none}
@@ -610,7 +610,8 @@
       <!-- ===== MODULE 1 ===== -->
       <div class="phase">
         <span class="phase-label phase-label--p1"><span data-lang="en">Module 1: Exploration &amp; concept</span><span data-lang="zh">模块 1：探索与概念</span><span data-lang="tw">模組 1：探索與概念</span><span data-lang="ja">モジュール 1：探索とコンセプト</span><span data-lang="fr">Module 1 : Exploration et concept</span><span data-lang="de">Modul 1: Erkundung &amp; Konzept</span></span>
-        <h2 style="border:0;padding:0;margin:.25rem 0 .5rem"><span data-lang="en">Arduino Basics &amp; Research</span><span data-lang="zh">Arduino 入门与调研</span><span data-lang="tw">Arduino 入門與研究</span><span data-lang="ja">Arduino の基礎とリサーチ</span><span data-lang="fr">Bases d’Arduino et recherche</span><span data-lang="de">Arduino-Grundlagen &amp; Recherche</span></h2>
+        <!-- style="border:0;padding:0;margin:.25rem 0 .5rem" moved to work/style.css .h2-plain (December 2026) -->
+        <h2 class="h2-plain"><span data-lang="en">Arduino Basics &amp; Research</span><span data-lang="zh">Arduino 入门与调研</span><span data-lang="tw">Arduino 入門與研究</span><span data-lang="ja">Arduino の基礎とリサーチ</span><span data-lang="fr">Bases d’Arduino et recherche</span><span data-lang="de">Arduino-Grundlagen &amp; Recherche</span></h2>
         <p data-lang="en">Set up Arduino for the first time: Blink, LEDs, buttons. Explored TouchDesigner for data-driven visuals. Researched WGSN consumer trends (Solarpunk Futures, Nomadic Tech) and defined problem spaces and HMI statements.</p>
         <p data-lang="zh">第一次上手 Arduino：Blink、LED、按钮。尝试用 TouchDesigner 做数据驱动的视觉。研究了 WGSN 的消费趋势（Solarpunk Futures、Nomadic Tech），并定义了问题空间和人机交互（HMI）陈述。</p>
         <p data-lang="tw">第一次上手 Arduino：Blink、LED、按鈕。嘗試用 TouchDesigner 做資料驅動的視覺。研究了 WGSN 的消費趨勢（Solarpunk Futures、Nomadic Tech），並定義了問題空間和人機互動（HMI）陳述。</p>
@@ -658,7 +659,8 @@
       <!-- ===== MODULE 2 ===== -->
       <div class="phase">
         <span class="phase-label phase-label--p2"><span data-lang="en">Module 2: Sensor build &amp; prototype</span><span data-lang="zh">模块 2：传感器搭建与原型</span><span data-lang="tw">模組 2：感測器搭建與原型</span><span data-lang="ja">モジュール 2：センサーの製作とプロトタイプ</span><span data-lang="fr">Module 2 : Capteurs et prototype</span><span data-lang="de">Modul 2: Sensoraufbau &amp; Prototyp</span></span>
-        <h2 style="border:0;padding:0;margin:.25rem 0 .5rem"><span data-lang="en">DHT Sensor → LED → LCD Comfort Lamp</span><span data-lang="zh">DHT 传感器 → LED → LCD 舒适灯</span><span data-lang="tw">DHT 感測器 → LED → LCD 舒適燈</span><span data-lang="ja">DHT センサー → LED → LCD のコンフォートランプ</span><span data-lang="fr">Capteur DHT → LED → LCD : la lampe de confort</span><span data-lang="de">DHT-Sensor → LED → LCD-Wohlfühllampe</span></h2>
+        <!-- style="border:0;padding:0;margin:.25rem 0 .5rem" moved to work/style.css .h2-plain (December 2026) -->
+        <h2 class="h2-plain"><span data-lang="en">DHT Sensor → LED → LCD Comfort Lamp</span><span data-lang="zh">DHT 传感器 → LED → LCD 舒适灯</span><span data-lang="tw">DHT 感測器 → LED → LCD 舒適燈</span><span data-lang="ja">DHT センサー → LED → LCD のコンフォートランプ</span><span data-lang="fr">Capteur DHT → LED → LCD : la lampe de confort</span><span data-lang="de">DHT-Sensor → LED → LCD-Wohlfühllampe</span></h2>
         <p data-lang="en">Built the core circuit: DHT11 reads temperature &amp; humidity, Arduino maps values to four colour tiers (BLUE &lt; 16 °C, GREEN 16 to 26 °C, YELLOW 27 to 34 °C, RED ≥ 35 °C) with hysteresis. Added LCD1602 for live readout. Guerrilla prototyping sessions tested cardboard lamp housings.</p>
         <p data-lang="zh">搭建核心电路：DHT11 读取温度和湿度，Arduino 把数值映射到四个颜色档位（蓝色 &lt; 16 °C、绿色 16 至 26 °C、黄色 27 至 34 °C、红色 ≥ 35 °C），并加入迟滞。加了 LCD1602 实时显示读数。还通过几轮游击式原型测试了纸板灯罩。</p>
         <p data-lang="tw">搭建核心電路：DHT11 讀取溫度和濕度，Arduino 把數值對應到四個顏色檔位（藍色 &lt; 16 °C、綠色 16 至 26 °C、黃色 27 至 34 °C、紅色 ≥ 35 °C），並加入遲滯。加了 LCD1602 即時顯示讀數。還透過幾輪遊擊式原型測試了紙板燈罩。</p>
@@ -710,7 +712,8 @@
       <!-- ===== MODULE 3 ===== -->
       <div class="phase">
         <span class="phase-label phase-label--p3"><span data-lang="en">Module 3 to 3D housing &amp; final prototype</span><span data-lang="zh">模块 3 至 3D 外壳与最终原型</span><span data-lang="tw">模組 3 至 3D 外殼與最終原型</span><span data-lang="ja">モジュール 3〜3D ハウジングと最終プロトタイプ</span><span data-lang="fr">Module 3 : Boîtier 3D et prototype final</span><span data-lang="de">Modul 3 bis 3D-Gehäuse &amp; finaler Prototyp</span></span>
-        <h2 style="border:0;padding:0;margin:.25rem 0 .5rem"><span data-lang="en">From Circuit to Ambient Object</span><span data-lang="zh">从电路到氛围物件</span><span data-lang="tw">從電路到氛圍物件</span><span data-lang="ja">回路からアンビエントオブジェクトへ</span><span data-lang="fr">Du circuit à l’objet d’ambiance</span><span data-lang="de">Von der Schaltung zum Stimmungsobjekt</span></h2>
+        <!-- style="border:0;padding:0;margin:.25rem 0 .5rem" moved to work/style.css .h2-plain (December 2026) -->
+        <h2 class="h2-plain"><span data-lang="en">From Circuit to Ambient Object</span><span data-lang="zh">从电路到氛围物件</span><span data-lang="tw">從電路到氛圍物件</span><span data-lang="ja">回路からアンビエントオブジェクトへ</span><span data-lang="fr">Du circuit à l’objet d’ambiance</span><span data-lang="de">Von der Schaltung zum Stimmungsobjekt</span></h2>
         <p data-lang="en">Evolved the comfort lamp into a finished ambient object. Researched and 3D-printed a staircase/arch housing, removed the LCD, added a light sensor and latching touch switch, and connected to a ProtoPie mobile UI for richer feedback.</p>
         <p data-lang="zh">把舒适灯发展成一件完整的氛围物件。调研并 3D 打印了楼梯 / 拱门造型的外壳，去掉 LCD，加入光线传感器和自锁触摸开关，并连接 ProtoPie 手机界面，提供更丰富的反馈。</p>
         <p data-lang="tw">把舒適燈發展成一件完整的氛圍物件。研究並 3D 列印了樓梯 / 拱門造型的外殼，去掉 LCD，加入光線感測器和自鎖觸控開關，並連接 ProtoPie 手機介面，提供更豐富的回饋。</p>
@@ -786,7 +789,8 @@
       <!-- ===== FINAL ===== -->
       <div class="phase">
         <span class="phase-label phase-label--p3"><span data-lang="en">Final prototype</span><span data-lang="zh">最终原型</span><span data-lang="tw">最終原型</span><span data-lang="ja">最終プロトタイプ</span><span data-lang="fr">Prototype final</span><span data-lang="de">Finaler Prototyp</span></span>
-        <h2 style="border:0;padding:0;margin:.25rem 0 .5rem"><span data-lang="en">Comfort Lamp: Finished Ambient Object</span><span data-lang="zh">舒适灯：完成的氛围物件</span><span data-lang="tw">舒適燈：完成的氛圍物件</span><span data-lang="ja">コンフォートランプ：完成したアンビエントオブジェクト</span><span data-lang="fr">Lampe de confort : l’objet d’ambiance abouti</span><span data-lang="de">Wohlfühllampe: fertiges Stimmungsobjekt</span></h2>
+        <!-- style="border:0;padding:0;margin:.25rem 0 .5rem" moved to work/style.css .h2-plain (December 2026) -->
+        <h2 class="h2-plain"><span data-lang="en">Comfort Lamp: Finished Ambient Object</span><span data-lang="zh">舒适灯：完成的氛围物件</span><span data-lang="tw">舒適燈：完成的氛圍物件</span><span data-lang="ja">コンフォートランプ：完成したアンビエントオブジェクト</span><span data-lang="fr">Lampe de confort : l’objet d’ambiance abouti</span><span data-lang="de">Wohlfühllampe: fertiges Stimmungsobjekt</span></h2>
         <p data-lang="en">The completed lamp uses tiered colour states driven by sensors, a latching touch switch for physical on/off, and a ProtoPie mobile UI that shows live data and sends commands back to the Arduino. The phone handles detailed information; the lamp communicates through colour and glow.</p>
         <p data-lang="zh">完成后的灯由传感器驱动分级的颜色状态，用自锁触摸开关做实体开 / 关，再配上 ProtoPie 手机界面：既显示实时数据，也能把指令发回 Arduino。详细信息交给手机，灯本身只用颜色和光晕来表达。</p>
         <p data-lang="tw">完成後的燈由感測器驅動分級的顏色狀態，用自鎖觸控開關做實體開 / 關，再配上 ProtoPie 手機介面：既顯示即時資料，也能把指令發回 Arduino。詳細資訊交給手機，燈本身只用顏色和光暈來表達。</p>
@@ -869,6 +873,7 @@ if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)')
   document.querySelectorAll('.img-grid video, .final-gallery video').forEach(function (v) { clipObserver.observe(v); });
 }
   </script>
+<script src="../assets/lang.js"></script>
 <script src="../assets/case.js"></script>
 <script src="../assets/version-toggle.js"></script>
 <script src="../assets/chapter-nav.js"></script>

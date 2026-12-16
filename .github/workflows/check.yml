@@ -1,0 +1,21 @@
+# Runs tools/check.py on every push and pull request (December 2026): missing files, duplicate ids, missing alt
+# text, the language scripts, words that stay off the site and the heading font. The deploy in static.yml does not
+# wait for it; a red mark here means a look is needed.
+name: Site check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Check the site
+        run: python3 tools/check.py

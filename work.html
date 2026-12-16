@@ -33,6 +33,10 @@
   .version .version-pick:hover{border-color:var(--accent);color:var(--accent)}
   .version .version-pick[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-blue)}
   .version .version-open{padding:.5rem .55rem;color:var(--accent)}</style>
+  <style>/* inline styles until December 2026 */
+  .client-head{margin-bottom:1.2rem}
+  .client-head h2{font-size:clamp(1.4rem,1.2rem + 1vw,1.9rem)}
+  .archive-group{margin-bottom:2.4rem}</style>
   <style>/* archive (December 2026): every row has a small picture, so a project is found by sight before its name is read.
      The picture opens the same page as the row's main button; it stays out of the tab order, since that button is already there */
   #archive .row{grid-template-columns:150px minmax(0,1fr) auto 7rem}
@@ -477,9 +481,11 @@
         <p data-i18n="w.t2.sub">A real brief, three iterations</p>
       </div>
       <div data-cat="client ux" class="reveal">
-        <div class="section-head" style="margin-bottom:1.2rem">
+        <!-- style="margin-bottom:1.2rem" moved to the page style block (December 2026) -->
+        <div class="section-head client-head">
           <span class="eyebrow" data-i18n="w.client.eye">Pinzuo Design (Nanjing) Co., Ltd. · 品作设计</span>
-          <h2 style="font-size:clamp(1.4rem,1.2rem + 1vw,1.9rem)"><span data-i18n="w.client.h">Corporate website: design &amp; development</span> <span class="dim" data-i18n="yr.2526p">(2025 to 2026)</span></h2>
+          <!-- style="font-size:clamp(1.4rem,1.2rem + 1vw,1.9rem)" moved to the page style block (December 2026) -->
+          <h2><span data-i18n="w.client.h">Corporate website: design &amp; development</span> <span class="dim" data-i18n="yr.2526p">(2025 to 2026)</span></h2>
           <p class="lede" data-i18n="w.client.desc">A faculty-led studio working across urban environment, landscape architecture, spatial design and public art. I designed and built the bilingual corporate site, refining brand expression, content hierarchy and presentation over three iterations.</p>
         </div>
         <div class="client-split">
@@ -545,7 +551,8 @@
       </div>
 
       <!-- UX & Web -->
-      <div class="reveal" data-group style="margin-bottom:2.4rem">
+      <!-- style="margin-bottom:2.4rem" moved to the page style block (December 2026) -->
+      <div class="reveal archive-group" data-group>
         <span class="eyebrow" data-i18n="w.f.ux">UX &amp; web</span>
         <ul class="row-list">
           <li class="row" data-cat="ux">
@@ -706,7 +713,8 @@
       </div>
 
       <!-- Physical & Interactive -->
-      <div class="reveal" data-group style="margin-bottom:2.4rem">
+      <!-- style="margin-bottom:2.4rem" moved to the page style block (December 2026) -->
+      <div class="reveal archive-group" data-group>
         <span class="eyebrow" data-i18n="w.f.physical">Physical &amp; interactive</span>
         <ul class="row-list">
           <li class="row" data-cat="physical">
@@ -754,7 +762,8 @@
       </div>
 
       <!-- Games & Tools -->
-      <div class="reveal" data-group style="margin-bottom:2.4rem">
+      <!-- style="margin-bottom:2.4rem" moved to the page style block (December 2026) -->
+      <div class="reveal archive-group" data-group>
         <span class="eyebrow" data-i18n="w.f.games">Games &amp; tools</span>
         <ul class="row-list">
           <li class="row" data-cat="games">
@@ -2104,6 +2113,7 @@ de: {
     <audio preload="metadata" src="assets/audio/DearDeer.m4a"></audio>
   </aside>
   -->
+  <script src="assets/lang.js"></script>
   <script src="assets/site.js"></script>
   <!-- <script src="assets/collapse.js"></script>  no fold buttons left on this page -->
   <script src="assets/theme-fade.js"></script>

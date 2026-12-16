@@ -33,7 +33,7 @@
     .sc-figs{display:grid;gap:1rem;margin:1rem 0 1.5rem}
     .sc-figs--narrow{max-width:680px}
     .sc-fig{margin:0}
-    .sc-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:#fff}
+    .sc-fig img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:var(--shot-bg)/* was #fff */}
     .sc-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
     .content ol.sc-path{list-style:none;padding:0;margin:1rem 0 1rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;counter-reset:hop}
     .content ol.sc-path li{counter-increment:hop;margin:0;max-width:none;display:flex;align-items:center;gap:.4rem;font-size:.88rem;font-weight:650;color:var(--ink)}
@@ -707,6 +707,7 @@
   window.demoRefresh = function () { render(false); };
 })();
   </script>
+<script src="../assets/lang.js"></script>
 <script src="../assets/case.js"></script>
 <script src="../assets/version-toggle.js"></script>
 <script src="../assets/chapter-nav.js"></script>

@@ -1,5 +1,7 @@
 /* ===== Main Portfolio Page ===== */
 
+/* the intro page's own palette and sizes until December 2026; css/tokens.css (loaded after this file) already
+   overrode the colours, and now holds the sizes too (width 1080px and line length 74ch here before)
 :root{
   --bg:#ffffff;--card:#f8fafc;--ink:#0f172a;--sub:#334155;--muted:#64748b;
   --border:#e2e8f0;--accent:#2563eb;--accent-ink:#0b2a6f;
@@ -13,6 +15,7 @@
   --header-bg:rgba(15,23,42,.85);--glass:rgba(30,41,59,.92);
   --shadow:rgba(0,0,0,.3);
 }
+*/
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:3.5rem}
 body{
@@ -45,7 +48,7 @@ nav.primary{margin-left:auto}
 nav.primary ul{display:flex;flex-wrap:wrap;gap:.2rem;list-style:none}
 nav.primary a{display:inline-block;padding:.35rem .55rem;border-radius:8px;color:var(--accent-ink);font-weight:600;font-size:.85rem;transition:background .15s,color .15s}
 nav.primary a:hover{background:var(--card);text-decoration:none}
-nav.primary a.active{color:var(--accent);background:rgba(37,99,235,.08)}
+nav.primary a.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)/* was rgba(37,99,235,.08) */}
 
 
 /* ===== Sections ===== */
@@ -60,7 +63,7 @@ section{padding:clamp(24px,4vw,48px) 0;border-bottom:1px solid var(--border)}
 
 /* Gradient shimmer behind More-Work CTA */
 #more{position:relative;overflow:hidden}
-#more::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(37,99,235,.04) 0%,transparent 60%);pointer-events:none}
+#more::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 4%,transparent) 0%,transparent 60%)/* was linear-gradient(135deg,rgba(37,99,235,.04) 0%,transparent 60%) */;pointer-events:none}
 
 /* ===== Scrollama Intro ===== */
 #scroll-intro{position:relative;padding:0;border-bottom:1px solid var(--border)}
@@ -128,7 +131,7 @@ section{padding:clamp(24px,4vw,48px) 0;border-bottom:1px solid var(--border)}
 .btn{display:inline-block;padding:.4rem .7rem;border-radius:8px;background:var(--accent);color:var(--bg);font-weight:700;font-size:.85rem}
 .btn:hover{filter:brightness(.95);text-decoration:none}
 .btn-outline{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
-.btn-outline:hover{background:var(--accent);color:#fff}
+.btn-outline:hover{background:var(--accent);color:var(--on-blue)/* was #fff */}
 .cw-ver .btn{margin-top:auto;align-self:flex-start;font-size:.82rem}
 
 /* ===== More Work ===== */
@@ -137,7 +140,7 @@ section{padding:clamp(24px,4vw,48px) 0;border-bottom:1px solid var(--border)}
 #more .btn{font-size:1rem;padding:.55rem 1.2rem;border-radius:10px}
 .view-toggle{display:flex;gap:0;margin-bottom:.5rem;border:1px solid var(--border);border-radius:10px;overflow:hidden;width:fit-content}
 .view-toggle button{padding:.45rem 1rem;border:none;background:transparent;font-weight:700;font-size:.85rem;cursor:pointer;color:var(--sub);transition:.15s}
-.view-toggle button.active{background:var(--accent);color:#fff}
+.view-toggle button.active{background:var(--accent);color:var(--on-blue)/* was #fff */}
 .view-toggle button:not(.active):hover{background:var(--card)}
 .view-hint{color:var(--muted);font-size:.82rem;margin:.15rem 0 1rem}
 .mw-view{display:none} .mw-view.active{display:block}
@@ -194,8 +197,8 @@ section{padding:clamp(24px,4vw,48px) 0;border-bottom:1px solid var(--border)}
 footer{padding:clamp(16px,3vw,32px) 0;color:var(--muted);font-size:.85rem}
 
 /* ===== Focus & Skip ===== */
-:focus-visible{outline:3px solid #94a3b8;outline-offset:2px}
-.skip-link{position:absolute;top:-100%;left:1rem;background:var(--accent);color:#fff;padding:.5rem 1rem;border-radius:8px;font-weight:700;z-index:999;transition:top .2s}
+:focus-visible{outline:3px solid var(--focus)/* was 3px solid #94a3b8 */;outline-offset:2px}
+.skip-link{position:absolute;top:-100%;left:1rem;background:var(--accent);color:var(--on-blue)/* was #fff */;padding:.5rem 1rem;border-radius:8px;font-weight:700;z-index:999;transition:top .2s}
 .skip-link:focus{top:1rem}
 
 /* ===== Site Tools (theme toggle + lang selector) ===== */

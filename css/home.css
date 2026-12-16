@@ -7,12 +7,13 @@
    3. Work cards: no border, no fill and no frame round the picture; the pictures are bigger.
       Music tracks lose their outer box and the contact band its outline. */
 
-/* 1. Buttons. Light: white on deep blue (5.2:1), darker blue on hover (9.3:1).
-   Dark: navy on sky blue (7.6:1), paler blue on hover. The outline button turns pink on hover. */
+/* 1. Buttons: the blue main button lives in css/tokens.css for every page since December 2026, so these
+   home page copies are off; the outline button hovers like everywhere else
 .btn{background:var(--accent);border-color:var(--accent);color:var(--on-blue)}
 .btn:hover{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--on-blue)}
 .btn-outline{background:transparent;color:var(--ink);border-color:var(--ink)}
 .btn-outline:hover{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--on-accent)}
+*/
 
 /* 2. Portraits */
 :root{--hero-glow:rgba(0,150,214,.3);--hero-shade:.3}

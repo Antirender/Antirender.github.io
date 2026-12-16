@@ -52,7 +52,7 @@
     /* Original version: the course case study in a frame that grows to its full height */
     .orig-note{margin:0 0 .9rem;font-size:.9rem;color:var(--muted);max-width:var(--measure)}
     .orig-note a{font-weight:650;white-space:nowrap}
-    .orig-frame{--w:min(1200px,calc(100vw - 48px));display:block;width:var(--w);margin-left:calc(50% - var(--w) / 2);height:80vh;border:1px solid var(--border);border-radius:12px;background:#fff;overflow:hidden}
+    .orig-frame{--w:min(1200px,calc(100vw - 48px));display:block;width:var(--w);margin-left:calc(50% - var(--w) / 2);height:80vh;border:1px solid var(--border);border-radius:12px;background:var(--shot-bg)/* was #fff */;overflow:hidden}
     @media(max-width:640px){.orig-frame{--w:calc(100vw - 24px)}}
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Trafalgar Labyrinth", "description": "Trafalgar Labyrinth: a transmedia escape game across a web hub, a WebGAL visual novel, poster AR, a WebXR maze room and physical clues on Sheridan’s Trafalgar campus.", "url": "https://antirender.github.io/work/nightmare-hub.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/nightmare-hub/og.jpg"}</script>
@@ -1847,7 +1847,8 @@
     </div>
   </footer>
 
-  <script src="../assets/case.js"></script>
+  <script src="../assets/lang.js"></script>
+<script src="../assets/case.js"></script>
 <script>
 /* Original version: size the frame to its page, keep its first screen one window tall,
    and match the site's light or dark theme. */
