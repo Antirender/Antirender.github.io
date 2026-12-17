@@ -121,13 +121,16 @@
     if (m && !fullMin) fullMin = +m[0];
   });
   var bars = [];
-  function makeBar() {
+  /* December 2026: each version reads its own minutes from the line it sits next to */
+  // function makeBar() {
+  function makeBar(own) {
     var bar = document.createElement('div');
     bar.className = 'cs-mode';
     bar.setAttribute('role', 'group');
     bar.innerHTML =
       '<button type="button" data-mode="quick">' + spans(TXT.quick) + '<span class="m-t"> · <span class="q-min"></span> ' + spans(TXT.min) + '</span></button>' +
-      '<button type="button" data-mode="full">' + spans(TXT.full) + (fullMin ? '<span class="m-t"> · ' + fullMin + ' ' + spans(TXT.min) + '</span>' : '') + '</button>';
+      // '<button type="button" data-mode="full">' + spans(TXT.full) + (fullMin ? '<span class="m-t"> · ' + fullMin + ' ' + spans(TXT.min) + '</span>' : '') + '</button>';
+      '<button type="button" data-mode="full">' + spans(TXT.full) + ((own || fullMin) ? '<span class="m-t"> · ' + (own || fullMin) + ' ' + spans(TXT.min) + '</span>' : '') + '</button>';
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-mode]');
       if (b) set(b.getAttribute('data-mode'), true);
@@ -136,7 +139,8 @@
     return bar;
   }
   if (reads.length) {
-    [].forEach.call(reads, function (r) { r.classList.add('q-off'); r.parentNode.insertBefore(makeBar(), r.nextSibling); });
+    // [].forEach.call(reads, function (r) { r.classList.add('q-off'); r.parentNode.insertBefore(makeBar(), r.nextSibling); });
+    [].forEach.call(reads, function (r) { var m = (r.textContent || '').match(/\d+/); r.classList.add('q-off'); r.parentNode.insertBefore(makeBar(m ? +m[0] : 0), r.nextSibling); });
   } else {
     var first = document.querySelector('.content');
     first.parentNode.insertBefore(makeBar(), first);
