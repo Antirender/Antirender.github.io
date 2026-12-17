@@ -16,12 +16,6 @@ body :is(p,li,figcaption,td,dd,blockquote):not(footer *,header *,nav *,.hero-met
 @keyframes ttSwap{0%{transform:none}45%{transform:scale(.55) rotate(-60deg);opacity:.2}55%{transform:scale(.55) rotate(60deg);opacity:.2}100%{transform:none}}
 .theme-toggle.tt-swap{animation:ttSwap var(--dur-3) var(--ease)}
 
-/* 6. Removed in December 2026: pictures further down a case page were uncovered from the bottom up,
-   and a fast scroll got there first and showed empty space.
-.mo img.im-wait{clip-path:inset(100% 0 0 0)}
-.mo img.im-wait.im-in{clip-path:inset(0 0 0 0);transition:clip-path calc(var(--dur-3) * 1.4) var(--ease)}
-*/
-
 @media(prefers-reduced-motion:reduce){
   body :is(p,li,figcaption,td,dd,blockquote):not(footer *,header *,nav *,.hero-meta *)>a:not([class]){transition:none}
   .js .section-head.reveal h2::after{width:2.4rem;transition:none}

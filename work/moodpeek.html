@@ -32,18 +32,12 @@
     [data-version="previous"] .content>h2{counter-increment:none;max-width:var(--measure);margin:2.75rem 0 .85rem;padding-top:1.75rem;border-top:1px solid var(--border)}
     [data-version="previous"] .content>.cover-img + h2{margin-top:1.5rem;padding-top:0;border-top:0}
     .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
-    /* .project-hero .meta>span:last-of-type{grid-column:1/-1}  December 2026: only the archived version still has a third row */
     [data-version="previous"] .project-hero .meta>span:last-of-type{grid-column:1/-1}
     @media(max-width:560px){.project-hero .meta{grid-template-columns:1fr}}
     /* No bullet points */
     .content ul{list-style:none;padding-left:0}
     .content li{margin:.6rem 0}
     /* Open the app sits under the intro; the demo picker sits with the live preview */
-    /* in work/style.css since December 2026: .app-links{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 1.5rem} */
-    /* in work/style.css since December 2026: .app-links a{display:inline-block;padding:.5rem .95rem;border:1px solid var(--ink);border-radius:8px;font-weight:700;font-size:.875rem} */
-    /* in work/style.css since December 2026: .app-links a:hover{text-decoration:none;background:var(--accent);border-color:var(--accent);color:var(--on-blue)/* was #fff * /} */
-    /* in work/style.css since December 2026: .app-links .app-main{background:var(--ink);color:var(--bg)} */
-    /* in work/style.css since December 2026: .app-links .app-alt{background:transparent;color:var(--ink)} */
     .content .version-bar + .preview{margin-top:0}
   </style>
   <style>
@@ -59,17 +53,9 @@
     .mp-fig figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
     .mp-more{margin:.25rem 0 0}
     .mp-more a{font-weight:650}
-    /* in work/style.css since December 2026: .content .chapter .app-links{margin:1.25rem 0 0} */
     .findings{margin:1rem 0 1.25rem}
-    /* in work/style.css since December 2026: .findings table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5} */
-    /* in work/style.css since December 2026: .findings th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)} */
-    /* in work/style.css since December 2026: .findings td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)} */
     .findings td.app{font-weight:750;color:var(--ink);white-space:nowrap}
     @media(max-width:640px){
-      /* in work/style.css since December 2026: .findings table,.findings tbody,.findings tr,.findings td{display:block;width:auto} */
-      /* in work/style.css since December 2026: .findings thead{display:none} */
-      /* in work/style.css since December 2026: .findings tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)} */
-      /* in work/style.css since December 2026: .findings td{border:0;padding:.2rem 0} */
     }
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "MoodPeek Pro", "description": "MoodPeek Pro: Visualizing daily emotion through time with calendar-centered habit structure, multi-user isolation, and iCal export.", "url": "https://antirender.github.io/work/moodpeek.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/moodpeek/og.jpg"}</script>
@@ -84,9 +70,7 @@
         <ul>
           <li><a href="../work.html" class="active" aria-current="true" data-i18n="nav.work">Work</a></li>
           <li><a href="../about.html" data-i18n="nav.about">About</a></li>
-          <!-- <li><a href="../about.html#resume" data-i18n="nav.resume">Resume</a></li> -->
           <li><a href="../music.html" data-i18n="nav.music">Beyond design</a></li>
-          <!-- <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li> -->
         </ul>
       </nav>
       <div class="site-tools">
@@ -106,12 +90,9 @@
   <div class="wrap" id="main-content" role="main">
     <a class="back" href="../work.html" data-i18n="work.back">&larr; All work</a>
 
-    <!-- Version switch moved under the key results, inside each version: <div class="ver-toggle" role="group" aria-label="Page version"><button type="button" data-v="latest" aria-pressed="true"><span data-lang="en">Latest version</span><span data-lang="zh">最新版</span><span data-lang="tw">最新版</span><span data-lang="ja">最新版</span><span data-lang="fr">Version actuelle</span><span data-lang="de">Neue Fassung</span></button><button type="button" data-v="previous" aria-pressed="false"><span data-lang="en">Previous version</span><span data-lang="zh">上一版</span><span data-lang="tw">上一版</span><span data-lang="ja">前の版</span><span data-lang="fr">Version précédente</span><span data-lang="de">Vorherige Fassung</span></button></div> -->
-
     <div data-version="latest">
     <div class="project-hero">
       <span class="eyebrow"><span data-lang="en">Full-stack prototype · 2026</span><span data-lang="zh">全栈原型 · 2026</span><span data-lang="tw">全棧原型 · 2026</span><span data-lang="ja">フルスタックプロトタイプ · 2026</span><span data-lang="fr">Prototype full-stack · 2026</span><span data-lang="de">Full-Stack-Prototyp · 2026</span></span>
-      <!-- <h1><span data-lang="en">MoodPeek Pro: a calendar for logging your mood every day</span><span data-lang="zh">MoodPeek Pro：每天记录情绪的日历</span><span data-lang="tw">MoodPeek Pro：每天記錄情緒的日曆</span><span data-lang="ja">MoodPeek Pro：毎日の気分を記録するカレンダー</span><span data-lang="fr">MoodPeek Pro : un calendrier pour noter son humeur chaque jour</span><span data-lang="de">MoodPeek Pro: ein Kalender, um die Stimmung täglich festzuhalten</span></h1> -->
       <h1><span data-lang="en">MoodPeek Pro</span><span data-lang="zh">MoodPeek Pro</span><span data-lang="tw">MoodPeek Pro</span><span data-lang="ja">MoodPeek Pro</span><span data-lang="fr">MoodPeek Pro</span><span data-lang="de">MoodPeek Pro</span></h1>
       <p class="cs-tagline"><span data-lang="en">A calendar for logging your mood every day</span><span data-lang="zh">每天记录情绪的日历</span><span data-lang="tw">每天記錄情緒的日曆</span><span data-lang="ja">毎日の気分を記録するカレンダー</span><span data-lang="fr">Un calendrier pour noter son humeur chaque jour</span><span data-lang="de">Ein Kalender, um die Stimmung täglich festzuhalten</span></p>
       <p data-lang="en">MoodPeek Pro is a structural upgrade of the original MoodPeek. People log one mood a day and read it by day, week and month in one calendar, which supports a daily habit.</p>
@@ -122,21 +103,10 @@
       <div class="meta">
         <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">Full-stack prototype, UX architecture</span><span data-lang="zh">全栈原型、UX 架构</span><span data-lang="tw">全棧原型、UX 架構</span><span data-lang="ja">フルスタックプロトタイプ、UX アーキテクチャ</span><span data-lang="fr">Prototype full-stack, architecture UX</span><span data-lang="de">Full-Stack-Prototyp, UX-Architektur</span></span>
         <span><strong><span data-lang="en">Tools</span><span data-lang="zh">工具</span><span data-lang="tw">工具</span><span data-lang="ja">ツール</span><span data-lang="fr">Outils</span><span data-lang="de">Tools</span></strong> React, JWT, iCal, Open-Meteo API</span>
-        <!-- Outcome row, December 2026: dropped because the summary above and the finding below say the same: <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">Working app: Calendar 2.0 with filters, Dashboard with streaks, separate accounts, iCal export</span><span data-lang="zh">可运行的应用：带筛选的日历 2.0、带连续记录的仪表盘、多用户隔离、iCal 导出</span><span data-lang="tw">可執行的應用：帶篩選的日曆 2.0、帶連續記錄的儀表盤、多使用者隔離、iCal 匯出</span><span data-lang="ja">動くアプリ：フィルター付きカレンダー 2.0、連続記録を追えるダッシュボード、マルチユーザー分離、iCal エクスポート</span><span data-lang="fr">Application fonctionnelle : calendrier 2.0 avec filtres, tableau de bord avec séries, isolation multi-utilisateur, export iCal</span><span data-lang="de">Funktionierende App: Kalender 2.0 mit Filtern, Dashboard mit Streaks, getrennte Benutzerdaten, iCal-Export</span></span> -->
       </div>
       <p class="cs-read"><span data-lang="en">About 8 min read</span><span data-lang="zh">约 8 分钟读完</span><span data-lang="tw">約 8 分鐘讀完</span><span data-lang="ja">約 8 分で読めます</span><span data-lang="fr">Environ 8 min de lecture</span><span data-lang="de">Etwa 8 Min. Lesezeit</span><span aria-hidden="true"> · </span><a href="#outcome"><span data-lang="en">Jump to the outcome ↓</span><span data-lang="zh">直接看结果 ↓</span><span data-lang="tw">直接看結果 ↓</span><span data-lang="ja">結果へ移動 ↓</span><span data-lang="fr">Aller au résultat ↓</span><span data-lang="de">Zum Ergebnis ↓</span></a></p>
     </div>
 
-    <!-- Key result cards, replaced by one finding in December 2026 because three boxes read as a template:
-    <section class="cs-keys-wrap" aria-label="Key results">
-      <h2 class="cs-keys-h"><span data-lang="en">Key results</span><span data-lang="zh">关键结果</span><span data-lang="tw">關鍵結果</span><span data-lang="ja">主な成果</span><span data-lang="fr">Résultats clés</span><span data-lang="de">Wichtigste Ergebnisse</span></h2>
-      <ul class="cs-keys">
-        <li><b class="k"><span data-lang="en">Calendar 2.0</span><span data-lang="zh">Calendar 2.0</span><span data-lang="tw">Calendar 2.0</span><span data-lang="ja">Calendar 2.0</span><span data-lang="fr">Calendar 2.0</span><span data-lang="de">Calendar 2.0</span></b><span class="d"><span data-lang="en">day, week and month in one calendar, filtered by tag, city or mood</span><span data-lang="zh">日、周、月在同一个日历里，可按标签、城市或心情筛选</span><span data-lang="tw">日、週、月在同一個日曆裡，可按標籤、城市或心情篩選</span><span data-lang="ja">日、週、月をひとつのカレンダーで。タグ、都市、気分で絞り込み</span><span data-lang="fr">jour, semaine et mois dans un seul calendrier, filtrable par tag, ville ou humeur</span><span data-lang="de">Tag, Woche und Monat in einem Kalender, filterbar nach Tag, Stadt oder Stimmung</span></span></li>
-        <li><b class="k"><span data-lang="en">Streaks</span><span data-lang="zh">连续打卡</span><span data-lang="tw">連續打卡</span><span data-lang="ja">連続記録</span><span data-lang="fr">Séries</span><span data-lang="de">Serien</span></b><span class="d"><span data-lang="en">a dashboard with today’s entry, a 7 day sparkline and the current streak</span><span data-lang="zh">仪表盘显示今日记录、7 天走势和当前连续天数</span><span data-lang="tw">儀表板顯示今日紀錄、7 天走勢和目前連續天數</span><span data-lang="ja">今日の記録、7 日間の推移、現在の連続日数を示すダッシュボード</span><span data-lang="fr">un tableau de bord avec l’entrée du jour, une courbe sur 7 jours et la série en cours</span><span data-lang="de">ein Dashboard mit dem heutigen Eintrag, einer 7 Tage Kurve und der aktuellen Serie</span></span></li>
-        <li><b class="k"><span data-lang="en">iCal export</span><span data-lang="zh">iCal 导出</span><span data-lang="tw">iCal 匯出</span><span data-lang="ja">iCal 書き出し</span><span data-lang="fr">Export iCal</span><span data-lang="de">iCal Export</span></b><span class="d"><span data-lang="en">separate accounts, and moods export to any calendar app</span><span data-lang="zh">账号彼此独立，心情可以导出到任何日历应用</span><span data-lang="tw">帳號彼此獨立，心情可以匯出到任何日曆應用</span><span data-lang="ja">アカウントは別々で、気分をどのカレンダーアプリにも書き出せる</span><span data-lang="fr">des comptes séparés, et les humeurs s’exportent vers n’importe quel agenda</span><span data-lang="de">getrennte Konten, und Stimmungen lassen sich in jede Kalender App exportieren</span></span></li>
-      </ul>
-    </section>
-    -->
     <p class="cs-take"><span class="cs-take-l"><span data-lang="en">What testing changed</span><span data-lang="zh">测试带来的改变</span><span data-lang="tw">測試帶來的改變</span><span data-lang="ja">テストで変わったこと</span><span data-lang="fr">Ce que les tests ont changé</span><span data-lang="de">Was die Tests änderten</span></span>
       <span class="cs-take-t"><span data-lang="en">Testing showed that <mark>a separate report page made weekly reflection less likely</mark>, so the weekly insight moved into the calendar itself.</span><span data-lang="zh">测试<wbr>发现，<mark>周报<wbr>放在<wbr>单独的页面里，人们<wbr>就很少<wbr>回顾</mark>，所以<wbr>每周总结<wbr>被搬进了日历<wbr>本身。</span><span data-lang="tw">測試<wbr>發現，<mark>週報<wbr>放在<wbr>單獨的頁面裡，人們<wbr>就很少<wbr>回顧</mark>，所以<wbr>每週總結<wbr>被搬進了<wbr>日曆<wbr>本身。</span><span data-lang="ja">テストでわかったのは、<mark>週の<wbr>レポートが<wbr>別の<wbr>ページにあると<wbr>振り<wbr>返りが<wbr>減る</mark>ことでした。そこで<wbr>週のまとめを<wbr>カレンダーの<wbr>中に<wbr>移しました。</span><span data-lang="fr">Les tests ont montré qu’<mark>une page de rapport à part rendait le bilan de la semaine moins probable</mark> ; le résumé hebdomadaire est donc passé dans le calendrier.</span><span data-lang="de">Die Tests zeigten, dass <mark>eine eigene Berichtsseite den Wochenrückblick seltener machte</mark>; die Wochenübersicht zog deshalb in den Kalender.</span></span>
       <a class="cs-take-a" href="#report-page"><span data-lang="en">Why the page went ↓</span><span data-lang="zh">为什么删掉那一页 ↓</span><span data-lang="tw">為什麼刪掉那一頁 ↓</span><span data-lang="ja">ページをなくした理由 ↓</span><span data-lang="fr">Pourquoi la page a disparu ↓</span><span data-lang="de">Warum die Seite wegfiel ↓</span></a></p>
@@ -155,15 +125,7 @@
       <nav class="chapter-nav" aria-label="Chapters"><a href="#background"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></a><a href="#research"><span data-lang="en">Research</span><span data-lang="zh">研究</span><span data-lang="tw">研究</span><span data-lang="ja">リサーチ</span><span data-lang="fr">Recherche</span><span data-lang="de">Recherche</span></a><a href="#process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a><a href="#outcome"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></a></nav>
       <div class="content">
       <section class="chapter" id="background">
-        <h2 class="chapter-title"><!-- chapter label until December 2026; the tab bar above already names the chapter: <span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span> --><span data-lang="en">A mood habit needs quick logging and an easy look back</span><span data-lang="zh">养成记录心情的习惯，需要记得快，也要<wbr>回看得方便</span><span data-lang="tw">養成記錄心情的習慣，需要記得快，也要<wbr>回看得方便</span><span data-lang="ja">気分を記録する<wbr>習慣には、手早い入力と<wbr>振り返りやすさが<wbr>要る</span><span data-lang="fr">Une habitude d’humeur demande une saisie rapide et un retour facile en arrière</span><span data-lang="de">Eine Stimmungsgewohnheit braucht schnelles Erfassen und einen leichten Rückblick</span></h2>
-        <!-- chapter summary until December 2026; the sentence heading above now carries it
-        <p class="chapter-lede" data-lang="en">MoodPeek Pro is for people who want to build a daily mood-logging habit and see their moods over time, with as little effort as possible.</p>
-        <p class="chapter-lede" data-lang="zh">MoodPeek Pro 面向想养成每天记录心情的习惯、并能随时间回看情绪的人，记录过程要尽量省力。</p>
-        <p class="chapter-lede" data-lang="tw">MoodPeek Pro 面向想養成每天記錄心情的習慣、並能隨時間回看情緒的人，記錄過程要盡量省力。</p>
-        <p class="chapter-lede" data-lang="ja">MoodPeek Pro は、気分を毎日記録する習慣をつけ、時間の流れの中で振り返りたい人のためのアプリです。記録の手間はできるだけ小さくしています。</p>
-        <p class="chapter-lede" data-lang="fr">MoodPeek Pro s’adresse à celles et ceux qui veulent prendre l’habitude de noter leur humeur chaque jour et la relire dans le temps, avec le moins d’effort possible.</p>
-        <p class="chapter-lede" data-lang="de">MoodPeek Pro ist für Menschen, die täglich ihre Stimmung festhalten und sie über die Zeit verfolgen wollen, mit möglichst wenig Aufwand.</p>
-        -->
+        <h2 class="chapter-title"><span data-lang="en">A mood habit needs quick logging and an easy look back</span><span data-lang="zh">养成记录心情的习惯，需要记得快，也要<wbr>回看得方便</span><span data-lang="tw">養成記錄心情的習慣，需要記得快，也要<wbr>回看得方便</span><span data-lang="ja">気分を記録する<wbr>習慣には、手早い入力と<wbr>振り返りやすさが<wbr>要る</span><span data-lang="fr">Une habitude d’humeur demande une saisie rapide et un retour facile en arrière</span><span data-lang="de">Eine Stimmungsgewohnheit braucht schnelles Erfassen und einen leichten Rückblick</span></h2>
         <h3><span data-lang="en">Mood apps record how people feel, but rarely help them see why</span><span data-lang="zh">情绪类应用<wbr>记录了<wbr>感受，却很少帮人看清<wbr>原因</span><span data-lang="tw">情緒類應用<wbr>記錄了<wbr>感受，卻很少幫人看清<wbr>原因</span><span data-lang="ja">気分アプリは<wbr>感情を<wbr>記録するが、その<wbr>理由まではほとんど<wbr>見せてくれない</span><span data-lang="fr">Les applis d’humeur notent ce qu’on ressent, rarement pourquoi</span><span data-lang="de">Stimmungs-Apps halten Gefühle fest, zeigen aber selten, warum</span></h3>
         <p data-lang="en">Emotion-tracking tools record how people feel but rarely explain why: they leave out environment, time and atmosphere. The first MoodPeek answered this by pairing each mood entry with live weather from Open-Meteo and showing entries as color-coded cards. It ran in guest mode, with no accounts.</p>
         <p data-lang="zh">情绪追踪工具记录人的感受，却很少解释原因：环境、时间和氛围都被忽略了。第一版 MoodPeek 的回答是：把每条心情记录和 Open-Meteo 的实时天气配在一起，用颜色编码的卡片呈现。它以访客模式运行，没有账号。</p>
@@ -218,15 +180,7 @@
         </div>
       </section>
       <section class="chapter" id="research">
-        <h2 class="chapter-title"><!-- chapter label until December 2026; the tab bar above already names the chapter: <span data-lang="en">Research</span><span data-lang="zh">研究</span><span data-lang="tw">研究</span><span data-lang="ja">リサーチ</span><span data-lang="fr">Recherche</span><span data-lang="de">Recherche</span> --><span data-lang="en">Moods make sense over time, and visible streaks keep people logging</span><span data-lang="zh">心情要放在<wbr>时间里看才有意义，看得见的<wbr>连续记录<wbr>让人坚持下去</span><span data-lang="tw">心情要放在<wbr>時間裡看才有意義，看得見的<wbr>連續紀錄<wbr>讓人堅持下去</span><span data-lang="ja">気分は<wbr>時間の中で<wbr>意味を持ち、目に見える<wbr>連続記録が<wbr>記録を続けさせる</span><span data-lang="fr">Les humeurs prennent sens dans le temps, et des séries visibles font continuer</span><span data-lang="de">Stimmungen ergeben über die Zeit Sinn, und sichtbare Serien halten Menschen dabei</span></h2>
-        <!-- chapter summary until December 2026; the sentence heading above now carries it
-        <p class="chapter-lede" data-lang="en">Research combined three theories, three competing apps, three reference projects and the gaps in the first version.</p>
-        <p class="chapter-lede" data-lang="zh">研究结合了三种理论、三款竞品、三个参考项目，以及第一版的缺口。</p>
-        <p class="chapter-lede" data-lang="tw">研究結合了三種理論、三款競品、三個參考專案，以及第一版的缺口。</p>
-        <p class="chapter-lede" data-lang="ja">リサーチでは、3 つの理論、3 つの競合アプリ、3 つの参考プロジェクト、そして初版の欠けを組み合わせました。</p>
-        <p class="chapter-lede" data-lang="fr">La recherche a réuni trois théories, trois applis concurrentes, trois projets de référence et les manques de la première version.</p>
-        <p class="chapter-lede" data-lang="de">Die Recherche verband drei Theorien, drei konkurrierende Apps, drei Referenzprojekte und die Lücken der ersten Version.</p>
-        -->
+        <h2 class="chapter-title"><span data-lang="en">Moods make sense over time, and visible streaks keep people logging</span><span data-lang="zh">心情要放在<wbr>时间里看才有意义，看得见的<wbr>连续记录<wbr>让人坚持下去</span><span data-lang="tw">心情要放在<wbr>時間裡看才有意義，看得見的<wbr>連續紀錄<wbr>讓人堅持下去</span><span data-lang="ja">気分は<wbr>時間の中で<wbr>意味を持ち、目に見える<wbr>連続記録が<wbr>記録を続けさせる</span><span data-lang="fr">Les humeurs prennent sens dans le temps, et des séries visibles font continuer</span><span data-lang="de">Stimmungen ergeben über die Zeit Sinn, und sichtbare Serien halten Menschen dabei</span></h2>
         <h3><span data-lang="en">Three theories shaped the redesign</span><span data-lang="zh">三种理论<wbr>塑造了<wbr>这次改版</span><span data-lang="tw">三種理論<wbr>塑造了<wbr>這次改版</span><span data-lang="ja">3&nbsp;つの<wbr>理論が<wbr>改版の<wbr>土台になった</span><span data-lang="fr">Trois théories ont façonné la refonte</span><span data-lang="de">Drei Theorien prägten die Überarbeitung</span></h3>
         <ol class="parts parts--three">
           <li><b><span data-lang="en">Affective computing (Rosalind Picard)</span><span data-lang="zh">情感计算（Rosalind Picard）</span><span data-lang="tw">情感計算（Rosalind Picard）</span><span data-lang="ja">感情コンピューティング（Rosalind Picard）</span><span data-lang="fr">Informatique affective (Rosalind Picard)</span><span data-lang="de">Affective Computing (Rosalind Picard)</span></b><span class="pd"><span data-lang="en">Emotion has structure and changes in patterns, so moods are treated as time-based data. The emotion-recognition side was left out: MoodPeek stays self-reported.</span><span data-lang="zh">情绪有结构、按规律变化，所以把心情当作按时间排列的数据。情绪识别那部分没有采用：MoodPeek 坚持由用户自己记录。</span><span data-lang="tw">情緒有結構、按規律變化，所以把心情當作按時間排列的資料。情緒辨識那部分沒有採用：MoodPeek 堅持由使用者自己記錄。</span><span data-lang="ja">感情には構造があり、パターンで変化するので、気分を時間に沿ったデータとして扱います。感情認識の部分は採用せず、MoodPeek は自己申告のままです。</span><span data-lang="fr">L’émotion a une structure et change selon des motifs : les humeurs sont traitées comme des données temporelles. La reconnaissance automatique a été écartée : MoodPeek reste déclaratif.</span><span data-lang="de">Gefühle haben eine Struktur und ändern sich in Mustern, daher gelten Stimmungen als zeitbasierte Daten. Die automatische Erkennung blieb außen vor: MoodPeek bleibt selbstberichtet.</span></span></li>
@@ -262,15 +216,7 @@
         </ol>
       </section>
       <section class="chapter" id="process">
-        <h2 class="chapter-title"><!-- chapter label until December 2026; the tab bar above already names the chapter: <span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span> --><span data-lang="en">Accounts, settings and a Dashboard home arrived one version at a time</span><span data-lang="zh">账号、个人设置和<wbr>仪表盘首页，一个版本<wbr>一个版本地加上</span><span data-lang="tw">帳號、個人設定和<wbr>儀表板首頁，一個版本<wbr>一個版本地加上</span><span data-lang="ja">アカウント、設定、ダッシュボードの<wbr>ホームを、版ごとに&nbsp;1&nbsp;つずつ加えた</span><span data-lang="fr">Comptes, réglages et accueil Dashboard sont arrivés une version après l’autre</span><span data-lang="de">Konten, Einstellungen und ein Dashboard als Start kamen Version für Version dazu</span></h2>
-        <!-- chapter summary until December 2026; the sentence heading above now carries it
-        <p class="chapter-lede" data-lang="en">The system was mapped first, then built in five coded versions, each fixing one layer from accounts to a consistent interface.</p>
-        <p class="chapter-lede" data-lang="zh">先画出系统结构，再分五个代码版本推进，每一版解决一层问题，从账号一直到统一的界面。</p>
-        <p class="chapter-lede" data-lang="tw">先畫出系統結構，再分五個程式版本推進，每一版解決一層問題，從帳號一直到統一的介面。</p>
-        <p class="chapter-lede" data-lang="ja">まずシステムを図にまとめ、その後 5 つのコード版で、アカウントから統一された画面まで 1 層ずつ仕上げました。</p>
-        <p class="chapter-lede" data-lang="fr">Le système a d’abord été cartographié, puis construit en cinq versions codées, chacune réglant une couche, des comptes jusqu’à une interface cohérente.</p>
-        <p class="chapter-lede" data-lang="de">Zuerst wurde das System skizziert, dann in fünf programmierten Versionen gebaut, jede für eine Ebene, von den Konten bis zur einheitlichen Oberfläche.</p>
-        -->
+        <h2 class="chapter-title"><span data-lang="en">Accounts, settings and a Dashboard home arrived one version at a time</span><span data-lang="zh">账号、个人设置和<wbr>仪表盘首页，一个版本<wbr>一个版本地加上</span><span data-lang="tw">帳號、個人設定和<wbr>儀表板首頁，一個版本<wbr>一個版本地加上</span><span data-lang="ja">アカウント、設定、ダッシュボードの<wbr>ホームを、版ごとに&nbsp;1&nbsp;つずつ加えた</span><span data-lang="fr">Comptes, réglages et accueil Dashboard sont arrivés une version après l’autre</span><span data-lang="de">Konten, Einstellungen und ein Dashboard als Start kamen Version für Version dazu</span></h2>
         <h3><span data-lang="en">The system was mapped before the redesign</span><span data-lang="zh">改版<wbr>之前，先把<wbr>系统<wbr>结构画清楚</span><span data-lang="tw">改版<wbr>之前，先把<wbr>系統<wbr>結構畫清楚</span><span data-lang="ja">改版の<wbr>前に、システム全体を<wbr>図にした</span><span data-lang="fr">Le système a été cartographié avant la refonte</span><span data-lang="de">Das System wurde vor der Überarbeitung skizziert</span></h3>
         <p data-lang="en">A component diagram split the system into a React client on Vercel and a Node.js and Express server on Render, with MongoDB storing users, entries, preferences and weekly insights. Data flow and use case diagrams traced every request: sign in, log or edit an entry, fetch the weather for a city and date, choose a mood photo, and read the calendar and weekly insights. Instructor feedback singled out the architecture map for breaking the complexity down well.</p>
         <p data-lang="zh">组件图把系统拆成部署在 Vercel 的 React 前端，以及部署在 Render 的 Node.js 和 Express 服务器，MongoDB 存放用户、记录、偏好和每周洞察。数据流图和用例图梳理了每一个请求：登录、添加或编辑记录、按城市和日期获取天气、选择心情图片，以及查看日历和每周洞察。老师的反馈特别肯定了架构图，认为它把复杂度拆解得很好。</p>
@@ -306,15 +252,7 @@
         <p data-lang="de">Frühere Versionen hatten eine eigene Berichtsseite für Wochenzusammenfassungen. Tests zeigten, dass der zusätzliche Weg dorthin die Wochenreflexion seltener machte und die Trennung vom Kalender die Verbindung zwischen Tagen und Wochen kappte. Die Wocheneinsicht liegt jetzt im Wochenfeld des Kalenders und erscheint nach einem Tipp auf eine Woche.</p>
       </section>
       <section class="chapter" id="outcome">
-        <h2 class="chapter-title"><!-- chapter label until December 2026; the tab bar above already names the chapter: <span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span> --><span data-lang="en">A live app where each person’s moods, city and theme stay their own</span><span data-lang="zh">一个已上线的应用，每个人的<wbr>心情、城市和主题<wbr>都只属于自己</span><span data-lang="tw">一個已上線的應用，每個人的<wbr>心情、城市和主題<wbr>都只屬於自己</span><span data-lang="ja">公開中のアプリ。気分も<wbr>都市も<wbr>テーマも、一人ひとりの<wbr>ものとして<wbr>保たれる</span><span data-lang="fr">Une appli en ligne où humeurs, ville et thème restent propres à chacun</span><span data-lang="de">Eine veröffentlichte App, in der jede Person ihre Stimmungen, Stadt und Designs für sich behält</span></h2>
-        <!-- chapter summary until December 2026; the sentence heading above now carries it
-        <p class="chapter-lede" data-lang="en">The result is a working app at moodpeek-pro.vercel.app: a filterable calendar, a quick-glance Dashboard, per-user settings and iCal export.</p>
-        <p class="chapter-lede" data-lang="zh">最终成果是一个可运行的应用（moodpeek-pro.vercel.app）：可筛选的日历、一眼看懂的仪表盘、按用户保存的设置和 iCal 导出。</p>
-        <p class="chapter-lede" data-lang="tw">最終成果是一個可運作的應用（moodpeek-pro.vercel.app）：可篩選的日曆、一眼看懂的儀表板、按使用者儲存的設定和 iCal 匯出。</p>
-        <p class="chapter-lede" data-lang="ja">成果は動作するアプリ（moodpeek-pro.vercel.app）です。絞り込みできるカレンダー、ひと目で分かるダッシュボード、ユーザーごとの設定、iCal 書き出しを備えています。</p>
-        <p class="chapter-lede" data-lang="fr">Le résultat est une appli qui fonctionne (moodpeek-pro.vercel.app) : un calendrier filtrable, un tableau de bord lisible d’un coup d’œil, des réglages par utilisateur et l’export iCal.</p>
-        <p class="chapter-lede" data-lang="de">Das Ergebnis ist eine funktionierende App (moodpeek-pro.vercel.app): ein filterbarer Kalender, ein Dashboard für den schnellen Blick, Einstellungen pro Nutzer und iCal-Export.</p>
-        -->
+        <h2 class="chapter-title"><span data-lang="en">A live app where each person’s moods, city and theme stay their own</span><span data-lang="zh">一个已上线的应用，每个人的<wbr>心情、城市和主题<wbr>都只属于自己</span><span data-lang="tw">一個已上線的應用，每個人的<wbr>心情、城市和主題<wbr>都只屬於自己</span><span data-lang="ja">公開中のアプリ。気分も<wbr>都市も<wbr>テーマも、一人ひとりの<wbr>ものとして<wbr>保たれる</span><span data-lang="fr">Une appli en ligne où humeurs, ville et thème restent propres à chacun</span><span data-lang="de">Eine veröffentlichte App, in der jede Person ihre Stimmungen, Stadt und Designs für sich behält</span></h2>
         <h3><span data-lang="en">The app is built from six parts</span><span data-lang="zh">这个应用由六个部分<wbr>组成</span><span data-lang="tw">這個應用由六個部分<wbr>組成</span><span data-lang="ja">アプリは 6&nbsp;つの<wbr>部分でできている</span><span data-lang="fr">L’appli se compose de six éléments</span><span data-lang="de">Die App besteht aus sechs Teilen</span></h3>
         <ol class="parts parts--three">
           <li><b><span data-lang="en">Calendar 2.0</span><span data-lang="zh">日历 2.0</span><span data-lang="tw">日曆 2.0</span><span data-lang="ja">カレンダー 2.0</span><span data-lang="fr">Calendrier 2.0</span><span data-lang="de">Kalender 2.0</span></b><span class="pd"><span data-lang="en">Month grid of color-coded moods; tap a day to view or edit, tap a week for its insight; filter by tag, city or mood range</span><span data-lang="zh">按颜色区分心情的月视图；点某天查看或编辑，点某周看洞察；可按标签、城市或心情区间筛选</span><span data-lang="tw">按顏色區分心情的月檢視；點某天查看或編輯，點某週看洞察；可按標籤、城市或心情區間篩選</span><span data-lang="ja">気分を色分けした月表示。日をタップして表示や編集、週をタップして気づきを確認。タグ、都市、気分の範囲で絞り込み</span><span data-lang="fr">Grille mensuelle aux humeurs colorées ; un jour pour voir ou modifier, une semaine pour son analyse ; filtres par tag, ville ou plage d’humeur</span><span data-lang="de">Monatsraster mit farbcodierten Stimmungen; Tag antippen zum Ansehen oder Bearbeiten, Woche für ihre Einsicht; Filter nach Tag, Stadt oder Stimmungsbereich</span></span></li>
@@ -415,19 +353,6 @@
     </div>
 
     <div class="content">
-      <!-- "At a glance" repeated the section headlines; the result moved to the strip above
-      <div class="tldr">
-        <h2><span data-lang="en">At a glance</span><span data-lang="zh">一览</span><span data-lang="tw">一覽</span><span data-lang="ja">概要</span><span data-lang="fr">En bref</span><span data-lang="de">Auf einen Blick</span></h2>
-        <dl>
-          <div><dt><span data-lang="en">Problem</span><span data-lang="zh">问题</span><span data-lang="tw">問題</span><span data-lang="ja">課題</span><span data-lang="fr">Problème</span><span data-lang="de">Problem</span></dt><dd><span data-lang="en">Original MoodPeek focused on visualization; needed structure for habit tracking across multiple users.</span><span data-lang="zh">初版 MoodPeek 侧重可视化，缺少支撑多用户习惯追踪的结构。</span><span data-lang="tw">初版 MoodPeek 側重視覺化，缺少支撐多使用者習慣追蹤的結構。</span><span data-lang="ja">初代 MoodPeek は可視化が中心で、複数ユーザーの習慣トラッキングを支える構造が足りませんでした。</span><span data-lang="fr">Le MoodPeek d’origine misait sur la visualisation ; il lui manquait une structure pour suivre des habitudes avec plusieurs utilisateurs.</span><span data-lang="de">Das ursprüngliche MoodPeek setzte auf Visualisierung; für das Gewohnheits-Tracking mehrerer Nutzer fehlte die Struktur.</span></dd></div>
-          <div><dt><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></dt><dd><span data-lang="en">Full-stack prototype, UX architecture, multi-user system design</span><span data-lang="zh">全栈原型、UX 架构、多用户系统设计</span><span data-lang="tw">全棧原型、UX 架構、多使用者系統設計</span><span data-lang="ja">フルスタックプロトタイプ、UX アーキテクチャ、マルチユーザーシステム設計</span><span data-lang="fr">Prototype full-stack, architecture UX, conception d’un système multi-utilisateur</span><span data-lang="de">Full-Stack-Prototyp, UX-Architektur, Mehrbenutzer-Systemdesign</span></dd></div>
-          <div><dt><span data-lang="en">Tools</span><span data-lang="zh">工具</span><span data-lang="tw">工具</span><span data-lang="ja">ツール</span><span data-lang="fr">Outils</span><span data-lang="de">Tools</span></dt><dd><span data-lang="en">React, JWT authentication, iCal export, Open-Meteo API</span><span data-lang="zh">React、JWT 认证、iCal 导出、Open-Meteo API</span><span data-lang="tw">React、JWT 認證、iCal 匯出、Open-Meteo API</span><span data-lang="ja">React、JWT 認証、iCal エクスポート、Open-Meteo API</span><span data-lang="fr">React, authentification JWT, export iCal, API Open-Meteo</span><span data-lang="de">React, JWT-Authentifizierung, iCal-Export, Open-Meteo-API</span></dd></div>
-          <div><dt><span data-lang="en">Timeline</span><span data-lang="zh">时间线</span><span data-lang="tw">時間線</span><span data-lang="ja">タイムライン</span><span data-lang="fr">Calendrier</span><span data-lang="de">Zeitplan</span></dt><dd><span data-lang="en">Structural upgrade from MoodPeek v1</span><span data-lang="zh">在 MoodPeek v1 基础上的结构性升级</span><span data-lang="tw">在 MoodPeek v1 基礎上的結構性升級</span><span data-lang="ja">MoodPeek v1 からの構造的なアップグレード</span><span data-lang="fr">Refonte structurelle de MoodPeek v1</span><span data-lang="de">Struktureller Umbau von MoodPeek v1</span></dd></div>
-          <div><dt><span data-lang="en">Key decisions</span><span data-lang="zh">关键决策</span><span data-lang="tw">關鍵決策</span><span data-lang="ja">主な判断</span><span data-lang="fr">Décisions clés</span><span data-lang="de">Wichtige Entscheidungen</span></dt><dd><span data-lang="en">Calendar as main anchor, Dashboard quick-glance, inline Weekly Insight, self-reported (no AI inference)</span><span data-lang="zh">日历作为主锚点、仪表盘一眼看全、每周洞察内嵌、由用户自行记录（不用 AI 推断）</span><span data-lang="tw">日曆作為主錨點、儀表盤一眼看全、每週洞察內嵌、由使用者自行記錄（不用 AI 推斷）</span><span data-lang="ja">カレンダーを軸に、ひと目でわかるダッシュボード、週間インサイトをインラインに、自己申告（AI による推測なし）</span><span data-lang="fr">Le calendrier comme ancrage, un tableau de bord lisible d’un coup d’œil, l’aperçu hebdomadaire intégré, une saisie déclarative (sans inférence par IA)</span><span data-lang="de">Kalender als Anker, Dashboard für den schnellen Blick, Wochenauswertung direkt im Kalender, Selbstauskunft (keine KI-Auswertung)</span></dd></div>
-          <div><dt><span data-lang="en">Result</span><span data-lang="zh">结果</span><span data-lang="tw">結果</span><span data-lang="ja">結果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></dt><dd><span data-lang="en">Calendar 2.0 with filtering, Dashboard with streak tracking, multi-user isolation, iCal export.</span><span data-lang="zh">带筛选的日历 2.0、带连续记录追踪的仪表盘、多用户隔离、iCal 导出。</span><span data-lang="tw">帶篩選的日曆 2.0、帶連續記錄追蹤的儀表盤、多使用者隔離、iCal 匯出。</span><span data-lang="ja">フィルター付きのカレンダー 2.0、連続記録を追えるダッシュボード、マルチユーザー分離、iCal エクスポート。</span><span data-lang="fr">Calendrier 2.0 avec filtres, tableau de bord avec suivi des séries, isolation multi-utilisateur, export iCal.</span><span data-lang="de">Kalender 2.0 mit Filtern, Dashboard mit Streak-Tracking, getrennte Benutzerdaten, iCal-Export.</span></dd></div>
-        </dl>
-      </div>
-      -->
 
       <img width="1092" height="948" loading="lazy" decoding="async" class="cover-img" src="../image/moodpeek-preview.png" srcset="../image/moodpeek-preview-800w.webp 800w, ../image/moodpeek-preview.png 1092w" sizes="(max-width: 900px) 100vw, 840px" alt="MoodPeek Pro interface preview" data-alt-zh="MoodPeek Pro 界面预览" data-alt-tw="MoodPeek Pro 介面預覽" data-alt-ja="MoodPeek Pro のインターフェース" data-alt-fr="Aperçu de l’interface de MoodPeek Pro" data-alt-de="Vorschau der Oberfläche von MoodPeek Pro">
 
@@ -480,8 +405,6 @@
         <li><strong>iCal export:</strong> Download your mood entries as .ics events and bring them into Apple Calendar, Google Calendar, or anything that speaks iCal.</li>
         <li><strong>Login + “Already Signed In” smart routing:</strong> If your session is still valid, the app skips the login screen and drops you straight into the Dashboard.</li>
         <li><strong>Multi-user isolation (JWT):</strong> Each account’s data is separate. No cross-contamination between users, even on shared devices.</li>
-        <!-- <li><strong>Dashboard:</strong> Today quick entry · This week at a glance · 7-day mood sparkline · Current streak · Shortcut tiles to Calendar, Preferences, and past weeks.</li> -->
-        <!-- <li><strong>Preferences:</strong> Set your default city (auto-fills weather when logging); choose light / dark / system theme with instant global sync — no page reload needed.</li> -->
         <li><strong>Friendly 409:</strong> Try to log a second entry for the same day and you get a clear, human message.</li>
       </ul>
       <ul data-lang="zh">
@@ -489,8 +412,6 @@
         <li><strong>iCal 导出：</strong>把情绪记录下载为 .ics 事件，导入 Apple 日历、Google 日历或任何支持 iCal 的应用。</li>
         <li><strong>登录与“已登录”智能跳转：</strong>如果会话仍然有效，应用会跳过登录页，直接进入仪表盘。</li>
         <li><strong>多用户隔离（JWT）：</strong>每个账号的数据彼此独立，即使在共用设备上，用户之间的数据也不会混在一起。</li>
-        <!-- <li><strong>仪表盘：</strong>今日快速记录 · 本周概览 · 7 天情绪走势图 · 当前连续天数 · 通往日历、偏好设置和往周的快捷入口。</li> -->
-        <!-- <li><strong>偏好设置：</strong>设置默认城市（记录时自动填入天气）；选择浅色 / 深色 / 跟随系统主题，立即全局同步，无需刷新页面。</li> -->
         <li><strong>友好的 409 提示：</strong>同一天想再记一条时，会看到清楚易懂的提示。</li>
       </ul>
       <ul data-lang="tw">
@@ -498,8 +419,6 @@
         <li><strong>iCal 匯出：</strong>把情緒記錄下載為 .ics 事件，匯入 Apple 日曆、Google 日曆或任何支援 iCal 的應用。</li>
         <li><strong>登入與“已登入”智慧跳轉：</strong>如果會話仍然有效，應用會跳過登入頁，直接進入儀表盤。</li>
         <li><strong>多使用者隔離（JWT）：</strong>每個賬號的資料彼此獨立，即使在共用裝置上，使用者之間的資料也不會混在一起。</li>
-        <!-- <li><strong>儀表盤：</strong>今日快速記錄 · 本週概覽 · 7 天情緒走勢圖 · 當前連續天數 · 通往日曆、偏好設定和往周的快捷入口。</li> -->
-        <!-- <li><strong>偏好設定：</strong>設定預設城市（記錄時自動填入天氣）；選擇淺色 / 深色 / 跟隨系統主題，立即全域性同步，無需重新整理頁面。</li> -->
         <li><strong>友好的 409 提示：</strong>同一天想再記一條時，會看到清楚易懂的提示。</li>
       </ul>
       <ul data-lang="ja">
@@ -507,8 +426,6 @@
         <li><strong>iCal エクスポート：</strong>気分の記録を .ics イベントとしてダウンロードし、Apple カレンダーや Google カレンダーなど iCal 対応のアプリに取り込めます。</li>
         <li><strong>ログインと「ログイン済み」スマートルーティング：</strong>セッションが有効なら、ログイン画面を飛ばしてそのままダッシュボードに移動します。</li>
         <li><strong>マルチユーザー分離（JWT）：</strong>アカウントごとにデータは独立しています。共有端末でも、ユーザー間でデータが混ざることはありません。</li>
-        <!-- <li><strong>ダッシュボード：</strong>今日のクイック記録 · 今週の概要 · 7 日間の気分スパークライン · 現在の連続記録 · カレンダー、設定、過去の週へのショートカット。</li> -->
-        <!-- <li><strong>設定：</strong>既定の都市を設定（記録時に天気を自動入力）。ライト／ダーク／システムのテーマを選ぶと、ページを再読み込みせずに即座に全体へ反映されます。</li> -->
         <li><strong>わかりやすい 409：</strong>同じ日に 2 件目を記録しようとすると、はっきりした言葉のメッセージが表示されます。</li>
       </ul>
       <ul data-lang="fr">
@@ -516,27 +433,15 @@
         <li><strong>Export iCal :</strong> téléchargez vos entrées sous forme d’événements .ics et importez-les dans Apple Calendrier, Google Agenda ou toute application compatible iCal.</li>
         <li><strong>Connexion et redirection « déjà connecté » :</strong> si votre session est encore valide, l’application saute l’écran de connexion et vous amène directement au tableau de bord.</li>
         <li><strong>Isolation multi-utilisateur (JWT) :</strong> les données de chaque compte sont séparées. Aucun mélange entre utilisateurs, même sur un appareil partagé.</li>
-        <!-- <li><strong>Tableau de bord :</strong> saisie rapide du jour · la semaine en bref · courbe d’humeur sur 7 jours · série en cours · raccourcis vers le calendrier, les préférences et les semaines passées.</li> -->
-        <!-- <li><strong>Préférences :</strong> choisissez votre ville par défaut (la météo se remplit automatiquement) et un thème clair / sombre / système, synchronisé instantanément partout, sans rechargement.</li> -->
         <li><strong>Un 409 bienveillant :</strong> si vous essayez d’ajouter une deuxième entrée pour le même jour, vous obtenez un message clair et humain.</li>
       </ul><ul data-lang="de"><li><strong>Kalender 2.0:</strong> Monatsraster mit farbcodierten Gefühlszellen. Ein Klick auf einen Tag zeigt oder bearbeitet ihn. Nach Tag, Stadt oder Stimmungsbereich filtern, um Muster schnell zu finden.</li>
 <li><strong>iCal-Export:</strong> Die Stimmungseinträge als .ics-Termine herunterladen, für Apple Kalender, Google Kalender oder alles, was iCal versteht.</li>
 <li><strong>Login + intelligente Weiterleitung bei „Bereits angemeldet“:</strong> Ist die Sitzung noch gültig, überspringt die App den Login und führt direkt ins Dashboard.</li>
 <li><strong>Getrennte Benutzerdaten (JWT):</strong> Die Daten jedes Kontos bleiben getrennt. Keine Vermischung zwischen Nutzern, auch nicht auf gemeinsam genutzten Geräten.</li>
-<!-- <li><strong>Dashboard:</strong> Heutiger Schnelleintrag · diese Woche auf einen Blick · 7-Tage-Stimmungs-Sparkline · aktueller Streak · Kacheln zu Kalender, Einstellungen und vergangenen Wochen.</li> -->
-<!-- <li><strong>Einstellungen:</strong> Standardstadt festlegen (füllt beim Eintragen das Wetter aus); helles, dunkles oder System-Design mit sofortiger globaler Übernahme – ohne Neuladen.</li> -->
 <li><strong>Freundlicher 409:</strong> Wer für denselben Tag einen zweiten Eintrag anlegen will, bekommt eine klare, menschliche Meldung.</li></ul>
 
       <div data-slot="demo"></div>
 
-      <!-- Links moved to the buttons under the intro
-      <h2><span data-lang="en">Links</span><span data-lang="zh">链接</span><span data-lang="tw">連結</span><span data-lang="ja">リンク</span><span data-lang="fr">Liens</span><span data-lang="de">Links</span></h2>
-      <div class="links">
-        <a href="https://moodpeek1.vercel.app/" target="_blank" rel="noopener"><span data-lang="en">Open MoodPeek v1</span><span data-lang="zh">打开 MoodPeek v1</span><span data-lang="tw">開啟 MoodPeek v1</span><span data-lang="ja">MoodPeek v1 を開く</span><span data-lang="fr">Ouvrir MoodPeek v1</span><span data-lang="de">MoodPeek v1 öffnen</span></a>
-        <a href="https://moodpeek-pro.vercel.app" target="_blank" rel="noopener"><span data-lang="en">Open MoodPeek Pro</span><span data-lang="zh">打开 MoodPeek Pro</span><span data-lang="tw">開啟 MoodPeek Pro</span><span data-lang="ja">MoodPeek Pro を開く</span><span data-lang="fr">Ouvrir MoodPeek Pro</span><span data-lang="de">MoodPeek Pro öffnen</span></a>
-        <a href="https://github.com/Antirender/moodpeek-pro" target="_blank" rel="noopener">GitHub (MoodPeek Pro)</a>
-      </div>
-      -->
     </div>
     </div>
 
@@ -594,7 +499,6 @@
 <script src="../assets/case.js"></script>
 <script src="../assets/version-toggle.js"></script>
 <script src="../assets/chapter-nav.js"></script>
-<!-- <script src="../assets/fold.js"></script>  replaced by quick.js in December 2026 -->
 <script src="../assets/quick.js"></script>
 <script src="../assets/theme-fade.js"></script>
 </body>

@@ -48,10 +48,6 @@ T.en.skip='Skip to content';T['zh-CN'].skip='\u8df3\u5230\u6b63\u6587';T['zh-TW'
 function applyLang(l){
   var d=T[l]||T.en;
   document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!=null)el.textContent=d[k];else if(T.en[k]!=null)el.textContent=T.en[k];});
-  /* in assets/lang.js since December 2026:
-  document.querySelectorAll('.lang-sel').forEach(function(s){s.value=l;});
-  /* long-form copy follows the root lang: each language has its own blocks * /
-  document.documentElement.setAttribute('lang',l==='zh-CN'?'zh-Hans':l==='zh-TW'?'zh-Hant':l); */
   if(window.CASE_TITLE)document.title=CASE_TITLE[l]||CASE_TITLE.en;
   var ak={'zh-CN':'zh','zh-TW':'tw',ja:'ja',fr:'fr',de:'de'}[l];
   document.querySelectorAll('[data-alt-zh]').forEach(function(el){var a=el.tagName==='IMG'?'alt':'aria-label';if(!el.hasAttribute('data-alt-en'))el.setAttribute('data-alt-en',el.getAttribute(a));el.setAttribute(a,(ak&&el.getAttribute('data-alt-'+ak))||el.getAttribute('data-alt-en'));});
@@ -63,9 +59,5 @@ function applyLang(l){
   /* in assets/lang.js since December 2026:
   try{localStorage.setItem('siteLang',l);}catch(_){} */
 }
-/* until December 2026 this file kept its own menu, saved choice and first guess:
-document.querySelectorAll('.lang-sel').forEach(function(s){s.addEventListener('change',function(){applyLang(s.value);});});
-/* no saved choice yet: follow the visitor's system language * /
-try{var _sl=localStorage.getItem('siteLang')||(function(){var L=navigator.languages||[navigator.language||''];for(var i=0;i<L.length;i++){var l=(L[i]||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))return'zh-TW';if(l.indexOf('zh')===0)return'zh-CN';var b=l.slice(0,2);if(b==='en'||b==='ja'||b==='fr'||b==='de')return b;}return'en';})();if(_sl&&T[_sl])applyLang(_sl);}catch(_){} */
 /* assets/lang.js keeps the menu, the saved choice and <html lang>; applyLang translates this page */
 SiteLang.on(applyLang);

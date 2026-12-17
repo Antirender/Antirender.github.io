@@ -25,14 +25,12 @@
   --bg:#f6fbfb;--card:#eaf4f5;--ink:#1b2738;--sub:#3a4757;--muted:#5a6876;
   --border:#cfe2e5;--accent-2:#b0336a;--accent:#0074a3;--accent-ink:#004d66;--accent-soft:#d5ecfd;
   --header-bg:rgba(246,251,251,.86);--shadow:rgba(27,39,56,.08);
-  /* --accent-fill:#faa5c6;--accent-fill-hover:#00b7ea;--on-accent:#1b2738;--on-accent-hover:#1b2738;  the pink main button until December 2026 */
   --brand:#0074a3;--accent-fill:#0074a3;--accent-fill-hover:#004d66;--on-accent:#ffffff;--on-accent-hover:#ffffff;--accent-3:#faa5c6;--title:var(--ink);--on-blue:#ffffff;
 }
 :root[data-theme="dark"]{
   --bg:#101823;--card:#1b2738;--ink:#f2f5f6;--sub:#c3ced3;--muted:#98a7b1;
   --border:#2c3b50;--accent-2:#faa5c6;--accent:#00b7ea;--accent-ink:#a5e6f8;--accent-soft:rgba(0,183,234,.16);
   --header-bg:rgba(16,24,35,.86);--shadow:rgba(0,0,0,.4);
-  /* --accent-fill:#faa5c6;--accent-fill-hover:#fbc0d7;  the pink main button until December 2026 */
   --brand:#00b7ea;--accent-fill:#00b7ea;--accent-fill-hover:#a5e6f8;--on-accent:#101823;--on-accent-hover:#101823;--accent-3:#faa5c6;--title:var(--ink);--on-blue:#101823;
 }
 /* cover frame behind every card and row picture: one tint, so covers of different styles read as a set */

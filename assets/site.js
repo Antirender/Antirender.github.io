@@ -118,7 +118,6 @@
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
         var want = chip.getAttribute('data-filter');
-        /* chips.forEach(function (c) { c.classList.toggle('active', c === chip); });  until December 2026 only the look changed */
         /* the chosen chip is pressed for screen readers too, like the Quick look and Full read buttons */
         chips.forEach(function (c) { c.classList.toggle('active', c === chip); c.setAttribute('aria-pressed', String(c === chip)); });
         if (rail) { if (ready) toTop(); centre(chip); }
@@ -211,21 +210,6 @@
   if (iframe) {
     var label = document.getElementById('cwLabel');
     var vers = document.querySelectorAll('.version[data-src]');
-    /* until December 2026 the whole card was a button with the Open link inside it:
-    vers.forEach(function (v) {
-      v.addEventListener('click', function (e) {
-        if (e.target.closest('a')) return;
-        vers.forEach(function (b) { b.classList.remove('active'); });
-        v.classList.add('active');
-        iframe.src = v.getAttribute('data-src');
-        if (label) {
-          label.setAttribute('data-i18n', v.hasAttribute('data-final') ? 'cw.liveFinal' : 'cw.live');
-          label.setAttribute('data-i18n-v', v.getAttribute('data-label'));
-          translate(label, dict(currentLang));
-        }
-      });
-    });
-    */
     /* each card now has a Preview button and an Open link side by side: the button (or a click on the rest
        of the card) switches the preview and is pressed while its version shows; the link only opens a tab */
     vers.forEach(function (v) {
@@ -313,18 +297,7 @@
     });
     if (!root.hasAttribute('data-title-en')) root.setAttribute('data-title-en', document.title);
     document.title = d['page.title'] != null ? d['page.title'] : root.getAttribute('data-title-en');
-    /* in assets/lang.js since December 2026:
-    document.querySelectorAll('.lang-sel').forEach(function (s) { s.value = lang; });
-    root.setAttribute('lang', tag);
-    try { localStorage.setItem('siteLang', lang); } catch (_) {} */
   }
-  /* until December 2026 this file kept its own menu, saved choice and first guess:
-  document.querySelectorAll('.lang-sel').forEach(function (s) {
-    s.addEventListener('change', function () { applyLang(s.value); });
-  });
-  /* no saved choice yet: follow the visitor's system language * /
-  try { var sl = localStorage.getItem('siteLang') || (function(){var L=navigator.languages||[navigator.language||''];for(var i=0;i<L.length;i++){var l=(L[i]||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))return'zh-TW';if(l.indexOf('zh')===0)return'zh-CN';var b=l.slice(0,2);if(b==='en'||b==='ja'||b==='fr'||b==='de')return b;}return'en';})(); if (sl && sl !== 'en' && COMMON[sl]) applyLang(sl); } catch (_) {}
-  window.siteI18n = { apply: applyLang, refresh: function () { applyLang(currentLang); }, current: function () { return currentLang; } }; */
   /* assets/lang.js keeps the menu, the saved choice and <html lang>; this file translates. The markup is English,
      so a first view in English has nothing to do */
   SiteLang.on(function (l, first) { if (!(first && l === 'en')) applyLang(l); });

@@ -37,11 +37,6 @@
     .project-hero .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
     @media(max-width:560px){.project-hero .meta{grid-template-columns:1fr}}
     /* Open the app sits under the intro; the version picker sits with the live preview */
-    /* in work/style.css since December 2026: .app-links{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 1.5rem} */
-    /* in work/style.css since December 2026: .app-links a{display:inline-block;padding:.5rem .95rem;border:1px solid var(--ink);border-radius:8px;font-weight:700;font-size:.875rem} */
-    /* in work/style.css since December 2026: .app-links a:hover{text-decoration:none;background:var(--accent);border-color:var(--accent);color:var(--on-blue)/* was #fff * /} */
-    /* in work/style.css since December 2026: .app-links .app-main{background:var(--ink);color:var(--bg)} */
-    /* in work/style.css since December 2026: .app-links .app-alt{background:transparent;color:var(--ink)} */
     .content .version-bar + .preview{margin-top:0}
     .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1rem;margin:1rem 0 1.75rem;align-items:start}
     .shots--phones{grid-template-columns:repeat(3,minmax(0,1fr));max-width:720px}
@@ -56,17 +51,9 @@
     .content ol.parts.parts--two{grid-template-columns:repeat(2,minmax(0,1fr));margin:1rem 0 1.5rem}
     .content ol.parts.parts--three{grid-template-columns:repeat(3,minmax(0,1fr));margin:1rem 0 1.5rem}
     @media(max-width:560px){.content ol.parts.parts--two,.content ol.parts.parts--three{grid-template-columns:1fr}}
-    /* in work/style.css since December 2026: .content .chapter .app-links{margin:1.25rem 0 0} */
     .findings{margin:1rem 0 1.5rem}
-    /* in work/style.css since December 2026: .findings table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.5} */
-    /* in work/style.css since December 2026: .findings th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)} */
-    /* in work/style.css since December 2026: .findings td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)} */
     .findings td:nth-child(3){color:var(--ink);font-weight:650}
     @media(max-width:640px){
-      /* in work/style.css since December 2026: .findings table,.findings tbody,.findings tr,.findings td{display:block;width:auto} */
-      /* in work/style.css since December 2026: .findings thead{display:none} */
-      /* in work/style.css since December 2026: .findings tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)} */
-      /* in work/style.css since December 2026: .findings td{border:0;padding:.2rem 0} */
     }
     .aflow{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1fr) auto minmax(0,1.2fr) auto minmax(0,1fr);gap:.5rem;align-items:center;margin:1rem 0 1.5rem}
     .aflow-col{display:grid;gap:.45rem}
@@ -92,9 +79,7 @@
         <ul>
           <li><a href="../work.html" class="active" aria-current="true" data-i18n="nav.work">Work</a></li>
           <li><a href="../about.html" data-i18n="nav.about">About</a></li>
-          <!-- <li><a href="../about.html#resume" data-i18n="nav.resume">Resume</a></li> -->
           <li><a href="../music.html" data-i18n="nav.music">Beyond design</a></li>
-          <!-- <li><a href="../index.html#contact" data-i18n="nav.contact">Contact</a></li> -->
         </ul>
       </nav>
       <div class="site-tools">
@@ -114,22 +99,11 @@
   <div class="wrap" id="main-content" role="main">
     <a class="back" href="../work.html" data-i18n="work.back">&larr; All work</a>
 
-    <!-- Version switch moved under the key results, inside each version: <div class="ver-toggle" role="group" aria-label="Page version"><button type="button" data-v="latest" aria-pressed="true"><span data-lang="en">Latest version</span><span data-lang="zh">最新版</span><span data-lang="tw">最新版</span><span data-lang="ja">最新版</span><span data-lang="fr">Version actuelle</span><span data-lang="de">Neue Fassung</span></button><button type="button" data-v="previous" aria-pressed="false"><span data-lang="en">Previous version</span><span data-lang="zh">上一版</span><span data-lang="tw">上一版</span><span data-lang="ja">前の版</span><span data-lang="fr">Version précédente</span><span data-lang="de">Vorherige Fassung</span></button></div> -->
-
     <div data-version="latest">
     <div class="project-hero">
       <span class="eyebrow"><span data-lang="en">UX/UI and front-end · 2025</span><span data-lang="zh">UX/UI 与前端 · 2025</span><span data-lang="tw">UX/UI 與前端 · 2025</span><span data-lang="ja">UX/UI とフロントエンド · 2025</span><span data-lang="fr">UX/UI et front-end · 2025</span><span data-lang="de">UX/UI und Frontend · 2025</span></span>
-      <!-- <h1><span data-lang="en">Learn Code: coding lessons that fit into a short break</span><span data-lang="zh">Learn Code：利用碎片时间学编程的手机应用</span><span data-lang="tw">Learn Code：利用零碎時間學程式設計的手機應用</span><span data-lang="ja">Learn Code：短い休憩で学べるプログラミングアプリ</span><span data-lang="fr">Learn Code : des leçons de code qui tiennent dans une courte pause</span><span data-lang="de">Learn Code: Programmierlektionen für die kurze Pause</span></h1> -->
       <h1><span data-lang="en">Learn Code</span><span data-lang="zh">Learn Code</span><span data-lang="tw">Learn Code</span><span data-lang="ja">Learn Code</span><span data-lang="fr">Learn Code</span><span data-lang="de">Learn Code</span></h1>
       <p class="cs-tagline"><span data-lang="en">Coding lessons that fit into a short break</span><span data-lang="zh">利用碎片时间学编程的手机应用</span><span data-lang="tw">利用零碎時間學程式設計的手機應用</span><span data-lang="ja">短い休憩で学べるプログラミングアプリ</span><span data-lang="fr">Des leçons de code qui tiennent dans une courte pause</span><span data-lang="de">Programmierlektionen für die kurze Pause</span></p>
-      <!-- Summary before December 2026; the course and dates now sit only in the facts below:
-      <p data-lang="en">CodeOnTheGo is a mobile web app for beginners who learn to code in short breaks. It has 20 lessons across HTML, CSS, JavaScript and JSON, and every quiz can be answered by tapping, typing or speaking. Research, design and front-end code were a solo project.</p>
-      <p data-lang="zh">CodeOnTheGo 是一款手机网页应用，面向利用碎片时间学编程的初学者。它有 20 节课，覆盖 HTML、CSS、JavaScript 和 JSON，每个小测验都可以点选、打字或用语音回答。研究、设计和前端代码均由一人独立完成。</p>
-      <p data-lang="tw">CodeOnTheGo 是一款手機網頁應用，面向利用零碎時間學程式設計的初學者。它有 20 節課，涵蓋 HTML、CSS、JavaScript 和 JSON，每個小測驗都可以點選、打字或用語音回答。研究、設計和前端程式均由一人獨立完成。</p>
-      <p data-lang="ja">CodeOnTheGo は、短い休憩でプログラミングを学ぶ初心者のためのモバイル Web アプリです。HTML、CSS、JavaScript、JSON の 20 レッスンがあり、どのクイズもタップ、入力、音声で答えられます。リサーチ、デザイン、フロントエンドのコードはすべて個人で手がけました。</p>
-      <p data-lang="fr">CodeOnTheGo est une application web mobile pour les débutants qui apprennent à coder pendant de courtes pauses. Elle propose 20 leçons sur HTML, CSS, JavaScript et JSON, et chaque quiz se répond en appuyant, en tapant ou à la voix. Recherche, design et code front-end ont été réalisés en solo.</p>
-      <p data-lang="de">CodeOnTheGo ist eine mobile Web-App für Einsteiger, die in kurzen Pausen programmieren lernen. Sie bietet 20 Lektionen zu HTML, CSS, JavaScript und JSON, und jedes Quiz lässt sich per Antippen, Tippen oder Sprache beantworten. Recherche, Design und Front-End-Code entstanden als Soloprojekt.</p>
-      -->
       <p data-lang="en">CodeOnTheGo is a mobile web app for beginners who learn to code in short breaks. It has 20 lessons across HTML, CSS, JavaScript and JSON, and every quiz can be answered by tapping, typing or speaking.</p>
       <p data-lang="zh">CodeOnTheGo 是一款手机网页应用，面向利用碎片时间学编程的初学者。它有 20 节课，覆盖 HTML、CSS、JavaScript 和 JSON，每个小测验都可以点选、打字或用语音回答。</p>
       <p data-lang="tw">CodeOnTheGo 是一款手機網頁應用，面向利用零碎時間學程式設計的初學者。它有 20 節課，涵蓋 HTML、CSS、JavaScript 和 JSON，每個小測驗都可以點選、打字或用語音回答。</p>
@@ -140,21 +114,10 @@
         <span><strong><span data-lang="en">Role</span><span data-lang="zh">角色</span><span data-lang="tw">角色</span><span data-lang="ja">役割</span><span data-lang="fr">Rôle</span><span data-lang="de">Rolle</span></strong> <span data-lang="en">Solo: research, UX/UI, front-end code</span><span data-lang="zh">独立完成：调研、UX/UI、前端代码</span><span data-lang="tw">獨立完成：研究、UX/UI、前端程式碼</span><span data-lang="ja">個人制作：リサーチ、UX/UI、フロントエンド</span><span data-lang="fr">Seul : recherche, UX/UI, code front-end</span><span data-lang="de">Allein: Recherche, UX/UI, Frontend-Code</span></span>
         <span><strong><span data-lang="en">Methods</span><span data-lang="zh">方法</span><span data-lang="tw">方法</span><span data-lang="ja">手法</span><span data-lang="fr">Méthodes</span><span data-lang="de">Methoden</span></strong> <span data-lang="en">Observation, personas, paper prototypes, user testing</span><span data-lang="zh">观察、人物画像、纸面原型、用户测试</span><span data-lang="tw">觀察、人物誌、紙面原型、使用者測試</span><span data-lang="ja">観察、ペルソナ、紙のプロトタイプ、ユーザーテスト</span><span data-lang="fr">Observation, personas, prototypes papier, tests utilisateurs</span><span data-lang="de">Beobachtung, Personas, Papierprototypen, Nutzertests</span></span>
         <span><strong><span data-lang="en">Tools</span><span data-lang="zh">工具</span><span data-lang="tw">工具</span><span data-lang="ja">ツール</span><span data-lang="fr">Outils</span><span data-lang="de">Werkzeuge</span></strong> <span data-lang="en">Figma, HTML, CSS, JavaScript, Hammer.js, Web Speech API</span><span data-lang="zh">Figma、HTML、CSS、JavaScript、Hammer.js、Web Speech API</span><span data-lang="tw">Figma、HTML、CSS、JavaScript、Hammer.js、Web Speech API</span><span data-lang="ja">Figma、HTML、CSS、JavaScript、Hammer.js、Web Speech API</span><span data-lang="fr">Figma, HTML, CSS, JavaScript, Hammer.js, Web Speech API</span><span data-lang="de">Figma, HTML, CSS, JavaScript, Hammer.js, Web Speech API</span></span>
-        <!-- Outcome row, December 2026: dropped because the summary above and the finding below say the same: <span><strong><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></strong> <span data-lang="en">Working app, 7 coded versions</span><span data-lang="zh">能用的应用，7 个代码版本</span><span data-lang="tw">能用的應用，7 個程式碼版本</span><span data-lang="ja">コード版 7 つの動くアプリ</span><span data-lang="fr">Application fonctionnelle, 7 versions codées</span><span data-lang="de">Funktionierende App, 7 programmierte Versionen</span></span> -->
       </div>
       <p class="cs-read"><span data-lang="en">About 8 min read</span><span data-lang="zh">约 8 分钟读完</span><span data-lang="tw">約 8 分鐘讀完</span><span data-lang="ja">約 8 分で読めます</span><span data-lang="fr">Environ 8 min de lecture</span><span data-lang="de">Etwa 8 Min. Lesezeit</span><span aria-hidden="true"> · </span><a href="#outcome"><span data-lang="en">Jump to the outcome ↓</span><span data-lang="zh">直接看结果 ↓</span><span data-lang="tw">直接看結果 ↓</span><span data-lang="ja">結果へ移動 ↓</span><span data-lang="fr">Aller au résultat ↓</span><span data-lang="de">Zum Ergebnis ↓</span></a></p>
     </div>
 
-    <!-- Key result cards (added December 2026 after user testing), replaced by one finding in December 2026 because three boxes read as a template:
-    <section class="cs-keys-wrap" aria-label="Key results">
-      <h2 class="cs-keys-h"><span data-lang="en">Key results</span><span data-lang="zh">关键结果</span><span data-lang="tw">關鍵結果</span><span data-lang="ja">主な成果</span><span data-lang="fr">Résultats clés</span><span data-lang="de">Wichtigste Ergebnisse</span></h2>
-      <ul class="cs-keys">
-        <li><b class="k"><span data-lang="en">20 lessons</span><span data-lang="zh">20 节课</span><span data-lang="tw">20 堂課</span><span data-lang="ja">20 のレッスン</span><span data-lang="fr">20 leçons</span><span data-lang="de">20 Lektionen</span></b><span class="d"><span data-lang="en">across HTML, CSS, JavaScript and JSON, sized for a short break</span><span data-lang="zh">涵盖 HTML、CSS、JavaScript 和 JSON，每节都适合碎片时间</span><span data-lang="tw">涵蓋 HTML、CSS、JavaScript 和 JSON，每堂都適合零碎時間</span><span data-lang="ja">HTML、CSS、JavaScript、JSON を、短い休憩に収まる長さで</span><span data-lang="fr">en HTML, CSS, JavaScript et JSON, à la taille d’une courte pause</span><span data-lang="de">zu HTML, CSS, JavaScript und JSON, passend für eine kurze Pause</span></span></li>
-        <li><b class="k"><span data-lang="en">3 ways to answer</span><span data-lang="zh">3 种作答方式</span><span data-lang="tw">3 種作答方式</span><span data-lang="ja">3 つの答え方</span><span data-lang="fr">3 façons de répondre</span><span data-lang="de">3 Arten zu antworten</span></b><span class="d"><span data-lang="en">tap, type or speak, each leading to the same feedback</span><span data-lang="zh">点按、输入或说出答案，都得到同样的反馈</span><span data-lang="tw">點按、輸入或說出答案，都得到同樣的回饋</span><span data-lang="ja">タップ、入力、音声のどれでも同じフィードバックへ</span><span data-lang="fr">toucher, taper ou parler, avec le même retour</span><span data-lang="de">tippen, schreiben oder sprechen, mit derselben Rückmeldung</span></span></li>
-        <li><b class="k"><span data-lang="en">7 coded versions</span><span data-lang="zh">7 个编码版本</span><span data-lang="tw">7 個程式版本</span><span data-lang="ja">7 つのコード版</span><span data-lang="fr">7 versions codées</span><span data-lang="de">7 programmierte Versionen</span></b><span class="d"><span data-lang="en">after paper tests added a reset button and dark mode</span><span data-lang="zh">纸面测试之后加入了重置按钮和深色模式</span><span data-lang="tw">紙上測試之後加入了重設按鈕和深色模式</span><span data-lang="ja">紙のテストを経て、リセットボタンとダークモードを追加</span><span data-lang="fr">après des tests papier qui ont ajouté un bouton de remise à zéro et un mode sombre</span><span data-lang="de">nach Papiertests, die einen Reset Knopf und einen Dunkelmodus brachten</span></span></li>
-      </ul>
-    </section>
-    -->
     <p class="cs-take"><span class="cs-take-l"><span data-lang="en">What testers asked for</span><span data-lang="zh">测试者要的东西</span><span data-lang="tw">測試者要的東西</span><span data-lang="ja">テスターが求めたもの</span><span data-lang="fr">Ce que les testeurs ont demandé</span><span data-lang="de">Was sich die Testpersonen wünschten</span></span>
       <span class="cs-take-t"><span data-lang="en">On paper, testers asked for <mark>a reset button and a dark mode</mark>; both are in the finished app, with 20 lessons and answers by voice.</span><span data-lang="zh">纸面测试里，测试者要了<mark>一个重置按钮<wbr>和深色<wbr>模式</mark>；两样<wbr>都放进了<wbr>完成的<wbr>应用，它有 20 课，还能<wbr>用语音<wbr>作答。</span><span data-lang="tw">紙本測試裡，測試者要了<mark>一個重設<wbr>按鈕<wbr>和深色<wbr>模式</mark>；兩樣<wbr>都放進了<wbr>完成的<wbr>應用<wbr>程式，它有 20 課，還能<wbr>用語音作答。</span><span data-lang="ja">紙の<wbr>テストで<wbr>テスターが<wbr>求めたのは<mark><wbr>リセットボタンと<wbr>ダークモード</mark>でした。どちらも、20 レッスンで<wbr>声でも<wbr>答えられる<wbr>完成版の<wbr>アプリに<wbr>入っています。</span><span data-lang="fr">Sur papier, les testeurs ont demandé <mark>un bouton de remise à zéro et un mode sombre</mark> ; les deux sont dans l’application finie, avec 20 leçons et des réponses à voix haute.</span><span data-lang="de">Bei den Papiertests wünschten sich die Testpersonen <mark>einen Knopf zum Zurücksetzen und einen dunklen Modus</mark>; beides steckt in der fertigen App mit 20 Lektionen und Antworten per Stimme.</span></span>
       <a class="cs-take-a" href="#paper-tests"><span data-lang="en">See the paper tests ↓</span><span data-lang="zh">看纸面测试 ↓</span><span data-lang="tw">看紙本測試 ↓</span><span data-lang="ja">紙のテストを見る ↓</span><span data-lang="fr">Voir les tests sur papier ↓</span><span data-lang="de">Die Papiertests ansehen ↓</span></a></p>
@@ -172,24 +135,8 @@
       <nav class="chapter-nav" aria-label="Chapters"><a href="#background"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></a><a href="#research"><span data-lang="en">Research</span><span data-lang="zh">研究</span><span data-lang="tw">研究</span><span data-lang="ja">リサーチ</span><span data-lang="fr">Recherche</span><span data-lang="de">Recherche</span></a><a href="#process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a><a href="#outcome"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></a></nav>
       <div class="content">
       <section class="chapter" id="background">
-        <h2 class="chapter-title"><!-- chapter label until December 2026; the tab bar above already names the chapter: <span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span> --><span data-lang="en">Coding lessons rarely fit the short breaks beginners actually have</span><span data-lang="zh">编程课程<wbr>很少能塞进<wbr>初学者真正有的<wbr>那点碎片时间</span><span data-lang="tw">程式課程<wbr>很少能塞進<wbr>初學者真正有的<wbr>那點零碎時間</span><span data-lang="ja">プログラミングの<wbr>講座は、初心者の<wbr>短いすき間時間には<wbr>なかなか<wbr>収まらない</span><span data-lang="fr">Les cours de code tiennent rarement dans les courtes pauses des débutants</span><span data-lang="de">Programmierkurse passen selten in die kurzen Pausen, die Einsteiger wirklich haben</span></h2>
-        <!-- chapter summary until December 2026; the sentence heading above now carries it
-        <p class="chapter-lede" data-lang="en">CodeOnTheGo is for beginners who want to learn coding in the short gaps of a busy day.</p>
-        <p class="chapter-lede" data-lang="zh">CodeOnTheGo 面向想在忙碌日程的零碎时间里学编程的初学者。</p>
-        <p class="chapter-lede" data-lang="tw">CodeOnTheGo 面向想在忙碌行程的零碎時間裡學程式設計的初學者。</p>
-        <p class="chapter-lede" data-lang="ja">CodeOnTheGo は、忙しい一日のすき間時間にプログラミングを学びたい初心者のためのアプリです。</p>
-        <p class="chapter-lede" data-lang="fr">CodeOnTheGo s’adresse aux débutants qui veulent apprendre à coder dans les petits creux d’une journée chargée.</p>
-        <p class="chapter-lede" data-lang="de">CodeOnTheGo ist für Einsteiger, die in den kurzen Lücken eines vollen Tages programmieren lernen wollen.</p>
-        -->
+        <h2 class="chapter-title"><span data-lang="en">Coding lessons rarely fit the short breaks beginners actually have</span><span data-lang="zh">编程课程<wbr>很少能塞进<wbr>初学者真正有的<wbr>那点碎片时间</span><span data-lang="tw">程式課程<wbr>很少能塞進<wbr>初學者真正有的<wbr>那點零碎時間</span><span data-lang="ja">プログラミングの<wbr>講座は、初心者の<wbr>短いすき間時間には<wbr>なかなか<wbr>収まらない</span><span data-lang="fr">Les cours de code tiennent rarement dans les courtes pauses des débutants</span><span data-lang="de">Programmierkurse passen selten in die kurzen Pausen, die Einsteiger wirklich haben</span></h2>
         <h3><span data-lang="en">Coding tutorials are too long and too dense for a phone</span><span data-lang="zh">编程教程<wbr>太长、太密，不适合<wbr>在手机<wbr>上学</span><span data-lang="tw">程式<wbr>教學太長、太密，不適合<wbr>在手機<wbr>上學</span><span data-lang="ja">プログラミングの<wbr>教材は、スマホで<wbr>学ぶには<wbr>長くて<wbr>密度が<wbr>高すぎる</span><span data-lang="fr">Les tutoriels de code sont trop longs et trop denses pour un téléphone</span><span data-lang="de">Programmier-Tutorials sind für das Handy zu lang und zu dicht</span></h3>
-        <!-- Before December 2026; the two test findings now appear once, under research:
-        <p data-lang="en">Beginners in informal testing felt overwhelmed by dense tutorials and preferred short, visual sessions. Typing code on a phone keyboard was a chore. The project set one target: a single lesson should fit into a short break.</p>
-        <p data-lang="zh">参与非正式测试的初学者觉得教程内容太密集，更喜欢简短、直观的学习。在手机键盘上打代码也很费劲。项目因此定下一个目标：一节课要能在一次短暂的休息里学完。</p>
-        <p data-lang="tw">參與非正式測試的初學者覺得教學內容太密集，更喜歡簡短、直觀的學習。在手機鍵盤上打程式碼也很費勁。專案因此定下一個目標：一節課要能在一次短暫的休息裡學完。</p>
-        <p data-lang="ja">非公式テストに参加した初心者は、密度の高い教材に圧倒され、短く視覚的な学習を好みました。スマホのキーボードでコードを打つのも負担でした。そこでプロジェクトは、1 レッスンを短い休憩の中で終えられるようにするという目標を立てました。</p>
-        <p data-lang="fr">Lors de tests informels, les débutants se sentaient submergés par des tutoriels denses et préféraient des séances courtes et visuelles. Taper du code sur un clavier de téléphone était pénible. Le projet s’est fixé un objectif : une leçon doit tenir dans une courte pause.</p>
-        <p data-lang="de">In informellen Tests fühlten sich Einsteiger von dichten Tutorials überfordert und bevorzugten kurze, visuelle Einheiten. Code auf einer Handytastatur zu tippen war mühsam. Das Projekt setzte sich ein Ziel: Eine Lektion soll in eine kurze Pause passen.</p>
-        -->
         <p data-lang="en">The project set one target: a single lesson should fit into a short break.</p>
         <p data-lang="zh">项目定下一个目标：一节课要能在一次短暂的休息里学完。</p>
         <p data-lang="tw">專案定下一個目標：一節課要能在一次短暫的休息裡學完。</p>
@@ -240,15 +187,7 @@
         </div>
       </section>
       <section class="chapter" id="research">
-        <h2 class="chapter-title"><!-- chapter label until December 2026; the tab bar above already names the chapter: <span data-lang="en">Research</span><span data-lang="zh">研究</span><span data-lang="tw">研究</span><span data-lang="ja">リサーチ</span><span data-lang="fr">Recherche</span><span data-lang="de">Recherche</span> --><span data-lang="en">Beginners want to learn on the move, without typing on a phone</span><span data-lang="zh">初学者想在路上学，又不想<wbr>在手机上打字</span><span data-lang="tw">初學者想在路上學，又不想<wbr>在手機上打字</span><span data-lang="ja">初心者は<wbr>移動中に<wbr>学びたいが、スマホで<wbr>文字は<wbr>打ちたくない</span><span data-lang="fr">Les débutants veulent apprendre en route, sans taper sur un téléphone</span><span data-lang="de">Einsteiger wollen unterwegs lernen, ohne auf dem Handy zu tippen</span></h2>
-        <!-- chapter summary until December 2026; the sentence heading above now carries it
-        <p class="chapter-lede" data-lang="en">Research combined a commute observation, tests with two beginners, two personas and learning theory, then checked which web techniques could carry the design.</p>
-        <p class="chapter-lede" data-lang="zh">研究结合了通勤观察、两位初学者的测试、两个用户画像和学习理论，再确认哪些网页技术能支撑这个设计。</p>
-        <p class="chapter-lede" data-lang="tw">研究結合了通勤觀察、兩位初學者的測試、兩個人物誌和學習理論，再確認哪些網頁技術能支撐這個設計。</p>
-        <p class="chapter-lede" data-lang="ja">リサーチでは、通勤中の観察、初心者 2 人とのテスト、2 つのペルソナ、学習理論を組み合わせ、その設計を支えられる Web 技術を確かめました。</p>
-        <p class="chapter-lede" data-lang="fr">La recherche a réuni une observation dans les transports, des tests avec deux débutants, deux personas et des théories de l’apprentissage, puis a vérifié quelles techniques web pouvaient porter le design.</p>
-        <p class="chapter-lede" data-lang="de">Die Recherche verband eine Beobachtung im Nahverkehr, Tests mit zwei Einsteigern, zwei Personas und Lerntheorie und prüfte dann, welche Web-Techniken das Design tragen können.</p>
-        -->
+        <h2 class="chapter-title"><span data-lang="en">Beginners want to learn on the move, without typing on a phone</span><span data-lang="zh">初学者想在路上学，又不想<wbr>在手机上打字</span><span data-lang="tw">初學者想在路上學，又不想<wbr>在手機上打字</span><span data-lang="ja">初心者は<wbr>移動中に<wbr>学びたいが、スマホで<wbr>文字は<wbr>打ちたくない</span><span data-lang="fr">Les débutants veulent apprendre en route, sans taper sur un téléphone</span><span data-lang="de">Einsteiger wollen unterwegs lernen, ohne auf dem Handy zu tippen</span></h2>
         <h3><span data-lang="en">Observation: a commuter needs clarity, engagement and light interaction</span><span data-lang="zh">观察：通勤<wbr>学习者需要<wbr>清晰、投入感<wbr>和轻量的<wbr>互动</span><span data-lang="tw">觀察：通勤<wbr>學習者需要<wbr>清晰、投入感<wbr>和輕量的<wbr>互動</span><span data-lang="ja">観察：通勤中の<wbr>学習者には、分かりやすさ、没入感、軽い<wbr>操作が<wbr>必要</span><span data-lang="fr">Observation : en trajet, on a besoin de clarté, d’engagement et d’une interaction légère</span><span data-lang="de">Beobachtung: Pendler brauchen Klarheit, Motivation und leichte Interaktion</span></h3>
         <p data-lang="en">An AEIOU observation (activities, environments, interactions, objects, users) followed a student who studies on public transport. The space is shared, noisy and mobile, the main object is a smartphone, and headphones help block distractions. The student uses fragmented time for self-learning and needs clarity, engagement and lightweight interaction, with as little typing as possible.</p>
         <p data-lang="zh">一次 AEIOU 观察（活动、环境、互动、物品、用户）跟踪了一位在公共交通上学习的学生。环境拥挤、嘈杂且在移动中，主要物品是智能手机，耳机能帮忙隔绝干扰。这位学生利用零碎时间自学，需要清晰、投入感和轻量的互动，打字越少越好。</p>
@@ -297,15 +236,7 @@
         <p data-lang="de">Die Web Speech API wandelt gesprochene Antworten im Browser in Text um. Hammer.js ergänzt Wischgesten zwischen den Themen. localStorage speichert den Lektions- und Quizstand auf dem Gerät, ganz ohne Konto.</p>
       </section>
       <section class="chapter" id="process">
-        <h2 class="chapter-title"><!-- chapter label until December 2026; the tab bar above already names the chapter: <span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span> --><span data-lang="en">Every screen follows one session: pick a topic, learn, answer, save</span><span data-lang="zh">每个画面<wbr>都跟着<wbr>一次学习的顺序：选主题、学习、作答、保存</span><span data-lang="tw">每個畫面<wbr>都跟著<wbr>一次學習的順序：選主題、學習、作答、儲存</span><span data-lang="ja">どの画面も 1&nbsp;回の<wbr>学習の順に沿う。テーマを選び、学び、答え、保存する</span><span data-lang="fr">Chaque écran suit une séance : choisir un sujet, apprendre, répondre, enregistrer</span><span data-lang="de">Jeder Bildschirm folgt einer Sitzung: Thema wählen, lernen, antworten, speichern</span></h2>
-        <!-- chapter summary until December 2026; the sentence heading above now carries it
-        <p class="chapter-lede" data-lang="en">The design moved from paper to seven coded versions. Each round fixed what the previous test showed.</p>
-        <p class="chapter-lede" data-lang="zh">设计从纸面原型走到七个代码版本，每一轮都修正上一轮测试暴露的问题。</p>
-        <p class="chapter-lede" data-lang="tw">設計從紙面原型走到七個程式版本，每一輪都修正上一輪測試暴露的問題。</p>
-        <p class="chapter-lede" data-lang="ja">デザインは紙のプロトタイプから 7 つのコード版へと進み、各段階で前のテストの課題を直しました。</p>
-        <p class="chapter-lede" data-lang="fr">Le design est passé du papier à sept versions codées. Chaque étape a corrigé ce que le test précédent avait montré.</p>
-        <p class="chapter-lede" data-lang="de">Das Design ging vom Papier zu sieben programmierten Versionen. Jede Runde behob, was der vorige Test gezeigt hatte.</p>
-        -->
+        <h2 class="chapter-title"><span data-lang="en">Every screen follows one session: pick a topic, learn, answer, save</span><span data-lang="zh">每个画面<wbr>都跟着<wbr>一次学习的顺序：选主题、学习、作答、保存</span><span data-lang="tw">每個畫面<wbr>都跟著<wbr>一次學習的順序：選主題、學習、作答、儲存</span><span data-lang="ja">どの画面も 1&nbsp;回の<wbr>学習の順に沿う。テーマを選び、学び、答え、保存する</span><span data-lang="fr">Chaque écran suit une séance : choisir un sujet, apprendre, répondre, enregistrer</span><span data-lang="de">Jeder Bildschirm folgt einer Sitzung: Thema wählen, lernen, antworten, speichern</span></h2>
         <h3><span data-lang="en">A user flow fixed the order of every session</span><span data-lang="zh">用户<wbr>流程<wbr>确定了<wbr>每次学习的<wbr>顺序</span><span data-lang="tw">使用者<wbr>流程<wbr>確定了<wbr>每次學習的<wbr>順序</span><span data-lang="ja">ユーザーフローで、毎回の<wbr>学習の<wbr>順番を<wbr>決めた</span><span data-lang="fr">Un parcours utilisateur a fixé l’ordre de chaque séance</span><span data-lang="de">Ein User Flow legte die Reihenfolge jeder Einheit fest</span></h3>
         <p data-lang="en">The flow runs in seven steps: open the app and choose a topic, view the lesson, start the quiz, answer by tap, typing or voice, receive feedback, save progress and unlock the next lesson. Every later screen follows this order.</p>
         <p data-lang="zh">流程共七步：打开应用并选择主题，查看课程，开始测验，用点选、打字或语音作答，获得反馈，保存进度，解锁下一课。之后的每个界面都遵循这个顺序。</p>
@@ -364,15 +295,7 @@
         </div>
       </section>
       <section class="chapter" id="outcome">
-        <h2 class="chapter-title"><!-- chapter label until December 2026; the tab bar above already names the chapter: <span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span> --><span data-lang="en">One lesson, one quiz and instant feedback, wherever the break happens</span><span data-lang="zh">一节课、一道题、马上<wbr>得到反馈，在哪儿<wbr>休息都行</span><span data-lang="tw">一節課、一道題、馬上<wbr>得到回饋，在哪裡<wbr>休息都行</span><span data-lang="ja">レッスン&nbsp;1&nbsp;つ、クイズ&nbsp;1&nbsp;つ、すぐ返る<wbr>フィードバック。どこで<wbr>休んでいても</span><span data-lang="fr">Une leçon, un quiz et une réponse immédiate, où que tombe la pause</span><span data-lang="de">Eine Lektion, ein Quiz und sofortiges Feedback, wo auch immer die Pause ist</span></h2>
-        <!-- chapter summary until December 2026; the sentence heading above now carries it
-        <p class="chapter-lede" data-lang="en">The result is a working single-page app with 20 lessons, 20 quizzes, voice answers and dark mode, presented on an App Store product page.</p>
-        <p class="chapter-lede" data-lang="zh">最终成果是一个可运行的单页应用：20 节课、20 个小测验、语音作答和深色模式，并配有一个 App Store 产品页。</p>
-        <p class="chapter-lede" data-lang="tw">最終成果是一個可運作的單頁應用：20 節課、20 個小測驗、語音作答和深色模式，並配有一個 App Store 產品頁。</p>
-        <p class="chapter-lede" data-lang="ja">成果は動作するシングルページアプリです。20 のレッスンと 20 のクイズ、音声での回答、ダークモードを備え、App Store の製品ページで紹介しています。</p>
-        <p class="chapter-lede" data-lang="fr">Le résultat est une application monopage qui fonctionne : 20 leçons, 20 quiz, réponses vocales et mode sombre, présentée sur une page produit App Store.</p>
-        <p class="chapter-lede" data-lang="de">Das Ergebnis ist eine funktionierende Single-Page-App mit 20 Lektionen, 20 Quizzen, Sprachantworten und Dunkelmodus, vorgestellt auf einer App-Store-Produktseite.</p>
-        -->
+        <h2 class="chapter-title"><span data-lang="en">One lesson, one quiz and instant feedback, wherever the break happens</span><span data-lang="zh">一节课、一道题、马上<wbr>得到反馈，在哪儿<wbr>休息都行</span><span data-lang="tw">一節課、一道題、馬上<wbr>得到回饋，在哪裡<wbr>休息都行</span><span data-lang="ja">レッスン&nbsp;1&nbsp;つ、クイズ&nbsp;1&nbsp;つ、すぐ返る<wbr>フィードバック。どこで<wbr>休んでいても</span><span data-lang="fr">Une leçon, un quiz et une réponse immédiate, où que tombe la pause</span><span data-lang="de">Eine Lektion, ein Quiz und sofortiges Feedback, wo auch immer die Pause ist</span></h2>
         <div class="shots shots--phones">
           <figure><img src="learn-code/phone-lesson.webp" alt="HTML Lesson 1 on a phone, with a progress bar and a Start Quiz button" data-alt-zh="手机上的 HTML 第 1 课，带进度条和 Start Quiz 按钮" data-alt-tw="手機上的 HTML 第 1 課，帶進度條和 Start Quiz 按鈕" data-alt-ja="スマホの HTML レッスン 1。進捗バーと Start Quiz ボタン付き" data-alt-fr="Leçon HTML 1 sur téléphone, avec barre de progression et bouton Start Quiz" data-alt-de="HTML-Lektion 1 auf dem Handy mit Fortschrittsbalken und Start-Quiz-Button" width="600" height="1298" loading="lazy"><figcaption><span data-lang="en">Lesson</span><span data-lang="zh">课程</span><span data-lang="tw">課程</span><span data-lang="ja">レッスン</span><span data-lang="fr">Leçon</span><span data-lang="de">Lektion</span></figcaption></figure>
           <figure><img src="learn-code/phone-quiz.webp" alt="A quiz after a correct answer, with typed and voice answer options" data-alt-zh="答对后的小测验，还有打字和语音回答的选项" data-alt-tw="答對後的小測驗，還有打字和語音回答的選項" data-alt-ja="正解後のクイズ。入力と音声で答える選択肢も表示" data-alt-fr="Un quiz après une bonne réponse, avec les options de saisie et de voix" data-alt-de="Ein Quiz nach richtiger Antwort, mit Tipp- und Sprachoption" width="600" height="1298" loading="lazy"><figcaption><span data-lang="en">Quiz: tap, type or speak</span><span data-lang="zh">小测验：点选、打字或说话</span><span data-lang="tw">小測驗：點選、打字或說話</span><span data-lang="ja">クイズ：タップ、入力、音声</span><span data-lang="fr">Quiz : appuyer, taper ou parler</span><span data-lang="de">Quiz: antippen, tippen oder sprechen</span></figcaption></figure>
@@ -485,22 +408,11 @@
     </div>
 
     <div class="content">
-      <!-- "At a glance" repeated the section headlines; tools moved to the strip above
-      <div class="tldr">
-        <h2><span data-lang="en">At a glance</span><span data-lang="zh">一览</span><span data-lang="tw">一覽</span><span data-lang="ja">概要</span><span data-lang="fr">En bref</span><span data-lang="de">Auf einen Blick</span></h2>
-        <dl>
-          <div><dt><span data-lang="en">Problem</span><span data-lang="zh">问题</span><span data-lang="tw">問題</span><span data-lang="ja">課題</span><span data-lang="fr">Problème</span><span data-lang="de">Problem</span></dt><dd><span data-lang="en">Coding tutorials are long and dense, and typing on a phone is slow.</span><span data-lang="zh">编程教程又长又密，在手机上打字也很慢。</span><span data-lang="tw">程式設計教學又長又密，在手機上打字也很慢。</span><span data-lang="ja">プログラミングの教材は長くて情報が多く、スマホでの入力にも時間がかかります。</span><span data-lang="fr">Les tutoriels de code sont longs et denses, et taper sur un téléphone prend du temps.</span><span data-lang="de">Programmier-Tutorials sind lang und dicht, und Tippen auf dem Handy ist langsam.</span></dd></div>
-          <div><dt><span data-lang="en">What I built</span><span data-lang="zh">主要功能</span><span data-lang="tw">主要功能</span><span data-lang="ja">作ったもの</span><span data-lang="fr">Ce que j’ai créé</span><span data-lang="de">Was ich gebaut habe</span></dt><dd><span data-lang="en">20 lessons and 20 quizzes, voice answers, swipe navigation, dark mode and progress that saves itself.</span><span data-lang="zh">20 节课和 20 个小测验、语音回答、滑动切换、深色模式、自动保存进度。</span><span data-lang="tw">20 節課和 20 個小測驗、語音回答、滑動切換、深色模式、自動儲存進度。</span><span data-lang="ja">20 のレッスンと 20 のクイズ、音声回答、スワイプ操作、ダークモード、進捗の自動保存。</span><span data-lang="fr">20 leçons et 20 quiz, des réponses vocales, une navigation par balayage, un mode sombre et une progression enregistrée automatiquement.</span><span data-lang="de">20 Lektionen und 20 Quizze, Sprachantworten, Wischnavigation, Dunkelmodus und automatisch gespeicherter Fortschritt.</span></dd></div>
-          <div><dt><span data-lang="en">Tools</span><span data-lang="zh">工具</span><span data-lang="tw">工具</span><span data-lang="ja">ツール</span><span data-lang="fr">Outils</span><span data-lang="de">Werkzeuge</span></dt><dd><span data-lang="en">Figma, HTML, CSS, JavaScript, Hammer.js for swipe gestures, Web Speech API for voice answers</span><span data-lang="zh">Figma、HTML、CSS、JavaScript、Hammer.js（滑动手势）、Web Speech API（语音回答）</span><span data-lang="tw">Figma、HTML、CSS、JavaScript、Hammer.js（滑動手勢）、Web Speech API（語音回答）</span><span data-lang="ja">Figma、HTML、CSS、JavaScript、Hammer.js（スワイプ操作）、Web Speech API（音声回答）</span><span data-lang="fr">Figma, HTML, CSS, JavaScript, Hammer.js pour les gestes de balayage, Web Speech API pour les réponses vocales</span><span data-lang="de">Figma, HTML, CSS, JavaScript, Hammer.js für Wischgesten, Web Speech API für Sprachantworten</span></dd></div>
-        </dl>
-      </div>
-      -->
 
       <img loading="lazy" decoding="async" class="cover-img" src="learn-code/card-1600.webp" srcset="learn-code/card-1600-800w.webp 800w, learn-code/card-1600-1200w.webp 1200w, learn-code/card-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 840px" alt="CodeOnTheGo in a desktop browser and on a phone" data-alt-zh="桌面浏览器和手机上的 CodeOnTheGo" data-alt-tw="桌面瀏覽器和手機上的 CodeOnTheGo" data-alt-ja="デスクトップのブラウザとスマホで表示した CodeOnTheGo" data-alt-fr="CodeOnTheGo dans un navigateur de bureau et sur un téléphone" data-alt-de="CodeOnTheGo im Desktop-Browser und auf dem Handy" width="1600" height="1000">
 
 
 
-      <!-- <p class="sec-k"><span data-lang="en">Problem</span><span data-lang="zh">问题</span><span data-lang="tw">問題</span><span data-lang="ja">課題</span><span data-lang="fr">Problème</span><span data-lang="de">Problem</span></p> -->
       <h2><span data-lang="en">Coding tutorials are too long and too dense to use on a phone.</span><span data-lang="zh">编程教程太长太密，在手机上很难学下去。</span><span data-lang="tw">程式設計教學太長太密，在手機上很難學下去。</span><span data-lang="ja">プログラミングの教材は長くて情報が多く、スマホでは続けにくい。</span><span data-lang="fr">Les tutoriels de code sont trop longs et trop denses pour un téléphone.</span><span data-lang="de">Programmier-Tutorials sind zu lang und zu dicht fürs Handy.</span></h2>
       <p data-lang="en">The beginners I worked with felt overwhelmed by dense tutorials and wanted to study in short gaps during the day. My goal: one lesson should fit into a 15-minute break.</p>
       <p data-lang="zh">和我一起测试的初学者觉得教程内容太密，想利用一天里的碎片时间学习。我的目标是：一节课能在 15 分钟的休息时间里学完。</p>
@@ -509,7 +421,6 @@
       <p data-lang="fr">Les débutants avec qui j’ai travaillé se sentaient submergés par les tutoriels denses et voulaient apprendre dans les petits moments libres de la journée. Mon objectif : une leçon doit tenir dans une pause de 15 minutes.</p>
       <p data-lang="de">Die Einsteiger, mit denen ich gearbeitet habe, fühlten sich von dichten Tutorials überfordert und wollten in kurzen Pausen lernen. Mein Ziel: Eine Lektion passt in eine 15-Minuten-Pause.</p>
 
-      <!-- <p class="sec-k"><span data-lang="en">Users</span><span data-lang="zh">用户</span><span data-lang="tw">使用者</span><span data-lang="ja">ユーザー</span><span data-lang="fr">Utilisateurs</span><span data-lang="de">Nutzer</span></p> -->
       <h2><span data-lang="en">I designed for two people who learn in short breaks.</span><span data-lang="zh">我为两位利用碎片时间学习的人做设计。</span><span data-lang="tw">我為兩位利用零碎時間學習的人做設計。</span><span data-lang="ja">すき間時間に学ぶ 2 人のためにデザインしました。</span><span data-lang="fr">J’ai conçu l’application pour deux personnes qui apprennent pendant leurs pauses.</span><span data-lang="de">Ich habe für zwei Menschen gestaltet, die in kurzen Pausen lernen.</span></h2>
       <ul data-lang="en">
         <li><strong>Alex Chen, 29,</strong> is a former barista moving into front-end development. He uses any 15-minute window to practise and wants instant feedback.</li>
@@ -540,7 +451,6 @@
         <figure><img src="learn-code/persona-jamie.webp" alt="Persona card for Jamie Zhang, a digital arts student: “I want to learn the basics of coding during my commute.”" data-alt-zh="Jamie Zhang 的人物画像，数字艺术学生：“I want to learn the basics of coding during my commute.”" data-alt-tw="Jamie Zhang 的人物誌，數位藝術學生：“I want to learn the basics of coding during my commute.”" data-alt-ja="デジタルアートを学ぶ Jamie Zhang のペルソナ：「I want to learn the basics of coding during my commute.」" data-alt-fr="Persona de Jamie Zhang, étudiante en arts numériques : « I want to learn the basics of coding during my commute. »" data-alt-de="Persona von Jamie Zhang, Studentin für digitale Kunst: „I want to learn the basics of coding during my commute.“" width="1000" height="667" loading="lazy"><figcaption><span data-lang="en">Jamie: learns on the commute.</span><span data-lang="zh">Jamie：在通勤路上学习。</span><span data-lang="tw">Jamie：在通勤路上學習。</span><span data-lang="ja">Jamie：通勤中に学ぶ。</span><span data-lang="fr">Jamie : apprend pendant ses trajets.</span><span data-lang="de">Jamie: lernt auf dem Arbeitsweg.</span></figcaption></figure>
       </div>
 
-      <!-- <p class="sec-k"><span data-lang="en">Research</span><span data-lang="zh">调研</span><span data-lang="tw">研究</span><span data-lang="ja">リサーチ</span><span data-lang="fr">Recherche</span><span data-lang="de">Recherche</span></p> -->
       <h2><span data-lang="en">People wanted short lessons and less typing.</span><span data-lang="zh">大家想要短课，也想少打字。</span><span data-lang="tw">大家想要短課，也想少打字。</span><span data-lang="ja">求められていたのは、短いレッスンと少ない入力でした。</span><span data-lang="fr">Les gens voulaient des leçons courtes et moins de saisie.</span><span data-lang="de">Gewünscht waren kurze Lektionen und weniger Tippen.</span></h2>
       <p data-lang="en">I watched a student use their phone on transit and tested early ideas with 2 beginners.</p>
       <p data-lang="zh">我观察了一位学生在通勤时怎么用手机，又请 2 位初学者测试了早期想法。</p>
@@ -573,7 +483,6 @@
         <li><strong>Tippen auf dem Handy war mühsam,</strong> also nimmt jedes Quiz auch Antippen und Sprache an.</li>
       </ul>
 
-      <!-- <p class="sec-k"><span data-lang="en">Design decisions</span><span data-lang="zh">设计决策</span><span data-lang="tw">設計決策</span><span data-lang="ja">デザインの判断</span><span data-lang="fr">Décisions de design</span><span data-lang="de">Designentscheidungen</span></p> -->
       <h2><span data-lang="en">One lesson per screen, instant feedback, three ways to answer.</span><span data-lang="zh">一屏一课，即时反馈，三种回答方式。</span><span data-lang="tw">一屏一課，即時回饋，三種回答方式。</span><span data-lang="ja">1 画面 1 レッスン、すぐ返るフィードバック、3 通りの答え方。</span><span data-lang="fr">Une leçon par écran, un retour immédiat, trois façons de répondre.</span><span data-lang="de">Eine Lektion pro Bildschirm, sofortiges Feedback, drei Antwortwege.</span></h2>
       <ul data-lang="en">
         <li><strong>One lesson, one screen.</strong> Large type and soft card borders. The quiz opens when you tap Start Quiz.</li>
@@ -622,7 +531,6 @@
         <figure><img src="learn-code/style.webp" srcset="learn-code/style-800w.webp 800w, learn-code/style.webp 1400w" sizes="(max-width: 900px) 100vw, 840px" alt="Style tile with the pink and purple palette, type samples, buttons and imagery" data-alt-zh="风格板：粉紫配色、字体样式、按钮和图片" data-alt-tw="風格板：粉紫配色、字型樣式、按鈕和圖片" data-alt-ja="スタイルタイル：ピンクと紫の配色、文字の見本、ボタン、画像" data-alt-fr="Planche de style : palette rose et violette, échantillons de texte, boutons et images" data-alt-de="Style Tile mit Pink-Lila-Palette, Schriftmustern, Buttons und Bildern" width="1400" height="555" loading="lazy"><figcaption><span data-lang="en">Style tile: a pink and purple palette to make code feel friendly.</span><span data-lang="zh">风格板：用粉紫配色，让代码显得亲切。</span><span data-lang="tw">風格板：用粉紫配色，讓程式碼顯得親切。</span><span data-lang="ja">スタイルタイル：ピンクと紫で、コードを親しみやすく。</span><span data-lang="fr">Planche de style : du rose et du violet pour rendre le code accueillant.</span><span data-lang="de">Style Tile: Pink und Lila machen Code freundlicher.</span></figcaption></figure>
       </div>
 
-      <!-- <p class="sec-k"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Processus</span><span data-lang="de">Prozess</span></p> -->
       <h2><span data-lang="en">Paper tests added Reset and Dark Mode. Seven coded versions followed.</span><span data-lang="zh">纸面测试加入了重置和深色模式，之后写了 7 个代码版本。</span><span data-lang="tw">紙面測試加入了重置和深色模式，之後寫了 7 個程式碼版本。</span><span data-lang="ja">紙のテストでリセットとダークモードを追加し、その後コードで 7 バージョン作りました。</span><span data-lang="fr">Les tests sur papier ont ajouté la réinitialisation et le mode sombre, puis sept versions codées ont suivi.</span><span data-lang="de">Papiertests brachten Reset und Dunkelmodus, danach folgten sieben programmierte Versionen.</span></h2>
       <p data-lang="en">I started with hand-drawn tabs and quiz blocks and tested them on paper. Testers asked for a reset button and dark mode, so I added both. Then I built mid- and high-fidelity prototypes and kept refining in code: v10 to v12 tested navigation and card sizes; v13, v14 and v16 adjusted spacing, type and feedback; v17 finished the mobile layout.</p>
       <p data-lang="zh">我先手绘标签页和测验模块，用纸面原型做测试。测试者提出要重置按钮和深色模式，我都加上了。之后做了中保真和高保真原型，再继续在代码里调整：v10 到 v12 测试导航和卡片尺寸；v13、v14 和 v16 调整间距、字体和反馈；v17 完成移动端布局。</p>
@@ -637,7 +545,6 @@
         <figure><img src="learn-code/hifi.webp" srcset="learn-code/hifi-800w.webp 800w, learn-code/hifi.webp 1400w" sizes="(max-width: 900px) 100vw, 840px" alt="High-fidelity screens with progress bar, lesson cards and a quiz" data-alt-zh="高保真界面：进度条、课程卡片和小测验" data-alt-tw="高保真介面：進度條、課程卡片和小測驗" data-alt-ja="高忠実度の画面：進捗バー、レッスンカード、クイズ" data-alt-fr="Écrans haute fidélité avec barre de progression, cartes de leçon et quiz" data-alt-de="High-Fidelity-Bildschirme mit Fortschrittsbalken, Lektionskarten und Quiz" width="1400" height="892" loading="lazy"><figcaption><span data-lang="en">4. High-fidelity: progress bar, lesson cards, quiz.</span><span data-lang="zh">4. 高保真：进度条、课程卡片、小测验。</span><span data-lang="tw">4. 高保真：進度條、課程卡片、小測驗。</span><span data-lang="ja">4. 高忠実度：進捗バー、レッスンカード、クイズ。</span><span data-lang="fr">4. Haute fidélité : barre de progression, cartes, quiz.</span><span data-lang="de">4. High-Fidelity: Fortschrittsbalken, Lektionskarten, Quiz.</span></figcaption></figure>
       </div>
 
-      <!-- <p class="sec-k"><span data-lang="en">Final app</span><span data-lang="zh">最终成品</span><span data-lang="tw">最終成品</span><span data-lang="ja">完成したアプリ</span><span data-lang="fr">Application finale</span><span data-lang="de">Fertige App</span></p> -->
       <h2><span data-lang="en">A working app with 20 lessons, 20 quizzes, voice answers and dark mode.</span><span data-lang="zh">一个能用的应用：20 节课、20 个小测验、语音回答和深色模式。</span><span data-lang="tw">一個能用的應用：20 節課、20 個小測驗、語音回答和深色模式。</span><span data-lang="ja">動くアプリ：20 レッスン、20 クイズ、音声回答、ダークモード。</span><span data-lang="fr">Une application fonctionnelle : 20 leçons, 20 quiz, réponses vocales et mode sombre.</span><span data-lang="de">Eine funktionierende App: 20 Lektionen, 20 Quizze, Sprachantworten und Dunkelmodus.</span></h2>
       <p data-lang="en">I coded the final build as a single-page app in HTML, CSS and JavaScript. It covers four topics with five lessons each and runs on phones and desktops. I also designed an <a href="../DESN18654V18/App-Store.html" target="_blank" rel="noopener">App Store product page</a> to present it.</p>
       <p data-lang="zh">最终版是我用 HTML、CSS 和 JavaScript 写的单页应用，有四个主题，每个主题五节课，手机和电脑上都能用。我还设计了一个 <a href="../DESN18654V18/App-Store.html" target="_blank" rel="noopener">App Store 产品页</a>来展示它。</p>
@@ -668,7 +575,6 @@
         <div class="preview-label">Live preview: Learn Code V17 (Final)</div>
       </div>
 
-      <!-- <p class="sec-k"><span data-lang="en">Next steps</span><span data-lang="zh">下一步</span><span data-lang="tw">下一步</span><span data-lang="ja">次のステップ</span><span data-lang="fr">Prochaines étapes</span><span data-lang="de">Nächste Schritte</span></p> -->
       <h2><span data-lang="en">Next: search, accounts and a code editor inside each lesson.</span><span data-lang="zh">下一步：搜索、账号，以及课程内的代码编辑器。</span><span data-lang="tw">下一步：搜尋、帳號，以及課程內的程式碼編輯器。</span><span data-lang="ja">次は、検索、アカウント、レッスン内のコードエディター。</span><span data-lang="fr">Ensuite : la recherche, les comptes et un éditeur de code dans chaque leçon.</span><span data-lang="de">Als Nächstes: Suche, Konten und ein Code-Editor in jeder Lektion.</span></h2>
       <p data-lang="en">Accounts would let progress follow people across devices, and an editor would let them write real code. My testing so far is small, 2 beginners and 1 observed student, so I would also test with more people.</p>
       <p data-lang="zh">账号能让进度跟着人走，编辑器能让用户写真正的代码。目前的测试规模还小，是 2 位初学者和 1 位被观察的学生，所以我还会找更多人来测试。</p>
@@ -739,7 +645,6 @@
 <script src="../assets/case.js"></script>
 <script src="../assets/version-toggle.js"></script>
 <script src="../assets/chapter-nav.js"></script>
-<!-- <script src="../assets/fold.js"></script>  replaced by quick.js in December 2026 -->
 <script src="../assets/quick.js"></script>
 <script src="../assets/theme-fade.js"></script>
 </body>

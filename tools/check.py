@@ -108,7 +108,7 @@ for p in pages:
     if not m:
         if menu: errors['no early language script'].append(name)
     else:
-        body = re.sub(r'\s+', ' ', m.group(1)).strip()
+        body = re.sub(r'\s+', ' ', re.sub(r'/\*.*?\*/', '', m.group(1), flags=re.S)).strip()  # the code, notes aside
         if name == 'index.html': early_ref = body
         pg.early = body
     # 5 words that stay off the site (comments too: they ship with the page)

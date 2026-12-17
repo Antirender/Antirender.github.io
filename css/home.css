@@ -5,15 +5,8 @@
    2. Portraits: the front figure fades out at the bottom over a pale blue backlight, and the other
       identity waits behind it as a dark silhouette, so the hero no longer reads as two stacked photos.
    3. Work cards: no border, no fill and no frame round the picture; the pictures are bigger.
-      Music tracks lose their outer box and the contact band its outline. */
-
-/* 1. Buttons: the blue main button lives in css/tokens.css for every page since December 2026, so these
-   home page copies are off; the outline button hovers like everywhere else
-.btn{background:var(--accent);border-color:var(--accent);color:var(--on-blue)}
-.btn:hover{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--on-blue)}
-.btn-outline{background:transparent;color:var(--ink);border-color:var(--ink)}
-.btn-outline:hover{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--on-accent)}
-*/
+      Music tracks lose their outer box and the contact band its outline.
+   4. How I work: each card opens with a picture from the work it links to, so a skill is seen as well as read. */
 
 /* 2. Portraits */
 :root{--hero-glow:rgba(0,150,214,.3);--hero-shade:.3}
@@ -59,3 +52,11 @@ a.card:hover h3,a.card:focus-visible h3{color:var(--accent)}
 /* contact: the band keeps its tint, without the outline */
 .cta{border-color:transparent}
 @media(prefers-reduced-motion:reduce){.card-media{transition:none}a.card:hover .card-media,a.card:focus-visible .card-media{transform:none}}
+
+/* 4. How I work: a picture on top of each card, the same 16:10 shape and lift as the work cards above.
+   The picture repeats the card's first link, so it is hidden from screen readers and skipped by Tab. */
+#how .pair-img{display:block;margin:0 0 .8rem;aspect-ratio:16/10;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);background:var(--shot-bg);
+  transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-1) var(--ease)}
+#how .pair-img img{display:block;width:100%;height:100%;object-fit:cover}
+#how li:hover .pair-img,#how li:has(.pair-link:focus-visible) .pair-img{transform:translateY(-3px);box-shadow:0 14px 30px var(--shadow)}
+@media(prefers-reduced-motion:reduce){#how .pair-img{transition:none}#how li:hover .pair-img,#how li:has(.pair-link:focus-visible) .pair-img{transform:none}}

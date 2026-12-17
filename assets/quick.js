@@ -161,7 +161,8 @@
     root.classList.add('cs-quick');
     opened.forEach(function (g) { g.items.forEach(function (el) { el.classList.add('q-hide'); }); });
     var words = 0, pics = 0, cjk = /^(zh|ja)/.test(root.getAttribute('lang') || '');
-    document.querySelectorAll('.content').forEach(function (c) {
+    /* December 2026: a product page version marks its own box with .q-count, so its words count too */
+    document.querySelectorAll('.content, .q-count').forEach(function (c) {
       if (!c.offsetParent) return;
       var t = c.innerText || '';
       words += cjk ? t.replace(/\s+/g, '').length / 2 : t.split(/\s+/).filter(Boolean).length;
@@ -205,4 +206,6 @@
   }
   label();
   document.querySelectorAll('.lang-sel').forEach(function (s) { s.addEventListener('change', function () { setTimeout(label, 0); }); });
+  /* December 2026: versions differ in length, so the minutes follow the version on screen */
+  document.querySelectorAll('.ver-toggle button[data-v]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(label, 0); }); });
 })();

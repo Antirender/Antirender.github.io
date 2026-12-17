@@ -4,7 +4,7 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Page not found | Yiyang Zhang</title>
-  <script>/* the saved language is set on <html> before the first paint: case pages show it at once, pages translated by script switch their text when it runs (December 2026) */(function(){try{var l=localStorage.getItem('siteLang');if(!l){var L=navigator.languages||[navigator.language||''];for(var i=0;i<L.length&&!l;i++){var s=(L[i]||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(s))l='zh-TW';else if(s.indexOf('zh')===0)l='zh-CN';else if(/^(en|ja|fr|de)/.test(s))l=s.slice(0,2);}}if(l&&/^(en|zh-CN|zh-TW|ja|fr|de)$/.test(l))document.documentElement.setAttribute('lang',{'zh-CN':'zh-Hans','zh-TW':'zh-Hant'}[l]||l);}catch(_){}})();</script>
+  <script>(function(){try{var l=localStorage.getItem('siteLang');if(!l){var L=navigator.languages||[navigator.language||''];for(var i=0;i<L.length&&!l;i++){var s=(L[i]||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(s))l='zh-TW';else if(s.indexOf('zh')===0)l='zh-CN';else if(/^(en|ja|fr|de)/.test(s))l=s.slice(0,2);}}if(l&&/^(en|zh-CN|zh-TW|ja|fr|de)$/.test(l))document.documentElement.setAttribute('lang',{'zh-CN':'zh-Hans','zh-TW':'zh-Hant'}[l]||l);}catch(_){}})();</script>
   <meta name="description" content="This page does not exist. The work, about and Beyond design pages are linked below."/>
   <meta name="robots" content="noindex"/>
   <meta name="robots" content="noindex"/>
@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/effects.css">
   <link rel="stylesheet" href="/css/site.css">
-  <script>/* theme before the first paint: a saved choice, else the system setting */try{var t=localStorage.getItem('siteTheme');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t)}catch(_){}</script>
+  <script>try{var t=localStorage.getItem('siteTheme');if(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t)}catch(_){}</script>
 </head>
 <body>
 
@@ -31,9 +31,7 @@
         <ul>
           <li><a href="/work.html" data-i18n="nav.work">Work</a></li>
           <li><a href="/about.html" data-i18n="nav.about">About</a></li>
-          <!-- <li><a href="/about.html#resume" data-i18n="nav.resume">Resume</a></li> -->
           <li><a href="/music.html" data-i18n="nav.music">Beyond design</a></li>
-          <!-- <li><a href="/#contact" data-i18n="nav.contact">Contact</a></li> -->
         </ul>
       </nav>
       <div class="site-tools">
@@ -53,7 +51,6 @@
   <main id="main-content">
     <section class="hero">
       <div class="wrap">
-        <!-- <span class="eyebrow" data-i18n="nf.eyebrow">404 · Page not found</span> -->
         <h1><span data-i18n="nf.h1">Page not found</span><br><span class="dim" data-i18n="nf.h1b">Error 404</span></h1>
         <p class="lede" data-i18n="nf.lede">The link may be from an older version of this portfolio. Everything still lives on the pages below.</p>
         <div class="hero-actions">

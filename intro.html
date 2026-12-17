@@ -94,8 +94,6 @@
     </div>
   </footer>
 
-  <!-- <script src="https://unpkg.com/scrollama"></script>
-       Pinned in December 2026: the bare address always loads the newest release, which could change under the page. -->
   <script src="https://unpkg.com/scrollama@3.2.0/build/scrollama.js"></script>
   <script src="assets/lang.js"></script>
   <script>
@@ -183,17 +181,7 @@ function applyLang(lang){
     if(dict[key]!=null)el.textContent=dict[key];
     else if(T.en[key]!=null)el.textContent=T.en[key];
   });
-  /* in assets/lang.js since December 2026:
-  document.querySelectorAll('.lang-sel').forEach(function(s){s.value=lang;});
-  document.documentElement.setAttribute('lang',{'zh-CN':'zh-Hans','zh-TW':'zh-Hant'}[lang]||lang);
-  try{localStorage.setItem('siteLang',lang);}catch(_){} */
 }
-/* until December 2026 this page kept its own menu, saved choice and first guess:
-document.querySelectorAll('.lang-sel').forEach(function(s){
-  s.addEventListener('change',function(){applyLang(s.value);});
-});
-/* no saved choice yet: follow the visitor's system language * /
-try{var _sl=localStorage.getItem('siteLang')||(function(){var L=navigator.languages||[navigator.language||''];for(var i=0;i<L.length;i++){var l=(L[i]||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))return'zh-TW';if(l.indexOf('zh')===0)return'zh-CN';var b=l.slice(0,2);if(b==='en'||b==='ja'||b==='fr'||b==='de')return b;}return'en';})();if(_sl&&T[_sl])applyLang(_sl);}catch(_){} */
 /* assets/lang.js keeps the menu, the saved choice and <html lang>; applyLang translates this page */
 SiteLang.on(applyLang);
 

@@ -71,22 +71,6 @@
 #resume-full ul{padding-left:1.15rem;margin:.25rem 0}
 #resume-full li{margin:.15rem 0}
 
-/* Print: resume only. Replaced in December 2026 by the print block at the end of this file,
-   which prints the resume version on screen on one Letter page, with nothing else laid out behind it.
-@page{size:A4;margin:10mm 12mm}
-@media print{
-  body *{visibility:hidden}
-  #resume-full,#resume-full *{visibility:visible}
-  #resume-full{position:absolute;left:0;top:0;width:100%;background:#fff!important;border:0!important;padding:0!important;color:#000!important}
-  html,body{font-size:9.6pt!important;line-height:1.28!important}
-  #resume-full h2{font-size:11pt!important;margin:1px 0 3px!important}
-  #resume-full h3{font-size:10.5pt!important;margin:2px 0 2px!important}
-  #resume-full p{margin:1px 0 2px!important;color:#000!important}
-  #resume-full ul{margin:0 0 2px!important}
-  #resume-full a{color:#000!important}
-}
-*/
-
 /* Tools sit top-right with breathing room (the page has no sticky site header) */
 .wrap > .site-tools{justify-content:flex-end;padding-top:1rem}
 /* Footer: contact + ICP filing */

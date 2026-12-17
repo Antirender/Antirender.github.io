@@ -1,21 +1,5 @@
 /* ===== Main Portfolio Page ===== */
 
-/* the intro page's own palette and sizes until December 2026; css/tokens.css (loaded after this file) already
-   overrode the colours, and now holds the sizes too (width 1080px and line length 74ch here before)
-:root{
-  --bg:#ffffff;--card:#f8fafc;--ink:#0f172a;--sub:#334155;--muted:#64748b;
-  --border:#e2e8f0;--accent:#2563eb;--accent-ink:#0b2a6f;
-  --header-bg:rgba(255,255,255,.85);--glass:rgba(255,255,255,.92);
-  --shadow:rgba(15,23,42,.08);
-  --max:1080px;--radius:14px;--measure:74ch;
-}
-:root[data-theme="dark"]{
-  --bg:#0f172a;--card:#1e293b;--ink:#e2e8f0;--sub:#94a3b8;--muted:#64748b;
-  --border:#334155;--accent:#60a5fa;--accent-ink:#bfdbfe;
-  --header-bg:rgba(15,23,42,.85);--glass:rgba(30,41,59,.92);
-  --shadow:rgba(0,0,0,.3);
-}
-*/
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:3.5rem}
 body{
