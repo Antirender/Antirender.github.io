@@ -75,28 +75,7 @@
     .fw-ondark .fw-btn--line,:root[data-theme="dark"] .fw-btn--line{color:var(--ink);background:transparent}
     .fw-btn--line:hover{border-color:var(--ink)}
     .fw a:focus-visible,.fw button:focus-visible{outline:3px solid var(--fw-acc);outline-offset:3px}
-    /* Sub bar: dark, stays under the site header */
-    .fw-sub{position:sticky;top:var(--fw-head,64px);z-index:80;background:#1c1d24;color:#f4f5f8;border-bottom:1px solid #2a2d39}
-    .fw-sub-in{position:relative;max-width:var(--fw-max);height:52px;margin:0 auto;padding:0 var(--fw-pad);display:flex;align-items:center;gap:1rem}
-    .fw-sub-name{display:flex;align-items:center;gap:.55rem;font-family:var(--font-head);font-weight:700;font-size:1.05rem;color:#f4f5f8}
-    .fw-sub-name:hover{text-decoration:none;color:#fff}
-    .fw-tag{display:inline-block;padding:.12rem .45rem;border-radius:4px;background:#a5b4fc;color:#0c0e14;font-size:.72rem;font-weight:700;line-height:1.3}
-    .fw-sub-links{list-style:none;display:flex;gap:.1rem;margin:0 0 0 auto;padding:0}
-    .fw-sub-links a{display:block;padding:.45rem .75rem;border-radius:6px;font-size:.9rem;font-weight:600;color:#c9ccd6}
-    .fw-sub-links a:hover{color:#fff;text-decoration:none}
-    .fw-sub-links a[aria-current="true"]{color:#fff;background:#2c2e3a}
-    .fw-sub .fw-btn{min-height:34px;padding:.35rem .85rem;font-size:.86rem;white-space:nowrap;background:#a5b4fc;border-color:#a5b4fc;color:#0c0e14}
-    .fw-sub a:focus-visible,.fw-sub button:focus-visible{outline-color:#a5b4fc}
-    .fw-sub-menu{display:none;margin-left:auto;align-items:center;gap:.35rem;min-height:40px;padding:.35rem .8rem;border:1px solid #3a3d4b;border-radius:8px;background:none;color:#f4f5f8;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
-    .fw-sub-menu svg{transition:transform var(--dur-1) var(--ease)}
-    .fw-sub-menu[aria-expanded="true"] svg{transform:rotate(180deg)}
-    @media(max-width:860px){
-      .fw-sub-menu{display:inline-flex}
-      .fw-sub .fw-btn{display:none}
-      .fw-sub-links{display:none;position:absolute;top:100%;left:0;right:0;margin:0;padding:.5rem var(--fw-pad) .9rem;flex-direction:column;background:#1c1d24;border-bottom:1px solid #2a2d39}
-      .fw-sub.is-open .fw-sub-links{display:flex}
-      .fw-sub-links a{padding:.75rem .5rem;font-size:1rem}
-    }
+    /* The links to the parts of the page: assets/immersive.css */
     /* Hero: dark, text on the left, the app's dark screen on the right */
     .fw .fw-hero{display:block;margin:0;padding:clamp(56px,8vw,112px) 0 clamp(56px,8vw,104px);border:0;overflow:hidden}
     .fw-hero-in{max-width:var(--fw-max);margin:0 auto;padding:0 var(--fw-pad);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center}
@@ -295,6 +274,7 @@
     @media print{.fw-sub{display:none}.fw-fold-body{display:block!important}.fw-rv{opacity:1!important;transform:none!important}}
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "FareWind", "description": "FareWind turns the rides a person logs into a fare history for each route, shows which hours and days cost the most, and suggests when to leave, wait or avoid. No account; everything stays in the browser.", "url": "https://antirender.github.io/work/farewind.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/farewind/og.jpg"}</script>
+  <link rel="stylesheet" href="../assets/immersive.css">
   <script src="../assets/motion.js"></script>
 </head>
 <body>
@@ -333,12 +313,12 @@
          Every chapter of the case study below it is kept inside the groups. Page styles and script: fw- prefix.
          New pictures in farewind/product come from the course deck (pages 4 and 30). -->
     <div class="fw q-count" data-version="latest">
-      <nav class="fw-sub" aria-label="FareWind">
-        <div class="fw-sub-in">
-          <a class="fw-sub-name" href="#fw-overview">FareWind <span class="fw-tag"><span data-lang="en">Live</span><span data-lang="zh">在线</span><span data-lang="tw">線上</span><span data-lang="ja">公開中</span><span data-lang="fr">En ligne</span><span data-lang="de">Live</span></span></a>
-          <ul class="fw-sub-links" id="fwSubLinks"><li><a href="#fw-overview"><span data-lang="en">Overview</span><span data-lang="zh">概览</span><span data-lang="tw">概覽</span><span data-lang="ja">概要</span><span data-lang="fr">Aperçu</span><span data-lang="de">Überblick</span></a></li><li><a href="#fw-features"><span data-lang="en">Features</span><span data-lang="zh">功能</span><span data-lang="tw">功能</span><span data-lang="ja">機能</span><span data-lang="fr">Fonctions</span><span data-lang="de">Funktionen</span></a></li><li><a href="#fw-how"><span data-lang="en">How it works</span><span data-lang="zh">工作方式</span><span data-lang="tw">運作方式</span><span data-lang="ja">しくみ</span><span data-lang="fr">Fonctionnement</span><span data-lang="de">So funktioniert es</span></a></li><li><a href="#fw-specs"><span data-lang="en">Specs</span><span data-lang="zh">规格</span><span data-lang="tw">規格</span><span data-lang="ja">スペック</span><span data-lang="fr">Caractéristiques</span><span data-lang="de">Technische Daten</span></a></li><li><a href="#fw-process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a></li></ul>
-          <a class="fw-btn" href="https://farewind.vercel.app" target="_blank" rel="noopener"><span data-lang="en">Open the app</span><span data-lang="zh">打开应用</span><span data-lang="tw">打開應用</span><span data-lang="ja">アプリを開く</span><span data-lang="fr">Ouvrir l’app</span><span data-lang="de">App öffnen</span> ↗</a>
-          <button type="button" class="fw-sub-menu" aria-expanded="false" aria-controls="fwSubLinks"><span data-lang="en">Menu</span><span data-lang="zh">菜单</span><span data-lang="tw">選單</span><span data-lang="ja">メニュー</span><span data-lang="fr">Menu</span><span data-lang="de">Menü</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <nav class="fw-sub imm-nav" aria-label="FareWind">
+        <div class="fw-sub-in imm-in">
+          <!-- <a class="fw-sub-name" href="#fw-overview">FareWind <span class="fw-tag"><span data-lang="en">Live</span><span data-lang="zh">在线</span><span data-lang="tw">線上</span><span data-lang="ja">公開中</span><span data-lang="fr">En ligne</span><span data-lang="de">Live</span></span></a> -->
+          <ul class="fw-sub-links imm-links" id="fwSubLinks"><li><a href="#fw-overview"><span data-lang="en">Overview</span><span data-lang="zh">概览</span><span data-lang="tw">概覽</span><span data-lang="ja">概要</span><span data-lang="fr">Aperçu</span><span data-lang="de">Überblick</span></a></li><li><a href="#fw-features"><span data-lang="en">Features</span><span data-lang="zh">功能</span><span data-lang="tw">功能</span><span data-lang="ja">機能</span><span data-lang="fr">Fonctions</span><span data-lang="de">Funktionen</span></a></li><li><a href="#fw-how"><span data-lang="en">How it works</span><span data-lang="zh">工作方式</span><span data-lang="tw">運作方式</span><span data-lang="ja">しくみ</span><span data-lang="fr">Fonctionnement</span><span data-lang="de">So funktioniert es</span></a></li><li><a href="#fw-specs"><span data-lang="en">Specs</span><span data-lang="zh">规格</span><span data-lang="tw">規格</span><span data-lang="ja">スペック</span><span data-lang="fr">Caractéristiques</span><span data-lang="de">Technische Daten</span></a></li><li><a href="#fw-process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a></li></ul>
+          <!-- <a class="fw-btn" href="https://farewind.vercel.app" target="_blank" rel="noopener"><span data-lang="en">Open the app</span><span data-lang="zh">打开应用</span><span data-lang="tw">打開應用</span><span data-lang="ja">アプリを開く</span><span data-lang="fr">Ouvrir l’app</span><span data-lang="de">App öffnen</span> ↗</a> -->
+          <button type="button" class="fw-sub-menu imm-menu" aria-expanded="false" aria-controls="fwSubLinks"><span data-lang="en">Menu</span><span data-lang="zh">菜单</span><span data-lang="tw">選單</span><span data-lang="ja">メニュー</span><span data-lang="fr">Menu</span><span data-lang="de">Menü</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </nav>
       <section class="project-hero fw-hero fw-ondark" id="fw-overview" aria-labelledby="fwTitle">
@@ -1420,6 +1400,7 @@
   box.querySelectorAll('.fw-rv, .fw-hero-pic').forEach(function (el) { io.observe(el); });
 })();
 </script>
+<script src="../assets/immersive.js"></script>
 <script src="../assets/theme-fade.js"></script>
 </body>
 </html>

@@ -147,29 +147,7 @@
     .lm-intro .cs-mode{margin:.6rem 0 0}
     .lm-intro .cs-read{margin:.6rem 0 0}
     @media(max-width:860px){.lm-intro .lm-in{grid-template-columns:1fr}}
-    /* Sub nav: appears once the hero has scrolled away */
-    .lm-nav{position:fixed;left:0;right:0;top:var(--lm-head,64px);z-index:90;height:52px;background:color-mix(in srgb,var(--bg) 76%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-bottom:1px solid var(--border);transform:translateY(-100%);opacity:0;visibility:hidden;transition:transform var(--dur-2) var(--ease),opacity var(--dur-2) var(--ease),visibility 0s linear var(--dur-2)}
-    .lm-nav.is-on{transform:none;opacity:1;visibility:visible;transition:transform var(--dur-2) var(--ease),opacity var(--dur-2) var(--ease)}
-    .lm-nav-in{max-width:var(--lm-max);height:100%;margin:0 auto;padding:0 var(--lm-pad);display:flex;align-items:center;gap:1rem}
-    .lm-nav-name{font-family:var(--font-head);font-weight:800;font-size:1.05rem;color:var(--ink)}
-    .lm-nav-name:hover{text-decoration:none;color:var(--accent)}
-    .lm-nav-links{list-style:none;display:flex;gap:.25rem;margin:0 auto;padding:0}
-    .lm-nav-links a{display:block;padding:.45rem .8rem;border-radius:999px;font-size:.92rem;font-weight:650;color:var(--muted)}
-    .lm-nav-links a:hover{color:var(--ink);text-decoration:none}
-    .lm-nav-links a[aria-current="true"]{color:var(--ink);background:var(--card)}
-    .lm-nav-cta{display:inline-block;padding:.45rem .95rem;border-radius:999px;background:var(--accent-fill);color:var(--on-accent);font-size:.88rem;font-weight:700;white-space:nowrap}
-    .lm-nav-cta:hover{background:var(--accent-fill-hover);color:var(--on-accent-hover);text-decoration:none}
-    .lm-nav-menu{display:none;margin-left:auto;align-items:center;gap:.35rem;min-height:40px;padding:.35rem .8rem;border:1px solid var(--border);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:.9rem;font-weight:650;cursor:pointer}
-    .lm-nav-menu svg{transition:transform var(--dur-1) var(--ease)}
-    .lm-nav-menu[aria-expanded="true"] svg{transform:rotate(180deg)}
-    .lm-nav a:focus-visible,.lm-nav-menu:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-    @media(max-width:760px){
-      .lm-nav-menu{display:inline-flex}
-      .lm-nav-cta{display:none}
-      .lm-nav-links{display:none;position:absolute;top:100%;left:0;right:0;margin:0;padding:.5rem var(--lm-pad) .9rem;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--border);box-shadow:0 12px 24px var(--shadow)}
-      .lm-nav.is-open .lm-nav-links{display:flex}
-      .lm-nav-links a{padding:.7rem .8rem;font-size:1rem}
-    }
+    /* The links to the parts of the page: assets/immersive.css */
     /* One idea per screen: title, one line, one wide picture or loop */
     .lm-feat{padding:clamp(80px,12vw,168px) 0 clamp(56px,8vw,112px)}
     .lm-media{max-width:var(--lm-max);margin:clamp(32px,5vw,64px) auto 0;padding:0 var(--lm-pad)}
@@ -284,6 +262,7 @@
     @media print{.lm-nav{display:none}.lm-fold-body{display:block!important}.lm-rv{opacity:1!important;transform:none!important}}
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "LUMAIR", "description": "LUMAIR: an ambient lamp that turns indoor temperature and humidity into one calm colour, housed in a 3D-printed staircase scene with a phone app for detail.", "url": "https://antirender.github.io/work/physical-computing.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/physical-computing/og.jpg"}</script>
+  <link rel="stylesheet" href="../assets/immersive.css">
   <script src="../assets/motion.js"></script>
 </head>
 <body>
@@ -319,12 +298,12 @@
          numbers, colour tiers, where it lives, six parts, a spec table, then the whole process in folded groups.
          Every chapter of the case study below it is kept inside the groups. Page styles and script: lm- prefix. -->
     <div class="lm q-count" data-version="latest">
-      <nav class="lm-nav" aria-label="LUMAIR" inert>
-        <div class="lm-nav-in">
-          <a class="lm-nav-name" href="#lm-overview">LUMAIR</a>
-          <ul class="lm-nav-links" id="lmNavLinks"><li><a href="#lm-overview"><span data-lang="en">Overview</span><span data-lang="zh">概览</span><span data-lang="tw">概覽</span><span data-lang="ja">概要</span><span data-lang="fr">Aperçu</span><span data-lang="de">Überblick</span></a></li><li><a href="#lm-how"><span data-lang="en">How it works</span><span data-lang="zh">工作原理</span><span data-lang="tw">運作原理</span><span data-lang="ja">しくみ</span><span data-lang="fr">Fonctionnement</span><span data-lang="de">So funktioniert’s</span></a></li><li><a href="#lm-specs"><span data-lang="en">Specs</span><span data-lang="zh">规格</span><span data-lang="tw">規格</span><span data-lang="ja">スペック</span><span data-lang="fr">Caractéristiques</span><span data-lang="de">Technische Daten</span></a></li><li><a href="#lm-process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a></li></ul>
-          <a class="lm-nav-cta" href="#lm-process"><span data-lang="en">See the process</span><span data-lang="zh">看制作过程</span><span data-lang="tw">看製作過程</span><span data-lang="ja">制作過程を見る</span><span data-lang="fr">Voir la démarche</span><span data-lang="de">Zum Prozess</span></a>
-          <button type="button" class="lm-nav-menu" aria-expanded="false" aria-controls="lmNavLinks"><span data-lang="en">Menu</span><span data-lang="zh">菜单</span><span data-lang="tw">選單</span><span data-lang="ja">メニュー</span><span data-lang="fr">Menu</span><span data-lang="de">Menü</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <nav class="lm-nav imm-nav" aria-label="LUMAIR">
+        <div class="lm-nav-in imm-in">
+          <!-- <a class="lm-nav-name" href="#lm-overview">LUMAIR</a> -->
+          <ul class="lm-nav-links imm-links" id="lmNavLinks"><li><a href="#lm-overview"><span data-lang="en">Overview</span><span data-lang="zh">概览</span><span data-lang="tw">概覽</span><span data-lang="ja">概要</span><span data-lang="fr">Aperçu</span><span data-lang="de">Überblick</span></a></li><li><a href="#lm-how"><span data-lang="en">How it works</span><span data-lang="zh">工作原理</span><span data-lang="tw">運作原理</span><span data-lang="ja">しくみ</span><span data-lang="fr">Fonctionnement</span><span data-lang="de">So funktioniert’s</span></a></li><li><a href="#lm-specs"><span data-lang="en">Specs</span><span data-lang="zh">规格</span><span data-lang="tw">規格</span><span data-lang="ja">スペック</span><span data-lang="fr">Caractéristiques</span><span data-lang="de">Technische Daten</span></a></li><li><a href="#lm-process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a></li></ul>
+          <!-- <a class="lm-nav-cta" href="#lm-process"><span data-lang="en">See the process</span><span data-lang="zh">看制作过程</span><span data-lang="tw">看製作過程</span><span data-lang="ja">制作過程を見る</span><span data-lang="fr">Voir la démarche</span><span data-lang="de">Zum Prozess</span></a> -->
+          <button type="button" class="lm-nav-menu imm-menu" aria-expanded="false" aria-controls="lmNavLinks"><span data-lang="en">Menu</span><span data-lang="zh">菜单</span><span data-lang="tw">選單</span><span data-lang="ja">メニュー</span><span data-lang="fr">Menu</span><span data-lang="de">Menü</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </nav>
       <section class="project-hero lm-hero" id="lm-overview" aria-labelledby="lmTitle">
@@ -1381,6 +1360,7 @@ if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)')
   var menu = nav && nav.querySelector('.lm-nav-menu');
   var links = nav ? [].slice.call(nav.querySelectorAll('.lm-nav-links a')) : [];
   function closeMenu() { if (nav) nav.classList.remove('is-open'); if (menu) menu.setAttribute('aria-expanded', 'false'); }
+  /* until December 2026 the bar came in once the hero had passed; assets/immersive.js decides now
   var ticking = false;
   function onScroll() {
     ticking = false;
@@ -1393,6 +1373,7 @@ if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)')
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   window.addEventListener('resize', onScroll);
   onScroll();
+  */
   if (menu) {
     menu.addEventListener('click', function () {
       var open = !nav.classList.contains('is-open');
@@ -1478,6 +1459,7 @@ if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)')
   box.querySelectorAll('.lm-rv, .lm-bands').forEach(function (el) { io.observe(el); });
 })();
 </script>
+<script src="../assets/immersive.js"></script>
 <script src="../assets/theme-fade.js"></script>
 <script src="../assets/autoplay.js"></script>
 </body>

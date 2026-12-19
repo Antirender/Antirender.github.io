@@ -1,0 +1,64 @@
+/* Immersive top for the product pages: LUMAIR, FluxMap, FareWind and MoodPeek (December 2026).
+   Until then the site header and a second bar stayed on screen all the time and pulled attention from the page.
+   1. The site header lies over the first screen with no fill and scrolls away with it.
+   2. Further down it stays out of sight. Moving the mouse, scrolling up by touch, or tabbing into it brings it back
+      for a moment (assets/immersive.js sets imm-away, imm-called, imm-show and imm-nav-on on <html>). It only
+      slides once it has been called back, so leaving the first screen shows no movement at the top.
+   3. The links to the parts of the page are small plain text beside the way back, on the first screen only.
+      Further down they unfold under the header while the pointer is up there or the keyboard is in them.
+   Only while the product version is shown: the previous version keeps the normal header. Loaded after the page's
+   own styles. On FareWind and LUMAIR the first screen is dark, so the top uses the dark palette there (3b). */
+:root{--imm-head:60px;--imm-row:44px}
+@media(max-width:640px){:root{--imm-head:76px}}
+.imm-nav{display:block}
+
+/* 1 */
+:root:has([data-version="latest"]:not([hidden])){scroll-padding-top:0}
+:root:has([data-version="latest"]:not([hidden])) .site-header{position:absolute;top:0;left:0;right:0;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent}
+:root:has([data-version="latest"]:not([hidden])):not(.imm-away) nav.primary a.active{background:transparent;color:var(--ink)}
+:root:has([data-version="latest"]:not([hidden])):not(.imm-away) .site-tools :is(select,.theme-toggle){background:transparent;border-color:transparent}
+:root:has([data-version="latest"]:not([hidden])):not(.imm-away) .site-tools :is(select,.theme-toggle):hover{border-color:var(--border);color:var(--ink)}
+:root:has([data-version="latest"]:not([hidden])) .wrap>.back{position:absolute;z-index:90;top:var(--imm-head);left:calc(max(0px,(100% - 1120px) / 2) + clamp(16px,4vw,40px));margin:0;padding:0;line-height:var(--imm-row);font-weight:500}
+[data-version="latest"] [id]{scroll-margin-top:112px}
+[data-version="latest"]>section[id]{scroll-margin-top:0}
+[data-version="latest"] .version-bar{top:0}
+
+/* 2 */
+:root.imm-away:has([data-version="latest"]:not([hidden])) .site-header{position:fixed;background:var(--header-bg);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transform:translateY(-100%);visibility:hidden}
+:root.imm-called.imm-away .site-header{transition:transform var(--dur-2) var(--ease),visibility 0s linear var(--dur-2)}
+:root.imm-away.imm-show:has([data-version="latest"]:not([hidden])) .site-header{transform:none;visibility:visible;border-bottom-color:var(--border);transition-delay:0s}
+:root.imm-away.imm-show.imm-nav-on:has([data-version="latest"]:not([hidden])) .site-header{border-bottom-color:transparent}
+
+/* 3 */
+.imm-nav{position:absolute;top:var(--imm-head);left:0;right:0;z-index:89;height:var(--imm-row);pointer-events:none}
+.imm-in{position:relative;max-width:1120px;height:100%;margin:0 auto;padding:0 clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:flex-end}
+.imm-links{list-style:none;display:flex;gap:1.5rem;margin:0;padding:0;pointer-events:auto}
+.imm-links a{display:block;font-size:.875rem;font-weight:500;line-height:var(--imm-row);color:var(--muted)}
+.imm-links a:hover{color:var(--ink);text-decoration:none}
+.imm-menu{appearance:none;-webkit-appearance:none;display:none;align-items:center;gap:.35rem;height:var(--imm-row);padding:0;border:0;background:none;color:var(--muted);font:inherit;font-size:.875rem;font-weight:500;cursor:pointer;pointer-events:auto}
+.imm-menu svg{transition:transform var(--dur-1) var(--ease)}
+.imm-menu[aria-expanded="true"] svg{transform:rotate(180deg)}
+.imm-nav :is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.imm-away .imm-nav{position:fixed;background:var(--header-bg);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);opacity:0;visibility:hidden;transform:translateY(-8px)}
+.imm-called.imm-away .imm-nav{transition:opacity var(--dur-2) var(--ease),transform var(--dur-2) var(--ease),visibility 0s linear var(--dur-2)}
+.imm-away.imm-show.imm-nav-on .imm-nav{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.imm-away .imm-links a[aria-current="true"]{color:var(--ink)}
+@media(max-width:760px){
+  .imm-menu{display:inline-flex}
+  .imm-links{display:none;position:absolute;top:100%;right:clamp(16px,4vw,40px);min-width:190px;padding:.4rem 1.1rem;flex-direction:column;gap:0;background:var(--bg);border:1px solid var(--border);border-radius:14px;box-shadow:0 14px 34px var(--shadow)}
+  .is-open>.imm-in>.imm-links{display:flex}
+  .imm-links a{font-size:1rem;color:var(--sub)}
+}
+
+/* 3b: the dark palette from css/tokens.css, for text over a dark first screen */
+:root:has(:is(.fw,.lm):not([hidden])):not(.imm-away) :is(.site-header,.back,.imm-nav){--bg:#14161f;--card:#1b2738;--ink:#fff;--sub:#dfe4ea;--muted:#c3ced3;--border:rgba(255,255,255,.3);--brand:#fff;--accent:#8fd8f5;--accent-ink:#fff;--accent-soft:rgba(255,255,255,.14);--shadow:rgba(0,0,0,.4)}
+:root:has(:is(.fw,.lm):not([hidden])):not(.imm-away) .lang-sel option{background:#1b2738;color:#fff}
+
+/* The first screens start at the very top now, so each leaves room for the two lines of text */
+.fw .fw-hero{padding-top:calc(var(--imm-head) + var(--imm-row) + clamp(28px,4vw,56px))}
+.mk .mk-hero{padding-top:calc(var(--imm-head) + var(--imm-row) + clamp(16px,2vw,28px))}
+.fm .fm-hero{padding-top:calc(var(--imm-head) + var(--imm-row) + clamp(20px,3.4vw,52px))}
+.lm .lm-hero{min-height:100svh}
+.lm .lm-hero::after{content:"";position:absolute;inset:0 0 auto;height:210px;background:linear-gradient(180deg,rgba(20,13,8,.86),rgba(20,13,8,.72) 55%,rgba(20,13,8,0));pointer-events:none}
+
+@media print{.imm-nav{display:none}}

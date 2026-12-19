@@ -88,28 +88,7 @@
     .fm-intro .ver-toggle{margin:0 0 .25rem}
     .fm-intro .cs-mode,.fm-intro .cs-read{margin:.6rem 0 0}
     @media(max-width:860px){.fm-intro .fm-in{grid-template-columns:1fr}}
-    /* Sub nav: a floating bar once the hero has scrolled away */
-    .fm-nav{position:fixed;left:0;right:0;top:calc(var(--fm-head,64px) + 8px);z-index:90;pointer-events:none;transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform var(--dur-2) var(--ease),opacity var(--dur-2) var(--ease),visibility 0s linear var(--dur-2)}
-    .fm-nav.is-on{transform:none;opacity:1;visibility:visible;transition:transform var(--dur-2) var(--ease),opacity var(--dur-2) var(--ease)}
-    .fm-nav-in{pointer-events:auto;position:relative;max-width:min(980px,calc(100% - 24px));height:52px;margin:0 auto;padding:0 .5rem 0 1.2rem;display:flex;align-items:center;gap:1rem;border-radius:999px;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border:1px solid var(--border);box-shadow:0 8px 28px var(--shadow)}
-    .fm-nav-name{font-family:var(--font-head);font-weight:800;font-size:1.05rem;color:var(--ink)}
-    .fm-nav-name:hover{text-decoration:none;color:var(--fm-blue)}
-    .fm-nav-links{list-style:none;display:flex;gap:.15rem;margin:0 auto;padding:0}
-    .fm-nav-links a{display:block;padding:.4rem .75rem;border-radius:999px;font-size:.9rem;font-weight:650;color:var(--muted)}
-    .fm-nav-links a:hover{color:var(--ink);text-decoration:none}
-    .fm-nav-links a[aria-current="true"]{color:var(--ink);background:var(--fm-grey)}
-    .fm-nav .fm-btn{padding:.45rem .95rem;font-size:.86rem;white-space:nowrap}
-    .fm-nav-menu{display:none;margin-left:auto;align-items:center;gap:.35rem;min-height:40px;padding:.35rem .8rem;border:1px solid var(--border);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit;font-size:.9rem;font-weight:650;cursor:pointer}
-    .fm-nav-menu svg{transition:transform var(--dur-1) var(--ease)}
-    .fm-nav-menu[aria-expanded="true"] svg{transform:rotate(180deg)}
-    .fm-nav a:focus-visible,.fm-nav-menu:focus-visible{outline:2px solid var(--fm-blue);outline-offset:2px}
-    @media(max-width:760px){
-      .fm-nav-menu{display:inline-flex}
-      .fm-nav .fm-btn{display:none}
-      .fm-nav-links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;margin:0;padding:.5rem;flex-direction:column;background:var(--bg);border:1px solid var(--border);border-radius:22px;box-shadow:0 12px 28px var(--shadow)}
-      .fm-nav.is-open .fm-nav-links{display:flex}
-      .fm-nav-links a{padding:.7rem .9rem;font-size:1rem}
-    }
+    /* The links to the parts of the page: assets/immersive.css */
     /* Highlights: a sideways reel of large cards */
     .fm-hl{padding:clamp(72px,10vw,140px) 0 clamp(56px,8vw,96px)}
     .fm-hl-head{display:flex;align-items:end;justify-content:space-between;gap:1rem}
@@ -230,6 +209,7 @@
     @media print{.fm-nav,.fm-reel-bar{display:none}.fm-fold-body{display:block!important}.fm-rv{opacity:1!important;transform:none!important}.fm-reel{flex-wrap:wrap}}
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "FluxMap", "description": "FluxMap is a live news heatmap: three news APIs, four linked views and a five-layer fallback that keeps the map working when a source fails.", "url": "https://antirender.github.io/work/fluxmap.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/fluxmap/og.jpg"}</script>
+  <link rel="stylesheet" href="../assets/immersive.css">
   <script src="../assets/motion.js"></script>
 </head>
 <body>
@@ -266,12 +246,12 @@
          then the whole process in folded groups. Every chapter of the case study below it is kept inside the groups.
          Page styles and script: fm- prefix. -->
     <div class="fm q-count" data-version="latest">
-      <nav class="fm-nav" aria-label="FluxMap" inert>
-        <div class="fm-nav-in">
-          <a class="fm-nav-name" href="#fm-overview">FluxMap</a>
-          <ul class="fm-nav-links" id="fmNavLinks"><li><a href="#fm-overview"><span data-lang="en">Overview</span><span data-lang="zh">概览</span><span data-lang="tw">概覽</span><span data-lang="ja">概要</span><span data-lang="fr">Aperçu</span><span data-lang="de">Überblick</span></a></li><li><a href="#fm-highlights"><span data-lang="en">Highlights</span><span data-lang="zh">亮点</span><span data-lang="tw">亮點</span><span data-lang="ja">ハイライト</span><span data-lang="fr">Points forts</span><span data-lang="de">Highlights</span></a></li><li><a href="#fm-specs"><span data-lang="en">Specs</span><span data-lang="zh">规格</span><span data-lang="tw">規格</span><span data-lang="ja">スペック</span><span data-lang="fr">Caractéristiques</span><span data-lang="de">Technische Daten</span></a></li><li><a href="#fm-process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a></li></ul>
-          <a class="fm-btn" href="https://fluxmap.vercel.app/explore" target="_blank" rel="noopener"><span data-lang="en">Open the live app ↗</span><span data-lang="zh">打开在线版 ↗</span><span data-lang="tw">開啟線上版 ↗</span><span data-lang="ja">ライブ版を開く ↗</span><span data-lang="fr">Ouvrir l’application ↗</span><span data-lang="de">Live-App öffnen ↗</span></a>
-          <button type="button" class="fm-nav-menu" aria-expanded="false" aria-controls="fmNavLinks"><span data-lang="en">Menu</span><span data-lang="zh">菜单</span><span data-lang="tw">選單</span><span data-lang="ja">メニュー</span><span data-lang="fr">Menu</span><span data-lang="de">Menü</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <nav class="fm-nav imm-nav" aria-label="FluxMap">
+        <div class="fm-nav-in imm-in">
+          <!-- <a class="fm-nav-name" href="#fm-overview">FluxMap</a> -->
+          <ul class="fm-nav-links imm-links" id="fmNavLinks"><li><a href="#fm-overview"><span data-lang="en">Overview</span><span data-lang="zh">概览</span><span data-lang="tw">概覽</span><span data-lang="ja">概要</span><span data-lang="fr">Aperçu</span><span data-lang="de">Überblick</span></a></li><li><a href="#fm-highlights"><span data-lang="en">Highlights</span><span data-lang="zh">亮点</span><span data-lang="tw">亮點</span><span data-lang="ja">ハイライト</span><span data-lang="fr">Points forts</span><span data-lang="de">Highlights</span></a></li><li><a href="#fm-specs"><span data-lang="en">Specs</span><span data-lang="zh">规格</span><span data-lang="tw">規格</span><span data-lang="ja">スペック</span><span data-lang="fr">Caractéristiques</span><span data-lang="de">Technische Daten</span></a></li><li><a href="#fm-process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a></li></ul>
+          <!-- <a class="fm-btn" href="https://fluxmap.vercel.app/explore" target="_blank" rel="noopener"><span data-lang="en">Open the live app ↗</span><span data-lang="zh">打开在线版 ↗</span><span data-lang="tw">開啟線上版 ↗</span><span data-lang="ja">ライブ版を開く ↗</span><span data-lang="fr">Ouvrir l’application ↗</span><span data-lang="de">Live-App öffnen ↗</span></a> -->
+          <button type="button" class="fm-nav-menu imm-menu" aria-expanded="false" aria-controls="fmNavLinks"><span data-lang="en">Menu</span><span data-lang="zh">菜单</span><span data-lang="tw">選單</span><span data-lang="ja">メニュー</span><span data-lang="fr">Menu</span><span data-lang="de">Menü</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </nav>
       <section class="project-hero fm-hero" id="fm-overview" aria-labelledby="fmTitle">
@@ -1147,6 +1127,7 @@
   var menu = nav && nav.querySelector('.fm-nav-menu');
   var links = nav ? [].slice.call(nav.querySelectorAll('.fm-nav-links a')) : [];
   function closeMenu() { if (nav) nav.classList.remove('is-open'); if (menu) menu.setAttribute('aria-expanded', 'false'); }
+  /* until December 2026 the bar came in once the hero had passed; assets/immersive.js decides now
   var ticking = false;
   function onScroll() {
     ticking = false;
@@ -1159,6 +1140,7 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   window.addEventListener('resize', onScroll);
   onScroll();
+  */
   if (menu) {
     menu.addEventListener('click', function () {
       var open = !nav.classList.contains('is-open');
@@ -1287,6 +1269,7 @@
   box.querySelectorAll('.fm-rv, .fm-hero-pic').forEach(function (el) { io.observe(el); });
 })();
 </script>
+<script src="../assets/immersive.js"></script>
 <script src="../assets/theme-fade.js"></script>
 </body>
 </html>

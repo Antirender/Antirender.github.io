@@ -160,28 +160,7 @@
     .mk-prose p{margin:0 0 .85rem;max-width:var(--measure);color:var(--sub)}
     .mk-prose li{color:var(--sub)}
     .mk-prose h4>[data-lang=zh],.mk-prose h4>[data-lang=tw],.mk-prose h4>[data-lang=ja]{word-break:keep-all;overflow-wrap:anywhere}
-    /* Sub bar: same surface as the page, a line under the part on screen */
-    .mk-sub{position:sticky;top:var(--mk-head,64px);z-index:80;background:var(--bg);border-bottom:1px solid var(--border);border-top:1px solid var(--border)}
-    .mk-sub-in{position:relative;max-width:var(--mk-max);height:52px;margin:0 auto;padding:0 var(--mk-pad);display:flex;align-items:center;gap:1.2rem}
-    .mk-sub-name{font-family:var(--font-head);font-weight:800;font-size:1.05rem;color:var(--ink);white-space:nowrap}
-    .mk-sub-name:hover{text-decoration:none;color:var(--mk-acc)}
-    .mk-sub-links{list-style:none;display:flex;gap:1.4rem;height:100%;margin:0 0 0 auto;padding:0}
-    .mk-sub-links li{display:flex}
-    .mk-sub-links a{display:flex;align-items:center;border-bottom:2px solid transparent;border-top:2px solid transparent;font-size:.92rem;font-weight:600;color:var(--sub)}
-    .mk-sub-links a:hover{color:var(--ink);text-decoration:none}
-    .mk-sub-links a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--mk-acc)}
-    .mk-sub .mk-btn{min-height:34px;padding:.35rem .95rem;font-size:.88rem;white-space:nowrap}
-    .mk-sub-menu{display:none;margin-left:auto;align-items:center;gap:.35rem;min-height:40px;padding:.35rem .85rem;border:1px solid var(--border);border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
-    .mk-sub-menu svg{transition:transform var(--dur-1) var(--ease)}
-    .mk-sub-menu[aria-expanded="true"] svg{transform:rotate(180deg)}
-    @media(max-width:860px){
-      .mk-sub-menu{display:inline-flex}
-      .mk-sub .mk-btn{display:none}
-      .mk-sub-links{display:none;position:absolute;top:100%;left:0;right:0;height:auto;margin:0;padding:.5rem var(--mk-pad) .9rem;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--border)}
-      .mk-sub.is-open .mk-sub-links{display:flex}
-      .mk-sub-links a{width:100%;padding:.75rem 0;font-size:1rem;border:0}
-      .mk-sub-links a[aria-current="true"]{color:var(--mk-acc)}
-    }
+    /* The links to the parts of the page: assets/immersive.css */
     /* Hero: centred words over the app's sky, then the calendar that works */
     .mk .mk-hero{display:block;margin:0;padding:clamp(32px,3.6vw,52px) 0 clamp(48px,7vw,96px);border:0;background:var(--mk-sky);color:var(--mk-ink);text-align:center}
     .mk .mk-hero h1{margin:0 0 .5rem;max-width:none;font-family:var(--font-head);font-weight:800;font-size:clamp(20px,1rem + .8vw,28px);line-height:1.2;color:var(--mk-ink)}
@@ -288,6 +267,7 @@
     @media print{.mk-sub{display:none}.mk-fold-body{display:block!important}.mk-rv{opacity:1!important;transform:none!important}}
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "MoodPeek Pro", "description": "MoodPeek Pro: one mood a day in one calendar, with the weekly report beside the week and settings that follow each person.", "url": "https://antirender.github.io/work/moodpeek.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/moodpeek/og.jpg"}</script>
+  <link rel="stylesheet" href="../assets/immersive.css">
   <script src="../assets/motion.js"></script>
 </head>
 <body>
@@ -325,12 +305,12 @@
          Every chapter of the case study below it is kept inside the groups. Page styles and script: mk- prefix.
          Pictures in moodpeek/product come from the project folder and the course deck, and show test accounts only. -->
     <div class="mk q-count" data-version="latest">
-      <nav class="mk-sub" aria-label="MoodPeek Pro">
-        <div class="mk-sub-in">
-          <a class="mk-sub-name" href="#mk-overview">MoodPeek Pro</a>
-          <ul class="mk-sub-links" id="mkSubLinks"><li><a href="#mk-overview"><span data-lang="en">Overview</span><span data-lang="zh">概览</span><span data-lang="tw">概覽</span><span data-lang="ja">概要</span><span data-lang="fr">Aperçu</span><span data-lang="de">Überblick</span></a></li><li><a href="#mk-features"><span data-lang="en">Features</span><span data-lang="zh">功能</span><span data-lang="tw">功能</span><span data-lang="ja">機能</span><span data-lang="fr">Fonctions</span><span data-lang="de">Funktionen</span></a></li><li><a href="#mk-how"><span data-lang="en">How it works</span><span data-lang="zh">工作方式</span><span data-lang="tw">運作方式</span><span data-lang="ja">しくみ</span><span data-lang="fr">Fonctionnement</span><span data-lang="de">So funktioniert es</span></a></li><li><a href="#mk-specs"><span data-lang="en">Specs</span><span data-lang="zh">规格</span><span data-lang="tw">規格</span><span data-lang="ja">スペック</span><span data-lang="fr">Caractéristiques</span><span data-lang="de">Technische Daten</span></a></li><li><a href="#mk-process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a></li></ul>
-          <a class="mk-btn" href="https://moodpeek-pro.vercel.app" target="_blank" rel="noopener"><span data-lang="en">Open the app</span><span data-lang="zh">打开应用</span><span data-lang="tw">打開應用</span><span data-lang="ja">アプリを開く</span><span data-lang="fr">Ouvrir l’app</span><span data-lang="de">App öffnen</span> ↗</a>
-          <button type="button" class="mk-sub-menu" aria-expanded="false" aria-controls="mkSubLinks"><span data-lang="en">Menu</span><span data-lang="zh">菜单</span><span data-lang="tw">選單</span><span data-lang="ja">メニュー</span><span data-lang="fr">Menu</span><span data-lang="de">Menü</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <nav class="mk-sub imm-nav" aria-label="MoodPeek Pro">
+        <div class="mk-sub-in imm-in">
+          <!-- <a class="mk-sub-name" href="#mk-overview">MoodPeek Pro</a> -->
+          <ul class="mk-sub-links imm-links" id="mkSubLinks"><li><a href="#mk-overview"><span data-lang="en">Overview</span><span data-lang="zh">概览</span><span data-lang="tw">概覽</span><span data-lang="ja">概要</span><span data-lang="fr">Aperçu</span><span data-lang="de">Überblick</span></a></li><li><a href="#mk-features"><span data-lang="en">Features</span><span data-lang="zh">功能</span><span data-lang="tw">功能</span><span data-lang="ja">機能</span><span data-lang="fr">Fonctions</span><span data-lang="de">Funktionen</span></a></li><li><a href="#mk-how"><span data-lang="en">How it works</span><span data-lang="zh">工作方式</span><span data-lang="tw">運作方式</span><span data-lang="ja">しくみ</span><span data-lang="fr">Fonctionnement</span><span data-lang="de">So funktioniert es</span></a></li><li><a href="#mk-specs"><span data-lang="en">Specs</span><span data-lang="zh">规格</span><span data-lang="tw">規格</span><span data-lang="ja">スペック</span><span data-lang="fr">Caractéristiques</span><span data-lang="de">Technische Daten</span></a></li><li><a href="#mk-process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a></li></ul>
+          <!-- <a class="mk-btn" href="https://moodpeek-pro.vercel.app" target="_blank" rel="noopener"><span data-lang="en">Open the app</span><span data-lang="zh">打开应用</span><span data-lang="tw">打開應用</span><span data-lang="ja">アプリを開く</span><span data-lang="fr">Ouvrir l’app</span><span data-lang="de">App öffnen</span> ↗</a> -->
+          <button type="button" class="mk-sub-menu imm-menu" aria-expanded="false" aria-controls="mkSubLinks"><span data-lang="en">Menu</span><span data-lang="zh">菜单</span><span data-lang="tw">選單</span><span data-lang="ja">メニュー</span><span data-lang="fr">Menu</span><span data-lang="de">Menü</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </nav>
       <section class="project-hero mk-hero" id="mk-overview" aria-labelledby="mkTitle">
@@ -1290,6 +1270,7 @@
   box.querySelectorAll('.mk-rv').forEach(function (el) { io.observe(el); });
 })();
 </script>
+<script src="../assets/immersive.js"></script>
 <script src="../assets/theme-fade.js"></script>
 </body>
 </html>
