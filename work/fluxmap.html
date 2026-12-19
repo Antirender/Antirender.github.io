@@ -48,7 +48,9 @@
        FluxMap app itself: #1769c2 on light (5.4:1 on white), #6cb4ff on dark. Motion: fade in and rise,
        the hero devices settle, numbers count up; all of it stops with reduced motion. Scoped to .fm. */
     body{overflow-x:clip}
-    .fm{margin-inline:calc(50% - var(--fm-vw,100vw) / 2);--fm-max:1180px;--fm-pad:clamp(20px,5vw,56px);--fm-blue:#1769c2;--fm-grey:#f5f5f7;--fm-tile:#fff;--fm-r:clamp(18px,2.2vw,28px);--c1:#6e3cc8;--c2:#b25000;--c3:#0a7d6e}
+    /* The way back lines up with the name in the header while this version is shown; the older version keeps the narrow column */
+    .wrap:has(>.fm:not([hidden]))>.back{margin-left:calc(50% - var(--fm-vw,100vw) / 2 + max(0px,(var(--fm-vw,100vw) - 1120px) / 2) + clamp(16px,4vw,40px));padding:.85rem 0}
+    .fm{margin-inline:calc(50% - var(--fm-vw,100vw) / 2);--fm-max:1120px/* was 1180px: the page now shares both edges with the site header */;--fm-pad:clamp(16px,4vw,40px)/* was clamp(20px,5vw,56px) */;--fm-blue:#1769c2;--fm-grey:#f5f5f7;--fm-tile:#fff;--fm-r:clamp(18px,2.2vw,28px);--c1:#6e3cc8;--c2:#b25000;--c3:#0a7d6e}
     :root[data-theme="dark"] .fm{--fm-blue:#6cb4ff;--fm-grey:#141416;--fm-tile:#1f1f23;--c1:#b59cff;--c2:#ffa25e;--c3:#4fd1bf}
     .fm [id]{scroll-margin-top:calc(var(--fm-head,64px) + 64px)}
     .fm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -77,7 +79,7 @@
     .fm-btn:hover{text-decoration:none;filter:brightness(1.08)}
     .fm-a{color:var(--fm-blue);font-size:1.02rem;font-weight:700}
     .fm-btn:focus-visible,.fm-a:focus-visible{outline:3px solid var(--fm-blue);outline-offset:3px}
-    .fm-hero-pic{max-width:1180px;margin:clamp(32px,5vw,64px) auto 0;padding:0 var(--fm-pad)}
+    .fm-hero-pic{max-width:var(--fm-max)/* was 1180px */;margin:clamp(32px,5vw,64px) auto 0;padding:0 var(--fm-pad)}
     .fm-hero-pic img{display:block;width:100%;height:auto;aspect-ratio:1181/843;border-radius:var(--fm-r);background:#e6e9f2}
     /* Under the hero: the key finding, the version switch and the reading mode */
     .fm-intro{padding:clamp(40px,6vw,72px) 0 clamp(28px,4vw,48px)}

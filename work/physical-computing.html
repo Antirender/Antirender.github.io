@@ -111,7 +111,9 @@
        Motion: fade in and rise 24px, numbers count up, colour bands open one after another. All of it
        stops with reduced motion. Everything here is scoped to .lm, so the previous version is untouched. */
     body{overflow-x:clip}
-    .lm{margin-inline:calc(50% - var(--lm-vw,100vw) / 2);--amber:#8a5a24;--lm-max:1200px;--lm-pad:clamp(20px,5vw,56px)}
+    /* The way back lines up with the name in the header while this version is shown; the older version keeps the narrow column */
+    .wrap:has(>.lm:not([hidden]))>.back{margin-left:calc(50% - var(--lm-vw,100vw) / 2 + max(0px,(var(--lm-vw,100vw) - 1120px) / 2) + clamp(16px,4vw,40px));padding:.85rem 0}
+    .lm{margin-inline:calc(50% - var(--lm-vw,100vw) / 2);--amber:#8a5a24;--lm-max:1120px/* was 1200px: the page now shares both edges with the site header */;--lm-pad:clamp(16px,4vw,40px)/* was clamp(20px,5vw,56px) */}
     :root[data-theme="dark"] .lm{--amber:#e0a868}
     .lm [id]{scroll-margin-top:calc(var(--lm-head,64px) + 64px)}
     .lm-in{max-width:var(--lm-max);margin:0 auto;padding:0 var(--lm-pad)}

@@ -50,7 +50,9 @@
        the project's own. Indigo comes from the FareWind app: #4f46e5 on light (6.3:1 with white), #a5b4fc on dark.
        Motion: fade in and rise, numbers count up; all of it stops with reduced motion. Scoped to .fw. */
     body{overflow-x:clip}
-    .fw{margin-inline:calc(50% - var(--fw-vw,100vw) / 2);--fw-max:1200px;--fw-pad:clamp(20px,5vw,56px);--fw-acc:#4f46e5;--fw-tint:#eef0fd;--fw-grey:#f5f6f8;--fw-tile:#fff;--fw-ink-d:#f4f5f8;--fw-r:14px;--fw-dark:#0c0e14;--fw-dark2:#161821}
+    /* The way back lines up with the name in the header while this version is shown; the older version keeps the narrow column */
+    .wrap:has(>.fw:not([hidden]))>.back{margin-left:calc(50% - var(--fw-vw,100vw) / 2 + max(0px,(var(--fw-vw,100vw) - 1120px) / 2) + clamp(16px,4vw,40px));padding:.85rem 0}
+    .fw{margin-inline:calc(50% - var(--fw-vw,100vw) / 2);--fw-max:1120px/* was 1200px: the sub bar now shares both edges with the site header */;--fw-pad:clamp(16px,4vw,40px)/* was clamp(20px,5vw,56px) */;--fw-acc:#4f46e5;--fw-tint:#eef0fd;--fw-grey:#f5f6f8;--fw-tile:#fff;--fw-ink-d:#f4f5f8;--fw-r:14px;--fw-dark:#0c0e14;--fw-dark2:#161821}
     :root[data-theme="dark"] .fw{--fw-acc:#a5b4fc;--fw-tint:#1a1c2e;--fw-grey:#121318;--fw-tile:#1c1d24}
     .fw [id]{scroll-margin-top:calc(var(--fw-head,64px) + 72px)}
     .fw-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
