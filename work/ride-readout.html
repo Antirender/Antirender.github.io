@@ -25,6 +25,27 @@
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/effects.css">
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Page palette (December 2026): the Blender theme SaintDiana_v3, on this page only. Every colour is taken from
+       the theme file: cream canvas, coral and rose, brown rose, and its blue for the keyboard focus ring.
+       The coral #ef7185 is too light for small text on cream (2.5:1), so links use the theme's deep rose #a9294e (5.8:1).
+       Until then the page used the site palette in css/tokens.css; delete this block to go back to it. */
+    :root{
+      --bg:#f7ece6;--card:#fff4ed;--ink:#431b19;--sub:#6f323c;--muted:#935e54;--border:#f1aab5;
+      --accent:#a9294e;--accent-ink:#6f323c;--accent-soft:#f1aab5;--accent-2:#325b8b;--accent-3:#ef7185;
+      --brand:#6f323c;--accent-fill:#bc5466;--accent-fill-hover:#6f323c;--on-accent:#fff;--on-accent-hover:#fff;--on-blue:#fff;
+      --header-bg:rgba(241,170,181,.92);--shadow:rgba(111,50,60,.14);--cover-bg:#ffe8db;--focus:#325b8b;
+    }
+    :root[data-theme="dark"]{
+      --bg:#3a3232;--card:#483c3c;--ink:#f7ece6;--sub:#e5dad5;--muted:#dbaca3;--border:#6f323c;
+      --accent:#f1aab5;--accent-ink:#ffcdbd;--accent-soft:#6f323c;--accent-2:#79ade5;--accent-3:#ef7185;
+      --brand:#f1aab5;--accent-fill:#ef7185;--accent-fill-hover:#f1aab5;--on-accent:#431b19;--on-accent-hover:#431b19;--on-blue:#431b19;
+      --header-bg:rgba(111,50,60,.92);--shadow:rgba(0,0,0,.4);--cover-bg:#6f323c;--focus:#6ba6e6;
+    }
+    /* the header is a pink bar, as in the theme, so its small text and current page pill need their own steps */
+    .site-header{--muted:#6f323c;--accent-soft:#fff4ed;--border:#ef7185}
+    :root[data-theme="dark"] .site-header{--muted:#e5dad5;--accent-soft:#bc5466;--accent-ink:#fff;--border:#bc5466}
+  </style>
   <!-- Language rules: moved to style.css in December 2026 -->
   <!-- Chapter pieces shared by the case studies: moved to style.css in December 2026 -->
   <!-- Cover and video frames: moved to style.css in December 2026 -->
