@@ -251,8 +251,10 @@
     @media(max-width:640px){.lm-stats{grid-template-columns:1fr}}
     /* motion: only with JS and without reduced motion */
     @media(prefers-reduced-motion:no-preference){
+      /* until December 2026 every block faded in and rose 24px:
       .lm-js .lm-rv{opacity:0;transform:translateY(24px);transition:opacity var(--dur-3) var(--ease),transform var(--dur-3) var(--ease)}
       .lm-js .lm-rv.is-in{opacity:1;transform:none}
+      */
       .lm-js .lm-band{clip-path:inset(0 100% 0 0);transition:clip-path .9s var(--ease)}
       .lm-js .lm-bands.is-in .lm-band{clip-path:inset(0 0 0 0)}
       .lm-js .lm-bands.is-in .lm-band:nth-child(2){transition-delay:.12s}
@@ -263,6 +265,7 @@
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "LUMAIR", "description": "LUMAIR: an ambient lamp that turns indoor temperature and humidity into one calm colour, housed in a 3D-printed staircase scene with a phone app for detail.", "url": "https://antirender.github.io/work/physical-computing.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/physical-computing/og.jpg"}</script>
   <link rel="stylesheet" href="../assets/immersive.css">
+  <link rel="stylesheet" href="physical-computing/lumair/lamp.css">
   <script src="../assets/motion.js"></script>
 </head>
 <body>
@@ -294,8 +297,9 @@
   <div class="wrap" id="main-content" role="main">
     <a class="back" href="../work.html" data-i18n="work.back">&larr; All work</a>
 
-    <!-- Latest version (December 2026): LUMAIR as a product page. Hero, three ideas (sense, decide, show),
-         numbers, colour tiers, where it lives, six parts, a spec table, then the whole process in folded groups.
+    <!-- Latest version (December 2026): LUMAIR as a product page. The first screen is the finished lamp, which a visitor
+         can work, then the sketch it runs (physical-computing/lumair/lamp.js), where it lives, six parts, a spec table,
+         then the whole process in folded groups.
          Every chapter of the case study below it is kept inside the groups. Page styles and script: lm- prefix. -->
     <div class="lm q-count" data-version="latest">
       <nav class="lm-nav imm-nav" aria-label="LUMAIR">
@@ -306,7 +310,30 @@
           <button type="button" class="lm-nav-menu imm-menu" aria-expanded="false" aria-controls="lmNavLinks"><span data-lang="en">Menu</span><span data-lang="zh">菜单</span><span data-lang="tw">選單</span><span data-lang="ja">メニュー</span><span data-lang="fr">Menu</span><span data-lang="de">Menü</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </nav>
-      <section class="project-hero lm-hero" id="lm-overview" aria-labelledby="lmTitle">
+      <section class="project-hero lm-hero lw-hero" id="lm-overview" aria-labelledby="lmTitle" data-base="physical-computing/lumair/">
+        <div class="lw-box">
+          <div class="lw-pic"><img src="physical-computing/lumair/lamp-still.webp" width="1920" height="1000" fetchpriority="high" decoding="async" alt="The finished LUMAIR lamp on a desk in the evening, glowing green, with its touch switch, temperature sensor and light sensor in view" data-alt-zh="夜晚桌面上的 LUMAIR 成品灯，亮着绿光，能看到触摸开关、温湿度传感器和光线传感器" data-alt-tw="夜晚桌面上的 LUMAIR 成品燈，亮著綠光，能看到觸控開關、溫濕度感測器和光線感測器" data-alt-ja="夜の机に置かれた完成品の LUMAIR。緑に光り、タッチスイッチ、温湿度センサー、光センサーが見える" data-alt-fr="La lampe LUMAIR terminée, le soir sur un bureau, éclairée en vert, avec son interrupteur tactile et ses deux capteurs" data-alt-de="Die fertige Lampe LUMAIR abends auf einem Tisch, grün leuchtend, mit Touch-Schalter, Temperatursensor und Lichtsensor"><canvas aria-hidden="true"></canvas></div>
+          <i class="lw-heat" aria-hidden="true"></i>
+          <button type="button" class="lw-spot" data-part="switch" tabindex="-1" aria-hidden="true"></button>
+          <button type="button" class="lw-spot" data-part="light" data-hold tabindex="-1" aria-hidden="true"></button>
+          <button type="button" class="lw-spot is-next" data-part="heat" data-hold tabindex="-1" aria-hidden="true"></button>
+        </div>
+        <div class="lw-side">
+          <h1 id="lmTitle">LUMAIR</h1>
+          <p class="lw-pos"><span data-lang="en">A lamp that shows how comfortable a room is, in one colour.</span><span data-lang="zh">一盏灯，用一种颜色告诉你房间舒不舒服。</span><span data-lang="tw">一盞燈，用一種顏色告訴你房間舒不舒服。</span><span data-lang="ja">部屋の快適さを、ひとつの色で伝えるランプ。</span><span data-lang="fr">Une lampe qui dit en une couleur si la pièce est confortable.</span><span data-lang="de">Eine Lampe, die in einer Farbe zeigt, wie angenehm ein Raum ist.</span></p>
+          <p class="lw-say" aria-live="polite"><i aria-hidden="true"></i><span><span data-lang="en">Green: the room is comfortable.</span><span data-lang="zh">绿色：房间很舒服。</span><span data-lang="tw">綠色：房間很舒服。</span><span data-lang="ja">緑：部屋は快適です。</span><span data-lang="fr">Vert : la pièce est confortable.</span><span data-lang="de">Grün: Der Raum ist angenehm.</span></span></p>
+          <ul class="lw-rows">
+            <li><button type="button" class="lw-row" data-part="switch"><span><span data-lang="en">Touch switch</span><span data-lang="zh">触摸开关</span><span data-lang="tw">觸控開關</span><span data-lang="ja">タッチスイッチ</span><span data-lang="fr">Interrupteur tactile</span><span data-lang="de">Touch-Schalter</span></span><output><span data-lang="en">on</span><span data-lang="zh">开</span><span data-lang="tw">開</span><span data-lang="ja">オン</span><span data-lang="fr">allumée</span><span data-lang="de">an</span></output></button></li>
+            <li><button type="button" class="lw-row" data-part="heat" data-hold><span><span data-lang="en">Temperature sensor</span><span data-lang="zh">温度传感器</span><span data-lang="tw">溫度感測器</span><span data-lang="ja">温度センサー</span><span data-lang="fr">Capteur de température</span><span data-lang="de">Temperatursensor</span> <small><span data-lang="en">hold to warm it</span><span data-lang="zh">按住加热</span><span data-lang="tw">按住加熱</span><span data-lang="ja">長押しで温める</span><span data-lang="fr">maintenir pour chauffer</span><span data-lang="de">halten zum Wärmen</span></small></span><output>22.0 °C</output></button></li>
+            <li><button type="button" class="lw-row" data-part="light" data-hold><span><span data-lang="en">Light sensor</span><span data-lang="zh">光线传感器</span><span data-lang="tw">光線感測器</span><span data-lang="ja">光センサー</span><span data-lang="fr">Capteur de lumière</span><span data-lang="de">Lichtsensor</span> <small><span data-lang="en">hold to cover it</span><span data-lang="zh">按住盖上</span><span data-lang="tw">按住蓋上</span><span data-lang="ja">長押しで覆う</span><span data-lang="fr">maintenir pour couvrir</span><span data-lang="de">halten zum Abdecken</span></small></span><output><span data-lang="en">dark</span><span data-lang="zh">暗</span><span data-lang="tw">暗</span><span data-lang="ja">暗い</span><span data-lang="fr">sombre</span><span data-lang="de">dunkel</span></output></button></li>
+            <li><button type="button" class="lw-row" data-part="window"><span><span data-lang="en">Window</span><span data-lang="zh">窗户</span><span data-lang="tw">窗戶</span><span data-lang="ja">まど</span><span data-lang="fr">Fenêtre</span><span data-lang="de">Fenster</span></span><output><span data-lang="en">shut</span><span data-lang="zh">关着</span><span data-lang="tw">關著</span><span data-lang="ja">閉</span><span data-lang="fr">fermée</span><span data-lang="de">zu</span></output></button></li>
+            <li><button type="button" class="lw-row" data-part="lights"><span><span data-lang="en">Room lights</span><span data-lang="zh">房间的灯</span><span data-lang="tw">房間的燈</span><span data-lang="ja">部屋の照明</span><span data-lang="fr">Éclairage de la pièce</span><span data-lang="de">Raumlicht</span></span><output><span data-lang="en">off</span><span data-lang="zh">关</span><span data-lang="tw">關</span><span data-lang="ja">オフ</span><span data-lang="fr">éteint</span><span data-lang="de">aus</span></output></button></li>
+          </ul>
+          <p class="lw-note"><span data-lang="en">The picture comes from a video of the finished lamp. The parts on it work too. The temperature is simulated; the colour follows the lamp’s own code.</span><span data-lang="zh">画面取自成品灯的实拍视频，画面上的零件也可以直接点。温度是模拟的，颜色按灯里的代码变化。</span><span data-lang="tw">畫面取自成品燈的實拍影片，畫面上的零件也可以直接點。溫度是模擬的，顏色按燈裡的程式碼變化。</span><span data-lang="ja">画像は完成したランプの動画から作りました。写っている部品にも触れられます。温度はシミュレーションで、色はランプのコードどおりに変わります。</span><span data-lang="fr">L’image vient d’une vidéo de la lampe terminée, et les pièces y réagissent aussi. La température est simulée ; la couleur suit le code de la lampe.</span><span data-lang="de">Das Bild stammt aus einem Video der fertigen Lampe, auch die Teile darauf reagieren. Die Temperatur ist simuliert, die Farbe folgt dem Code der Lampe.</span></p>
+        </div>
+      </section>
+      <!-- Until December 2026 the first screen was an AI-generated scene with a person reading:
+<section class="project-hero lm-hero" id="lm-overview" aria-labelledby="lmTitle">
         <img class="lm-hero-img" src="physical-computing/lumair/hero-1480.webp" srcset="physical-computing/lumair/hero-960.webp 960w, physical-computing/lumair/hero-1480.webp 1480w" sizes="(max-width: 760px) 100vw, 70vw" width="1480" height="1150" fetchpriority="high" decoding="async" alt="AI-generated scene: an older person reads in a warm living room while LUMAIR glows on the side table" data-alt-zh="AI 生成的场景：一位老人在暖色调的客厅里看书，LUMAIR 在边桌上发光" data-alt-tw="AI 生成的場景：一位長者在暖色調的客廳裡看書，LUMAIR 在邊桌上發光" data-alt-ja="AI で生成した情景：暖かな居間で本を読む高齢の人と、サイドテーブルで光る LUMAIR" data-alt-fr="Scène générée par IA : une personne âgée lit dans un salon chaleureux, LUMAIR allumée sur la table d’appoint" data-alt-de="Mit KI erzeugte Szene: Eine ältere Person liest in einem warmen Wohnzimmer, LUMAIR leuchtet auf dem Beistelltisch">
         <div class="lm-hero-text">
           <p class="lm-eyebrow"><span data-lang="en">Physical computing · 2025</span><span data-lang="zh">物理计算 · 2025</span><span data-lang="tw">實體運算 · 2025</span><span data-lang="ja">フィジカルコンピューティング · 2025</span><span data-lang="fr">Informatique physique · 2025</span><span data-lang="de">Physical Computing · 2025</span></p>
@@ -315,6 +342,7 @@
           <p class="lm-pos"><span data-lang="en">An ambient lamp that turns room comfort into one colour</span><span data-lang="zh">一盏把房间舒适度变成一种颜色的氛围灯</span><span data-lang="tw">一盞把房間舒適度變成一種顏色的氛圍燈</span><span data-lang="ja">部屋の快適さを 1 色で伝えるアンビエントランプ</span><span data-lang="fr">Une lampe d’ambiance qui traduit le confort d’une pièce en une seule couleur</span><span data-lang="de">Eine Stimmungslampe, die das Raumklima in eine einzige Farbe übersetzt</span></p>
         </div>
       </section>
+      -->
       <div class="lm-light lm-intro">
         <div class="lm-in">
           <p class="cs-take"><span class="cs-take-l"><span data-lang="en">What feedback changed</span><span data-lang="zh">反馈带来的改变</span><span data-lang="tw">回饋帶來的改變</span><span data-lang="ja">フィードバックで変わったこと</span><span data-lang="fr">Ce que les retours ont changé</span><span data-lang="de">Was die Rückmeldungen änderten</span></span>
@@ -326,7 +354,36 @@
           </div>
         </div>
       </div>
-      <section class="lm-light lm-feat" id="lm-how" aria-labelledby="lmT1">
+      <section class="lm-dark lw-bench" id="lm-how" aria-labelledby="lwT">
+        <div class="lm-in">
+          <h2 id="lwT"><span data-lang="en">It waits a little before it changes colour</span><span data-lang="zh">换颜色之前，它会先等一等</span><span data-lang="tw">換顏色之前，它會先等一等</span><span data-lang="ja">色を変える前に、少し待つ</span><span data-lang="fr">Elle attend un peu avant de changer de couleur</span><span data-lang="de">Sie wartet kurz, bevor sie die Farbe wechselt</span></h2>
+          <p class="lw-lede"><span data-lang="en">A sensor reading jumps by a few tenths of a degree even in a still room. So the lamp changes only once a reading is 0.7 °C past a limit. This is that part of its code, running on this page. Drag the dotted numbers.</span><span data-lang="zh">房间温度没有变，传感器的读数也会上下跳零点几度。所以读数要越过界线 0.7 °C，灯才换颜色。下面就是灯里的这段代码，正在这个页面上运行。带虚线的数字可以左右拖动。</span><span data-lang="tw">房間溫度沒有變，感測器的讀數也會上下跳零點幾度。所以讀數要越過界線 0.7 °C，燈才換顏色。下面就是燈裡的這段程式碼，正在這個頁面上執行。帶虛線的數字可以左右拖動。</span><span data-lang="ja">室温が同じでも、センサーの値は小数点以下で揺れます。そこでランプは、値が境界を 0.7 °C 超えてから色を変えます。これはその部分のコードで、このページで動いています。点線の数字は左右にドラッグできます。</span><span data-lang="fr">Même dans une pièce stable, la mesure varie de quelques dixièmes. La lampe ne change donc qu’à 0,7 °C au-delà d’une limite. Voici cette partie de son code, exécutée sur cette page. Faites glisser les nombres en pointillé.</span><span data-lang="de">Auch in einem ruhigen Raum schwankt der Messwert um einige Zehntel. Deshalb wechselt die Lampe erst 0,7 °C hinter einer Grenze. Dieser Teil ihres Codes läuft hier auf der Seite. Die gepunkteten Zahlen lassen sich ziehen.</span></p>
+          <div class="lw-grid">
+            <div class="lw-code" translate="no">
+              <header>sketch_nov5a.ino</header>
+              <div class="lw-ln"><span aria-hidden="true">17</span><code><span class="k">const float</span> T_BLUE_MAX = <span class="lw-num" role="slider" tabindex="0" data-k="B" aria-label="T_BLUE_MAX"></span>;</code></div>
+              <div class="lw-ln"><span aria-hidden="true">18</span><code><span class="k">const float</span> T_GREEN_MAX = <span class="lw-num" role="slider" tabindex="0" data-k="G" aria-label="T_GREEN_MAX"></span>;</code></div>
+              <div class="lw-ln"><span aria-hidden="true">19</span><code><span class="k">const float</span> T_YELL_MAX = <span class="lw-num" role="slider" tabindex="0" data-k="Y" aria-label="T_YELL_MAX"></span>;</code></div>
+              <div class="lw-ln"><span aria-hidden="true">20</span><code><span class="k">const float</span> HYS = <span class="lw-num" role="slider" tabindex="0" data-k="H" aria-label="HYS"></span>;</code></div>
+              <div class="lw-ln"><span aria-hidden="true">⋯</span><code></code></div>
+              <div class="lw-ln"><span aria-hidden="true">32</span><code><span class="t">Tier</span> computeTier(<span class="k">float</span> t){</code></div>
+              <div class="lw-ln"><span aria-hidden="true">34</span><code style="--in:1"><span class="k">switch</span> (lastTier){</code></div>
+              <div class="lw-lines"></div>
+            </div>
+            <div class="lw-view">
+              <button type="button" class="lw-mini" aria-label="LUMAIR"><canvas aria-hidden="true"></canvas></button>
+              <div>
+                <p class="lw-count"><b>0</b><span data-lang="en">colour changes in the last minute</span><span data-lang="zh">次变色，在最近一分钟里</span><span data-lang="tw">次變色，在最近一分鐘裡</span><span data-lang="ja">回、この 1 分間に色が変化</span><span data-lang="fr">changements de couleur en une minute</span><span data-lang="de">Farbwechsel in der letzten Minute</span></p>
+                <p class="lw-room"><span><span data-lang="en">Room</span><span data-lang="zh">室温</span><span data-lang="tw">室溫</span><span data-lang="ja">室温</span><span data-lang="fr">Pièce</span><span data-lang="de">Raum</span> <span class="lw-num" role="slider" tabindex="0" data-k="R" aria-label="Room temperature"></span> °C</span> <span>HYS <span class="lw-num" role="slider" tabindex="0" data-k="H" aria-label="HYS"></span> °C</span></p>
+              </div>
+              <figure class="lw-plot"><svg role="img" aria-label="Temperature readings of the last minute, with the colour the lamp chose for each"></svg><figcaption><span data-lang="en">Each dot is one reading. The shaded band is where the lamp waits.</span><span data-lang="zh">每个点是一次读数。灯在阴影这一段里等待。</span><span data-lang="tw">每個點是一次讀數。燈在陰影這一段裡等待。</span><span data-lang="ja">点は 1 回の測定。影の帯の中では、ランプは待ちます。</span><span data-lang="fr">Chaque point est une mesure. Dans la bande ombrée, la lampe attend.</span><span data-lang="de">Jeder Punkt ist eine Messung. Im schattierten Band wartet die Lampe.</span></figcaption></figure>
+              <div class="lw-try"><button type="button" data-do="edge"><span data-lang="en">Put the room at 26 °C</span><span data-lang="zh">把室温放到 26 °C</span><span data-lang="tw">把室溫放到 26 °C</span><span data-lang="ja">室温を 26 °C にする</span><span data-lang="fr">Mettre la pièce à 26 °C</span><span data-lang="de">Raum auf 26 °C stellen</span></button><span><span data-lang="en">then drag HYS down to 0.</span><span data-lang="zh">再把 HYS 拖到 0 看看。</span><span data-lang="tw">再把 HYS 拖到 0 看看。</span><span data-lang="ja">次に HYS を 0 まで下げてみてください。</span><span data-lang="fr">puis descendez HYS à 0.</span><span data-lang="de">dann HYS auf 0 ziehen.</span></span><button type="button" data-do="reset"><span data-lang="en">Reset</span><span data-lang="zh">复原</span><span data-lang="tw">復原</span><span data-lang="ja">元に戻す</span><span data-lang="fr">Réinitialiser</span><span data-lang="de">Zurücksetzen</span></button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Until December 2026: three one word screens, the numbers, the four colour bands and the four steps. The lamp on the first screen and the running sketch now show all of it:
+<section class="lm-light lm-feat" id="lm-how" aria-labelledby="lmT1">
         <div class="lm-in lm-rv">
           <p class="lm-kick">01 / 03</p>
           <h2 class="lm-t" id="lmT1"><span data-lang="en">Sense</span><span data-lang="zh">感知</span><span data-lang="tw">感知</span><span data-lang="ja">感じる</span><span data-lang="fr">Capter</span><span data-lang="de">Erfassen</span></h2>
@@ -404,6 +461,7 @@
           </ol>
         </div>
       </section>
+      -->
       <section class="lm-light lm-home" aria-labelledby="lmHome">
         <div class="lm-in">
           <div class="lm-rv">
@@ -1460,6 +1518,7 @@ if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)')
 })();
 </script>
 <script src="../assets/immersive.js"></script>
+<script src="physical-computing/lumair/lamp.js"></script>
 <script src="../assets/theme-fade.js"></script>
 <script src="../assets/autoplay.js"></script>
 </body>
