@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Bilibili Channel Data | Yiyang Zhang</title>
+  <script>/* the saved language is set on <html> before the first paint: case pages show it at once, pages translated by script switch their text when it runs (December 2026) */(function(){try{var l=localStorage.getItem('siteLang');if(!l){var L=navigator.languages||[navigator.language||''];for(var i=0;i<L.length&&!l;i++){var s=(L[i]||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(s))l='zh-TW';else if(s.indexOf('zh')===0)l='zh-CN';else if(/^(en|ja|fr|de)/.test(s))l=s.slice(0,2);}}if(l&&/^(en|zh-CN|zh-TW|ja|fr|de)$/.test(l))document.documentElement.setAttribute('lang',{'zh-CN':'zh-Hans','zh-TW':'zh-Hant'}[l]||l);}catch(_){}})();</script>
+  <meta name="description" content="Seven exports from one Bilibili channel, joined into one timeline: a single week in July 2025 brought half of six months of views, and what stayed afterwards."/>
+  <link rel="canonical" href="https://antirender.github.io/work/bilibili-data.html"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:site_name" content="Yiyang Zhang"/>
+  <meta property="og:title" content="Bilibili Channel Data | Yiyang Zhang"/>
+  <meta property="og:description" content="Seven exports from one Bilibili channel, joined into one timeline: a single week in July 2025 brought half of six months of views, and what stayed afterwards."/>
+  <meta property="og:url" content="https://antirender.github.io/work/bilibili-data.html"/>
+  <meta property="og:image" content="https://antirender.github.io/work/bilibili-data/og.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="../favicon.ico"/>
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png"/>
+  <link rel="preload" href="../assets/fonts/nunito/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/metrophobic/metrophobic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/inter/inter.css">
+  <link rel="stylesheet" href="../assets/fonts/type.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/effects.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Channel data (December 2026): a data page in the same frame as the product pages. One finding, one chart per part.
+       Blue marks the point of each chart, grey is context. Charts are drawn by the script at the end of the page,
+       from numbers joined and checked against each other (see "How the numbers were read"). Scoped to .bd. */
+    body{overflow-x:clip}
+    .bd{margin-inline:calc(50% - var(--bd-vw,100vw) / 2);--bd-max:1120px;--bd-pad:clamp(16px,4vw,40px);--bd-r:clamp(16px,2vw,24px);--bd-ctx:#7d8f9b;--bd-tile:#fff;--bd-grid:#d9e6e9}
+    :root[data-theme="dark"] .bd{--bd-ctx:#6c7f91;--bd-tile:#162131;--bd-grid:#2a384b}
+    .bd-in{max-width:var(--bd-max);margin:0 auto;padding:0 var(--bd-pad)}
+    .bd .bd-hero{display:block;margin:0;padding:calc(var(--imm-head) + var(--imm-row) + clamp(20px,3.4vw,52px)) 0 clamp(40px,6vw,80px);border:0;background:var(--bg);text-align:center}
+    .bd .bd-hero h1{font-family:var(--font-head);font-weight:800;font-size:clamp(20px,1rem + .8vw,28px);line-height:1.2;margin:0 0 .6rem;max-width:none;color:var(--ink)}
+    .bd .bd-big{font-family:var(--font-head);font-weight:800;font-size:clamp(34px,5.6vw,76px);line-height:1.08;letter-spacing:-.02em;margin:0 auto;max-width:17ch;color:var(--ink);text-wrap:balance}
+    .bd-big>[data-lang=zh],.bd-big>[data-lang=tw],.bd-big>[data-lang=ja],.bd-t>[data-lang=zh],.bd-t>[data-lang=tw],.bd-t>[data-lang=ja]{word-break:keep-all;overflow-wrap:anywhere}
+    .bd .bd-tag{margin:1rem auto 0;max-width:40em;font-size:clamp(17px,1rem + .4vw,22px);line-height:1.5;color:var(--sub)}
+    .bd-sec{padding:clamp(64px,8vw,112px) 0}
+    .bd-grey{background:var(--card)}
+    .bd-head{margin:0 0 clamp(28px,4vw,48px);max-width:760px}
+    .bd-t{font-family:var(--font-head);font-weight:700;font-size:clamp(28px,3.4vw,44px);line-height:1.15;letter-spacing:-.01em;margin:0;color:var(--ink)}
+    .bd-p{margin:.9rem 0 0;font-size:clamp(16px,1rem + .15vw,18px);line-height:1.6;color:var(--sub);max-width:44em}
+    /* cards */
+    .bd-card{margin:0;padding:clamp(16px,2.4vw,30px);border-radius:var(--bd-r);background:var(--bd-tile);border:1px solid var(--border);text-align:left}
+    .bd-hero .bd-card{margin-top:clamp(28px,4vw,52px)}
+    .bd-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;margin:0 0 1rem}
+    .bd-ct{margin:0;font-family:var(--font-head);font-size:1.05rem;font-weight:700;line-height:1.35;color:var(--ink)}
+    .bd-ct small{display:block;font-family:var(--font-body);font-size:.88rem;font-weight:400;color:var(--muted)}
+    .bd-seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;background:var(--card)}
+    .bd-seg button{appearance:none;-webkit-appearance:none;min-height:36px;padding:.35rem .9rem;border:0;border-radius:9px;background:none;color:var(--muted);font:inherit;font-family:var(--font-head);font-size:.9rem;font-weight:650;cursor:pointer}
+    .bd-seg button:hover{color:var(--ink)}
+    .bd-seg button[aria-pressed="true"]{background:var(--bd-tile);color:var(--ink);box-shadow:0 1px 3px var(--shadow),0 0 0 1px var(--border)}
+    .bd :is(a,button,.bd-plot):focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:9px}
+    @media(pointer:coarse){.bd-seg button{min-height:44px}}
+    .bd-say{margin:0 0 1rem;font-size:1rem;line-height:1.55;color:var(--sub)}
+    .bd-note{margin:.9rem 0 0;font-size:.88rem;line-height:1.55;color:var(--muted)}
+    /* plots */
+    .bd-plot{position:relative;touch-action:pan-y}
+    .bd-plot svg{display:block;width:100%;height:auto;overflow:visible}
+    .bd-plot text{font-family:var(--font-body);font-size:13px;fill:var(--muted);font-variant-numeric:tabular-nums}
+    .bd-plot text.bd-an{fill:var(--ink);font-family:var(--font-head);font-weight:700;font-size:15px}
+    .bd-gl{stroke:var(--bd-grid);stroke-width:1}
+    .bd-ax{stroke:var(--muted);stroke-width:1}
+    .bd-ctx{fill:var(--bd-ctx)}.bd-hot{fill:var(--accent)}
+    .bd-line{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+    .bd-dash{fill:none;stroke:var(--bd-ctx);stroke-width:2;stroke-dasharray:2 6;stroke-linecap:round}
+    .bd-dot{fill:var(--accent);stroke:var(--bd-tile);stroke-width:2}
+    .bd-cross{stroke:var(--ink);stroke-width:1;opacity:.55}
+    .bd-tip{position:absolute;top:0;left:0;z-index:2;max-width:240px;padding:.5rem .75rem;border-radius:10px;background:var(--ink);color:var(--bg);font-size:.85rem;line-height:1.4;pointer-events:none;white-space:nowrap}
+    .bd-tip b{display:block;font-size:1.05rem;color:var(--bg)}
+    .bd-tip[hidden]{display:none}
+    .bd-leg{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin:.8rem 0 0;padding:0;list-style:none;font-size:.88rem;color:var(--sub)}
+    .bd-leg li{display:flex;align-items:center;gap:.5rem}
+    .bd-leg i{width:12px;height:12px;border-radius:3px;background:var(--bd-ctx)}
+    .bd-leg i.l{width:18px;height:3px;background:var(--accent)}
+    .bd-leg i.d{width:18px;height:0;border-radius:0;background:none;border-top:3px dotted var(--bd-ctx)}
+    /* four numbers */
+    .bd-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem;margin:clamp(32px,4vw,56px) 0 0;padding:0;text-align:left}
+    .bd-nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding-top:1rem;border-top:1px solid var(--border)}
+    .bd-nums dt{font-size:.95rem;line-height:1.45;color:var(--sub)}
+    .bd-nums dd{margin:0;font-family:var(--font-head);font-weight:800;font-size:clamp(26px,3.2vw,42px);line-height:1.15;letter-spacing:-.01em;color:var(--ink)}
+    @media(max-width:760px){.bd-nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}}
+    /* bars written in HTML */
+    .bd-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+    @media(max-width:860px){.bd-two{grid-template-columns:minmax(0,1fr)}}
+    .bd-bars{list-style:none;display:grid;gap:1.1rem;margin:1.4rem 0 0;padding:0}
+    .bd-bars li{display:grid;gap:.35rem;margin:0}
+    .bd-bars .n{font-size:.95rem;line-height:1.4;color:var(--sub)}
+    .bd-bars .b{display:flex;align-items:center;gap:.6rem}
+    .bd-bars .b i{flex:0 0 auto;width:calc((100% - 5.2rem) * var(--v));height:20px;border-radius:0 4px 4px 0;background:var(--bd-ctx)}
+    .bd-bars .on .b i{background:var(--accent)}
+    .bd-bars .b b{font-family:var(--font-head);font-weight:700;font-size:1.1rem;color:var(--ink)}
+    /* coverage of the exports */
+    .bd-cov{display:grid;gap:.55rem;margin:1.2rem 0 0;padding:0;list-style:none}
+    .bd-cov li{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:1rem;align-items:center;margin:0;font-size:.92rem;line-height:1.35;color:var(--sub)}
+    .bd-cov .t{position:relative;height:14px;border-radius:4px;background:var(--card)}
+    .bd-cov .t i{position:absolute;top:0;bottom:0;left:calc(var(--a) * 100%);width:calc(var(--w) * 100%);border-radius:4px;background:var(--bd-ctx)}
+    .bd-cov .f .t i{background:var(--accent)}
+    .bd-cov .m .t{height:auto;background:none;display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+    @media(max-width:640px){.bd-cov li{grid-template-columns:1fr;gap:.25rem}}
+    /* the shifted dates */
+    .bd-shift{width:100%;border-collapse:collapse;margin:1.2rem 0 0;font-size:.95rem;font-variant-numeric:tabular-nums}
+    .bd-shift th,.bd-shift td{padding:.6rem .5rem;text-align:right;border-bottom:1px solid var(--border);color:var(--sub);white-space:nowrap}
+    .bd-shift th:first-child{text-align:left;padding-left:0;font-weight:600;white-space:normal;color:var(--ink)}
+    .bd-shift .v td{color:var(--ink);font-weight:700;background:var(--accent-soft)}
+    .bd-shift .v th{background:none}
+    @media(max-width:520px){.bd-shift{font-size:.82rem}.bd-shift th,.bd-shift td{padding:.5rem .25rem}}
+    .bd-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);margin:clamp(28px,4vw,44px) 0 0;padding:0;list-style:none}
+    .bd-facts li{margin:0;padding-top:1rem;border-top:1px solid var(--border);color:var(--sub);line-height:1.55}
+    .bd-facts b{display:block;margin:0 0 .3rem;color:var(--ink);font-size:1.05rem}
+    @media(max-width:760px){.bd-facts{grid-template-columns:1fr}}
+    /* monthly table */
+    .bd-more{margin:clamp(28px,4vw,44px) 0 0;border-block:1px solid var(--border)}
+    .bd-more summary{padding:1rem 0;font-weight:700;color:var(--ink);cursor:pointer}
+    .bd-scroll{overflow-x:auto;padding:0 0 1.2rem}
+    .bd-month{width:100%;min-width:600px;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+    .bd-month th,.bd-month td{padding:.55rem .6rem;border-bottom:1px solid var(--border);text-align:right;color:var(--sub)}
+    .bd-month thead th{color:var(--muted);font-weight:650}
+    .bd-month :is(th,td):first-child{text-align:left;padding-left:0;color:var(--ink)}
+    .bd-month tr.hot td,.bd-month tr.hot th{background:var(--accent-soft);color:var(--ink)}
+    .bd-end{text-align:center}
+    .bd-end .bd-t,.bd-end .bd-p{margin-inline:auto}
+    .bd-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin:1.8rem 0 0}
+    .bd-btn{display:inline-flex;align-items:center;min-height:46px;padding:.65rem 1.4rem;border-radius:999px;border:1px solid var(--accent-fill);background:var(--accent-fill);color:var(--on-accent);font-weight:700;line-height:1.25}
+    .bd-btn:hover{background:var(--accent-fill-hover);border-color:var(--accent-fill-hover);color:var(--on-accent-hover);text-decoration:none}
+    .bd-btn--line{background:none;border-color:var(--border);color:var(--ink)}
+    .bd-btn--line:hover{background:var(--card);border-color:var(--ink);color:var(--ink)}
+    @media(prefers-reduced-motion:no-preference){.bd-js .bd-wipe svg{animation:bdWipe 1.1s var(--ease) both}@keyframes bdWipe{from{clip-path:inset(-20px 100% -40px -60px)}to{clip-path:inset(-20px -20px -40px -60px)}}}
+    @media print{.bd-seg{display:none}}
+  </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Bilibili Channel Data", "description": "Seven exports from one Bilibili channel, joined into one timeline: a single week in July 2025 brought half of six months of views, and what stayed afterwards.", "url": "https://antirender.github.io/work/bilibili-data.html", "author": {"@type": "Person", "name": "Yiyang Zhang"}, "dateCreated": "2026"}</script>
+  <link rel="stylesheet" href="../assets/immersive.css">
+  <script src="../assets/motion.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">Yiyang Zhang <small>Interaction Design</small></a>
+      <nav class="primary" aria-label="Primary">
+        <ul>
+          <li><a href="../work.html" class="active" aria-current="true" data-i18n="nav.work">Work</a></li>
+          <li><a href="../about.html" data-i18n="nav.about">About</a></li>
+          <li><a href="../music.html" data-i18n="nav.music">Beyond design</a></li>
+        </ul>
+      </nav>
+      <div class="site-tools">
+        <select class="lang-sel" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="zh-CN">简中</option>
+          <option value="zh-TW">繁中</option>
+          <option value="ja">日本語</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+        </select>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap" id="main-content" role="main">
+    <a class="back" href="../work.html" data-i18n="work.back">&larr; All work</a>
+
+    <!-- Channel data (December 2026): one finding per part, each with one chart. The numbers come from seven CSV exports
+         of the channel's own dashboard, joined on corrected dates. No personal data beyond the public channel. -->
+    <div class="bd" data-version="latest">
+      <nav class="imm-nav" aria-label="Bilibili channel data">
+        <div class="imm-in">
+          <ul class="imm-links" id="bdLinks"><li><a href="#bd-overview"><span data-lang="en">Overview</span><span data-lang="zh">概览</span><span data-lang="tw">概覽</span><span data-lang="ja">概要</span><span data-lang="fr">Aperçu</span><span data-lang="de">Überblick</span></a></li><li><a href="#bd-after"><span data-lang="en">What stayed</span><span data-lang="zh">留下了什么</span><span data-lang="tw">留下了什麼</span><span data-lang="ja">その後</span><span data-lang="fr">La suite</span><span data-lang="de">Was blieb</span></a></li><li><a href="#bd-fans"><span data-lang="en">Followers</span><span data-lang="zh">关注</span><span data-lang="tw">關注</span><span data-lang="ja">フォロワー</span><span data-lang="fr">Abonnés</span><span data-lang="de">Follower</span></a></li><li><a href="#bd-now"><span data-lang="en">Last 90 days</span><span data-lang="zh">近 90 天</span><span data-lang="tw">近 90 天</span><span data-lang="ja">直近 90 日</span><span data-lang="fr">90 derniers jours</span><span data-lang="de">Letzte 90 Tage</span></a></li><li><a href="#bd-data"><span data-lang="en">The data</span><span data-lang="zh">数据</span><span data-lang="tw">資料</span><span data-lang="ja">データ</span><span data-lang="fr">Les données</span><span data-lang="de">Die Daten</span></a></li></ul>
+          <button type="button" class="imm-menu" aria-expanded="false" aria-controls="bdLinks"><span data-lang="en">Menu</span><span data-lang="zh">菜单</span><span data-lang="tw">選單</span><span data-lang="ja">メニュー</span><span data-lang="fr">Menu</span><span data-lang="de">Menü</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </nav>
+
+      <section class="project-hero bd-hero" id="bd-overview" aria-labelledby="bdTitle">
+        <div class="bd-in">
+          <h1 id="bdTitle"><span data-lang="en">Bilibili channel data</span><span data-lang="zh">B 站频道数据</span><span data-lang="tw">B 站頻道資料</span><span data-lang="ja">Bilibili チャンネルのデータ</span><span data-lang="fr">Données de la chaîne Bilibili</span><span data-lang="de">Daten des Bilibili-Kanals</span></h1>
+          <p class="bd-big"><span data-lang="en">Six months of views, half of them in one week</span><span data-lang="zh">半年的播放，<wbr>一半来自一周</span><span data-lang="tw">半年的播放，<wbr>一半來自一週</span><span data-lang="ja">半年分の再生、<wbr>半分は 1 週間で</span><span data-lang="fr">Six mois de vues, la moitié en une semaine</span><span data-lang="de">Sechs Monate Aufrufe, die Hälfte in einer Woche</span></p>
+          <p class="bd-tag"><span data-lang="en">174,226 of 344,058 views came between 7 and 13 July 2025</span><span data-lang="zh">344,058 次播放里，174,226 次集中在 2025 年 7 月 7 日到 13 日</span><span data-lang="tw">344,058 次播放裡，174,226 次集中在 2025 年 7 月 7 日到 13 日</span><span data-lang="ja">344,058 回のうち 174,226 回が、2025 年 7 月 7 日から 13 日に集中</span><span data-lang="fr">174 226 vues sur 344 058 entre le 7 et le 13 juillet 2025</span><span data-lang="de">174.226 von 344.058 Aufrufen fielen auf die Tage vom 7. bis 13. Juli 2025</span></p>
+          <figure class="bd-card">
+            <div class="bd-row">
+              <figcaption class="bd-ct"><span data-lang="en">Views per day</span><span data-lang="zh">每日播放</span><span data-lang="tw">每日播放</span><span data-lang="ja">1 日の再生数</span><span data-lang="fr">Vues par jour</span><span data-lang="de">Aufrufe pro Tag</span><small><span data-lang="en">3 April to 11 October 2025</span><span data-lang="zh">2025 年 4 月 3 日到 10 月 11 日</span><span data-lang="tw">2025 年 4 月 3 日到 10 月 11 日</span><span data-lang="ja">2025 年 4 月 3 日から 10 月 11 日</span><span data-lang="fr">Du 3 avril au 11 octobre 2025</span><span data-lang="de">3. April bis 11. Oktober 2025</span></small></figcaption>
+              <div class="bd-seg" id="bdScale" role="group" aria-label="Scale"><button type="button" aria-pressed="true"><span data-lang="en">True scale</span><span data-lang="zh">真实比例</span><span data-lang="tw">真實比例</span><span data-lang="ja">実寸</span><span data-lang="fr">Échelle réelle</span><span data-lang="de">Echte Skala</span></button><button type="button" aria-pressed="false"><span data-lang="en">Show quiet days</span><span data-lang="zh">看清平日</span><span data-lang="tw">看清平日</span><span data-lang="ja">ふだんの日</span><span data-lang="fr">Jours calmes</span><span data-lang="de">Ruhige Tage</span></button></div>
+            </div>
+            <div class="bd-plot bd-wipe" id="bdHero" tabindex="0" role="group"></div>
+            <p class="bd-note"><span data-lang="en">“Show quiet days” uses a log scale: each line is ten times the one below. Two kigurumi clips went up that week, and their public pages show 138,717 and 39,135 views.</span><span data-lang="zh">“看清平日”用的是对数刻度，每往上一格是十倍。那一周发布了两条 kigurumi 短片，公开页面上的播放量是 138,717 和 39,135。</span><span data-lang="tw">「看清平日」用的是對數刻度，每往上一格是十倍。那一週發布了兩支 kigurumi 短片，公開頁面上的播放量是 138,717 和 39,135。</span><span data-lang="ja">「ふだんの日」は対数目盛で、1 段上がるごとに 10 倍です。この週に着ぐるみのクリップを 2 本公開し、公開ページの再生数は 138,717 回と 39,135 回です。</span><span data-lang="fr">« Jours calmes » utilise une échelle logarithmique : chaque ligne vaut dix fois la précédente. Deux clips kigurumi sont sortis cette semaine-là ; leurs pages publiques affichent 138 717 et 39 135 vues.</span><span data-lang="de">„Ruhige Tage“ nutzt eine logarithmische Skala: Jede Linie steht für das Zehnfache der darunter. In dieser Woche erschienen zwei Kigurumi-Clips; ihre öffentlichen Seiten zeigen 138.717 und 39.135 Aufrufe.</span> <a href="https://www.bilibili.com/video/BV1kj32z7E9V/" target="_blank" rel="noopener"><span data-lang="en">Watch the first one ↗</span><span data-lang="zh">看第一条 ↗</span><span data-lang="tw">看第一支 ↗</span><span data-lang="ja">1 本目を見る ↗</span><span data-lang="fr">Voir le premier ↗</span><span data-lang="de">Den ersten ansehen ↗</span></a></p>
+          </figure>
+          <dl class="bd-nums">
+            <div><dt><span data-lang="en">views on the channel in all</span><span data-lang="zh">频道累计播放</span><span data-lang="tw">頻道累計播放</span><span data-lang="ja">チャンネルの累計再生数</span><span data-lang="fr">vues sur la chaîne au total</span><span data-lang="de">Aufrufe des Kanals insgesamt</span></dt><dd><span data-lang="en">1,063,844</span><span data-lang="zh">1,063,844</span><span data-lang="tw">1,063,844</span><span data-lang="ja">1,063,844</span><span data-lang="fr">1 063 844</span><span data-lang="de">1.063.844</span></dd></div>
+            <div><dt><span data-lang="en">followers on 20 December 2026</span><span data-lang="zh">2026 年 12 月 20 日的粉丝数</span><span data-lang="tw">2026 年 12 月 20 日的粉絲數</span><span data-lang="ja">2026 年 12 月 20 日のフォロワー</span><span data-lang="fr">abonnés au 20 décembre 2026</span><span data-lang="de">Follower am 20. Dezember 2026</span></dt><dd><span data-lang="en">2,859</span><span data-lang="zh">2,859</span><span data-lang="tw">2,859</span><span data-lang="ja">2,859</span><span data-lang="fr">2 859</span><span data-lang="de">2.859</span></dd></div>
+            <div><dt><span data-lang="en">views on the biggest day, 7 July 2025</span><span data-lang="zh">播放最高的一天，2025 年 7 月 7 日</span><span data-lang="tw">播放最高的一天，2025 年 7 月 7 日</span><span data-lang="ja">最も多かった日、2025 年 7 月 7 日</span><span data-lang="fr">vues le plus gros jour, le 7 juillet 2025</span><span data-lang="de">Aufrufe am stärksten Tag, 7. Juli 2025</span></dt><dd><span data-lang="en">78,647</span><span data-lang="zh">78,647</span><span data-lang="tw">78,647</span><span data-lang="ja">78,647</span><span data-lang="fr">78 647</span><span data-lang="de">78.647</span></dd></div>
+            <div><dt><span data-lang="en">new followers in that one week</span><span data-lang="zh">那一周净增的粉丝</span><span data-lang="tw">那一週淨增的粉絲</span><span data-lang="ja">その 1 週間で増えたフォロワー</span><span data-lang="fr">abonnés gagnés cette semaine-là</span><span data-lang="de">neue Follower in dieser einen Woche</span></dt><dd><span data-lang="en">823</span><span data-lang="zh">823</span><span data-lang="tw">823</span><span data-lang="ja">823</span><span data-lang="fr">823</span><span data-lang="de">823</span></dd></div>
+          </dl>
+          <noscript><style>.bd-plot,.bd-seg,.bd-leg{display:none}</style></noscript>
+        </div>
+      </section>
+
+      <section class="bd-sec bd-grey" id="bd-after" aria-labelledby="bdAfterT">
+        <div class="bd-in">
+          <div class="bd-head">
+            <h2 class="bd-t" id="bdAfterT"><span data-lang="en">More views stayed, fewer turned into follows</span><span data-lang="zh">播放留下来了，<wbr>关注的比例低了</span><span data-lang="tw">播放留下來了，<wbr>關注的比例低了</span><span data-lang="ja">再生は残り、<wbr>フォローの割合は下がった</span><span data-lang="fr">Plus de vues sont restées, moins d’abonnements</span><span data-lang="de">Mehr Aufrufe blieben, seltener folgte ein Abo</span></h2>
+            <p class="bd-p"><span data-lang="en">After the peak the channel settled at almost five times its old daily views. A year later it still holds about twice the old level, while each view brings fewer followers.</span><span data-lang="zh">高峰过后，日均播放稳定在原来的近五倍。一年后仍有原来的两倍左右，同样的播放带来的关注却变少了。</span><span data-lang="tw">高峰過後，日均播放穩定在原來的近五倍。一年後仍有原來的兩倍左右，同樣的播放帶來的關注卻變少了。</span><span data-lang="ja">ピークの後、1 日の再生数は以前の 5 倍近くで落ち着きました。1 年後も以前の約 2 倍を保っていますが、同じ再生数で増えるフォロワーは減りました。</span><span data-lang="fr">Après le pic, la chaîne s’est stabilisée à près de cinq fois ses vues quotidiennes d’avant. Un an plus tard, elle garde environ le double, mais chaque vue amène moins d’abonnés.</span><span data-lang="de">Nach dem Höhepunkt pendelte sich der Kanal bei fast dem Fünffachen der früheren Tagesaufrufe ein. Ein Jahr später ist es noch etwa das Doppelte, doch jeder Aufruf bringt weniger Follower.</span></p>
+          </div>
+          <div class="bd-two">
+            <div class="bd-card"><h3 class="bd-ct"><span data-lang="en">Average views per day</span><span data-lang="zh">日均播放</span><span data-lang="tw">日均播放</span><span data-lang="ja">1 日あたりの平均再生数</span><span data-lang="fr">Vues moyennes par jour</span><span data-lang="de">Aufrufe pro Tag im Schnitt</span><small><span data-lang="en">Without the peak week</span><span data-lang="zh">不含高峰那一周</span><span data-lang="tw">不含高峰那一週</span><span data-lang="ja">ピークの週を除く</span><span data-lang="fr">Sans la semaine du pic</span><span data-lang="de">Ohne die Spitzenwoche</span></small></h3>
+              <ul class="bd-bars"><li><span class="n"><span data-lang="en">Before, 3 April to 6 July 2025</span><span data-lang="zh">之前，2025 年 4 月 3 日到 7 月 6 日</span><span data-lang="tw">之前，2025 年 4 月 3 日到 7 月 6 日</span><span data-lang="ja">その前、2025 年 4 月 3 日から 7 月 6 日</span><span data-lang="fr">Avant, du 3 avril au 6 juillet 2025</span><span data-lang="de">Davor, 3. April bis 6. Juli 2025</span></span><span class="b"><i style="--v:0.2089"></i><b><span data-lang="en">323</span><span data-lang="zh">323</span><span data-lang="tw">323</span><span data-lang="ja">323</span><span data-lang="fr">323</span><span data-lang="de">323</span></b></span></li><li class="on"><span class="n"><span data-lang="en">The 90 days after, to 11 October 2025</span><span data-lang="zh">之后 90 天，到 2025 年 10 月 11 日</span><span data-lang="tw">之後 90 天，到 2025 年 10 月 11 日</span><span data-lang="ja">その後の 90 日、2025 年 10 月 11 日まで</span><span data-lang="fr">Les 90 jours suivants, au 11 octobre 2025</span><span data-lang="de">Die 90 Tage danach, bis 11. Oktober 2025</span></span><span class="b"><i style="--v:1.0000"></i><b><span data-lang="en">1,546</span><span data-lang="zh">1,546</span><span data-lang="tw">1,546</span><span data-lang="ja">1,546</span><span data-lang="fr">1 546</span><span data-lang="de">1.546</span></b></span></li><li><span class="n"><span data-lang="en">A year later, 22 September to 20 December 2026</span><span data-lang="zh">一年后，2026 年 9 月 22 日到 12 月 20 日</span><span data-lang="tw">一年後，2026 年 9 月 22 日到 12 月 20 日</span><span data-lang="ja">1 年後、2026 年 9 月 22 日から 12 月 20 日</span><span data-lang="fr">Un an plus tard, du 22 septembre au 20 décembre 2026</span><span data-lang="de">Ein Jahr später, 22. September bis 20. Dezember 2026</span></span><span class="b"><i style="--v:0.4166"></i><b><span data-lang="en">644</span><span data-lang="zh">644</span><span data-lang="tw">644</span><span data-lang="ja">644</span><span data-lang="fr">644</span><span data-lang="de">644</span></b></span></li></ul></div>
+            <div class="bd-card"><h3 class="bd-ct"><span data-lang="en">New followers per 1,000 views</span><span data-lang="zh">每 1,000 次播放净增的关注</span><span data-lang="tw">每 1,000 次播放淨增的關注</span><span data-lang="ja">1,000 回の再生で増えたフォロワー</span><span data-lang="fr">Abonnés gagnés pour 1 000 vues</span><span data-lang="de">Neue Follower pro 1.000 Aufrufe</span><small><span data-lang="en">Net of people who left</span><span data-lang="zh">已减去取消关注的人</span><span data-lang="tw">已減去取消關注的人</span><span data-lang="ja">フォロー解除を差し引いた数</span><span data-lang="fr">Départs déduits</span><span data-lang="de">Abzüglich Abgänge</span></small></h3>
+              <ul class="bd-bars"><li class="on"><span class="n"><span data-lang="en">Before, 3 April to 6 July 2025</span><span data-lang="zh">之前，2025 年 4 月 3 日到 7 月 6 日</span><span data-lang="tw">之前，2025 年 4 月 3 日到 7 月 6 日</span><span data-lang="ja">その前、2025 年 4 月 3 日から 7 月 6 日</span><span data-lang="fr">Avant, du 3 avril au 6 juillet 2025</span><span data-lang="de">Davor, 3. April bis 6. Juli 2025</span></span><span class="b"><i style="--v:1.0000"></i><b><span data-lang="en">6.1</span><span data-lang="zh">6.1</span><span data-lang="tw">6.1</span><span data-lang="ja">6.1</span><span data-lang="fr">6,1</span><span data-lang="de">6,1</span></b></span></li><li><span class="n"><span data-lang="en">That week, 7 to 13 July 2025</span><span data-lang="zh">那一周，2025 年 7 月 7 日到 13 日</span><span data-lang="tw">那一週，2025 年 7 月 7 日到 13 日</span><span data-lang="ja">その週、2025 年 7 月 7 日から 13 日</span><span data-lang="fr">Cette semaine, du 7 au 13 juillet 2025</span><span data-lang="de">Diese Woche, 7. bis 13. Juli 2025</span></span><span class="b"><i style="--v:0.7750"></i><b><span data-lang="en">4.7</span><span data-lang="zh">4.7</span><span data-lang="tw">4.7</span><span data-lang="ja">4.7</span><span data-lang="fr">4,7</span><span data-lang="de">4,7</span></b></span></li><li><span class="n"><span data-lang="en">The 90 days after, to 11 October 2025</span><span data-lang="zh">之后 90 天，到 2025 年 10 月 11 日</span><span data-lang="tw">之後 90 天，到 2025 年 10 月 11 日</span><span data-lang="ja">その後の 90 日、2025 年 10 月 11 日まで</span><span data-lang="fr">Les 90 jours suivants, au 11 octobre 2025</span><span data-lang="de">Die 90 Tage danach, bis 11. Oktober 2025</span></span><span class="b"><i style="--v:0.4105"></i><b><span data-lang="en">2.5</span><span data-lang="zh">2.5</span><span data-lang="tw">2.5</span><span data-lang="ja">2.5</span><span data-lang="fr">2,5</span><span data-lang="de">2,5</span></b></span></li><li><span class="n"><span data-lang="en">A year later, 22 September to 20 December 2026</span><span data-lang="zh">一年后，2026 年 9 月 22 日到 12 月 20 日</span><span data-lang="tw">一年後，2026 年 9 月 22 日到 12 月 20 日</span><span data-lang="ja">1 年後、2026 年 9 月 22 日から 12 月 20 日</span><span data-lang="fr">Un an plus tard, du 22 septembre au 20 décembre 2026</span><span data-lang="de">Ein Jahr später, 22. September bis 20. Dezember 2026</span></span><span class="b"><i style="--v:0.2552"></i><b><span data-lang="en">1.6</span><span data-lang="zh">1.6</span><span data-lang="tw">1.6</span><span data-lang="ja">1.6</span><span data-lang="fr">1,6</span><span data-lang="de">1,6</span></b></span></li></ul></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bd-sec" id="bd-fans" aria-labelledby="bdFansT">
+        <div class="bd-in">
+          <div class="bd-head">
+            <h2 class="bd-t" id="bdFansT"><span data-lang="en">One step up, then a steady climb</span><span data-lang="zh">先跳一大步，<wbr>再慢慢往上</span><span data-lang="tw">先跳一大步，<wbr>再慢慢往上</span><span data-lang="ja">一段跳ね上がり、<wbr>その後はゆっくり</span><span data-lang="fr">Un grand saut, puis une montée régulière</span><span data-lang="de">Ein Sprung, dann ein stetiger Anstieg</span></h2>
+            <p class="bd-p"><span data-lang="en">Followers went from 616 to 2,859 in twenty months. More than a third of that growth came in seven days.</span><span data-lang="zh">粉丝在二十个月里从 616 涨到 2,859，其中超过三分之一来自那七天。</span><span data-lang="tw">粉絲在二十個月裡從 616 漲到 2,859，其中超過三分之一來自那七天。</span><span data-lang="ja">フォロワーは 20 か月で 616 人から 2,859 人へ。増えた分の 3 分の 1 以上が、あの 7 日間でした。</span><span data-lang="fr">De 616 à 2 859 abonnés en vingt mois. Plus d’un tiers de cette hausse tient en sept jours.</span><span data-lang="de">Von 616 auf 2.859 Follower in zwanzig Monaten. Mehr als ein Drittel davon kam in sieben Tagen.</span></p>
+          </div>
+          <figure class="bd-card">
+            <figcaption class="bd-ct" style="margin-bottom:1rem"><span data-lang="en">Followers</span><span data-lang="zh">关注人数</span><span data-lang="tw">關注人數</span><span data-lang="ja">フォロワー数</span><span data-lang="fr">Abonnés</span><span data-lang="de">Follower</span><small><span data-lang="en">April 2025 to December 2026</span><span data-lang="zh">2025 年 4 月到 2026 年 12 月</span><span data-lang="tw">2025 年 4 月到 2026 年 12 月</span><span data-lang="ja">2025 年 4 月から 2026 年 12 月</span><span data-lang="fr">D’avril 2025 à décembre 2026</span><span data-lang="de">April 2025 bis Dezember 2026</span></small></figcaption>
+            <div class="bd-plot" id="bdFans" tabindex="0" role="group"></div>
+            <ul class="bd-leg"><li><i class="l"></i><span data-lang="en">From the exports</span><span data-lang="zh">来自导出数据</span><span data-lang="tw">來自匯出資料</span><span data-lang="ja">書き出したデータ</span><span data-lang="fr">D’après les exports</span><span data-lang="de">Aus den Exporten</span></li><li><i class="d"></i><span data-lang="en">No data for 252 days, ends joined by a straight line</span><span data-lang="zh">252 天没有数据，两头直接相连</span><span data-lang="tw">252 天沒有資料，兩頭直接相連</span><span data-lang="ja">252 日間はデータなし、両端を直線で結んだもの</span><span data-lang="fr">252 jours sans données, extrémités reliées par une droite</span><span data-lang="de">252 Tage ohne Daten, Enden gerade verbunden</span></li></ul>
+          </figure>
+        </div>
+      </section>
+
+      <section class="bd-sec bd-grey" id="bd-now" aria-labelledby="bdNowT">
+        <div class="bd-in">
+          <div class="bd-head">
+            <h2 class="bd-t" id="bdNowT"><span data-lang="en">The last 90 days are the starting line</span><span data-lang="zh">近 90 天，<wbr>是之后对比的起点</span><span data-lang="tw">近 90 天，<wbr>是之後對比的起點</span><span data-lang="ja">直近 90 日を、<wbr>これからの基準に</span><span data-lang="fr">Les 90 derniers jours servent de point de départ</span><span data-lang="de">Die letzten 90 Tage sind die Startlinie</span></h2>
+            <p class="bd-p"><span data-lang="en">Automatic posting is set to start on 22 December 2026. These numbers show the channel before it, so any change can be measured.</span><span data-lang="zh">自动投稿计划从 2026 年 12 月 22 日开始。这里记录的是开始之前的频道，之后的变化就有了参照。</span><span data-lang="tw">自動投稿預計從 2026 年 12 月 22 日開始。這裡記錄的是開始之前的頻道，之後的變化就有了參照。</span><span data-lang="ja">自動投稿は 2026 年 12 月 22 日に始まる予定です。ここにあるのは開始前のチャンネルの数字で、今後の変化を測る基準になります。</span><span data-lang="fr">La publication automatique doit commencer le 22 décembre 2026. Ces chiffres montrent la chaîne avant, pour mesurer tout changement.</span><span data-lang="de">Das automatische Veröffentlichen soll am 22. Dezember 2026 beginnen. Diese Zahlen zeigen den Kanal davor, damit sich jede Änderung messen lässt.</span></p>
+          </div>
+          <figure class="bd-card">
+            <div class="bd-row">
+              <figcaption class="bd-ct"><span data-lang="en">Per day</span><span data-lang="zh">每天</span><span data-lang="tw">每天</span><span data-lang="ja">1 日ごと</span><span data-lang="fr">Par jour</span><span data-lang="de">Pro Tag</span><small><span data-lang="en">22 September to 20 December 2026</span><span data-lang="zh">2026 年 9 月 22 日到 12 月 20 日</span><span data-lang="tw">2026 年 9 月 22 日到 12 月 20 日</span><span data-lang="ja">2026 年 9 月 22 日から 12 月 20 日</span><span data-lang="fr">Du 22 septembre au 20 décembre 2026</span><span data-lang="de">22. September bis 20. Dezember 2026</span></small></figcaption>
+              <div class="bd-seg" id="bdPick" role="group" aria-label="Measure"><button type="button" aria-pressed="true"><span data-lang="en">Views</span><span data-lang="zh">播放</span><span data-lang="tw">播放</span><span data-lang="ja">再生</span><span data-lang="fr">Vues</span><span data-lang="de">Aufrufe</span></button><button type="button" aria-pressed="false"><span data-lang="en">Profile visits</span><span data-lang="zh">空间访客</span><span data-lang="tw">空間訪客</span><span data-lang="ja">訪問者</span><span data-lang="fr">Visites du profil</span><span data-lang="de">Profilbesuche</span></button><button type="button" aria-pressed="false"><span data-lang="en">New followers</span><span data-lang="zh">净增关注</span><span data-lang="tw">淨增關注</span><span data-lang="ja">フォロワー増</span><span data-lang="fr">Nouveaux abonnés</span><span data-lang="de">Neue Follower</span></button><button type="button" aria-pressed="false"><span data-lang="en">Saves</span><span data-lang="zh">收藏</span><span data-lang="tw">收藏</span><span data-lang="ja">お気に入り</span><span data-lang="fr">Favoris</span><span data-lang="de">Gespeichert</span></button></div>
+            </div>
+            <p class="bd-say" id="bdSay" aria-live="polite"></p>
+            <div class="bd-plot" id="bdNow" tabindex="0" role="group"></div>
+            <ul class="bd-leg"><li><i></i><span data-lang="en">Each day</span><span data-lang="zh">每日</span><span data-lang="tw">每日</span><span data-lang="ja">1 日</span><span data-lang="fr">Chaque jour</span><span data-lang="de">Jeder Tag</span></li><li><i class="l"></i><span data-lang="en">7 day average</span><span data-lang="zh">7 天平均</span><span data-lang="tw">7 天平均</span><span data-lang="ja">7 日平均</span><span data-lang="fr">Moyenne sur 7 jours</span><span data-lang="de">7-Tage-Mittel</span></li></ul>
+          </figure>
+        </div>
+      </section>
+
+      <section class="bd-sec" id="bd-data" aria-labelledby="bdDataT">
+        <div class="bd-in">
+          <div class="bd-head">
+            <h2 class="bd-t" id="bdDataT"><span data-lang="en">How the numbers were read</span><span data-lang="zh">这些数字<wbr>是怎么读的</span><span data-lang="tw">這些數字<wbr>是怎麼讀的</span><span data-lang="ja">数字の<wbr>読み方</span><span data-lang="fr">Comment les chiffres ont été lus</span><span data-lang="de">Wie die Zahlen gelesen wurden</span></h2>
+            <p class="bd-p"><span data-lang="en">Yiyang exported seven files from the channel’s own dashboard. Where they overlap, the numbers match, but the dates were a day apart.</span><span data-lang="zh">Yiyang 从频道后台导出了七份文件。重叠的部分数字完全一致，日期却差了一天。</span><span data-lang="tw">Yiyang 從頻道後台匯出了七份檔案。重疊的部分數字完全一致，日期卻差了一天。</span><span data-lang="ja">Yiyang はチャンネルの管理画面から 7 つのファイルを書き出しました。重なる部分の数値は一致し、日付だけが 1 日ずれていました。</span><span data-lang="fr">Yiyang a exporté sept fichiers depuis le tableau de bord de la chaîne. Là où ils se recoupent, les chiffres concordent, mais les dates ont un jour d’écart.</span><span data-lang="de">Yiyang exportierte sieben Dateien aus dem Dashboard des Kanals. Wo sie sich überschneiden, stimmen die Zahlen überein, nur die Daten lagen einen Tag auseinander.</span></p>
+          </div>
+          <div class="bd-two">
+            <div class="bd-card"><h3 class="bd-ct"><span data-lang="en">What the seven files cover</span><span data-lang="zh">七份文件各覆盖哪一段</span><span data-lang="tw">七份檔案各涵蓋哪一段</span><span data-lang="ja">7 つのファイルがカバーする期間</span><span data-lang="fr">Ce que couvrent les sept fichiers</span><span data-lang="de">Was die sieben Dateien abdecken</span><small><span data-lang="en">Dates corrected to Beijing time</span><span data-lang="zh">日期已统一到同一个时区</span><span data-lang="tw">日期已統一到同一個時區</span><span data-lang="ja">日付のずれは補正ずみ</span><span data-lang="fr">Dates corrigées à l’heure de Pékin</span><span data-lang="de">Daten auf Pekinger Zeit korrigiert</span></small></h3>
+              <ul class="bd-cov"><li><span><span data-lang="en">Daily numbers, 90 days</span><span data-lang="zh">每日数据，90 天</span><span data-lang="tw">每日資料，90 天</span><span data-lang="ja">日ごとの数値、90 日</span><span data-lang="fr">Chiffres quotidiens, 90 jours</span><span data-lang="de">Tageswerte, 90 Tage</span></span><span class="t"><i style="--a:0.0000;--w:0.1435"></i></span></li><li><span><span data-lang="en">Daily numbers, 30 days</span><span data-lang="zh">每日数据，30 天</span><span data-lang="tw">每日資料，30 天</span><span data-lang="ja">日ごとの数値、30 日</span><span data-lang="fr">Chiffres quotidiens, 30 jours</span><span data-lang="de">Tageswerte, 30 Tage</span></span><span class="t"><i style="--a:0.0957;--w:0.0478"></i></span></li><li><span><span data-lang="en">Daily numbers, 90 days</span><span data-lang="zh">每日数据，90 天</span><span data-lang="tw">每日資料，90 天</span><span data-lang="ja">日ごとの数値、90 日</span><span data-lang="fr">Chiffres quotidiens, 90 jours</span><span data-lang="de">Tageswerte, 90 Tage</span></span><span class="t"><i style="--a:0.1308;--w:0.1435"></i></span></li><li><span><span data-lang="en">Daily numbers, 90 days</span><span data-lang="zh">每日数据，90 天</span><span data-lang="tw">每日資料，90 天</span><span data-lang="ja">日ごとの数値、90 日</span><span data-lang="fr">Chiffres quotidiens, 90 jours</span><span data-lang="de">Tageswerte, 90 Tage</span></span><span class="t"><i style="--a:0.1627;--w:0.1435"></i></span></li><li><span><span data-lang="en">Daily numbers, 90 days</span><span data-lang="zh">每日数据，90 天</span><span data-lang="tw">每日資料，90 天</span><span data-lang="ja">日ごとの数値、90 日</span><span data-lang="fr">Chiffres quotidiens, 90 jours</span><span data-lang="de">Tageswerte, 90 Tage</span></span><span class="t"><i style="--a:0.8565;--w:0.1435"></i></span></li><li class="f"><span><span data-lang="en">Followers, 179 days</span><span data-lang="zh">粉丝数，179 天</span><span data-lang="tw">粉絲數，179 天</span><span data-lang="ja">フォロワー数、179 日</span><span data-lang="fr">Abonnés, 179 jours</span><span data-lang="de">Follower, 179 Tage</span></span><span class="t"><i style="--a:0.1691;--w:0.2855"></i></span></li><li class="f"><span><span data-lang="en">Running totals, 90 days</span><span data-lang="zh">累计数据，90 天</span><span data-lang="tw">累計資料，90 天</span><span data-lang="ja">累計、90 日</span><span data-lang="fr">Totaux cumulés, 90 jours</span><span data-lang="de">Laufende Summen, 90 Tage</span></span><span class="t"><i style="--a:0.8565;--w:0.1435"></i></span></li><li class="m" aria-hidden="true"><span></span><span class="t"><span><span data-lang="en">Apr 2025</span><span data-lang="zh">2025 年 4 月</span><span data-lang="tw">2025 年 4 月</span><span data-lang="ja">2025 年 4 月</span><span data-lang="fr">avril 2025</span><span data-lang="de">April 2025</span></span><span><span data-lang="en">Dec 2026</span><span data-lang="zh">2026 年 12 月</span><span data-lang="tw">2026 年 12 月</span><span data-lang="ja">2026 年 12 月</span><span data-lang="fr">déc. 2026</span><span data-lang="de">Dez. 2026</span></span></span></li></ul></div>
+            <div class="bd-card"><h3 class="bd-ct"><span data-lang="en">Same views, dates one day apart</span><span data-lang="zh">播放一样，日期差一天</span><span data-lang="tw">播放一樣，日期差一天</span><span data-lang="ja">再生数は同じ、日付は 1 日違い</span><span data-lang="fr">Mêmes vues, dates décalées d’un jour</span><span data-lang="de">Gleiche Aufrufe, Daten um einen Tag verschoben</span><small><span data-lang="en">Four of the eight days that two files share</span><span data-lang="zh">两份文件重叠的八天里取四天</span><span data-lang="tw">兩份檔案重疊的八天裡取四天</span><span data-lang="ja">2 つのファイルが重なる 8 日のうち 4 日</span><span data-lang="fr">Quatre des huit jours communs à deux fichiers</span><span data-lang="de">Vier der acht Tage, die zwei Dateien teilen</span></small></h3>
+              <table class="bd-shift"><tbody>
+                <tr><th scope="row"><span data-lang="en">File from 2 July</span><span data-lang="zh">7 月 2 日导出</span><span data-lang="tw">7 月 2 日匯出</span><span data-lang="ja">7 月 2 日の書き出し</span><span data-lang="fr">Fichier du 2 juillet</span><span data-lang="de">Datei vom 2. Juli</span></th><td><span data-lang="en">24 Jun</span><span data-lang="zh">6 月 24 日</span><span data-lang="tw">6 月 24 日</span><span data-lang="ja">6 月 24 日</span><span data-lang="fr">24 juin</span><span data-lang="de">24. Juni</span></td><td><span data-lang="en">25 Jun</span><span data-lang="zh">6 月 25 日</span><span data-lang="tw">6 月 25 日</span><span data-lang="ja">6 月 25 日</span><span data-lang="fr">25 juin</span><span data-lang="de">25. Juni</span></td><td><span data-lang="en">26 Jun</span><span data-lang="zh">6 月 26 日</span><span data-lang="tw">6 月 26 日</span><span data-lang="ja">6 月 26 日</span><span data-lang="fr">26 juin</span><span data-lang="de">26. Juni</span></td><td><span data-lang="en">27 Jun</span><span data-lang="zh">6 月 27 日</span><span data-lang="tw">6 月 27 日</span><span data-lang="ja">6 月 27 日</span><span data-lang="fr">27 juin</span><span data-lang="de">27. Juni</span></td></tr>
+                <tr class="v"><th scope="row"><span data-lang="en">Views</span><span data-lang="zh">播放</span><span data-lang="tw">播放</span><span data-lang="ja">再生数</span><span data-lang="fr">Vues</span><span data-lang="de">Aufrufe</span></th><td>103</td><td>236</td><td>375</td><td>416</td></tr>
+                <tr><th scope="row"><span data-lang="en">File from 22 September</span><span data-lang="zh">9 月 22 日导出</span><span data-lang="tw">9 月 22 日匯出</span><span data-lang="ja">9 月 22 日の書き出し</span><span data-lang="fr">Fichier du 22 septembre</span><span data-lang="de">Datei vom 22. September</span></th><td><span data-lang="en">23 Jun</span><span data-lang="zh">6 月 23 日</span><span data-lang="tw">6 月 23 日</span><span data-lang="ja">6 月 23 日</span><span data-lang="fr">23 juin</span><span data-lang="de">23. Juni</span></td><td><span data-lang="en">24 Jun</span><span data-lang="zh">6 月 24 日</span><span data-lang="tw">6 月 24 日</span><span data-lang="ja">6 月 24 日</span><span data-lang="fr">24 juin</span><span data-lang="de">24. Juni</span></td><td><span data-lang="en">25 Jun</span><span data-lang="zh">6 月 25 日</span><span data-lang="tw">6 月 25 日</span><span data-lang="ja">6 月 25 日</span><span data-lang="fr">25 juin</span><span data-lang="de">25. Juni</span></td><td><span data-lang="en">26 Jun</span><span data-lang="zh">6 月 26 日</span><span data-lang="tw">6 月 26 日</span><span data-lang="ja">6 月 26 日</span><span data-lang="fr">26 juin</span><span data-lang="de">26. Juni</span></td></tr>
+              </tbody></table></div>
+          </div>
+          <ol class="bd-facts">
+            <li><b><span data-lang="en">Dates moved to Beijing time</span><span data-lang="zh">日期统一到同一个时区</span><span data-lang="tw">日期統一到同一個時區</span><span data-lang="ja">日付のずれを直した</span><span data-lang="fr">Dates ramenées à l’heure de Pékin</span><span data-lang="de">Daten auf Pekinger Zeit gesetzt</span></b><span data-lang="en">Five files label each day one day early, most likely because they were saved on a computer in Canada. Upload times on the channel fit the corrected dates.</span><span data-lang="zh">后台按北京时间统计，有五份文件却把每天都早标了一天，很可能是因为导出时电脑在加拿大。频道上的投稿时间和校正后的日期对得上。</span><span data-lang="tw">後台按北京時間統計，有五份檔案卻把每天都早標了一天，很可能是因為匯出時電腦在加拿大。頻道上的投稿時間和校正後的日期對得上。</span><span data-lang="ja">管理画面は北京時間で集計しますが、5 つのファイルは日付が 1 日早く付いていました。カナダのパソコンで書き出したためと思われます。補正後の日付は、チャンネルの投稿時刻と合います。</span><span data-lang="fr">Cinq fichiers datent chaque jour un jour trop tôt, sans doute parce qu’ils ont été enregistrés sur un ordinateur au Canada. Les heures de mise en ligne confirment les dates corrigées.</span><span data-lang="de">Fünf Dateien datieren jeden Tag um einen Tag zu früh, wohl weil sie auf einem Rechner in Kanada gespeichert wurden. Die Upload-Zeiten des Kanals passen zu den korrigierten Daten.</span></li>
+            <li><b><span data-lang="en">The gap stays empty</span><span data-lang="zh">缺的那段留空</span><span data-lang="tw">缺的那段留空</span><span data-lang="ja">空白は空白のまま</span><span data-lang="fr">Le vide reste vide</span><span data-lang="de">Die Lücke bleibt leer</span></b><span data-lang="en">There are no daily views for 345 days, from 12 October 2025 to 21 September 2026. No chart fills them in.</span><span data-lang="zh">2025 年 10 月 12 日到 2026 年 9 月 21 日这 345 天没有每日播放数据，图表里都没有补数。</span><span data-lang="tw">2025 年 10 月 12 日到 2026 年 9 月 21 日這 345 天沒有每日播放資料，圖表裡都沒有補數。</span><span data-lang="ja">2025 年 10 月 12 日から 2026 年 9 月 21 日までの 345 日は日ごとの再生数がなく、どのグラフでも補っていません。</span><span data-lang="fr">Aucune vue quotidienne pour 345 jours, du 12 octobre 2025 au 21 septembre 2026. Aucun graphique ne les invente.</span><span data-lang="de">Für 345 Tage, vom 12. Oktober 2025 bis 21. September 2026, fehlen Tagesaufrufe. Kein Diagramm füllt sie auf.</span></li>
+            <li><b><span data-lang="en">The whole channel, never one video</span><span data-lang="zh">只到频道，不到单个视频</span><span data-lang="tw">只到頻道，不到單支影片</span><span data-lang="ja">チャンネル全体の数字</span><span data-lang="fr">Toute la chaîne, jamais une seule vidéo</span><span data-lang="de">Der ganze Kanal, nie ein einzelnes Video</span></b><span data-lang="en">The files count every video together. The two clips named above were matched by their public upload dates and view counts.</span><span data-lang="zh">文件统计的是所有视频的总和。上面提到的两条短片，是用公开的发布日期和播放量对上的。</span><span data-lang="tw">檔案統計的是所有影片的總和。上面提到的兩支短片，是用公開的發布日期和播放量對上的。</span><span data-lang="ja">ファイルは全動画の合計です。上の 2 本のクリップは、公開されている投稿日と再生数から照合しました。</span><span data-lang="fr">Les fichiers additionnent toutes les vidéos. Les deux clips cités plus haut ont été repérés par leur date de mise en ligne et leur nombre de vues publics.</span><span data-lang="de">Die Dateien zählen alle Videos zusammen. Die beiden genannten Clips wurden über öffentliche Upload-Daten und Aufrufzahlen zugeordnet.</span></li>
+          </ol>
+          <details class="bd-more">
+            <summary><span data-lang="en">Every month as a table</span><span data-lang="zh">按月查看全部数字</span><span data-lang="tw">按月查看全部數字</span><span data-lang="ja">月ごとの表を見る</span><span data-lang="fr">Tous les mois en tableau</span><span data-lang="de">Alle Monate als Tabelle</span></summary>
+            <div class="bd-scroll" tabindex="0" role="region" aria-labelledby="bdDataT"><table class="bd-month">
+              <thead><tr><th scope="col"><span data-lang="en">Month</span><span data-lang="zh">月份</span><span data-lang="tw">月份</span><span data-lang="ja">月</span><span data-lang="fr">Mois</span><span data-lang="de">Monat</span></th><th scope="col"><span data-lang="en">Days</span><span data-lang="zh">天数</span><span data-lang="tw">天數</span><span data-lang="ja">日数</span><span data-lang="fr">Jours</span><span data-lang="de">Tage</span></th><th scope="col"><span data-lang="en">Views</span><span data-lang="zh">播放</span><span data-lang="tw">播放</span><span data-lang="ja">再生数</span><span data-lang="fr">Vues</span><span data-lang="de">Aufrufe</span></th><th scope="col"><span data-lang="en">Per day</span><span data-lang="zh">日均</span><span data-lang="tw">日均</span><span data-lang="ja">1 日平均</span><span data-lang="fr">Par jour</span><span data-lang="de">Pro Tag</span></th><th scope="col"><span data-lang="en">Profile visits</span><span data-lang="zh">空间访客</span><span data-lang="tw">空間訪客</span><span data-lang="ja">訪問者</span><span data-lang="fr">Visites du profil</span><span data-lang="de">Profilbesuche</span></th><th scope="col"><span data-lang="en">Net followers</span><span data-lang="zh">净增关注</span><span data-lang="tw">淨增關注</span><span data-lang="ja">フォロワー増</span><span data-lang="fr">Abonnés nets</span><span data-lang="de">Follower netto</span></th><th scope="col"><span data-lang="en">Saves</span><span data-lang="zh">收藏</span><span data-lang="tw">收藏</span><span data-lang="ja">お気に入り</span><span data-lang="fr">Favoris</span><span data-lang="de">Gespeichert</span></th></tr></thead>
+              <tbody>
+              <tr><th scope="row"><span data-lang="en">Apr 2025</span><span data-lang="zh">2025 年 4 月</span><span data-lang="tw">2025 年 4 月</span><span data-lang="ja">2025 年 4 月</span><span data-lang="fr">avril 2025</span><span data-lang="de">April 2025</span></th><td>28</td><td><span data-lang="en">2,671</span><span data-lang="zh">2,671</span><span data-lang="tw">2,671</span><span data-lang="ja">2,671</span><span data-lang="fr">2 671</span><span data-lang="de">2.671</span></td><td><span data-lang="en">95</span><span data-lang="zh">95</span><span data-lang="tw">95</span><span data-lang="ja">95</span><span data-lang="fr">95</span><span data-lang="de">95</span></td><td><span data-lang="en">185</span><span data-lang="zh">185</span><span data-lang="tw">185</span><span data-lang="ja">185</span><span data-lang="fr">185</span><span data-lang="de">185</span></td><td><span data-lang="en">+6</span><span data-lang="zh">+6</span><span data-lang="tw">+6</span><span data-lang="ja">+6</span><span data-lang="fr">+6</span><span data-lang="de">+6</span></td><td><span data-lang="en">4</span><span data-lang="zh">4</span><span data-lang="tw">4</span><span data-lang="ja">4</span><span data-lang="fr">4</span><span data-lang="de">4</span></td></tr>
+              <tr><th scope="row"><span data-lang="en">May 2025</span><span data-lang="zh">2025 年 5 月</span><span data-lang="tw">2025 年 5 月</span><span data-lang="ja">2025 年 5 月</span><span data-lang="fr">mai 2025</span><span data-lang="de">Mai 2025</span></th><td>31</td><td><span data-lang="en">15,836</span><span data-lang="zh">15,836</span><span data-lang="tw">15,836</span><span data-lang="ja">15,836</span><span data-lang="fr">15 836</span><span data-lang="de">15.836</span></td><td><span data-lang="en">511</span><span data-lang="zh">511</span><span data-lang="tw">511</span><span data-lang="ja">511</span><span data-lang="fr">511</span><span data-lang="de">511</span></td><td><span data-lang="en">708</span><span data-lang="zh">708</span><span data-lang="tw">708</span><span data-lang="ja">708</span><span data-lang="fr">708</span><span data-lang="de">708</span></td><td><span data-lang="en">+161</span><span data-lang="zh">+161</span><span data-lang="tw">+161</span><span data-lang="ja">+161</span><span data-lang="fr">+161</span><span data-lang="de">+161</span></td><td><span data-lang="en">355</span><span data-lang="zh">355</span><span data-lang="tw">355</span><span data-lang="ja">355</span><span data-lang="fr">355</span><span data-lang="de">355</span></td></tr>
+              <tr><th scope="row"><span data-lang="en">Jun 2025</span><span data-lang="zh">2025 年 6 月</span><span data-lang="tw">2025 年 6 月</span><span data-lang="ja">2025 年 6 月</span><span data-lang="fr">juin 2025</span><span data-lang="de">Juni 2025</span></th><td>30</td><td><span data-lang="en">9,440</span><span data-lang="zh">9,440</span><span data-lang="tw">9,440</span><span data-lang="ja">9,440</span><span data-lang="fr">9 440</span><span data-lang="de">9.440</span></td><td><span data-lang="en">315</span><span data-lang="zh">315</span><span data-lang="tw">315</span><span data-lang="ja">315</span><span data-lang="fr">315</span><span data-lang="de">315</span></td><td><span data-lang="en">633</span><span data-lang="zh">633</span><span data-lang="tw">633</span><span data-lang="ja">633</span><span data-lang="fr">633</span><span data-lang="de">633</span></td><td><span data-lang="en">+19</span><span data-lang="zh">+19</span><span data-lang="tw">+19</span><span data-lang="ja">+19</span><span data-lang="fr">+19</span><span data-lang="de">+19</span></td><td><span data-lang="en">106</span><span data-lang="zh">106</span><span data-lang="tw">106</span><span data-lang="ja">106</span><span data-lang="fr">106</span><span data-lang="de">106</span></td></tr>
+              <tr class="hot"><th scope="row"><span data-lang="en">Jul 2025</span><span data-lang="zh">2025 年 7 月</span><span data-lang="tw">2025 年 7 月</span><span data-lang="ja">2025 年 7 月</span><span data-lang="fr">juil. 2025</span><span data-lang="de">Juli 2025</span></th><td>31</td><td><span data-lang="en">220,046</span><span data-lang="zh">220,046</span><span data-lang="tw">220,046</span><span data-lang="ja">220,046</span><span data-lang="fr">220 046</span><span data-lang="de">220.046</span></td><td><span data-lang="en">7,098</span><span data-lang="zh">7,098</span><span data-lang="tw">7,098</span><span data-lang="ja">7,098</span><span data-lang="fr">7 098</span><span data-lang="de">7.098</span></td><td><span data-lang="en">18,601</span><span data-lang="zh">18,601</span><span data-lang="tw">18,601</span><span data-lang="ja">18,601</span><span data-lang="fr">18 601</span><span data-lang="de">18.601</span></td><td><span data-lang="en">+971</span><span data-lang="zh">+971</span><span data-lang="tw">+971</span><span data-lang="ja">+971</span><span data-lang="fr">+971</span><span data-lang="de">+971</span></td><td><span data-lang="en">3,455</span><span data-lang="zh">3,455</span><span data-lang="tw">3,455</span><span data-lang="ja">3,455</span><span data-lang="fr">3 455</span><span data-lang="de">3.455</span></td></tr>
+              <tr><th scope="row"><span data-lang="en">Aug 2025</span><span data-lang="zh">2025 年 8 月</span><span data-lang="tw">2025 年 8 月</span><span data-lang="ja">2025 年 8 月</span><span data-lang="fr">août 2025</span><span data-lang="de">Aug. 2025</span></th><td>31</td><td><span data-lang="en">46,600</span><span data-lang="zh">46,600</span><span data-lang="tw">46,600</span><span data-lang="ja">46,600</span><span data-lang="fr">46 600</span><span data-lang="de">46.600</span></td><td><span data-lang="en">1,503</span><span data-lang="zh">1,503</span><span data-lang="tw">1,503</span><span data-lang="ja">1,503</span><span data-lang="fr">1 503</span><span data-lang="de">1.503</span></td><td><span data-lang="en">3,685</span><span data-lang="zh">3,685</span><span data-lang="tw">3,685</span><span data-lang="ja">3,685</span><span data-lang="fr">3 685</span><span data-lang="de">3.685</span></td><td><span data-lang="en">+57</span><span data-lang="zh">+57</span><span data-lang="tw">+57</span><span data-lang="ja">+57</span><span data-lang="fr">+57</span><span data-lang="de">+57</span></td><td><span data-lang="en">405</span><span data-lang="zh">405</span><span data-lang="tw">405</span><span data-lang="ja">405</span><span data-lang="fr">405</span><span data-lang="de">405</span></td></tr>
+              <tr><th scope="row"><span data-lang="en">Sep 2025</span><span data-lang="zh">2025 年 9 月</span><span data-lang="tw">2025 年 9 月</span><span data-lang="ja">2025 年 9 月</span><span data-lang="fr">sept. 2025</span><span data-lang="de">Sept. 2025</span></th><td>30</td><td><span data-lang="en">33,481</span><span data-lang="zh">33,481</span><span data-lang="tw">33,481</span><span data-lang="ja">33,481</span><span data-lang="fr">33 481</span><span data-lang="de">33.481</span></td><td><span data-lang="en">1,116</span><span data-lang="zh">1,116</span><span data-lang="tw">1,116</span><span data-lang="ja">1,116</span><span data-lang="fr">1 116</span><span data-lang="de">1.116</span></td><td><span data-lang="en">3,440</span><span data-lang="zh">3,440</span><span data-lang="tw">3,440</span><span data-lang="ja">3,440</span><span data-lang="fr">3 440</span><span data-lang="de">3.440</span></td><td><span data-lang="en">+128</span><span data-lang="zh">+128</span><span data-lang="tw">+128</span><span data-lang="ja">+128</span><span data-lang="fr">+128</span><span data-lang="de">+128</span></td><td><span data-lang="en">450</span><span data-lang="zh">450</span><span data-lang="tw">450</span><span data-lang="ja">450</span><span data-lang="fr">450</span><span data-lang="de">450</span></td></tr>
+              <tr><th scope="row"><span data-lang="en">Oct 2025</span><span data-lang="zh">2025 年 10 月</span><span data-lang="tw">2025 年 10 月</span><span data-lang="ja">2025 年 10 月</span><span data-lang="fr">oct. 2025</span><span data-lang="de">Okt. 2025</span></th><td>11</td><td><span data-lang="en">15,984</span><span data-lang="zh">15,984</span><span data-lang="tw">15,984</span><span data-lang="ja">15,984</span><span data-lang="fr">15 984</span><span data-lang="de">15.984</span></td><td><span data-lang="en">1,453</span><span data-lang="zh">1,453</span><span data-lang="tw">1,453</span><span data-lang="ja">1,453</span><span data-lang="fr">1 453</span><span data-lang="de">1.453</span></td><td><span data-lang="en">1,094</span><span data-lang="zh">1,094</span><span data-lang="tw">1,094</span><span data-lang="ja">1,094</span><span data-lang="fr">1 094</span><span data-lang="de">1.094</span></td><td><span data-lang="en">+16</span><span data-lang="zh">+16</span><span data-lang="tw">+16</span><span data-lang="ja">+16</span><span data-lang="fr">+16</span><span data-lang="de">+16</span></td><td><span data-lang="en">99</span><span data-lang="zh">99</span><span data-lang="tw">99</span><span data-lang="ja">99</span><span data-lang="fr">99</span><span data-lang="de">99</span></td></tr>
+              <tr><th scope="row"><span data-lang="en">Sep 2026</span><span data-lang="zh">2026 年 9 月</span><span data-lang="tw">2026 年 9 月</span><span data-lang="ja">2026 年 9 月</span><span data-lang="fr">sept. 2026</span><span data-lang="de">Sept. 2026</span></th><td>9</td><td><span data-lang="en">3,973</span><span data-lang="zh">3,973</span><span data-lang="tw">3,973</span><span data-lang="ja">3,973</span><span data-lang="fr">3 973</span><span data-lang="de">3.973</span></td><td><span data-lang="en">441</span><span data-lang="zh">441</span><span data-lang="tw">441</span><span data-lang="ja">441</span><span data-lang="fr">441</span><span data-lang="de">441</span></td><td><span data-lang="en">291</span><span data-lang="zh">291</span><span data-lang="tw">291</span><span data-lang="ja">291</span><span data-lang="fr">291</span><span data-lang="de">291</span></td><td><span data-lang="en">+6</span><span data-lang="zh">+6</span><span data-lang="tw">+6</span><span data-lang="ja">+6</span><span data-lang="fr">+6</span><span data-lang="de">+6</span></td><td><span data-lang="en">39</span><span data-lang="zh">39</span><span data-lang="tw">39</span><span data-lang="ja">39</span><span data-lang="fr">39</span><span data-lang="de">39</span></td></tr>
+              <tr><th scope="row"><span data-lang="en">Oct 2026</span><span data-lang="zh">2026 年 10 月</span><span data-lang="tw">2026 年 10 月</span><span data-lang="ja">2026 年 10 月</span><span data-lang="fr">oct. 2026</span><span data-lang="de">Okt. 2026</span></th><td>31</td><td><span data-lang="en">26,803</span><span data-lang="zh">26,803</span><span data-lang="tw">26,803</span><span data-lang="ja">26,803</span><span data-lang="fr">26 803</span><span data-lang="de">26.803</span></td><td><span data-lang="en">865</span><span data-lang="zh">865</span><span data-lang="tw">865</span><span data-lang="ja">865</span><span data-lang="fr">865</span><span data-lang="de">865</span></td><td><span data-lang="en">1,589</span><span data-lang="zh">1,589</span><span data-lang="tw">1,589</span><span data-lang="ja">1,589</span><span data-lang="fr">1 589</span><span data-lang="de">1.589</span></td><td><span data-lang="en">+8</span><span data-lang="zh">+8</span><span data-lang="tw">+8</span><span data-lang="ja">+8</span><span data-lang="fr">+8</span><span data-lang="de">+8</span></td><td><span data-lang="en">210</span><span data-lang="zh">210</span><span data-lang="tw">210</span><span data-lang="ja">210</span><span data-lang="fr">210</span><span data-lang="de">210</span></td></tr>
+              <tr><th scope="row"><span data-lang="en">Nov 2026</span><span data-lang="zh">2026 年 11 月</span><span data-lang="tw">2026 年 11 月</span><span data-lang="ja">2026 年 11 月</span><span data-lang="fr">nov. 2026</span><span data-lang="de">Nov. 2026</span></th><td>30</td><td><span data-lang="en">15,298</span><span data-lang="zh">15,298</span><span data-lang="tw">15,298</span><span data-lang="ja">15,298</span><span data-lang="fr">15 298</span><span data-lang="de">15.298</span></td><td><span data-lang="en">510</span><span data-lang="zh">510</span><span data-lang="tw">510</span><span data-lang="ja">510</span><span data-lang="fr">510</span><span data-lang="de">510</span></td><td><span data-lang="en">3,383</span><span data-lang="zh">3,383</span><span data-lang="tw">3,383</span><span data-lang="ja">3,383</span><span data-lang="fr">3 383</span><span data-lang="de">3.383</span></td><td><span data-lang="en">+44</span><span data-lang="zh">+44</span><span data-lang="tw">+44</span><span data-lang="ja">+44</span><span data-lang="fr">+44</span><span data-lang="de">+44</span></td><td><span data-lang="en">129</span><span data-lang="zh">129</span><span data-lang="tw">129</span><span data-lang="ja">129</span><span data-lang="fr">129</span><span data-lang="de">129</span></td></tr>
+              <tr><th scope="row"><span data-lang="en">Dec 2026</span><span data-lang="zh">2026 年 12 月</span><span data-lang="tw">2026 年 12 月</span><span data-lang="ja">2026 年 12 月</span><span data-lang="fr">déc. 2026</span><span data-lang="de">Dez. 2026</span></th><td>20</td><td><span data-lang="en">11,853</span><span data-lang="zh">11,853</span><span data-lang="tw">11,853</span><span data-lang="ja">11,853</span><span data-lang="fr">11 853</span><span data-lang="de">11.853</span></td><td><span data-lang="en">593</span><span data-lang="zh">593</span><span data-lang="tw">593</span><span data-lang="ja">593</span><span data-lang="fr">593</span><span data-lang="de">593</span></td><td><span data-lang="en">4,464</span><span data-lang="zh">4,464</span><span data-lang="tw">4,464</span><span data-lang="ja">4,464</span><span data-lang="fr">4 464</span><span data-lang="de">4.464</span></td><td><span data-lang="en">+32</span><span data-lang="zh">+32</span><span data-lang="tw">+32</span><span data-lang="ja">+32</span><span data-lang="fr">+32</span><span data-lang="de">+32</span></td><td><span data-lang="en">73</span><span data-lang="zh">73</span><span data-lang="tw">73</span><span data-lang="ja">73</span><span data-lang="fr">73</span><span data-lang="de">73</span></td></tr>
+              </tbody>
+            </table></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="bd-sec bd-grey bd-end" id="bd-next" aria-labelledby="bdNextT">
+        <div class="bd-in">
+          <h2 class="bd-t" id="bdNextT"><span data-lang="en">See the videos behind the numbers</span><span data-lang="zh">看看数字背后的视频</span><span data-lang="tw">看看數字背後的影片</span><span data-lang="ja">数字の向こうの動画を見る</span><span data-lang="fr">Voir les vidéos derrière les chiffres</span><span data-lang="de">Die Videos hinter den Zahlen ansehen</span></h2>
+          <p class="bd-acts"><a class="bd-btn" href="../music.html#editing"><span data-lang="en">Browse the video series</span><span data-lang="zh">浏览视频系列</span><span data-lang="tw">瀏覽影片系列</span><span data-lang="ja">動画シリーズを見る</span><span data-lang="fr">Parcourir les séries</span><span data-lang="de">Videoreihen ansehen</span></a><a class="bd-btn bd-btn--line" href="https://space.bilibili.com/64731145" target="_blank" rel="noopener"><span data-lang="en">Open the channel ↗</span><span data-lang="zh">打开频道 ↗</span><span data-lang="tw">開啟頻道 ↗</span><span data-lang="ja">チャンネルを開く ↗</span><span data-lang="fr">Ouvrir la chaîne ↗</span><span data-lang="de">Kanal öffnen ↗</span></a></p>
+        </div>
+      </section>
+    </div>
+
+    <nav class="pager" aria-label="Case studies">
+      <a class="prev" href="infoviz.html"><small><span data-lang="en">&larr; Previous</span><span data-lang="zh">&larr; 上一篇</span><span data-lang="tw">&larr; 上一篇</span><span data-lang="ja">&larr; 前へ</span><span data-lang="fr">&larr; Précédent</span><span data-lang="de">&larr; Zurück</span></small><b>Information Graphics</b></a>
+      <a class="next" href="nightmare-escape.html"><small><span data-lang="en">Next &rarr;</span><span data-lang="zh">下一篇 &rarr;</span><span data-lang="tw">下一篇 &rarr;</span><span data-lang="ja">次へ &rarr;</span><span data-lang="fr">Suivant &rarr;</span><span data-lang="de">Weiter &rarr;</span></small><b>梦魇逃亡 Nightmare Escape</b></a>
+    </nav>
+    <a class="pager-all" href="../work.html" data-i18n="work.back">&larr; All work</a>
+  </div>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>&copy; Yiyang Zhang</span>
+      <a href="mailto:antirender3@gmail.com">antirender3@gmail.com</a>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">苏ICP备2024103495号</a>
+    </div>
+  </footer>
+
+  <script src="../assets/lang.js"></script>
+<script src="../assets/case.js"></script>
+<script>
+/* Channel data page (December 2026).
+   1. The sub nav: a small menu on phones, and a mark on the part on screen.
+   2. The charts: daily views with a true and a log scale, followers with the gap dashed, and the last 90 days by measure.
+      They redraw when the width, the language or the theme's fonts change. Mouse, touch and arrow keys read each day.
+   Day by day numbers, Beijing dates: [views, profile visits, net new followers, likes, saves]. */
+(function () {
+  var root = document.documentElement, box = document.querySelector('.bd');
+  if (!box) return;
+  root.classList.add('bd-js');
+  var D = {"a":[[38,4,1,1,0],[46,12,1,0,0],[59,5,1,0,0],[36,16,2,0,0],[80,4,1,1,0],[58,13,0,2,0],[473,11,1,8,0],[121,4,0,1,1],[71,13,0,22,0],[49,11,1,0,0],[66,10,1,29,0],[37,11,1,0,0],[36,5,-1,1,0],[47,11,1,1,0],[22,4,0,0,0],[62,6,0,1,0],[31,9,-1,0,0],[28,11,-1,1,0],[24,7,0,0,1],[37,3,0,0,0],[11,0,0,1,0],[519,7,-2,2,1],[19,0,0,0,0],[21,0,0,0,0],[16,1,0,0,0],[24,2,0,1,1],[25,2,0,0,0],[615,3,0,12,0],[42,3,0,1,0],[15,1,0,1,0],[44,2,0,5,0],[51,2,1,3,0],[1258,6,-1,18,5],[60,2,1,9,2],[86,7,0,6,0],[522,8,2,6,2],[46,1,1,3,2],[404,22,3,23,8],[483,34,11,33,29],[678,43,19,90,44],[667,35,18,79,46],[350,19,9,53,25],[1202,62,24,97,24],[1044,62,5,81,34],[938,44,16,89,25],[1114,37,11,84,31],[699,20,7,30,9],[878,33,4,57,10],[795,52,1,46,14],[278,21,3,23,3],[353,16,0,20,6],[587,22,5,23,7],[683,37,5,11,3],[455,32,9,21,8],[268,15,1,18,2],[385,16,-1,19,3],[497,24,3,12,3],[501,15,1,13,4],[453,15,3,9,6],[326,10,0,13,2],[374,28,0,10,10],[507,14,3,18,3],[244,24,3,12,8],[282,12,1,14,5],[294,18,0,26,15],[302,12,3,18,4],[229,10,0,12,1],[249,6,0,7,2],[148,12,1,6,4],[145,20,-1,8,2],[525,22,1,15,5],[238,19,-2,7,2],[165,18,0,5,0],[261,6,-1,6,2],[261,4,1,3,0],[607,27,0,9,3],[281,10,-1,6,0],[228,11,-1,4,1],[267,17,3,22,2],[433,26,-1,21,-3],[417,59,4,32,21],[556,41,0,10,5],[103,37,2,1,1],[236,83,2,3,3],[375,15,1,7,2],[416,11,-1,7,0],[286,26,0,6,3],[434,30,2,4,0],[251,5,0,2,3],[497,3,0,5,1],[445,15,0,4,2],[378,11,0,2,1],[572,35,1,9,1],[397,15,1,3,1],[465,22,-1,10,0],[78647,3233,157,1006,1194],[37631,5301,127,469,497],[26340,2975,223,533,531],[9954,1057,103,242,218],[9474,984,106,276,230],[6841,610,73,202,139],[5339,426,34,123,86],[2811,243,17,46,48],[3871,315,13,79,44],[2882,241,13,43,51],[2276,280,6,31,41],[2413,255,13,32,19],[3290,302,12,54,45],[3506,309,10,38,40],[2583,241,6,27,37],[1495,180,8,46,38],[1386,137,8,18,19],[2315,211,5,27,20],[2398,196,5,32,24],[1760,141,2,23,21],[2127,148,9,27,26],[1761,166,14,28,25],[2000,220,6,22,24],[2047,163,1,30,23],[2145,166,-1,27,9],[1689,152,0,12,11],[1593,156,4,18,19],[1429,125,2,21,13],[1907,147,6,25,20],[1286,121,1,14,7],[1065,99,2,7,9],[1833,145,0,13,15],[2026,116,2,20,12],[2074,156,5,12,21],[2178,135,2,15,21],[2615,202,3,12,21],[1760,156,2,13,19],[1865,162,4,15,13],[2233,144,2,25,26],[1810,126,4,20,14],[1569,122,3,14,16],[1512,115,1,12,10],[1685,109,-1,14,8],[1456,107,-1,16,9],[1090,81,2,11,4],[1013,91,3,9,11],[1188,80,1,13,5],[727,62,1,8,10],[1387,72,-3,14,10],[1147,78,2,11,9],[1062,95,0,9,12],[997,79,4,7,3],[1085,97,2,5,15],[999,121,1,8,12],[1064,119,1,7,17],[1256,115,2,4,13],[763,85,2,6,8],[783,73,1,10,7],[618,61,-1,8,8],[639,77,1,7,6],[759,88,1,4,5],[1480,120,2,4,12],[1131,100,1,6,12],[679,72,0,3,4],[733,73,5,9,15],[1495,188,4,64,31],[887,85,6,24,17],[961,94,3,9,11],[1519,267,25,20,32],[1318,195,7,50,30],[1256,134,1,44,30],[1286,134,3,64,42],[769,69,3,24,12],[1244,212,9,26,12],[1177,170,9,15,5],[821,68,2,15,9],[858,87,3,7,10],[739,83,2,15,16],[1329,170,9,23,18],[949,80,1,9,14],[1207,88,3,18,6],[1438,74,0,13,9],[2516,161,13,26,22],[1403,126,5,17,20],[1203,101,4,12,9],[1521,105,4,22,18],[1915,106,3,12,11],[1818,90,1,16,10],[1459,127,0,16,9],[1413,116,5,20,5],[1139,89,1,8,8],[1717,128,3,18,13],[1565,109,0,16,6],[1234,67,2,8,7],[1061,74,0,7,4],[917,75,-1,5,3],[1746,113,2,13,23]],"b":[[279,22,0,0,1],[266,27,1,3,1],[348,25,0,2,8],[570,52,1,3,3],[679,45,1,8,4],[542,25,0,5,9],[365,26,3,6,5],[490,33,0,4,5],[434,36,0,5,3],[713,48,-2,5,2],[925,50,-2,12,10],[1225,43,2,17,14],[507,32,1,5,2],[519,43,-1,1,6],[483,40,0,6,0],[903,68,0,5,0],[1434,88,-2,66,18],[5195,70,2,127,40],[688,42,0,21,2],[640,38,1,9,4],[1402,50,1,46,8],[1410,52,1,47,7],[1870,60,0,84,25],[759,39,1,24,9],[509,23,2,9,7],[725,48,0,9,7],[630,68,0,10,6],[367,39,0,8,4],[400,35,-1,5,5],[505,53,1,9,1],[544,55,1,6,6],[676,39,1,11,4],[734,47,1,10,-2],[673,38,-2,9,9],[379,37,3,5,0],[327,25,-1,1,3],[373,27,-1,5,5],[345,54,1,5,5],[372,90,2,5,5],[571,148,-1,2,-2],[572,208,4,3,5],[590,436,2,6,7],[468,242,4,5,1],[435,162,0,10,-1],[511,98,0,4,1],[516,91,0,4,2],[660,88,2,0,3],[639,65,4,6,2],[448,124,1,2,9],[382,108,3,3,5],[392,67,0,3,3],[434,48,0,6,7],[483,69,1,2,6],[732,87,1,7,12],[729,79,2,3,11],[476,57,-1,1,4],[532,117,5,2,9],[521,69,2,2,4],[464,112,-1,4,3],[583,81,3,3,2],[815,342,7,1,3],[642,98,1,3,4],[397,59,0,5,4],[347,61,0,6,2],[389,121,-1,2,4],[302,59,0,2,2],[361,54,2,4,3],[547,49,0,3,2],[547,76,2,8,8],[384,56,1,13,2],[729,66,-1,9,2],[506,85,-1,2,3],[562,109,1,4,3],[741,548,6,7,5],[1088,598,2,12,7],[1311,361,4,8,8],[770,224,-1,5,5],[503,235,0,3,4],[329,225,3,1,5],[345,121,-1,4,0],[451,273,4,6,5],[713,373,3,4,3],[607,193,2,2,3],[380,171,0,1,-1],[368,141,2,5,3],[315,86,1,2,3],[460,217,3,3,1],[453,128,2,3,6],[636,121,2,3,7],[586,189,1,4,1]],"f1":[616,617,618,619,621,622,622,623,623,623,624,625,626,625,626,626,626,625,624,624,624,624,622,622,622,622,622,622,622,622,622,622,623,622,623,623,625,626,629,640,659,677,686,710,715,731,742,749,753,754,757,757,762,767,776,777,776,779,780,783,783,783,786,789,790,790,793,793,793,794,793,794,792,792,791,792,792,791,790,793,792,796,796,798,800,801,800,800,802,802,802,802,802,803,804,803,960,1087,1310,1413,1519,1592,1626,1643,1656,1669,1675,1688,1700,1710,1716,1724,1732,1737,1742,1744,1753,1767,1773,1774,1773,1773,1777,1779,1785,1786,1788,1788,1790,1795,1797,1800,1802,1806,1808,1812,1815,1816,1815,1814,1816,1819,1820,1821,1818,1820,1820,1824,1826,1827,1828,1830,1832,1833,1832,1833,1834,1836,1837,1837,1842,1846,1852,1855,1880,1887,1888,1891,1894,1903,1912,1914,1917,1919,1928,1929,1932,1932,1945,1950,1954,1958,1961,1962,1962,1967,1968,1971,1971,1973,1973,1972,1974,1977,1976,1979,1979,1981,1983,1986,1989,1990,1993,1995,1996,1996,1999,2003,2005,2006,2007,2007,2010,2012,2012,2013,2015,2015,2021,2021,2026,2033,2036,2039,2038,2040,2048,2053,2058,2057,2057,2062,2062,2067,2068,2068,2068,2072,2071,2075,2079,2086,2093,2097,2097,2098,2100,2103,2109,2115,2119,2120,2123,2128,2135,2138,2143,2144,2144,2148,2151,2154,2159,2162,2165,2168,2170,2170,2170,2168,2170,2175,2182,2183,2188,2192,2188,2192,2195,2198,2201,2201,2205,2204,2209,2211],"f2":[2769,2770,2770,2771,2772,2772,2775,2775,2775,2773,2771,2773,2774,2773,2773,2773,2771,2773,2773,2774,2775,2776,2776,2777,2779,2779,2779,2779,2778,2779,2780,2781,2782,2780,2783,2782,2781,2782,2784,2783,2787,2789,2793,2793,2793,2793,2795,2799,2800,2803,2803,2803,2804,2805,2807,2806,2811,2813,2812,2815,2822,2823,2823,2823,2822,2822,2824,2824,2826,2827,2826,2825,2826,2832,2834,2838,2837,2837,2840,2839,2843,2846,2848,2848,2849,2851,2854,2856,2857,2859]};
+  var S = {"views":{"en":"views","zh":"次播放","tw":"次播放","ja":"回再生","fr":"vues","de":"Aufrufe"},"visits":{"en":"profile visits","zh":"位访客","tw":"位訪客","ja":"人の訪問者","fr":"visites du profil","de":"Profilbesuche"},"net":{"en":"followers","zh":"个粉丝","tw":"個粉絲","ja":"人のフォロワー","fr":"abonnés","de":"Follower"},"likes":{"en":"likes","zh":"个赞","tw":"個讚","ja":"件の高評価","fr":"j’aime","de":"Likes"},"saves":{"en":"saves","zh":"次收藏","tw":"次收藏","ja":"件のお気に入り","fr":"favoris","de":"gespeichert"},"followers":{"en":"followers","zh":"个粉丝","tw":"位粉絲","ja":"人のフォロワー","fr":"abonnés","de":"Follower"},"avg":{"en":"7 day average","zh":"7 天平均","tw":"7 天平均","ja":"7 日平均","fr":"moyenne sur 7 jours","de":"7-Tage-Mittel"},"peak":{"en":"78,647 on 7 July","zh":"7 月 7 日 78,647 次","tw":"7 月 7 日 78,647 次","ja":"7 月 7 日 78,647 回","fr":"78 647 le 7 juillet","de":"78.647 am 7. Juli"},"jump":{"en":"+823 in one week","zh":"一周 +823","tw":"一週 +823","ja":"1 週間で +823","fr":"+823 en une semaine","de":"+823 in einer Woche"},"heroAlt":{"en":"Chart: views per day, 3 April to 11 October 2025. Mostly under 3,000 a day, with a peak of 78,647 on 7 July. Arrow keys read each day.","zh":"图表：2025 年 4 月 3 日到 10 月 11 日的每日播放。大多在 3,000 以下，7 月 7 日最高 78,647。用方向键逐日查看。","tw":"圖表：2025 年 4 月 3 日到 10 月 11 日的每日播放。大多在 3,000 以下，7 月 7 日最高 78,647。用方向鍵逐日查看。","ja":"グラフ：2025 年 4 月 3 日から 10 月 11 日の 1 日の再生数。多くは 3,000 回未満、最高は 7 月 7 日の 78,647 回。矢印キーで 1 日ずつ読めます。","fr":"Graphique : vues par jour, du 3 avril au 11 octobre 2025. Le plus souvent moins de 3 000, avec un pic de 78 647 le 7 juillet. Les flèches lisent chaque jour.","de":"Diagramm: Aufrufe pro Tag, 3. April bis 11. Oktober 2025. Meist unter 3.000, mit einer Spitze von 78.647 am 7. Juli. Die Pfeiltasten lesen jeden Tag."},"fansAlt":{"en":"Chart: followers from 616 in April 2025 to 2,859 in December 2026, with a jump of 823 in the week of 7 July 2025. Arrow keys read each day.","zh":"图表：粉丝从 2025 年 4 月的 616 涨到 2026 年 12 月的 2,859，2025 年 7 月 7 日那一周增加 823。用方向键逐日查看。","tw":"圖表：粉絲從 2025 年 4 月的 616 漲到 2026 年 12 月的 2,859，2025 年 7 月 7 日那一週增加 823。用方向鍵逐日查看。","ja":"グラフ：フォロワーは 2025 年 4 月の 616 人から 2026 年 12 月の 2,859 人へ。2025 年 7 月 7 日の週に 823 人増。矢印キーで 1 日ずつ読めます。","fr":"Graphique : de 616 abonnés en avril 2025 à 2 859 en décembre 2026, avec un saut de 823 la semaine du 7 juillet 2025. Les flèches lisent chaque jour.","de":"Diagramm: von 616 Followern im April 2025 auf 2.859 im Dezember 2026, mit einem Sprung von 823 in der Woche ab 7. Juli 2025. Die Pfeiltasten lesen jeden Tag."},"say":[{"en":"644 views a day on average. The top day, 9 October with 5,195, came right after a run of dance renders began.","zh":"平均每天 644 次。最高的是 10 月 9 日，5,195 次，前一天刚开始连续发布舞蹈渲染视频。","tw":"平均每天 644 次。最高的是 10 月 9 日，5,195 次，前一天剛開始連續發布舞蹈渲染影片。","ja":"1 日平均 644 回。最高は 10 月 9 日の 5,195 回で、前日にダンスのレンダリング動画の連続投稿が始まりました。","fr":"644 vues par jour en moyenne. Le meilleur jour, le 9 octobre avec 5 195, suit de près le début d’une série de danses en rendu 3D.","de":"Im Schnitt 644 Aufrufe am Tag. Der stärkste Tag, der 9. Oktober mit 5.195, folgte direkt auf den Start einer Reihe von Tanz-Renderings."},{"en":"Visits grew fourfold, from 1,320 in the first 30 days to 5,439 in the last 30. Views did not follow.","zh":"访客涨到四倍：前 30 天 1,320 位，后 30 天 5,439 位。播放没有跟着涨。","tw":"訪客漲到四倍：前 30 天 1,320 位，後 30 天 5,439 位。播放沒有跟著漲。","ja":"訪問者は 4 倍に。最初の 30 日は 1,320 人、最後の 30 日は 5,439 人。再生数は伸びていません。","fr":"Les visites ont quadruplé, de 1 320 les 30 premiers jours à 5 439 les 30 derniers. Les vues n’ont pas suivi.","de":"Die Besuche haben sich vervierfacht, von 1.320 in den ersten 30 Tagen auf 5.439 in den letzten 30. Die Aufrufe zogen nicht mit."},{"en":"90 new followers in 90 days, one a day.","zh":"90 天净增 90 个粉丝，每天一个。","tw":"90 天淨增 90 個粉絲，每天一個。","ja":"90 日で 90 人増、1 日 1 人のペース。","fr":"90 abonnés gagnés en 90 jours, un par jour.","de":"90 neue Follower in 90 Tagen, einer pro Tag."},{"en":"451 saves, close to half of them in October.","zh":"共 451 次收藏，近一半在 10 月。","tw":"共 451 次收藏，近一半在 10 月。","ja":"お気に入りは 451 件、その半分近くが 10 月。","fr":"451 mises en favoris, près de la moitié en octobre.","de":"451-mal gespeichert, knapp die Hälfte davon im Oktober."}]};
+  var LOC = { en: 'en-CA', zh: 'zh-CN', tw: 'zh-TW', ja: 'ja', fr: 'fr', de: 'de' }, DAY = 864e5;
+  function lang() { var l = root.getAttribute('lang') || 'en'; return l === 'zh-Hans' ? 'zh' : l === 'zh-Hant' ? 'tw' : LOC[l] ? l : 'en'; }
+  function t(k) { return S[k][lang()]; }
+  function num(n) { return n.toLocaleString(LOC[lang()]); }
+  function signed(n) { return (n > 0 ? '+' : n < 0 ? '\u2212' : '') + num(Math.abs(n)); }
+  function day(ms, year) { var o = { month: lang() === 'en' || lang() === 'fr' || lang() === 'de' ? 'short' : 'long', day: 'numeric', timeZone: 'UTC' }; if (year) o.year = 'numeric'; return new Intl.DateTimeFormat(LOC[lang()], o).format(ms); }
+  function month(ms, year) { var o = { month: 'short', timeZone: 'UTC' }; if (year) o.year = 'numeric'; return new Intl.DateTimeFormat(LOC[lang()], o).format(ms); }
+  function measure() { root.style.setProperty('--bd-vw', root.clientWidth + 'px'); }
+  measure();
+
+  /* 1 */
+  var nav = box.querySelector('.imm-nav'), menu = nav.querySelector('.imm-menu'), links = [].slice.call(nav.querySelectorAll('.imm-links a'));
+  function closeMenu() { nav.classList.remove('is-open'); menu.setAttribute('aria-expanded', 'false'); }
+  menu.addEventListener('click', function () { var o = nav.classList.toggle('is-open'); menu.setAttribute('aria-expanded', String(o)); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('is-open')) { closeMenu(); menu.focus(); } });
+  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) closeMenu(); });
+  links.forEach(function (a) { a.addEventListener('click', closeMenu); });
+  if ('IntersectionObserver' in window) {
+    var parts = links.map(function (a) { return document.getElementById(a.hash.slice(1)); }), seen = new Map();
+    var spy = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { seen.set(e.target, e.isIntersecting); });
+      var cur = parts.filter(function (p) { return seen.get(p); })[0];
+      links.forEach(function (a, i) { if (cur && parts[i] === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    parts.forEach(function (p) { spy.observe(p); });
+  }
+
+  /* 2 */
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(n, a, p, txt) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; if (p) p.appendChild(e); return e; }
+  function nice(max) { var p = Math.pow(10, Math.floor(Math.log10(max / 4))), s = [1, 2, 2.5, 5, 10].filter(function (m) { return m * p * 4 >= max; })[0] * p; return Math.max(1, s); }
+
+  /* o: rows [{x: ms, v: number, tip: [strong, small]}], x0, x1, h, draw(ctx), ticks [ms], label(ms), yt [values], y(v) */
+  function plot(host, o) {
+    var W = Math.max(280, host.clientWidth), H = o.h, narrow = W < 560, old = host.querySelector('svg');
+    if (old) old.remove();
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, 'aria-hidden': 'true' }); host.insertBefore(svg, host.firstChild);
+    var labels = o.yt.map(num), m = el('text', { x: 0, y: -99 }, svg, labels.reduce(function (a, b) { return a.length > b.length ? a : b; }));
+    var L = Math.ceil(m.getComputedTextLength()) + 10, T = 30, B = 26, R = narrow ? 4 : 10; m.remove();
+    var X = function (x) { return L + (x - o.x0) / (o.x1 - o.x0) * (W - L - R); };
+    var lo = o.min || 0, f = o.log ? Math.log10 : function (v) { return v; };
+    var Y = function (v) { return T + (1 - (f(Math.max(v, o.log ? lo : v)) - f(lo)) / (f(o.max) - f(lo))) * (H - T - B); };
+    o.yt.forEach(function (v, i) { el('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), 'class': v === (o.log ? lo : 0) ? 'bd-ax' : 'bd-gl' }, svg); el('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end' }, svg, labels[i]); });
+    var last = -99;
+    o.ticks.forEach(function (x) { var e = el('text', { x: X(x), y: H - 6 }, svg, o.label(x)), w = e.getComputedTextLength(); if (X(x) < last + 14 || X(x) + w > W) e.remove(); else last = X(x) + w; });
+    o.draw({ svg: svg, X: X, Y: Y, W: W, H: H, L: L, R: R, T: T, B: B, narrow: narrow });
+    var cross = el('line', { y1: T, y2: H - B, 'class': 'bd-cross', visibility: 'hidden' }, svg), dot = el('circle', { r: 5, 'class': 'bd-dot', visibility: 'hidden' }, svg);
+    var tip = host.querySelector('.bd-tip');
+    if (!tip) { tip = document.createElement('div'); tip.className = 'bd-tip'; tip.setAttribute('role', 'status'); tip.hidden = true; host.appendChild(tip); }
+    tip.hidden = true;
+    var at = -1;
+    function hide() { tip.hidden = true; at = -1; cross.setAttribute('visibility', 'hidden'); dot.setAttribute('visibility', 'hidden'); }
+    function show(i) {
+      i = Math.max(0, Math.min(o.rows.length - 1, i)); if (i === at) return; at = i;
+      var r = o.rows[i], x = X(r.x), k = host.clientWidth / W, tx = r.tip();
+      cross.setAttribute('x1', x); cross.setAttribute('x2', x); cross.setAttribute('visibility', 'visible');
+      dot.setAttribute('cx', x); dot.setAttribute('cy', Y(r.v)); dot.setAttribute('visibility', 'visible');
+      tip.textContent = ''; var s = document.createElement('b'); s.textContent = tx[0]; tip.appendChild(s); tip.appendChild(document.createTextNode(tx[1])); tip.hidden = false;
+      var w = tip.offsetWidth, px = x * k + 14; if (px + w > host.clientWidth) px = x * k - w - 14;
+      tip.style.transform = 'translate(' + Math.max(0, px) + 'px,' + (T + 4) + 'px)';
+    }
+    function near(cx) { var r = host.getBoundingClientRect(), p = (cx - r.left) * W / r.width, b = 0, bd = 1e9; o.rows.forEach(function (q, i) { var d = Math.abs(X(q.x) - p); if (d < bd) { bd = d; b = i; } }); return b; }
+    host.onpointermove = host.onpointerdown = function (e) { show(near(e.clientX)); };
+    host.onpointerleave = function (e) { if (e.pointerType === 'mouse') hide(); };
+    host.onblur = hide;
+    host.onkeydown = function (e) {
+      var st = { ArrowRight: 1, ArrowLeft: -1, PageDown: 7, PageUp: -7 }[e.key];
+      if (st) { e.preventDefault(); show(at < 0 ? (st > 0 ? 0 : o.rows.length - 1) : at + st); }
+      else if (e.key === 'Home') { e.preventDefault(); show(0); } else if (e.key === 'End') { e.preventDefault(); show(o.rows.length - 1); }
+      else if (e.key === 'Escape') hide();
+    };
+  }
+  function colw(c, n) { var s = (c.W - c.L - c.R) / n; return s > 6 ? Math.min(24, s - 2) : Math.max(1, s * .78); }
+  function bar(c, x, v, w, cls) {
+    var y = c.Y(Math.max(v, 0)), y0 = c.Y(0), h = Math.abs(c.Y(v) - y0), r = Math.min(4, w / 2, h);
+    if (!v) return;
+    if (v < 0) { el('rect', { x: x - w / 2, y: y0, width: w, height: h, 'class': cls }, c.svg); return; }
+    el('path', { d: 'M' + (x - w / 2) + ',' + y0 + 'V' + (y + r) + 'q0,' + -r + ' ' + r + ',' + -r + 'H' + (x + w / 2 - r) + 'q' + r + ',0 ' + r + ',' + r + 'V' + y0 + 'Z', 'class': cls }, c.svg);
+  }
+  function path(c, pts, cls) { el('path', { d: pts.map(function (p, i) { return (i ? 'L' : 'M') + c.X(p[0]).toFixed(1) + ',' + c.Y(p[1]).toFixed(1); }).join(''), 'class': cls }, c.svg); }
+  function months(a, b, step) { var r = [], d = new Date(a); d = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + (d.getUTCDate() > 4 ? 1 : 0), 1); while (d <= b) { r.push(Math.max(d, a)); var q = new Date(d); d = Date.UTC(q.getUTCFullYear(), q.getUTCMonth() + (step || 1), 1); } return r; }
+
+  /* daily views, April to October 2025 */
+  var A0 = Date.UTC(2025, 3, 3), hit = [Date.UTC(2025, 6, 7), Date.UTC(2025, 6, 13)], log = false;
+  function hero() {
+    var host = document.getElementById('bdHero'), n = D.a.length, x1 = A0 + (n - 1) * DAY;
+    var rows = D.a.map(function (r, i) { var x = A0 + i * DAY; return { x: x, v: r[0], tip: function () { return [num(r[0]) + ' ' + t('views'), day(x, true)]; } }; });
+    plot(host, { h: host.clientWidth < 560 ? 280 : 340, rows: rows, x0: A0 - DAY, x1: x1 + DAY, max: log ? 1e5 : 8e4, min: log ? 10 : 0, log: log,
+      yt: log ? [10, 100, 1000, 1e4, 1e5] : [0, 2e4, 4e4, 6e4, 8e4], ticks: months(A0, x1), label: function (x) { return month(x); },
+      draw: function (c) {
+        if (log) {
+          el('rect', { x: c.X(hit[0]) - 2, width: c.X(hit[1]) - c.X(hit[0]) + 4, y: c.T, height: c.H - c.T - c.B, fill: 'var(--accent-soft)' }, c.svg);
+          path(c, rows.map(function (r) { return [r.x, r.v]; }), 'bd-line');
+        } else { var w = colw(c, n); rows.forEach(function (r) { bar(c, c.X(r.x), r.v, w, r.x >= hit[0] && r.x <= hit[1] ? 'bd-hot' : 'bd-ctx'); }); }
+        var a = el('text', { x: c.X(hit[1]) + 10, y: c.Y(78647) + (log ? -4 : 12), 'class': 'bd-an' }, c.svg, t('peak'));
+        if (c.X(hit[1]) + 10 + a.getComputedTextLength() > c.W) { a.setAttribute('text-anchor', 'end'); a.setAttribute('x', c.X(hit[0]) - 10); a.setAttribute('y', c.T + 32); } /* on a narrow screen: left of the peak, clear of the axis numbers */
+      } });
+  }
+  [].forEach.call(document.querySelectorAll('#bdScale button'), function (b, i, all) {
+    b.addEventListener('click', function () { log = i === 1; [].forEach.call(all, function (q) { q.setAttribute('aria-pressed', String(q === b)); }); hero(); });
+  });
+
+  /* followers: two known stretches and the dashed gap between them */
+  function fans() {
+    var host = document.getElementById('bdFans'), C0 = A0 - DAY, B0 = Date.UTC(2026, 8, 22), rows = []; /* starts with the count at the end of 2 April */
+    D.f1.forEach(function (v, i) { rows.push([C0 + i * DAY, v]); });
+    var k = rows.length; D.f2.forEach(function (v, i) { rows.push([B0 + i * DAY, v]); });
+    var x1 = rows[rows.length - 1][0];
+    plot(host, { h: host.clientWidth < 560 ? 260 : 340, x0: C0, x1: x1, max: 3000, yt: [0, 1000, 2000, 3000], ticks: months(C0, x1, 3), label: function (x) { return month(x, true); },
+      rows: rows.map(function (r) { return { x: r[0], v: r[1], tip: function () { return [num(r[1]) + ' ' + t('followers'), day(r[0], true)]; } }; }),
+      draw: function (c) {
+        el('rect', { x: c.X(hit[0]), width: Math.max(3, c.X(hit[1]) - c.X(hit[0])), y: c.T, height: c.H - c.T - c.B, fill: 'var(--accent-soft)' }, c.svg);
+        path(c, [rows[k - 1], rows[k]], 'bd-dash'); path(c, rows.slice(0, k), 'bd-line'); path(c, rows.slice(k), 'bd-line');
+        el('text', { x: c.X(hit[1]) + 10, y: c.Y(1000), 'class': 'bd-an' }, c.svg, t('jump'));
+        el('text', { x: c.X(x1), y: c.Y(2859) - 12, 'text-anchor': 'end', 'class': 'bd-an' }, c.svg, num(2859));
+        el('text', { x: c.X(C0) + 4, y: c.Y(616) + 20, 'class': 'bd-an' }, c.svg, num(616));
+      } });
+  }
+
+  /* the last 90 days, one measure at a time */
+  var pick = 0, KEY = ['views', 'visits', 'net', 'saves'], COL = [0, 1, 2, 4];
+  function now() {
+    var host = document.getElementById('bdNow'), B0 = Date.UTC(2026, 8, 22), v = D.b.map(function (r) { return r[COL[pick]]; }), n = v.length, x1 = B0 + (n - 1) * DAY;
+    var max = Math.max.apply(null, v), min = Math.min.apply(null, v), s = nice(max), yt = [], q = min < 0 ? -s : 0; for (; q < max + s; q += s) yt.push(q);
+    var avg = v.map(function (_, i) { return i < 6 ? null : v.slice(i - 6, i + 1).reduce(function (a, b) { return a + b; }) / 7; });
+    plot(host, { h: host.clientWidth < 560 ? 260 : 340, x0: B0 - DAY, x1: x1 + DAY, max: yt[yt.length - 1], min: yt[0], yt: yt, ticks: months(B0, x1).concat([]), label: function (x) { return month(x); },
+      rows: v.map(function (y, i) { var x = B0 + i * DAY; return { x: x, v: y, tip: function () { return [(pick === 2 ? signed(y) : num(y)) + ' ' + t(KEY[pick]), day(x, true) + (avg[i] == null ? '' : ' · ' + t('avg') + ' ' + num(Math.round(avg[i] * 10) / 10))]; } }; }),
+      draw: function (c) {
+        var w = colw(c, n); v.forEach(function (y, i) { bar(c, c.X(B0 + i * DAY), y, w, 'bd-ctx'); });
+        path(c, avg.map(function (a, i) { return [B0 + i * DAY, a]; }).slice(6), 'bd-line');
+      } });
+    document.getElementById('bdSay').textContent = S.say[pick][lang()];
+    host.setAttribute('aria-label', t(KEY[pick]) + '. ' + S.say[pick][lang()]);
+  }
+  [].forEach.call(document.querySelectorAll('#bdPick button'), function (b, i, all) {
+    b.addEventListener('click', function () { pick = i; [].forEach.call(all, function (q) { q.setAttribute('aria-pressed', String(q === b)); }); now(); });
+  });
+
+  function all() { hero(); fans(); now(); document.getElementById('bdHero').setAttribute('aria-label', t('heroAlt')); document.getElementById('bdFans').setAttribute('aria-label', t('fansAlt')); }
+  all();
+  var w = root.clientWidth, tm;
+  window.addEventListener('resize', function () { if (root.clientWidth === w) return; w = root.clientWidth; measure(); clearTimeout(tm); tm = setTimeout(all, 80); });
+  window.addEventListener('load', function () { measure(); all(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
+  new MutationObserver(all).observe(root, { attributes: true, attributeFilter: ['lang'] });
+})();
+</script>
+<script src="../assets/immersive.js"></script>
+<script src="../assets/theme-fade.js"></script>
+</body>
+</html>
