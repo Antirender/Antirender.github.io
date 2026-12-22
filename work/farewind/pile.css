@@ -1,0 +1,112 @@
+/* FareWind, a pile of receipts a visitor can sort (December 2026). Script: pile.js.
+   First screen: the app's demo rides as paper receipts on a dark desk; sorted, each one shrinks to a slip at its hour
+   and price. Further down: the same rides in the order they were logged, and what the app would have said each time. */
+.fw .fd-hero{padding-bottom:clamp(20px,3vw,40px);padding-top:calc(var(--imm-head) + var(--imm-row) + 8px)}
+.fd-in{max-width:var(--fw-max);margin:0 auto;padding:0 var(--fw-pad);display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(28px,4vw,56px)}
+.fd-top{padding-top:clamp(12px,5svh,56px)}
+.fw .fd-hero .fd-top h1{margin:0;font-family:var(--font-head);font-weight:800;font-size:clamp(38px,4.2vw,58px);line-height:1;letter-spacing:-.015em;color:#fff}
+.fd-line{margin:.8rem 0 0;font-size:clamp(18px,1.05rem + .25vw,20px);line-height:1.45;color:#c9ccd6}
+.fd-from{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .6rem;margin:clamp(18px,3svh,30px) 0 0;font-size:17px;color:#9da1ae}
+.fd-from select,.fd-roll select{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 1.5rem 0 0;border:0;border-bottom:2px solid currentColor;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%239da1ae' stroke-width='2'/%3E%3C/svg%3E") right 2px center no-repeat;color:#fff;font:inherit;font-family:var(--font-body);font-weight:600;cursor:pointer}
+.fd-from select option{color:#1a1c24;background:#fff}
+/* the desk */
+.fd-stage{grid-column:2;grid-row:1/3;position:relative;height:clamp(500px,calc(100svh - 150px),760px);margin-right:calc((var(--fw-vw,100vw) - min(var(--fw-vw,100vw),var(--fw-max))) / -4);-webkit-tap-highlight-color:transparent}
+.fd-plot{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;transition:opacity .3s}
+.fd-stage.is-sorted .fd-plot{opacity:1;transition-delay:.35s}
+.fd-plot text{fill:#9da1ae;font:400 13px/1 var(--font-body)}
+.rc{position:absolute;left:0;top:0;width:var(--rw);height:var(--rh);transform:translate(var(--x),var(--y)) rotate(var(--r));transition:transform .62s cubic-bezier(.3,.8,.3,1),width .5s cubic-bezier(.3,.8,.3,1),height .5s cubic-bezier(.3,.8,.3,1);transition-delay:var(--d,0s);contain:layout;color:#2a2723;font:400 12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.rc.is-drag,.rc.is-now{transition:none}
+.rc-face{appearance:none;-webkit-appearance:none;position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;border-radius:1px;background:#f5f1e7;color:inherit;font:inherit;text-align:left;overflow:hidden;cursor:grab;box-shadow:0 1px 1px rgba(0,0,0,.35),0 7px 16px rgba(0,0,0,.38);touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.rc.is-drag .rc-face{cursor:grabbing;box-shadow:0 2px 2px rgba(0,0,0,.3),0 18px 34px rgba(0,0,0,.5)}
+.rc::after{content:"";position:absolute;left:0;right:0;top:100%;height:5px;background:linear-gradient(135deg,#f5f1e7 50%,transparent 51%) 0 0/8px 5px,linear-gradient(225deg,#f5f1e7 50%,transparent 51%) 0 0/8px 5px;pointer-events:none;transition:opacity .2s}
+.rc-face:focus-visible,.rc-out:focus-visible,.fd-hero button:focus-visible,.fd-hero select:focus-visible,.fd-roll button:focus-visible,.fd-roll select:focus-visible{outline:3px solid #a5b4fc;outline-offset:2px}
+.rc-full{position:absolute;left:0;top:0;width:var(--rw);padding:10px 10px 0;transition:opacity .2s}
+.rc-full span{display:flex;justify-content:space-between;gap:.4em;white-space:nowrap}
+.rc-full i{font-style:normal}
+.rc-full .n{color:#6d675d}
+.rc-full .t{margin:2px 0 6px;padding-bottom:5px;border-bottom:1px dashed #a59d8e;font-weight:700}
+.is-long .rc-full .t{white-space:normal}
+.rc-full .sum{margin-top:6px;padding-top:6px;border-top:1px dashed #a59d8e;font-size:15px;font-weight:700}
+.rc.is-hot .rc-full .s,.rc.is-hot .rc-tag{color:#b3261e}
+.rc-tag{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:700;opacity:0;transition:opacity .2s}
+.rc-out{appearance:none;-webkit-appearance:none;position:absolute;left:0;right:0;bottom:0;display:none;min-height:38px;padding:0 10px;border:0;border-top:1px dashed #a59d8e;background:#e9e2d2;color:#2a2723;font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.is-sorted .rc:not(.is-open){width:var(--sw);height:var(--sh)}
+.is-sorted .rc:not(.is-open)::after{opacity:0}
+.is-sorted .rc:not(.is-open) .rc-full{opacity:0}
+.is-sorted .rc:not(.is-open) .rc-tag{opacity:1}
+.is-sorted .rc:not(.is-open) .rc-face{cursor:pointer;box-shadow:0 0 0 1px rgba(12,14,20,.55)}
+.is-sorted .rc:not(.is-open) .rc-face:hover{background:#fff}
+.is-sorted .rc.is-open{height:calc(var(--rh) + 38px);z-index:900!important}
+.is-sorted .rc.is-open:not(.is-now) .rc-out{display:block}
+.is-sorted .rc.is-left:not(.is-open) .rc-face{background:transparent;color:#9da1ae;box-shadow:inset 0 0 0 1px #6b7082}
+.is-sorted .rc.is-left:not(.is-open) .rc-tag{color:#9da1ae;text-decoration:line-through}
+/* the hours: each one is a button that takes a ride */
+.fd-hours{position:absolute;right:0;bottom:0;left:var(--ax);display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));visibility:hidden;opacity:0;transition:opacity .3s}
+.is-sorted .fd-hours{visibility:visible;opacity:1;transition-delay:.35s}
+.fd-hours button{appearance:none;-webkit-appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:start;min-width:0;white-space:nowrap;min-height:74px;padding:9px 0 6px;border:0;border-top:2px solid #4a4f61;background:none;color:#9da1ae;font:400 14px/1.4 var(--font-body);text-align:center;cursor:pointer;touch-action:manipulation}
+.fd-hours b{display:block;font-weight:700;font-size:16px;color:#fff}
+.fd-hours b::after{content:" +";color:#a5b4fc}
+.fd-hours span{display:block;font-variant-numeric:tabular-nums}
+.fd-hours button:hover{background:rgba(255,255,255,.07)}
+.fd-hours .is-low{border-top-color:#34d399}.fd-hours .is-low .a{color:#34d399;font-weight:700}
+.fd-hours .is-high{border-top-color:#f87171}.fd-hours .is-high .a{color:#f87171}
+.is-close .fd-hours b::after{content:""}
+.is-close .fd-hours button{font-size:13px}
+.fd-hours .plus{color:#a5b4fc;font-size:19px;line-height:1}
+.is-tight .fd-hours button{font-size:12px}.is-tight .fd-hours b{font-size:14px}
+/* the question, then the tip */
+.fd-ctl{grid-column:1;padding:clamp(18px,3svh,28px) 0 0}
+.fd-sortui{outline:0}
+.fd-ask{margin:0;font-size:17px;line-height:1.5;color:#e6e8ee}
+.fd-pick{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 0}
+.fd-pick button{appearance:none;-webkit-appearance:none;min-width:68px;min-height:48px;padding:.4rem .9rem;border:0;border-radius:2px;background:#f5f1e7;color:#2a2723;font:700 17px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;cursor:pointer}
+.fd-pick button:hover{background:#fff}
+.fd-text{appearance:none;-webkit-appearance:none;min-height:44px;padding:0;border:0;background:none;color:#c9ccd6;font:400 17px/1.4 var(--font-body);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;cursor:pointer}
+.fd-text:hover{color:#fff}
+.fd-said{margin:0 0 .35rem;font-size:17px;color:#9da1ae}
+.fd-tip{margin:0;font-family:var(--font-head);font-weight:700;font-size:clamp(23px,1.1rem + .8vw,29px);line-height:1.22;color:#fff;word-break:keep-all;overflow-wrap:anywhere}
+.fd-why,.fd-next{margin:.6rem 0 0;font-size:17px;line-height:1.5;color:#c9ccd6}
+.fd-next{color:#fff}
+.fd-back{display:flex;flex-wrap:wrap;gap:0 1.4rem;margin:.5rem 0 0}
+.fd-links{display:flex;flex-wrap:wrap;gap:0 1.4rem;margin:clamp(14px,3svh,28px) 0 0;padding:.4rem 0 0;border-top:1px solid #2a2d39;font-size:16px}
+.fd-links a{display:inline-flex;align-items:center;min-height:44px;color:#a5b4fc}
+.fw .fd-note{margin:.2rem 0 0;font-size:.86rem;line-height:1.5;color:#9da1ae}
+.fd-stage noscript img{width:100%;height:auto}
+@media(max-width:900px){
+  .fd-in{display:flex;flex-direction:column}
+  .fd-top{padding-top:10px}
+  .fd-stage{order:2;height:clamp(330px,46svh,460px);margin:18px 0 0}
+  .fd-stage.is-sorted{height:clamp(440px,60svh,540px)}
+  .rc-full .sum{font-size:13px}
+  .fd-ctl{order:3}
+  .fd-plot text{font-size:12px}
+  .rc-tag{font-size:12px}
+}
+/* the same rides in the order they were logged */
+.fd-roll{--lo:#047857;--hi:#b91c1c;--dot:#8d93a5;--rule:#d8dae3}
+:root[data-theme="dark"] .fd-roll{--lo:#34d399;--hi:#f87171;--dot:#7b8196;--rule:#2f3342}
+.fd-roll h2{font-family:var(--font-head);font-weight:800;font-size:clamp(28px,1.3rem + 1.9vw,46px);line-height:1.12;letter-spacing:-.01em;margin:0;max-width:20em;color:var(--ink)}
+.fd-roll .fd-lede{margin:.9rem 0 0;max-width:42em;font-size:clamp(17px,1rem + .2vw,19px);line-height:1.55;color:var(--sub)}
+.fd-roll .fd-from{color:var(--muted);margin-top:1rem}
+.fd-roll select{color:var(--ink)}
+.fd-roll select option{color:#1a1c24;background:#fff}
+.fd-now{min-height:6.4em;margin:clamp(20px,3vw,36px) 0 0}
+.fd-now .fd-said{color:var(--muted)}
+.fd-now .fd-tip{color:var(--ink)}
+.fd-now .fd-why{color:var(--sub)}
+.fd-line2{position:relative;margin:clamp(10px,1.6vw,18px) 0 0;cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none;outline:0}
+.fd-line2 svg{display:block;width:100%;overflow:visible}
+.fd-line2 text{font:400 14px/1 var(--font-body);fill:var(--muted)}
+.fd-line2 .lo{stroke:var(--lo)}.fd-line2 .hi{stroke:var(--hi)}
+.fd-line2 text.lo{fill:var(--lo);stroke:none;font-weight:700}.fd-line2 text.hi{fill:var(--hi);stroke:none;font-weight:700}
+.fd-line2 .grip{fill:var(--ink)}
+.fd-line2:focus-visible .grip{stroke:var(--fw-acc);stroke-width:4}
+.fd-min{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .8rem;margin:1.2rem 0 0;font-size:17px;line-height:1.5;color:var(--sub)}
+.fd-step{display:inline-flex;align-items:center}
+.fd-step button{appearance:none;-webkit-appearance:none;width:44px;height:44px;border:1px solid var(--border);border-radius:2px;background:none;color:var(--ink);font:400 20px/1 var(--font-body);cursor:pointer}
+.fd-step button:hover{border-color:var(--ink)}
+.fd-step output{min-width:2.4em;text-align:center;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.rc,.fd-plot,.fd-hours,.rc-full,.rc-tag{transition:none!important}}
+/* the app's advice screen, which was the hero picture before */
+.fd-app{margin:0 0 clamp(14px,1.6vw,20px)}
+.fd-app img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--border)}
