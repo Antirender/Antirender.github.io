@@ -101,11 +101,46 @@
         </div>
       </div>
 
-      <!-- December 2026: the three case studies that open with something to try come first. Their covers are the first
-           screens of those pages, and a mouse over a cover shows it after one action (card-then). Solar closes the list. -->
+      <!-- December 2026: three case studies here, solar first; the rest wait in the fold. The covers of MoodPeek, FareWind and
+           FluxMap are the first screens of those pages, and a mouse over one shows it after one action (card-then). -->
       <div class="card-grid card-grid--3 reveal">
+        <a class="card" href="work/solar.html">
+          <div class="card-media"><picture><source type="image/avif" srcset="work/solar/card-800.avif"><img width="800" height="600" src="work/solar/card-800.webp" alt="Aerial view of the solar arrays on a farmhouse roof" data-i18n-alt="alt.solar" loading="lazy"></picture></div>
+          <div class="card-body">
+            <span class="card-cat" data-i18n="card.solar.cat">Energy systems</span>
+            <h3><span data-i18n="card.solar.h">Solar + Storage for AI Compute</span> <span class="year" data-i18n="yr.2426p">(2024 to 2026)</span></h3>
+            <p data-i18n="card.solar.desc">A self-built 49 kWp / 180 kWh station on a rented farmhouse roof, powering AI pretraining and inference, sharing the surplus with the village, explored through interactive charts.</p>
+            <span class="card-foot" data-i18n="card.read">Read case study &rarr;</span>
+          </div>
+        </a>
+
+        <a class="card" href="work/nightmare-hub.html">
+          <div class="card-media"><img width="800" height="500" src="work/nightmare-hub/key-art-wide-800w.webp" alt="Trafalgar Labyrinth key art: a golden thread through a Greek labyrinth" data-i18n-alt="alt.nh" loading="lazy"></div>
+          <div class="card-body">
+            <span class="card-cat" data-i18n="card.nh.cat">Interactive narrative</span>
+            <h3>Trafalgar Labyrinth <span class="year">(2026)</span></h3>
+            <p data-i18n="card.nh.desc">A campus-wide escape game across web puzzles, a visual novel, poster AR, a WebXR room and an envelope hidden in the library: two modes, three endings. I led the team and built the hub.</p>
+            <span class="card-foot" data-i18n="card.read">Read case study &rarr;</span>
+          </div>
+        </a>
+
+        <a class="card" href="work/physical-computing.html">
+          <div class="card-media"><img width="800" height="500" src="work/physical-computing/card-800.webp" srcset="work/physical-computing/card-800.webp 800w, work/physical-computing/card-1600.webp 1600w" sizes="(min-width: 1001px) 360px, (min-width: 681px) 50vw, 100vw" alt="LUMAIR prototype glowing green" data-i18n-alt="alt.pc" loading="lazy"></div>
+          <div class="card-body">
+            <span class="card-cat" data-i18n="w.pc.cat">Physical computing</span>
+            <h3><span data-i18n="t.lamp">LUMAIR</span> <span class="year">(2025)</span></h3>
+            <p data-i18n="w.pc.p">Sensor-driven ambient lamp in a 3D-printed scene. Temperature, humidity and light map to colour states; ProtoPie mobile UI.</p>
+            <span class="card-foot" data-i18n="card.read">Read case study &rarr;</span>
+          </div>
+        </a>
+
+      </div>
+      <details class="more-fold">
+        <summary><span data-i18n="home.fold">More case studies</span> <span class="fold-n"></span></summary>
+        <div class="card-grid card-grid--3">
+
         <a class="card" href="work/moodpeek.html">
-          <div class="card-media card-media--then"><img width="800" height="500" src="work/moodpeek/card-800.webp" srcset="work/moodpeek/card-800.webp 800w, work/moodpeek/card-1600.webp 1600w" sizes="(min-width: 821px) 640px, 100vw" alt="MoodPeek Pro: six crayons above a month calendar, each day scribbled in the colour of its mood" data-i18n-alt="alt.mood" loading="lazy"><picture><source media="(hover: hover)" srcset="work/moodpeek/card-then-800.webp 800w, work/moodpeek/card-then-1600.webp 1600w" sizes="(min-width: 821px) 640px, 100vw"><img width="800" height="500" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" loading="lazy" decoding="async"></picture></div>
+          <div class="card-media card-media--then"><img width="800" height="500" src="work/moodpeek/card-800.webp" srcset="work/moodpeek/card-800.webp 800w, work/moodpeek/card-1600.webp 1600w" sizes="(min-width: 681px) 50vw, 100vw" alt="MoodPeek Pro: six crayons above a month calendar, each day scribbled in the colour of its mood" data-i18n-alt="alt.mood" loading="lazy"><picture><source media="(hover: hover)" srcset="work/moodpeek/card-then-800.webp 800w, work/moodpeek/card-then-1600.webp 1600w" sizes="(min-width: 681px) 50vw, 100vw"><img width="800" height="500" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" loading="lazy" decoding="async"></picture></div>
           <div class="card-body">
             <span class="card-cat" data-i18n="card.mood.cat">Full-stack prototype</span>
             <h3>MoodPeek Pro <span class="year">(2026)</span></h3>
@@ -133,40 +168,6 @@
             <span class="card-foot" data-i18n="home.go.flux">Pull a plug &rarr;</span>
           </div>
         </a>
-
-        <a class="card" href="work/physical-computing.html">
-          <div class="card-media"><img width="800" height="500" src="work/physical-computing/card-800.webp" srcset="work/physical-computing/card-800.webp 800w, work/physical-computing/card-1600.webp 1600w" sizes="(min-width: 1001px) 360px, (min-width: 681px) 50vw, 100vw" alt="LUMAIR prototype glowing green" data-i18n-alt="alt.pc" loading="lazy"></div>
-          <div class="card-body">
-            <span class="card-cat" data-i18n="w.pc.cat">Physical computing</span>
-            <h3><span data-i18n="t.lamp">LUMAIR</span> <span class="year">(2025)</span></h3>
-            <p data-i18n="w.pc.p">Sensor-driven ambient lamp in a 3D-printed scene. Temperature, humidity and light map to colour states; ProtoPie mobile UI.</p>
-            <span class="card-foot" data-i18n="card.read">Read case study &rarr;</span>
-          </div>
-        </a>
-
-        <a class="card" href="work/nightmare-hub.html">
-          <div class="card-media"><img width="800" height="500" src="work/nightmare-hub/key-art-wide-800w.webp" alt="Trafalgar Labyrinth key art: a golden thread through a Greek labyrinth" data-i18n-alt="alt.nh" loading="lazy"></div>
-          <div class="card-body">
-            <span class="card-cat" data-i18n="card.nh.cat">Interactive narrative</span>
-            <h3>Trafalgar Labyrinth <span class="year">(2026)</span></h3>
-            <p data-i18n="card.nh.desc">A campus-wide escape game across web puzzles, a visual novel, poster AR, a WebXR room and an envelope hidden in the library: two modes, three endings. I led the team and built the hub.</p>
-            <span class="card-foot" data-i18n="card.read">Read case study &rarr;</span>
-          </div>
-        </a>
-
-        <a class="card" href="work/solar.html">
-          <div class="card-media"><picture><source type="image/avif" srcset="work/solar/card-800.avif"><img width="800" height="600" src="work/solar/card-800.webp" alt="Aerial view of the solar arrays on a farmhouse roof" data-i18n-alt="alt.solar" loading="lazy"></picture></div>
-          <div class="card-body">
-            <span class="card-cat" data-i18n="card.solar.cat">Energy systems</span>
-            <h3><span data-i18n="card.solar.h">Solar + Storage for AI Compute</span> <span class="year" data-i18n="yr.2426p">(2024 to 2026)</span></h3>
-            <p data-i18n="card.solar.desc">A self-built 49 kWp / 180 kWh station on a rented farmhouse roof, powering AI pretraining and inference, sharing the surplus with the village, explored through interactive charts.</p>
-            <span class="card-foot" data-i18n="card.read">Read case study &rarr;</span>
-          </div>
-        </a>
-      </div>
-      <details class="more-fold">
-        <summary><span data-i18n="home.fold">More case studies</span> <span class="fold-n"></span></summary>
-        <div class="card-grid card-grid--3">
 
         <a class="card" href="work/ride-readout.html">
           <div class="card-media"><img width="800" height="500" src="work/ride-readout/card-800.webp" alt="The first screen of Ride Readout with a drop zone for a ride file" data-i18n-alt="alt.rr" loading="lazy"></div>
