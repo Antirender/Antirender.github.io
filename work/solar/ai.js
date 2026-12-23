@@ -28,5 +28,7 @@
   var base = ''; for (var y = 0; y < LAYERS; y++) base += row(y, line); all.setAttribute('d', base);
   next.addEventListener('click', function () { every = false; pick(); play(); });
   full.addEventListener('click', function () { every = !every; play(); });
+  /* the grid sits in a fold: the signal runs once each time it opens */
+  var fold = fig.querySelector('details'); if (fold) fold.addEventListener('toggle', function () { if (fold.open) play(); });
   pick(); draw(LAYERS); Open.on(words);
 })();

@@ -1,9 +1,16 @@
 /* Solar, the AI chapter: what the power is used for. Every rule starts with ai-. The dark panel and yellow match the opening. */
 .content :is(.ai-moe,.ai-score,.ai-years,.ai-rain){margin:1rem 0 1.6rem}
-.content :is(.ai-moe,.ai-score,.ai-years) figcaption{max-width:var(--measure);margin-top:.6rem;font-size:.9rem;line-height:1.5;color:var(--muted)}
+.content :is(.ai-moe .ai-cap,.ai-score figcaption,.ai-years figcaption){max-width:var(--measure);margin-top:.6rem;font-size:.9rem;line-height:1.5;color:var(--muted)}
 .content .chapter :is(.ai-years,.ai-rain) :is(ul,ol){list-style:none;margin:0;padding:0}
 .content .chapter :is(.ai-years,.ai-rain) li{margin:0;max-width:none}
-/* 28 layers of 32 experts */
+/* 28 layers of 32 experts, folded under the figures of the model */
+.ai-fold{border-bottom:1px solid var(--border)}
+.ai-fold[open]{padding-bottom:1rem}
+.ai-fold summary{display:flex;align-items:center;gap:.8rem;min-height:52px;padding:.5rem 0;cursor:pointer;list-style:none;font-weight:700;color:var(--ink)}
+.ai-fold summary::-webkit-details-marker{display:none}
+.ai-fold summary::after{content:"";flex:none;width:.55em;height:.55em;margin:0 .25rem 0 auto;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-25%) rotate(45deg)}
+.ai-fold[open] summary::after{transform:translateY(25%) rotate(-135deg)}
+.ai-fold summary:hover{color:var(--accent)}
 .ai-panel{padding:clamp(12px,2vw,20px);background:#141a1f;color:#fff}
 .content .ai-panel .ai-edge{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;margin:0;max-width:none;font-size:.88rem;line-height:1.4;color:rgba(255,255,255,.86)}
 .ai-cells{display:block;width:100%;height:clamp(230px,36vw,340px);margin:.55rem 0}
@@ -15,13 +22,13 @@
 .ai-keys button:hover{background:var(--accent-soft)}
 .ai-keys .ai-full[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 /* the figures of the model, one line each */
-.content .ai-spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.2rem,4vw,3rem);margin:1.2rem 0 1.8rem}
+.content .ai-spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.2rem,4vw,3rem);margin:0}
 .ai-spec div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem 1rem;padding:.55rem 0;border-bottom:1px solid var(--border)}
-.ai-spec div:first-child{grid-column:1/-1}
+.ai-spec .wide{grid-column:1/-1}
 .ai-spec dt{color:var(--muted);font-size:.95rem}
 .ai-spec dd{margin:0;color:var(--ink);font-weight:700}
 .ai-spec small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
-.ai-spec div:first-child dd{text-align:right}
+.ai-spec .wide dd{text-align:right}
 /* scores: the bar is Antirender, the marks are the models it is compared with; the figures stand beside them */
 .ai-score table{width:100%;border-collapse:collapse}
 .ai-score tr{display:grid;grid-template-columns:11.2rem minmax(0,1fr) repeat(4,4.7rem);gap:0 .55rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border)}
@@ -78,7 +85,8 @@
 }
 @media(max-width:560px){
   .content .ai-spec{grid-template-columns:1fr}
-  .ai-spec div:first-child dd{text-align:left}
+  .ai-spec .wide{flex-direction:column}
+  .ai-spec .wide dd{text-align:left}
 }
 @media(max-width:374px){.ai-score tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* the farmhouse: the monitor of its own inverter */
@@ -86,3 +94,25 @@
 .so-farm a{display:block;border:1px solid var(--border);border-radius:12px;overflow:hidden}
 .so-farm img{display:block;width:100%;height:auto}
 .content .so-farm figcaption{margin-top:.5rem;font-size:.9rem;line-height:1.5;color:var(--muted)}
+/* the battery reserve: one cell, drawn to scale; the bottom tenth belongs to the farmhouse */
+.content .so-batt{margin:1.6rem 0 3.4rem;max-width:560px;display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);column-gap:.9rem}
+.so-batt .cell{position:relative;height:330px;display:flex;flex-direction:column;border:3px solid var(--ink);border-radius:10px}
+.so-batt .cell::before{content:"";position:absolute;left:50%;top:-14px;width:64px;height:11px;margin-left:-32px;background:var(--ink);border-radius:4px 4px 0 0}
+.content .so-batt .cell p{margin:0;max-width:none;display:flex;line-height:1.35}
+.content .so-batt .use{flex:0 0 90%;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 .8rem;background:var(--accent-soft);color:var(--ink);border-radius:6px 6px 0 0}
+.so-batt .use b{font-size:1.7rem;font-family:var(--font-head)}
+.content .so-batt .keep{flex:0 0 10%;gap:.4rem;align-items:center;justify-content:center;background:var(--accent-fill);color:var(--on-accent);font-size:.95rem;white-space:nowrap;border-radius:0 0 6px 6px}
+.content .chapter .so-batt ul{position:relative;list-style:none;margin:0;padding:0}
+.content .chapter .so-batt li{position:absolute;left:0;right:0;margin:0;max-width:none;line-height:1.35;font-size:.92rem;color:var(--sub)}
+.so-batt li b{display:block;font-size:1.05rem;color:var(--ink)}
+.content .chapter .so-batt .hi{top:0;border-top:2px solid var(--ink);padding-top:.3rem}
+.content .chapter .so-batt .mid{bottom:calc(10% - 1px);border-bottom:2px solid var(--ink);padding-bottom:.3rem}
+.content .chapter .so-batt .lo{top:calc(100% - 2px);border-top:2px solid var(--accent);padding-top:.3rem}
+.content .so-batt figcaption{grid-column:1;margin-top:.6rem;font-size:.9rem;line-height:1.5;color:var(--muted)}
+@media(max-width:860px){.content .so-batt{margin-bottom:4.4rem}}
+@media(max-width:374px){
+  .content .so-batt{grid-template-columns:minmax(0,150px) minmax(0,1fr)}
+  .so-batt .use b{font-size:1.4rem}
+  .content .so-batt .use span{font-size:.95rem}
+  .content .so-batt .keep{font-size:.78rem;gap:.15rem}
+}
