@@ -73,11 +73,13 @@ function fillList(type) {
       var bestPrefix = (i === 0) ? "BEST: " : "";
       curItem = curItem.replace("{{cls}}", i < 2 ? suggestedClass : "");
       if (type == "bedtime") {
-          //bedtime subtract hours from SCBedTime
-          curItem = curItem.replace("{{time}}", bestPrefix + formatTime(SCBedTime, (4 + i) * 1.5 - 0.25));
+          // Bedtime mode: add the cycles, plus 15 minutes to fall asleep
+          // curItem = curItem.replace("{{time}}", bestPrefix + formatTime(SCBedTime, (4 + i) * 1.5 - 0.25));
+          curItem = curItem.replace("{{time}}", bestPrefix + formatTime(SCBedTime, (4 + i) * 1.5 + 0.25));
       } else {
-          // For wake-up mode: add hours to SCBedTime
-          curItem = curItem.replace("{{time}}", bestPrefix + formatTime(SCBedTime, (4 + i) * -1.5 + 0.25));
+          // Wake-up mode: go back by the cycles, and 15 minutes more to fall asleep
+          // curItem = curItem.replace("{{time}}", bestPrefix + formatTime(SCBedTime, (4 + i) * -1.5 + 0.25));
+          curItem = curItem.replace("{{time}}", bestPrefix + formatTime(SCBedTime, (4 + i) * -1.5 - 0.25));
       }
       timeList.innerHTML += curItem;
   }
