@@ -72,6 +72,8 @@
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Interactive Prototype", "description": "A three-module IXD journey: from copper-tape circuits to sound-reactive visuals to Makey Makey touch-to-digital output.", "url": "https://antirender.github.io/work/interactive-prototype.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/interactive-prototype/og.jpg"}</script>
   <script src="../assets/motion.js"></script>
+  <link rel="stylesheet" href="open.css">
+  <link rel="stylesheet" href="interactive-prototype/open.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
@@ -103,10 +105,15 @@
     <a class="back" href="../work.html" data-i18n="work.back">&larr; All work</a>
 
     <div data-version="latest">
-    <div class="project-hero">
-      <span class="eyebrow"><span data-lang="en">Interactive media · 2025</span><span data-lang="zh">互动媒体 · 2025</span><span data-lang="tw">互動媒體 · 2025</span><span data-lang="ja">インタラクティブメディア · 2025</span><span data-lang="fr">Médias interactifs · 2025</span><span data-lang="de">Interaktive Medien · 2025</span></span>
+    <div class="project-hero op dk">
+      <!-- until 23 December 2026, the label: <span class="eyebrow"><span data-lang="en">Interactive media · 2025</span><span data-lang="zh">互动媒体 · 2025</span><span data-lang="tw">互動媒體 · 2025</span><span data-lang="ja">インタラクティブメディア · 2025</span><span data-lang="fr">Médias interactifs · 2025</span><span data-lang="de">Interaktive Medien · 2025</span></span> -->
       <h1><span data-lang="en">Interactive Prototype</span><span data-lang="zh">交互原型</span><span data-lang="tw">互動原型</span><span data-lang="ja">インタラクティブプロトタイプ</span><span data-lang="fr">Prototype interactif</span><span data-lang="de">Interaktiver Prototyp</span></h1>
       <p class="cs-tagline"><span data-lang="en">From copper circuits to a touch drum kit</span><span data-lang="zh">从铜箔电路到触摸鼓机</span><span data-lang="tw">從銅箔電路到觸控鼓機</span><span data-lang="ja">銅テープの回路からタッチで鳴らすドラムキットへ</span><span data-lang="fr">Des circuits en cuivre à une batterie tactile</span><span data-lang="de">Von Kupferschaltungen zum Touch-Drumkit</span></p>
+      <div class="op-obj"><div class="dk-box"><img src="interactive-prototype/box.webp" width="1280" height="960" alt=""></div><div class="dk-foot"></div></div>
+      <!-- until 23 December 2026, the label of the finding: <span class="cs-take-l"><span data-lang="en">What testing showed</span><span data-lang="zh">测试发现</span><span data-lang="tw">測試發現</span><span data-lang="ja">テストでわかったこと</span><span data-lang="fr">Ce que les tests ont montré</span><span data-lang="de">Was die Tests zeigten</span></span> -->
+      <p class="cs-take"><span class="cs-take-t"><span data-lang="en">Five copper pads on a cardboard box play drums in the browser, and tests showed that <mark>grounding decides whether a tap counts</mark>.</span><span data-lang="zh">纸箱上的五块铜箔能<wbr>在浏览器里打鼓；测试<wbr>发现，<mark>接地<wbr>决定了<wbr>一次触碰算不算数</mark>。</span><span data-lang="tw">紙箱上的五塊銅箔能<wbr>在瀏覽器裡打鼓；測試<wbr>發現，<mark>接地<wbr>決定了<wbr>一次觸碰算不算數</mark>。</span><span data-lang="ja">段ボール箱の<wbr>上の 5&nbsp;枚の<wbr>銅箔で、ブラウザの<wbr>ドラムが<wbr>鳴ります。テストでわかったのは、<mark>タップが<wbr>届くかどうかは<wbr>アースで<wbr>決まる</mark>ことでした。</span><span data-lang="fr">Cinq pastilles de cuivre sur une boîte en carton jouent de la batterie dans le navigateur, et les tests ont montré que <mark>la mise à la terre décide si une touche compte</mark>.</span><span data-lang="de">Fünf Kupferflächen auf einem Karton spielen Schlagzeug im Browser, und die Tests zeigten: <mark>Die Erdung entscheidet, ob ein Tippen zählt</mark>.</span></span>
+      <a class="cs-take-a" href="#drum-tests"><span data-lang="en">See the drum kit tests ↓</span><span data-lang="zh">看鼓组测试 ↓</span><span data-lang="tw">看鼓組測試 ↓</span><span data-lang="ja">ドラムのテストを見る ↓</span><span data-lang="fr">Voir les tests de la batterie ↓</span><span data-lang="de">Die Schlagzeugtests ansehen ↓</span></a></p>
+      <div class="op-about">
       <p data-lang="en">Three course projects that make invisible signals visible: current in a copper circuit, sound on a web page and touch on a surface. They end in a drum kit played by tapping copper pads on a cardboard box.</p>
       <p data-lang="zh">同一门课里的三个项目，让看不见的信号变得可见：铜箔电路里的电流、网页上的声音、物体表面的触摸。最后做成一台鼓机，轻敲纸盒上的铜箔垫就能演奏。</p>
       <p data-lang="tw">同一門課裡的三個專案，讓看不見的訊號變得可見：銅箔電路裡的電流、網頁上的聲音、物體表面的觸摸。最後做成一台鼓機，輕敲紙盒上的銅箔墊就能演奏。</p>
@@ -118,16 +125,13 @@
         <span><strong><span data-lang="en">Tools</span><span data-lang="zh">工具</span><span data-lang="tw">工具</span><span data-lang="ja">ツール</span><span data-lang="fr">Outils</span><span data-lang="de">Tools</span></strong> <span data-lang="en">Copper tape, Makey Makey, capacitive touch sensor, p5.js, p5.sound, WebGL</span><span data-lang="zh">铜箔胶带、Makey Makey、电容式触摸传感器、p5.js、p5.sound、WebGL</span><span data-lang="tw">銅箔膠帶、Makey Makey、電容式觸控感測器、p5.js、p5.sound、WebGL</span><span data-lang="ja">銅テープ、Makey Makey、静電容量式タッチセンサー、p5.js、p5.sound、WebGL</span><span data-lang="fr">Ruban de cuivre, Makey Makey, capteur tactile capacitif, p5.js, p5.sound, WebGL</span><span data-lang="de">Kupferband, Makey Makey, kapazitiver Touch-Sensor, p5.js, p5.sound, WebGL</span></span>
         <span><strong><span data-lang="en">Course</span><span data-lang="zh">课程</span><span data-lang="tw">課程</span><span data-lang="ja">授業</span><span data-lang="fr">Cours</span><span data-lang="de">Kurs</span></strong> <span data-lang="en">DESN 22848, Winter 2025, 13 weeks</span><span data-lang="zh">DESN 22848，2025 年冬季学期，13 周</span><span data-lang="tw">DESN 22848，2025 年冬季學期，13 週</span><span data-lang="ja">DESN 22848、2025 年冬学期、13 週間</span><span data-lang="fr">DESN 22848, hiver 2025, 13 semaines</span><span data-lang="de">DESN 22848, Winter 2025, 13 Wochen</span></span>
       </div>
+      </div>
       <p class="cs-read"><span data-lang="en">About 13 min read</span><span data-lang="zh">约 13 分钟读完</span><span data-lang="tw">約 13 分鐘讀完</span><span data-lang="ja">約 13 分で読めます</span><span data-lang="fr">Environ 13 min de lecture</span><span data-lang="de">Etwa 13 Min. Lesezeit</span><span aria-hidden="true"> · </span><a href="#outcome"><span data-lang="en">Jump to the outcome ↓</span><span data-lang="zh">直接看结果 ↓</span><span data-lang="tw">直接看結果 ↓</span><span data-lang="ja">結果へ移動 ↓</span><span data-lang="fr">Aller au résultat ↓</span><span data-lang="de">Zum Ergebnis ↓</span></a></p>
     </div>
-
-    <p class="cs-take"><span class="cs-take-l"><span data-lang="en">What testing showed</span><span data-lang="zh">测试发现</span><span data-lang="tw">測試發現</span><span data-lang="ja">テストでわかったこと</span><span data-lang="fr">Ce que les tests ont montré</span><span data-lang="de">Was die Tests zeigten</span></span>
-      <span class="cs-take-t"><span data-lang="en">Five copper pads on a cardboard box play drums in the browser, and tests showed that <mark>grounding decides whether a tap counts</mark>.</span><span data-lang="zh">纸箱上的五块铜箔能<wbr>在浏览器里打鼓；测试<wbr>发现，<mark>接地<wbr>决定了<wbr>一次触碰算不算数</mark>。</span><span data-lang="tw">紙箱上的五塊銅箔能<wbr>在瀏覽器裡打鼓；測試<wbr>發現，<mark>接地<wbr>決定了<wbr>一次觸碰算不算數</mark>。</span><span data-lang="ja">段ボール箱の<wbr>上の 5&nbsp;枚の<wbr>銅箔で、ブラウザの<wbr>ドラムが<wbr>鳴ります。テストでわかったのは、<mark>タップが<wbr>届くかどうかは<wbr>アースで<wbr>決まる</mark>ことでした。</span><span data-lang="fr">Cinq pastilles de cuivre sur une boîte en carton jouent de la batterie dans le navigateur, et les tests ont montré que <mark>la mise à la terre décide si une touche compte</mark>.</span><span data-lang="de">Fünf Kupferflächen auf einem Karton spielen Schlagzeug im Browser, und die Tests zeigten: <mark>Die Erdung entscheidet, ob ein Tippen zählt</mark>.</span></span>
-      <a class="cs-take-a" href="#drum-tests"><span data-lang="en">See the drum kit tests ↓</span><span data-lang="zh">看鼓组测试 ↓</span><span data-lang="tw">看鼓組測試 ↓</span><span data-lang="ja">ドラムのテストを見る ↓</span><span data-lang="fr">Voir les tests de la batterie ↓</span><span data-lang="de">Die Schlagzeugtests ansehen ↓</span></a></p>
     <div class="ver-toggle" role="group" aria-label="Page version"><button type="button" data-v="latest" aria-pressed="true"><span data-lang="en">Latest version</span><span data-lang="zh">最新版</span><span data-lang="tw">最新版</span><span data-lang="ja">最新版</span><span data-lang="fr">Version actuelle</span><span data-lang="de">Neue Fassung</span></button><button type="button" data-v="previous" aria-pressed="false"><span data-lang="en">Previous version</span><span data-lang="zh">上一版</span><span data-lang="tw">上一版</span><span data-lang="ja">前の版</span><span data-lang="fr">Version précédente</span><span data-lang="de">Vorherige Fassung</span></button></div>
 
 
-    <img class="cover-img ip-cover" src="interactive-prototype/box.webp" srcset="interactive-prototype/box-800w.webp 800w, interactive-prototype/box.webp 1280w" sizes="(max-width: 900px) 100vw, 840px" width="1280" height="960" alt="The finished drum kit: a cardboard box painted in bands of colour" data-alt-zh="完成的鼓机：涂成彩色条纹的纸盒" data-alt-tw="完成的鼓機：塗成彩色條紋的紙盒" data-alt-ja="完成したドラムキット：色の帯で塗った段ボール箱" data-alt-fr="La batterie terminée : une boîte en carton peinte en bandes de couleur" data-alt-de="Das fertige Drumkit: ein Pappkarton in Farbstreifen bemalt">
+<!-- until 23 December 2026, the cover picture: <img class="cover-img ip-cover" src="interactive-prototype/box.webp" srcset="interactive-prototype/box-800w.webp 800w, interactive-prototype/box.webp 1280w" sizes="(max-width: 900px) 100vw, 840px" width="1280" height="960" alt="The finished drum kit: a cardboard box painted in bands of colour" data-alt-zh="完成的鼓机：涂成彩色条纹的纸盒" data-alt-tw="完成的鼓機：塗成彩色條紋的紙盒" data-alt-ja="完成したドラムキット：色の帯で塗った段ボール箱" data-alt-fr="La batterie terminée : une boîte en carton peinte en bandes de couleur" data-alt-de="Das fertige Drumkit: ein Pappkarton in Farbstreifen bemalt"> -->
 
     <div class="cs">
       <nav class="chapter-nav" aria-label="Chapters"><a href="#background"><span data-lang="en">Background</span><span data-lang="zh">背景</span><span data-lang="tw">背景</span><span data-lang="ja">背景</span><span data-lang="fr">Contexte</span><span data-lang="de">Hintergrund</span></a><a href="#research"><span data-lang="en">Research</span><span data-lang="zh">研究</span><span data-lang="tw">研究</span><span data-lang="ja">リサーチ</span><span data-lang="fr">Recherche</span><span data-lang="de">Recherche</span></a><a href="#process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a><a href="#outcome"><span data-lang="en">Outcome</span><span data-lang="zh">成果</span><span data-lang="tw">成果</span><span data-lang="ja">成果</span><span data-lang="fr">Résultat</span><span data-lang="de">Ergebnis</span></a></nav>
@@ -669,10 +673,12 @@ if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)')
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
   </script>
 <script src="../assets/lang.js"></script>
+<script src="../assets/open.js"></script>
 <script src="../assets/case.js"></script>
 <script src="../assets/version-toggle.js"></script>
 <script src="../assets/chapter-nav.js"></script>
 <script src="../assets/quick.js"></script>
+<script src="interactive-prototype/open.js"></script>
 <script src="../assets/theme-fade.js"></script>
 <script src="../assets/autoplay.js"></script>
 </body>

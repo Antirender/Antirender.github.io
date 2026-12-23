@@ -1,0 +1,14 @@
+/* Weather Advisor: the felt temperature, alone, the way V5 left it. The field takes its colour from that number. Rules start with wa-. */
+.wa-stage{--wa:#23519c;background:var(--wa);color:#fff;transition:background-color var(--dur-2) linear}
+.wa-front{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);gap:clamp(1.4rem,4vw,3.5rem);align-items:end;padding-block:clamp(20px,3vw,40px)}
+.wa-head{grid-column:1/-1}
+.project-hero.op.wa h1{color:#fff}
+.project-hero.op.wa .cs-tagline{color:rgba(255,255,255,.94)}
+.wa-num{margin:0;font-family:var(--font-head);font-weight:800;font-size:clamp(5.6rem,2rem + 15vw,12.6rem);line-height:.86;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:-.05em}
+.wa-num sup{font-size:.34em;font-weight:700;letter-spacing:0;vertical-align:top;position:relative;top:.16em;margin-left:.08em}
+.wa-why{margin:1.1rem 0 0;max-width:27em;font-size:clamp(1.08rem,1rem + .4vw,1.3rem);line-height:1.45;min-height:4.4em}
+.wa-ctl label{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 1rem;font-size:1.02rem;padding:.35rem 0 0}
+.wa-ctl output{font-family:var(--font-head);font-weight:750;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.wa-ctl .op-range{grid-column:1/-1;--op-knob:#fff;--op-rail:rgba(255,255,255,.62)}
+.project-hero.op.wa .wa-stage input:focus-visible{outline-color:#fff}
+@media(max-width:760px){.wa-front{grid-template-columns:minmax(0,1fr);gap:.8rem}.wa-why{margin-top:.8rem;min-height:5.8em}}

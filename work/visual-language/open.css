@@ -1,0 +1,15 @@
+/* Design and Visual Language: the teapot on its unit grid. One slider sets the unit, everything else follows. Rules start with vl-. */
+.vl-stage{--a:44px;background-color:#f7f9ee;background-image:linear-gradient(#c9d3a6 1px,transparent 1px),linear-gradient(90deg,#c9d3a6 1px,transparent 1px);background-size:var(--a) var(--a);background-position:50% calc(100% - 96px);color:#28330f;height:clamp(470px,44vw,590px);overflow:hidden}
+.vl-pot{position:absolute;left:50%;bottom:140px;bottom:calc(96px + round(up,40px,var(--a)));width:calc(var(--a) * 7);transform:translateX(-50%)}
+.vl-pot img{display:block;width:100%;height:auto;border:0;border-radius:0}
+.vl-dim{position:absolute;left:calc(var(--x0) * var(--a));width:calc((var(--x1) - var(--x0)) * var(--a));height:0;border-top:2px solid #a8470c;font-size:1rem;line-height:1.2;font-weight:650;text-align:center;white-space:nowrap;color:#8f3a07;font-variant-numeric:tabular-nums}
+.vl-dim::before,.vl-dim::after{content:"";position:absolute;top:-7px;height:12px;border-left:2px solid #a8470c}
+.vl-dim::before{left:0}.vl-dim::after{right:0}
+.vl-dim span{position:absolute;left:50%;transform:translateX(-50%);bottom:6px}
+.vl-dim.is-low span{bottom:auto;top:7px}
+.vl-bar{position:absolute;left:0;right:0;bottom:0;background:#fff;color:#28330f;border-top:2px solid #82a14f}
+.vl-bar .op-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 1.4rem;align-items:center;min-height:94px}
+.vl-bar b{font-family:var(--font-head);font-weight:800;font-size:clamp(1.4rem,1.1rem + 1vw,2rem);font-variant-numeric:tabular-nums;min-width:5.6em}
+.vl-bar .op-range{--op-knob:#5c7a2c;--op-rail:#9bb36c}
+.vl-bar p{grid-column:1/-1;margin:-.4rem 0 .7rem;font-size:1rem;line-height:1.4}
+.project-hero.op .vl-stage input:focus-visible{outline-color:#28330f}

@@ -1,0 +1,11 @@
+/* Green Sheridan Garden Club: four builds of one home page standing side by side; the one in use opens up. Rules start with gg-. */
+.gg-row{display:flex;gap:6px;height:clamp(330px,41vw,560px);padding-inline:6px}
+.op .gg-row button{appearance:none;-webkit-appearance:none;position:relative;flex:1 1 0;min-width:0;padding:0;border:0;background:#fff;overflow:hidden;cursor:pointer;transition:flex-grow var(--dur-2) var(--ease)}
+.op .gg-row button[aria-pressed="true"]{flex-grow:8.5;cursor:default}
+.gg-row img{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none;min-width:100%;object-fit:cover;object-position:0 0;border:0;border-radius:0}
+.gg-row b{position:absolute;left:0;bottom:0;padding:.35rem .8rem;background:#17472f;color:#fff;font-family:var(--font-head);font-weight:800;font-size:clamp(1.05rem,.9rem + .7vw,1.5rem);line-height:1.2}
+.op .gg-row button:focus-visible{outline-offset:-5px;outline-color:#17472f}
+.gg-say{margin:.75rem 0 0;font-size:1.02rem;line-height:1.45;color:var(--sub);min-height:1.5em}
+.op .gg-row button:hover b{background:#0d2b1c}
+@media(max-width:640px){.gg-row{flex-direction:column;height:560px;padding-inline:0}.gg-row img{width:100%;height:auto;min-height:100%}.gg-say{min-height:3em}}
+@media(prefers-reduced-motion:reduce){.op .gg-row button{transition:none}}

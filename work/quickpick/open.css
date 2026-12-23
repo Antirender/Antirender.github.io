@@ -1,0 +1,14 @@
+/* QuickPick: four words and one answer, in the app's own lavender and purple. Rules start with qp-. */
+.qp-stage{background:#d8d3f3;color:#24135a}
+.qp-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:clamp(360px,37vw,470px);align-items:stretch;gap:0 clamp(1rem,4vw,3rem)}
+.qp-keys{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:1.4rem}
+.op .qp-keys button{appearance:none;-webkit-appearance:none;border:0;background:none;padding:.06em 0;min-height:44px;color:#24135a;font-family:var(--font-head);font-weight:800;font-size:clamp(2rem,1.1rem + 3.7vw,3.9rem);line-height:1.08;letter-spacing:-.02em;text-align:left;cursor:pointer;transition:transform var(--dur-1) var(--ease),color var(--dur-1) linear;transform-origin:0 50%}
+.op .qp-keys button:hover{color:#5a2bc4}
+.op .qp-keys button[aria-pressed="true"]{color:#5a2bc4;text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.13em}
+.qp-out{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1.2rem 0;min-width:0}
+.qp-face{font-size:clamp(6rem,3rem + 12vw,12rem);line-height:1.1;min-height:1.1em}
+.qp-name{margin:0;font-family:var(--font-head);font-weight:800;font-size:clamp(1.5rem,1.1rem + 1.6vw,2.4rem);line-height:1.2;min-height:1.25em}
+.qp-left{margin:.5rem 0 0;font-size:1rem;line-height:1.4;color:#3d2a7c;min-height:2.8em;max-width:22em}
+.qp-out.is-wait .qp-face,.qp-out.is-wait .qp-name{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){.qp-out.is-in .qp-face{animation:qp-in .34s var(--ease)}@keyframes qp-in{from{transform:scale(.6) rotate(-8deg);opacity:0}}}
+@media(max-width:700px){.qp-in{grid-template-columns:minmax(0,1fr)}.qp-keys{padding-bottom:0}.qp-out{min-height:270px}}

@@ -1,0 +1,10 @@
+/* Type Studies: one face, one size, black. Only the space between the lines moves. Rules start with ty-. */
+.ty-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(1.4rem,4vw,3rem);align-items:center;margin-top:.6rem}
+.ty-split h1{font-size:clamp(2.6rem,1.4rem + 3.6vw,4.2rem);line-height:1.02}
+.ty-ctl{margin:1.8rem 0 0}
+.ty-ctl label{display:flex;justify-content:space-between;gap:1rem;font-size:1.02rem;font-weight:650;color:var(--ink)}
+.ty-say{margin:.5rem 0 0;font-size:1.05rem;line-height:1.5;color:var(--sub);min-height:6em}
+.ty-sheet{display:block;width:100%;height:auto;background:#fff;border:2px solid #000}
+.ty-sheet text{font-family:Helvetica,Arial,sans-serif;font-size:10.4px;fill:#000}
+:root[data-theme="dark"] .ty-sheet{border-color:#fff}
+@media(max-width:760px){.ty-split{grid-template-columns:minmax(0,1fr)}.ty-ctl{margin-top:1rem}.ty-say{min-height:4.5em}}

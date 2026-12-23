@@ -1,0 +1,17 @@
+/* Interactive Prototype: the cardboard drum kit, playable. Rules start with dk-. */
+.dk-box{position:relative;aspect-ratio:1280/750;overflow:hidden;background:#b7a48c}
+.dk-box img{position:absolute;left:0;top:0;width:100%;height:auto;transform:translateY(-11.46%);border:0;border-radius:0;margin:0}
+.op .dk-pad{appearance:none;-webkit-appearance:none;position:absolute;top:13%;height:79%;padding:0;border:0;background:rgba(255,255,255,0);cursor:pointer;display:flex;align-items:flex-end;justify-content:center;touch-action:manipulation}
+.dk-pad kbd{margin-bottom:.7rem;min-width:2.1em;padding:.2em .4em;border-radius:3px;background:rgba(20,14,10,.78);color:#fff;font:700 1.05rem/1.3 var(--font-head);text-align:center}
+.op .dk-pad.is-hit{background:rgba(255,255,255,.55)}
+.op .dk-pad.is-miss kbd{background:#fff;color:#8a1020}
+.op .dk-pad:focus-visible{outline-color:#fff;outline-offset:-5px}
+.dk-foot{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:flex-start;margin:.9rem 0 0}
+.op .dk-wire{appearance:none;-webkit-appearance:none;flex:0 0 auto;display:flex;align-items:center;gap:.8rem;min-height:48px;padding:0;border:0;background:none;color:var(--ink);font-size:1.05rem;font-weight:700;cursor:pointer}
+.dk-wire svg{width:92px;height:34px;overflow:visible}
+.dk-wire path,.dk-wire circle{fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round}
+.dk-wire .dk-on{display:none}
+[aria-checked="true"]>svg>.dk-on{display:inline}[aria-checked="true"]>svg>.dk-off{display:none}
+.dk-say{flex:1 1 20em;margin:0;font-size:1.05rem;line-height:1.5;color:var(--sub);min-height:3em;padding-top:.7rem}
+@media(max-width:640px){.dk-pad kbd{font-size:.95rem;margin-bottom:.4rem}.dk-say{padding-top:0;min-height:4.5em}}
+@media(hover:none){.dk-pad kbd{min-width:1.6em}}

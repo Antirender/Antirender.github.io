@@ -1,0 +1,12 @@
+/* Modeling in Maya: the page takes the grey of the viewport and the cabinet turns in it. Rules start with md-. */
+.md-stage{background:#808080;color:#0d0d0d;overflow:hidden;touch-action:pan-y;cursor:grab}
+.md-stage:active{cursor:grabbing}
+.md-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 340px minmax(0,1fr);align-items:end;height:500px}
+.md-view{grid-column:2;grid-row:1;width:340px;height:477px;align-self:end;background:url(sf2-ortho.webp) no-repeat;background-position:calc(var(--px,0) * -1px) 0;background-size:1600px 477px}
+.md-name{grid-column:1;grid-row:1;margin:0 0 1.6rem;font-family:var(--font-head);font-weight:800;font-size:clamp(1.4rem,1rem + 1.6vw,2.1rem);line-height:1.15}
+.md-poly{grid-column:3;grid-row:1;margin:0 0 1.6rem;text-align:right;font-size:1.02rem;line-height:1.45}
+.md-poly b{display:block;font-family:var(--font-head);font-weight:800;font-size:clamp(1.4rem,1rem + 1.6vw,2.1rem);line-height:1.15;font-variant-numeric:tabular-nums}
+.md-bar{background:#808080;padding-block:.2rem .9rem}
+.md-bar .op-range{--op-knob:#0d0d0d;--op-rail:rgba(0,0,0,.6)}
+.md-stage :focus-visible{outline-color:#0d0d0d!important}
+@media(max-width:760px){.md-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;height:auto;padding-top:.8rem}.md-view{grid-column:1/-1;grid-row:1;justify-self:center}.md-name{grid-row:2;margin:.8rem 0 .4rem}.md-poly{grid-column:2;grid-row:2;margin:.8rem 0 .4rem}}

@@ -1,0 +1,11 @@
+/* Surfacing in Redshift: one plank floor made of four maps, each with its own switch. Rules start with sf-. */
+.sf-stage{background:#4a3a28;color:#fff}
+.sf-stage canvas{display:block;width:100%;height:clamp(330px,44vw,min(62svh,600px));touch-action:pan-y;cursor:crosshair}
+.sf-bar{background:#1d1812;padding-block:.5rem .8rem}
+.sf-keys{display:flex;flex-wrap:wrap;gap:0 1.8rem}
+.op .sf-keys button{appearance:none;-webkit-appearance:none;display:flex;align-items:center;gap:.6rem;min-height:48px;padding:0;border:0;background:none;color:#fff;font-size:1.06rem;font-weight:700;cursor:pointer}
+.sf-keys i{width:30px;height:30px;border:2px solid #fff;border-radius:3px;background:url(plank-maps.webp) calc(var(--i) * 33.333%) 0/auto 260%;opacity:.35}
+[aria-pressed="true"]>i{opacity:1}
+.op .sf-keys button[aria-pressed="false"]{color:rgba(255,255,255,.78);text-decoration:line-through}
+.sf-say{margin:.1rem 0 0;font-size:1.02rem;line-height:1.45;min-height:2.9em;max-width:46em}
+.project-hero.op .sf-bar button:focus-visible{outline-color:#fff}

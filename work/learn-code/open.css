@@ -1,0 +1,19 @@
+/* Learn Code: the title on the left, the app on the right, in its own colours. Rules start with lc-. */
+.lc-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,372px);gap:clamp(1.4rem,5vw,4rem);align-items:center;margin-top:.4rem}
+.lc-split h1{font-size:clamp(2.6rem,1.6rem + 4vw,4.6rem);line-height:1}
+.lc-ask{margin:1.5rem 0 0;max-width:24em;font-size:1.05rem;line-height:1.5;color:var(--sub)}
+.lc-app{--p:#ff6cbe;--b:#fff0f6;--t:#4a235b;--a:#b92570;--s:#fffafb;--l:#e0b4c7;--h:#c7a0da;background:var(--b);color:var(--t);border:9px solid #221629;border-radius:34px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;line-height:1.45;transition:background-color var(--dur-1) linear,color var(--dur-1) linear}
+.lc-app.is-dark{--p:#f07cba;--b:#2a0f36;--t:#f8dbe6;--a:#a93bc2;--s:#472a55;--l:#8e6da1;--h:#4a235b}
+.lc-bar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.7rem .8rem;background:var(--h)}
+.lc-bar b{font:700 1.02rem/1.2 Arial,Helvetica,sans-serif}
+.op .lc-bar button{appearance:none;-webkit-appearance:none;min-height:44px;padding:.3rem .7rem;border:0;border-radius:5px;background:var(--p);color:#33133f;font:600 .92rem/1.2 Arial,Helvetica,sans-serif;cursor:pointer}
+.lc-prog{height:9px;margin:.9rem .9rem 0;border-radius:5px;background:var(--l);overflow:hidden}
+.lc-prog i{display:block;height:100%;width:calc(var(--k,0) * 25%);background:var(--a);transition:width var(--dur-2) var(--ease)}
+.lc-card{margin:.8rem .9rem 1.1rem;padding:1rem;border:1px solid var(--l);border-radius:8px;background:var(--s);min-height:338px;display:flex;flex-direction:column}
+.lc-card p{margin:0}
+.lc-card .lc-q{margin:0 0 .8rem;font:700 1.28rem/1.3 Arial,Helvetica,sans-serif}
+.op .lc-card button{appearance:none;-webkit-appearance:none;min-height:46px;margin:0 0 .55rem;padding:.5rem .8rem;border:0;border-radius:5px;background:var(--a);color:#fff;font:600 1rem/1.25 Arial,Helvetica,sans-serif;cursor:pointer}
+.op .lc-card button.is-no{opacity:.55;text-decoration:line-through}
+.op .lc-card button.is-yes{outline:3px solid #1f8a4c;outline-offset:2px}
+.lc-card .lc-fb{margin-top:.3rem;font-size:.95rem;line-height:1.45}
+@media(max-width:760px){.lc-split{grid-template-columns:minmax(0,1fr)}.lc-app{max-width:372px;width:100%;margin-inline:auto}.lc-ask{margin-top:.9rem}}

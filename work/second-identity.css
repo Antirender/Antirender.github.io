@@ -1,0 +1,8 @@
+/* A Second Identity, an essay by Remi IO: the portrait first, then the title and the name of its author. */
+.essay-cover.op-full{position:relative;margin-block:1rem 0}
+.essay-cover.op-full img{width:100%;height:clamp(340px,56vw,min(74svh,760px));object-fit:cover;object-position:60% 62%;border:0;border-radius:0}
+.project-hero.op.es{padding-top:clamp(1.2rem,2.6vw,2.2rem);padding-bottom:1rem}
+.es h1{font-size:clamp(2.6rem,1.4rem + 5vw,5.2rem);line-height:1}
+.es>p{font-size:clamp(1.1rem,1rem + .5vw,1.35rem);line-height:1.45;max-width:34em}
+.es .es-by{margin:.6rem 0 0;font-size:1.02rem}
+.es-by a{font-weight:650}

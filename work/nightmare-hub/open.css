@@ -1,0 +1,26 @@
+/* Trafalgar Labyrinth: the route through the game drawn as Ariadne's thread, in the order the visitor takes. Rules start with th-. */
+.th-stage{background:#1b0f0d;color:#fff;height:clamp(580px,calc(100svh - 170px),760px);overflow:hidden}
+.th-stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;border:0;border-radius:0}
+.th-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,7,6,.84) 0,rgba(14,7,6,.5) 34%,rgba(14,7,6,.42) 66%,rgba(14,7,6,.9) 100%)}
+.th-stage>*{z-index:0}
+.th-head{position:relative;z-index:2!important;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:.6rem 1.4rem;padding-block:clamp(16px,2.4vw,28px) 0}
+.project-hero.op.th h1{color:#fff}
+.project-hero.op.th .cs-tagline{color:rgba(255,255,255,.94)}
+.th-mode{display:flex;gap:1.3rem}
+.op .th-mode button{appearance:none;-webkit-appearance:none;min-height:44px;padding:0;border:0;border-bottom:3px solid transparent;background:none;color:rgba(255,255,255,.88);font-size:1.05rem;font-weight:700;cursor:pointer}
+.op .th-mode button[aria-pressed="true"]{border-color:#ffce5c;color:#fff}
+.th-map{position:absolute;inset:0;z-index:1!important}
+.th-map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.th-map path{fill:none;stroke:#ffce5c;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 7px rgba(255,190,70,.85))}
+.op .th-node{appearance:none;-webkit-appearance:none;position:absolute;transform:translate(-50%,-50%);min-height:44px;padding:.35rem .8rem;border:2px solid #ffce5c;border-radius:3px;background:#1d100d;color:#fff;font-size:1rem;font-weight:700;line-height:1.2;white-space:nowrap;cursor:pointer}
+.op .th-node:hover{background:#ffce5c;color:#1d100d}
+.op .th-node:disabled{border-color:rgba(255,255,255,.45);background:rgba(20,11,9,.86);color:rgba(255,255,255,.72);cursor:default}
+.op .th-node.is-done{background:#ffce5c;color:#1d100d;border-color:#ffce5c}
+.th-foot{position:absolute;z-index:2!important;left:0;right:0;bottom:0;padding-block:0 1.1rem}
+.th-foot .op-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem 1.6rem;align-items:center}
+.th-word{display:flex;gap:5px;margin:0;font-family:var(--font-head);font-weight:800;font-size:clamp(1.5rem,1.1rem + 1.4vw,2.2rem);line-height:1}
+.th-word span{display:grid;place-items:center;width:1.25em;height:1.4em;border-bottom:3px solid rgba(255,255,255,.7);color:transparent}
+.th-word span.on{color:#ffce5c;border-color:#ffce5c}
+.th-say{margin:0;font-size:1.05rem;line-height:1.45;min-height:2.9em;display:flex;align-items:center}
+.project-hero.op.th .th-stage :focus-visible{outline-color:#fff}
+@media(max-width:700px){.th-stage{height:700px}.th-foot .op-in{grid-template-columns:minmax(0,1fr)}.th-say{min-height:4.4em;align-items:flex-start}.op .th-node{font-size:.95rem;padding:.3rem .6rem}}

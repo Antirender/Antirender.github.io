@@ -1,0 +1,17 @@
+/* Ride Readout: the sentence first, the ride under it as proof. Rules start with rr-. */
+.rr-say{margin:0;font-family:var(--font-head);font-weight:750;font-size:clamp(1.55rem,1rem + 2.5vw,2.85rem);line-height:1.28;letter-spacing:-.01em;color:var(--ink);text-wrap:pretty}
+.op .rr-say button{appearance:none;-webkit-appearance:none;display:inline;margin:0;padding:.02em .1em;border:0;border-bottom:.1em solid var(--accent-3);background:none;color:inherit;font:inherit;line-height:inherit;letter-spacing:inherit;text-align:inherit;cursor:pointer;border-radius:0}
+.op .rr-say button:hover{background:color-mix(in srgb,var(--accent-3) 22%,transparent)}
+.op .rr-say button[aria-pressed="true"]{background:var(--accent-3);color:#2b0f0e;border-color:var(--ink)}
+.rr-plot{display:block;width:100%;height:auto;margin:1.3rem 0 0;overflow:visible}
+.rr-plot .rr-hill{fill:var(--border)}
+.rr-plot .rr-on{fill:var(--accent)}
+.rr-plot line{stroke:var(--ink);stroke-width:1.5}
+.rr-plot text{font-family:var(--font-body);font-size:15px;fill:var(--sub)}
+.rr-eff{display:flex;gap:3px;height:22px;margin:.7rem 0 0}
+.rr-eff i{background:var(--border)}
+.rr-eff.is-on i:nth-child(1){background:color-mix(in srgb,var(--accent) 35%,var(--bg))}
+.rr-eff.is-on i:nth-child(2){background:var(--accent)}
+.rr-eff.is-on i:nth-child(3){background:var(--ink)}
+.rr-why{margin:.8rem 0 0;font-size:1.05rem;line-height:1.5;color:var(--sub);min-height:3em;max-width:44em}
+@media(max-width:640px){.rr-plot text{font-size:26px}.rr-why{min-height:4.5em}}

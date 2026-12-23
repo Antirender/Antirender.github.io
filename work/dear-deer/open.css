@@ -1,0 +1,18 @@
+/* Dear Deer: the same bars in two versions, stacked, with one play button. Colours from TaTa's cover. Rules start with do-. */
+.do-stage{background:#26180f;color:#fff3df;padding-block:clamp(18px,2.8vw,36px)}
+.do-in{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:clamp(1.1rem,3.4vw,2.4rem);align-items:center}
+.do-in>img{width:100%;height:auto;border:0;border-radius:2px;display:block}
+.do-top{display:flex;align-items:center;gap:1rem;margin:0 0 .9rem}
+.op .do-play{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:64px;height:64px;border:0;border-radius:50%;background:#f4a52a;cursor:pointer;display:grid;place-items:center}
+.op .do-play:hover{background:#ffc45e}
+.do-play svg{fill:#26180f}
+.do-top p{margin:0;font-size:1.05rem;line-height:1.45}
+.op .do-row{appearance:none;-webkit-appearance:none;display:block;width:100%;margin:0 0 .5rem;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+.do-row span{display:flex;justify-content:space-between;gap:1rem;font-family:var(--font-head);font-weight:750;font-size:1.12rem;line-height:1.4}
+.do-row canvas{display:block;width:100%;height:92px;margin-top:.2rem}
+.op .do-row[aria-pressed="false"]{opacity:.62}
+.op .do-row:hover{opacity:1}
+.project-hero.op .do-stage :is(button,a):focus-visible{outline-color:#f4a52a}
+.do-stage .dd-credit{color:#fff3df;margin:.4rem 0 0;font-size:.95rem}
+.do-stage .dd-credit a{color:#ffc45e}
+@media(max-width:700px){.do-in{grid-template-columns:minmax(0,1fr)}.do-in>img{max-width:210px}.do-row canvas{height:76px}}
