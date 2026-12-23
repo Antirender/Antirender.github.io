@@ -1,0 +1,39 @@
+/* Openings of the case studies (December 2026). Until then every page opened with the same stack: a small label, a title,
+   a blue italic line, a paragraph, three grey boxes and one underlined finding. Now each page opens with one thing from
+   the project that a visitor can use. This file holds what the openings share; the object itself lives in
+   <page>/open.css and <page>/open.js, and assets/open.js carries the small helpers.
+   Order inside .op: title, one line, the object (.op-obj), the finding, then what it is and who did what (.op-about).
+   .op-full runs to both edges of the window. */
+html:has(.op){overflow-x:clip}
+.project-hero.op{padding:clamp(.4rem,1.2vw,1rem) 0 1.7rem;border-bottom:0}
+.op h1{max-width:none}
+.project-hero.op .cs-tagline{margin:.4rem 0 0;max-width:46ch;font-family:var(--font-body);font-style:normal;font-weight:400;font-size:clamp(1.05rem,1rem + .4vw,1.28rem);line-height:1.45;color:var(--sub)}
+.op-obj{position:relative;margin:clamp(1rem,2.2vw,1.7rem) 0 0}
+.op-full{margin-inline:calc(50% - var(--op-vw,100vw) / 2)}
+/* inside it the words keep to the column of the page */
+.op-in{width:100%;max-width:900px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+.op-obj+h1{margin-top:clamp(1.1rem,2.2vw,1.7rem)}
+.op button{font-family:inherit}
+.op :is(button,input,a,[tabindex]):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* the finding: the sentence alone */
+.op .cs-take{margin:clamp(1.3rem,2.6vw,2rem) 0 0;max-width:38em}
+.op .cs-take mark{text-decoration:none}
+/* what it is, who did what: plain text, no boxes */
+.op-about{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:.4rem clamp(1.6rem,4vw,3.4rem);align-items:start;margin:clamp(1.3rem,2.6vw,2rem) 0 0}
+.op-about>p{grid-column:1;margin:0;max-width:var(--measure);color:var(--sub);font-size:1rem;line-height:1.65}
+.project-hero.op .meta{grid-column:2;grid-row:1/span 6;display:block;margin:0;font-size:.92rem;line-height:1.5}
+.project-hero.op .meta>span{position:static;display:block;min-height:0;margin:0 0 .55rem;padding:0;background:none;border:0;border-radius:0}
+.project-hero.op .meta>span>strong{position:static;display:block;width:auto;margin:0;font-size:inherit;line-height:inherit;color:var(--ink)}
+@media(max-width:760px){.op-about{display:block}.project-hero.op .meta{margin-top:1rem}.project-hero.op .meta>span>strong{display:inline;margin-right:.45em}}
+/* latest or previous version: as small as the reading switch, and beside it where there is room */
+.op~.ver-toggle{width:max-content;max-width:100%;margin:0 0 1.6rem}
+.op~.ver-toggle button{font-size:.86rem;padding:.5rem .8rem}
+@media(min-width:900px){.project-hero.op:has(~.ver-toggle){padding-bottom:0}.op~.ver-toggle{position:relative;margin:var(--op-up,-3rem) 0 2rem auto}}
+/* small controls the objects share */
+.op-hint{margin:.7rem 0 0;font-size:.98rem;line-height:1.45;color:var(--sub)}
+.op-range{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;--op-knob:var(--ink);--op-rail:color-mix(in srgb,var(--ink) 34%,transparent)}
+.op-range::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:var(--op-rail)}
+.op-range::-moz-range-track{height:3px;border-radius:2px;background:var(--op-rail)}
+.op-range::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11.5px;border:0;border-radius:50%;background:var(--op-knob)}
+.op-range::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:var(--op-knob)}
+@media print{.op-obj{break-inside:avoid}}

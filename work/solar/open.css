@@ -1,0 +1,35 @@
+/* Solar: the roof from the drone, with sixteen months of output standing on it. Every rule starts with so-. */
+.so .so-stage{margin-block:0;height:clamp(560px,calc(100svh - 126px),820px);background:#141a1f;color:#fff;overflow:hidden}
+.so-sky,.so-sky .hero-media{position:absolute;inset:0;margin:0}
+.so-sky video{width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;object-position:50% 42%}
+.so-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(9,14,18,.74) 0,rgba(9,14,18,.3) 30%,rgba(9,14,18,.08) 46%,rgba(9,14,18,.62) 74%,rgba(9,14,18,.88) 100%)}
+.so-sky figcaption{display:none}
+.so .so-front{max-width:1120px;padding-inline:clamp(16px,4vw,40px)}
+.so-front{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(18px,2.6vw,34px) 14px;pointer-events:none}
+.so-front>*{pointer-events:auto}
+.project-hero.op.so h1{max-width:12em;color:#fff;font-size:clamp(2.1rem,1.2rem + 3.6vw,4.1rem);line-height:1.04}
+.project-hero.op.so .cs-tagline{max-width:30em;color:rgba(255,255,255,.92)}
+.so-film{appearance:none;-webkit-appearance:none;position:absolute;right:clamp(16px,4vw,40px);top:clamp(14px,2.2vw,26px);min-height:44px;padding:0;border:0;background:none;color:#fff;font-size:.95rem;font-weight:650;line-height:1.35;text-align:right;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;cursor:pointer;max-width:15em}
+.so-film:hover{text-decoration-thickness:2px}
+.project-hero.op.so :is(button,a):focus-visible{outline-color:#ffd95a}
+.so-say{margin:0;max-width:25em;font-family:var(--font-head);font-weight:700;font-size:clamp(1.3rem,1rem + 1.35vw,2.05rem);line-height:1.25;min-height:2.5em;display:flex;align-items:flex-end;text-wrap:balance}
+.so-say b{color:#ffd95a;font-weight:800;white-space:nowrap}
+.so-sub{margin:.35rem 0 0;font-size:.98rem;line-height:1.45;color:rgba(255,255,255,.9)}
+.so-year{position:relative;display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:clamp(3px,.7vw,9px);height:clamp(110px,21svh,176px);margin:.9rem 0 0;align-items:end}
+.so-year i{display:block;height:calc(var(--h) * 1%);background:rgba(255,217,90,.5);transition:background-color var(--dur-1) linear}
+.so-year i.on{background:#ffd95a}
+.so-year input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.so-year:has(input:focus-visible){outline:3px solid #ffd95a;outline-offset:5px}
+.so-axis{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:clamp(3px,.7vw,9px);margin:0;padding:.35rem 0 0;border-top:1px solid rgba(255,255,255,.55);font-size:.84rem;line-height:1.3;color:rgba(255,255,255,.9)}
+.so-axis span{white-space:nowrap}
+/* the four figures under it: plain, no boxes */
+[data-version="latest"] .stats-wrap .stats{margin:clamp(1.2rem,2.4vw,2rem) 0 0;gap:1rem clamp(1rem,3vw,2.4rem)}
+[data-version="latest"] .stats-wrap .stat b{white-space:nowrap;font-size:clamp(1.3rem,1.1rem + .7vw,1.5rem)}
+[data-version="latest"] .stats-wrap .stat{padding:0;background:none;border:0;border-radius:0}
+@media(max-width:1040px){.so-film{position:static;display:block;margin-top:.3rem;max-width:none;text-align:left}}
+@media(max-width:640px){
+  .so .so-stage{height:clamp(560px,calc(100svh - 126px),720px)}
+  .so-axis{font-size:.8rem}
+}
+/* the way back starts on the same line as the title */
+@media(min-width:901px){.wrap:has(>[data-version="latest"]:not([hidden]))>.back{margin-left:calc((100% - min(var(--op-vw,100vw) - 80px,1040px)) / 2)}}
