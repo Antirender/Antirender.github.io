@@ -25,3 +25,5 @@ body :is(p,li,figcaption,td,dd,blockquote):not(footer *,header *,nav *,.hero-met
 }
 /* scramble text (assets/scramble.js): the passing glyphs take the link colour */
 .sc-g{color:var(--accent)}
+/* the solar title stays in one piece in Chinese and Japanese; the years go to the next line when they do not fit */
+:is(:lang(zh),:lang(ja)) h3>:is([data-i18n="card.solar.h"],[data-i18n="w.solar.h"]){display:inline-block}

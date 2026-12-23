@@ -391,7 +391,8 @@ html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
 .cs-read.q-off{display:none}
 .q-more{display:none}
 @media screen{
-  .cs-quick .q-hide{display:none!important}
+  /* a live chart that has moved into the previous version stays whole there. was .cs-quick .q-hide */
+  .cs-quick .q-hide:not([data-version="previous"] [data-piece] *){display:none!important}
   .cs-quick .q-more{display:flex;align-items:center;gap:.35rem;width:fit-content;min-height:40px;margin:.1rem 0 1.5rem;padding:.45rem .85rem;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:.88rem;font-weight:650;line-height:1.3;cursor:pointer}
 }
 .q-more:hover{border-color:var(--accent);color:var(--accent)}

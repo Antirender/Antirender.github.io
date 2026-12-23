@@ -58,6 +58,8 @@
     list.forEach(function (el) {
       if (el.matches('h2, .chapter-lede, script, style, template')) { head = null; return; }
       if (el.matches('h3, h4')) { head = el; hide(el, g); return; }
+      /* December 2026: a block marked data-quick="no" is for the full story only */
+      if (el.matches('[data-quick="no"]')) { hide(el, g); return; }
       var whole = el.matches(WHOLE);
       if (whole || hasMedia(el)) {
         if (head) keep(head, g);
@@ -70,6 +72,10 @@
   function group(anchor, els) {
     var g = { anchor: anchor, items: [], open: false, btn: null };
     walk(els, g);
+    /* the same mark inside a block that otherwise stays whole */
+    els.forEach(function (el) {
+      [].forEach.call(el.querySelectorAll('[data-quick="no"]'), function (k) { if (!k.closest('.q-hide')) { hide(k, g); g.redraw = true; } });
+    });
     if (g.items.length) groups.push(g);
   }
 
@@ -99,6 +105,7 @@
     g.open = on;
     g.items.forEach(function (el) { el.classList.toggle('q-hide', !on); });
     if (g.btn) g.btn.setAttribute('aria-expanded', String(on));
+    if (g.redraw) window.dispatchEvent(new Event('resize')); /* charts that were hidden fit themselves again */
   }
   groups.forEach(function (g) {
     if (!g.anchor) return;
@@ -150,6 +157,7 @@
     var quick = mode !== 'full';
     groups.forEach(function (g) { if (g.open) openGroup(g, false); });
     root.classList.toggle('cs-quick', quick);
+    if (save && groups.some(function (g) { return g.redraw; })) window.dispatchEvent(new Event('resize'));
     bars.forEach(function (bar) {
       bar.querySelectorAll('button').forEach(function (b) {
         b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === (quick ? 'quick' : 'full')));

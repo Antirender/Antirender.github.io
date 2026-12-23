@@ -2,7 +2,7 @@
 .so .so-stage{margin-block:0;height:clamp(560px,calc(100svh - 126px),820px);background:#141a1f;color:#fff;overflow:hidden}
 .so-sky,.so-sky .hero-media{position:absolute;inset:0;margin:0}
 .so-sky video{width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;object-position:50% 42%}
-.so-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(9,14,18,.74) 0,rgba(9,14,18,.3) 30%,rgba(9,14,18,.08) 46%,rgba(9,14,18,.62) 74%,rgba(9,14,18,.88) 100%)}
+.so-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,14,18,.58) 0,rgba(9,14,18,.58) max(54%,720px),rgba(9,14,18,0) max(78%,980px)),linear-gradient(180deg,rgba(9,14,18,.74) 0,rgba(9,14,18,.3) 30%,rgba(9,14,18,.08) 46%,rgba(9,14,18,.62) 74%,rgba(9,14,18,.88) 100%)/* was the second one alone: small text over bright ground fell to 3.6 : 1 */}
 .so-sky figcaption{display:none}
 .so .so-front{max-width:1120px;padding-inline:clamp(16px,4vw,40px)}
 .so-front{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(18px,2.6vw,34px) 14px;pointer-events:none}
@@ -26,6 +26,8 @@
 [data-version="latest"] .stats-wrap .stats{margin:clamp(1.2rem,2.4vw,2rem) 0 0;gap:1rem clamp(1rem,3vw,2.4rem)}
 [data-version="latest"] .stats-wrap .stat b{white-space:nowrap;font-size:clamp(1.3rem,1.1rem + .7vw,1.5rem)}
 [data-version="latest"] .stats-wrap .stat{padding:0;background:none;border:0;border-radius:0}
+/* on a narrow screen the words run the full width, so the dark bands sit behind them and the film shows between */
+@media(max-width:900px){.so-stage::after{background:linear-gradient(180deg,rgba(9,14,18,.78) 0,rgba(9,14,18,.62) 32%,rgba(9,14,18,.14) 42%,rgba(9,14,18,.14) 46%,rgba(9,14,18,.64) 55%,rgba(9,14,18,.88) 100%)}}
 @media(max-width:1040px){.so-film{position:static;display:block;margin-top:.3rem;max-width:none;text-align:left}}
 @media(max-width:640px){
   .so .so-stage{height:clamp(560px,calc(100svh - 126px),720px)}
