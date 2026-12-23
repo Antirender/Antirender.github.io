@@ -30,7 +30,9 @@
     window.addEventListener('resize', place); setTimeout(place, 0);
   } else key.remove();
   function days(k) { return new Date(+k.slice(0, 4), +k.slice(5), 0).getDate(); }
-  function month(k) { return new Intl.DateTimeFormat(Open.loc(), { year: 'numeric', month: 'long' }).format(new Date(+k.slice(0, 4), +k.slice(5) - 1, 1)); }
+  /* 23 December 2026: Chinese and Japanese dates get the same spaces as the rest of the site (2026 年 5 月) */
+  // function month(k) { return new Intl.DateTimeFormat(Open.loc(), { year: 'numeric', month: 'long' }).format(new Date(+k.slice(0, 4), +k.slice(5) - 1, 1)); }
+  function month(k) { return new Intl.DateTimeFormat(Open.loc(), { year: 'numeric', month: 'long' }).format(new Date(+k.slice(0, 4), +k.slice(5) - 1, 1)).replace(/(\d)([年月日])/g, '$1 $2').replace(/([年月])(\d)/g, '$1 $2'); }
   function show(i) {
     at = i; if (+range.value !== i) range.value = i;
     var g = GEN[i], min = Math.round(g[1] / days(g[0]) / HOUR * 60), h = Math.floor(min / 60), n = min % 60;

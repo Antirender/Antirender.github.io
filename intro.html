@@ -59,28 +59,28 @@
       <div class="scroll-step" data-step="1">
         <div class="step-inner">
           <span class="step-tag">01</span>
-          <h3 data-i18n="intro.s1.title">Who I Am</h3>
+          <h3 data-i18n="intro.s1.title">Who I am</h3>
           <p data-i18n="intro.s1.text">An Interaction Design student at Sheridan College, turning ideas into working prototypes that put people first.</p>
         </div>
       </div>
       <div class="scroll-step" data-step="2">
         <div class="step-inner">
           <span class="step-tag">02</span>
-          <h3 data-i18n="intro.s2.title">How I Work</h3>
+          <h3 data-i18n="intro.s2.title">How I work</h3>
           <p data-i18n="intro.s2.text">I iterate fast: research, sketch, prototype, test, refine. Every version teaches something the last one didn’t.</p>
         </div>
       </div>
       <div class="scroll-step" data-step="3">
         <div class="step-inner">
           <span class="step-tag">03</span>
-          <h3 data-i18n="intro.s3.title">What I Value</h3>
+          <h3 data-i18n="intro.s3.title">What I value</h3>
           <p data-i18n="intro.s3.text">Clarity over decoration. I keep what’s real and let function shape form. If it doesn’t serve the user, it goes.</p>
         </div>
       </div>
       <div class="scroll-step" data-step="4">
         <div class="step-inner">
           <span class="step-tag">04</span>
-          <h3 data-i18n="intro.s4.title">Where I’m Going</h3>
+          <h3 data-i18n="intro.s4.title">Where I’m going</h3>
           <p data-i18n="intro.s4.text">Building a practice where design, code, and craft meet, making digital tools that feel honest and last.</p>
         </div>
       </div>
@@ -89,12 +89,12 @@
 
   <footer class="intro-footer">
     <div class="wrap">
-      <a class="btn" href="index.html" data-i18n="intro.back">&larr; Back to Portfolio</a>
+      <a class="btn" href="index.html" data-i18n="intro.back">&larr; Back to portfolio</a>
       <p class="intro-legal"><a href="mailto:antirender3@gmail.com">antirender3@gmail.com</a><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">苏ICP备2024103495号</a></p>
     </div>
   </footer>
 
-  <script src="https://unpkg.com/scrollama@3.2.0/build/scrollama.js"></script>
+  <!-- until 23 December 2026 the steps relied on a script from another site, which some networks block: <script src="https://unpkg.com/scrollama@3.2.0/build/scrollama.js"></script> -->
   <script src="assets/lang.js"></script>
   <script>
 /* ===== Theme Toggle ===== */
@@ -119,11 +119,11 @@
 var T={
 en:{
 'intro.name':'Yiyang Zhang','intro.role':'Interaction Designer',
-'intro.s1.title':'Who I Am','intro.s1.text':'An Interaction Design student at Sheridan College, turning ideas into working prototypes that put people first.',
-'intro.s2.title':'How I Work','intro.s2.text':'I iterate fast: research, sketch, prototype, test, refine. Every version teaches something the last one didn\u2019t.',
-'intro.s3.title':'What I Value','intro.s3.text':'Clarity over decoration. I keep what\u2019s real and let function shape form. If it doesn\u2019t serve the user, it goes.',
-'intro.s4.title':'Where I\u2019m Going','intro.s4.text':'Building a practice where design, code, and craft meet, making digital tools that feel honest and last.',
-'intro.back':'\u2190 Back to Portfolio'
+'intro.s1.title':'Who I am','intro.s1.text':'An Interaction Design student at Sheridan College, turning ideas into working prototypes that put people first.',
+'intro.s2.title':'How I work','intro.s2.text':'I iterate fast: research, sketch, prototype, test, refine. Every version teaches something the last one didn\u2019t.',
+'intro.s3.title':'What I value','intro.s3.text':'Clarity over decoration. I keep what\u2019s real and let function shape form. If it doesn\u2019t serve the user, it goes.',
+'intro.s4.title':'Where I\u2019m going','intro.s4.text':'Building a practice where design, code, and craft meet, making digital tools that feel honest and last.',
+'intro.back':'\u2190 Back to portfolio'
 },
 'zh-CN':{
 'intro.name':'\u5f20\u827a\u98cf','intro.role':'\u4ea4\u4e92\u8bbe\u8ba1\u5e08',
@@ -184,20 +184,39 @@ function applyLang(lang){
 /* assets/lang.js keeps the menu, the saved choice and <html lang>; applyLang translates this page */
 SiteLang.on(applyLang);
 
-/* ===== Scrollama ===== */
+/* ===== Steps: the picture follows the card in the middle of the screen (23 December 2026, no outside script) ===== */
 (function() {
-  if (typeof scrollama === 'undefined') return;
-  var scroller = scrollama();
   var visual = document.querySelector('.scroll-visual');
-  if (!visual) return;
-  scroller.setup({ step: '#scroll-intro .scroll-step', offset: 0.5, progress: false })
-  .onStepEnter(function(response) { visual.setAttribute('data-step', response.index + 1); })
-  .onStepExit(function(response) {
-    if (response.direction === 'up' && response.index === 0) visual.setAttribute('data-step', '0');
-  });
-  window.addEventListener('resize', scroller.resize);
+  var steps = [].slice.call(document.querySelectorAll('#scroll-intro .scroll-step'));
+  if (!visual || !steps.length) return;
+  var queued = false;
+  function update() {
+    queued = false;
+    var mid = innerHeight / 2, n = 0;
+    steps.forEach(function(el, i) { if (el.getBoundingClientRect().top <= mid) n = i + 1; });
+    if (visual.getAttribute('data-step') !== String(n)) visual.setAttribute('data-step', n);
+  }
+  function ask() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', ask, { passive: true });
+  window.addEventListener('resize', ask);
+  update();
 })();
-  </script>
+
+// /* ===== Scrollama ===== */
+// (function() {
+//   if (typeof scrollama === 'undefined') return;
+//   var scroller = scrollama();
+//   var visual = document.querySelector('.scroll-visual');
+//   if (!visual) return;
+//   scroller.setup({ step: '#scroll-intro .scroll-step', offset: 0.5, progress: false })
+//   .onStepEnter(function(response) { visual.setAttribute('data-step', response.index + 1); })
+//   .onStepExit(function(response) {
+//     if (response.direction === 'up' && response.index === 0) visual.setAttribute('data-step', '0');
+//   });
+//   window.addEventListener('resize', scroller.resize);
+// })();
+//
+</script>
   <script src="assets/theme-fade.js"></script>
 </body>
 </html>

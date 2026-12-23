@@ -531,8 +531,9 @@
   var preview = document.getElementById('previewBox');
   var LBL = {"en": {"v1": "V1: early draft", "v2": "V2: greyscale layout 1", "v3": "V3: greyscale layout 2", "v4": "V4: greyscale layout 3", "v5": "V5: finished site 1", "v6": "V6: finished site 2", "v7": "V7: final"}, "zh": {"v1": "V1：早期草稿", "v2": "V2：灰度版面 1", "v3": "V3：灰度版面 2", "v4": "V4：灰度版面 3", "v5": "V5：完整网站 1", "v6": "V6：完整网站 2", "v7": "V7：最终版"}, "tw": {"v1": "V1：早期草稿", "v2": "V2：灰階版面 1", "v3": "V3：灰階版面 2", "v4": "V4：灰階版面 3", "v5": "V5：完整網站 1", "v6": "V6：完整網站 2", "v7": "V7：最終版"}, "ja": {"v1": "V1：初期の草案", "v2": "V2：グレースケール 1", "v3": "V3：グレースケール 2", "v4": "V4：グレースケール 3", "v5": "V5：完成版 1", "v6": "V6：完成版 2", "v7": "V7：最終版"}, "fr": {"v1": "V1 : premier jet", "v2": "V2 : mise en page grise 1", "v3": "V3 : mise en page grise 2", "v4": "V4 : mise en page grise 3", "v5": "V5 : site fini 1", "v6": "V6 : site fini 2", "v7": "V7 : version finale"}, "de": {"v1": "V1: früher Entwurf", "v2": "V2: Graustufen-Layout 1", "v3": "V3: Graustufen-Layout 2", "v4": "V4: Graustufen-Layout 3", "v5": "V5: fertige Website 1", "v6": "V6: fertige Website 2", "v7": "V7: Endfassung"}};
   var TXT = {
-    en: { open: 'Open {v}', live: 'Live preview · {v}' }, zh: { open: '打开{v}', live: '实时预览 · {v}' },
-    tw: { open: '開啟{v}', live: '即時預覽 · {v}' }, ja: { open: '{v}を開く', live: 'ライブプレビュー · {v}' },
+    /* 23 December 2026: a space between the Chinese word and V7 */
+    en: { open: 'Open {v}', live: 'Live preview · {v}' }, zh: { open: '打开 {v}', live: '实时预览 · {v}' },
+    tw: { open: '開啟 {v}', live: '即時預覽 · {v}' }, ja: { open: '{v}を開く', live: 'ライブプレビュー · {v}' },
     fr: { open: 'Ouvrir {v}', live: 'Aperçu en direct · {v}' }, de: { open: '{v} öffnen', live: 'Live-Vorschau · {v}' }
   };
   function lang() { var l = document.documentElement.getAttribute('lang'); return l === 'zh-Hans' ? 'zh' : l === 'zh-Hant' ? 'tw' : TXT[l] ? l : 'en'; }

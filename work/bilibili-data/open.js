@@ -14,7 +14,7 @@
     fr: { v: '{n} vues', wk: 'Semaine du {a} : {p} du semestre', go: 'Lire les six mois', stop: 'Pause', day: 'Jour' },
     de: { v: '{n} Aufrufe', wk: 'Woche ab {a}: {p} des Halbjahrs', go: 'Halbjahr abspielen', stop: 'Pause', day: 'Tag' }
   });
-  function date(i, year) { var o = { month: 'long', day: 'numeric', timeZone: 'UTC' }; if (year) o.year = 'numeric'; return new Intl.DateTimeFormat(Open.lang() === 'en' ? 'en-GB' : Open.loc(), o).format(A0 + i * DAY); } /* 7 July, as in the rest of the page */
+  function date(i, year) { var o = { month: 'long', day: 'numeric', timeZone: 'UTC' }; if (year) o.year = 'numeric'; return new Intl.DateTimeFormat(Open.lang() === 'en' ? 'en-GB' : Open.loc(), o).format(A0 + i * DAY).replace(/(\d)([年月日])/g, '$1 $2').replace(/([年月])(\d)/g, '$1 $2'); } /* 7 July, as in the rest of the page */
   function share(p) { return new Intl.NumberFormat(Open.loc(), p < .01 ? { style: 'percent', maximumSignificantDigits: 2 } : { style: 'percent', maximumFractionDigits: 0 }).format(p); }
 
   var cv = box.querySelector('canvas'), g = cv.getContext('2d'), big = box.querySelector('.bp-day b'), when = box.querySelector('.bp-when'), week = box.querySelector('.bp-week');

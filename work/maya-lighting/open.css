@@ -5,7 +5,7 @@
 .op .su-sun:active{cursor:grabbing}
 .op .su-sun:focus-visible{outline-color:#101418;outline-offset:4px}
 .su-foot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.8rem 1.8rem;align-items:center;margin-top:.9rem}
-.su-pick{display:flex;gap:.6rem}
+.su-pick{display:flex;align-items:flex-start;gap:.6rem} /* align-items since 23 December 2026: the third picture sat lower */
 .op .su-pick button{appearance:none;-webkit-appearance:none;width:108px;padding:0;border:0;background:none;color:var(--ink);font-size:.92rem;font-weight:650;line-height:1.3;text-align:left;cursor:pointer}
 .su-pick i{display:block;height:72px;margin:0 0 .35rem;background:url(sun-match.webp) calc(var(--i) * 50%) 60%/300% auto;border:3px solid transparent}
 .op .su-pick button[aria-pressed="true"] i{border-color:var(--ink)}

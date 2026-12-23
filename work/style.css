@@ -369,7 +369,7 @@ html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
 .content ol.cs-vers li{margin:0;max-width:none;border:1px solid var(--border);border-radius:12px;background:var(--card);padding:.75rem .9rem;display:flex;flex-direction:column;gap:.3rem}
 .cs-vers b{color:var(--ink);font-size:.98rem}
 .cs-vers .why{font-size:.9rem;color:var(--sub);line-height:1.5}
-.cs-latest .links{margin-top:0}
+.cs-latest .links{margin-top:0;padding-left:0} /* 23 December 2026: ".content ul" indented this row */
 .content .cs-note{font-size:.82rem;color:var(--muted);line-height:1.5}
 .content .version-bar{position:static;margin-top:1.25rem;border-top:1px solid var(--border)}
 .content .version-bar + .preview,.content [data-slot="demo"] + [data-slot="preview"] .preview{margin-top:0}

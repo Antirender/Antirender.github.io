@@ -3,7 +3,7 @@
    down the page the reader is. */
 (function () {
   var links = [].slice.call(document.querySelectorAll('.chapter-nav a'));
-  if (!links.length || !('IntersectionObserver' in window)) return;
+  if (!links.length) return;
   var navs = [].slice.call(document.querySelectorAll('.chapter-nav'));
 
   /* the bar sticks right under the header, whose height changes with the screen and the language,
@@ -43,23 +43,38 @@
 
   var byId = {};
   links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      links.forEach(function (a) {
-        var on = a === byId[e.target.id];
-        a.classList.toggle('on', on);
-        if (on) {
-          a.setAttribute('aria-current', 'true');
-          var nav = a.parentNode;
-          if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
-          placePill(nav, a, !placed);
-          placed = true;
-        } else a.removeAttribute('aria-current');
-      });
+  function mark(id) {
+    links.forEach(function (a) {
+      var on = a === byId[id];
+      a.classList.toggle('on', on);
+      if (on) {
+        a.setAttribute('aria-current', 'true');
+        var nav = a.parentNode;
+        if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+        placePill(nav, a, !placed);
+        placed = true;
+      } else a.removeAttribute('aria-current');
     });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  Object.keys(byId).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+  }
+  var spots = Object.keys(byId).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  /* the current chapter is the last one that starts above the middle of the screen. Until 23 December 2026 an
+     IntersectionObserver watched a thin band there: a fast scroll could jump over a short chapter, and a chapter
+     that is a plain heading with no box around it (Trafalgar Labyrinth) went wrong on the way back up */
+  var now = null, waiting = false;
+  function find() {
+    waiting = false;
+    if (!spots.length || !spots[0].offsetParent) return;
+    var id = null;
+    spots.forEach(function (t) { if (t.getBoundingClientRect().top <= innerHeight * .45) id = t.id; });
+    if (id === now) return;
+    now = id;
+    mark(id);
+    if (!id) navs.forEach(function (nav) { placePill(nav, null); });
+  }
+  function ask() { if (!waiting) { waiting = true; requestAnimationFrame(find); } }
+  window.addEventListener('scroll', ask, { passive: true });
+  window.addEventListener('resize', ask);
+  find();
 
   /* link widths change with the language and the web font */
   function refit() { navs.forEach(function (nav) { var a = current(nav); if (a) placePill(nav, a, true); }); }

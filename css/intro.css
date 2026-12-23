@@ -17,3 +17,13 @@ h1,h2,h3,.step-tag,.skip-link{font-family:var(--font-head)}
 .scroll-visual[data-step="4"] .center-text h1{color:var(--accent)}
 /* the language and theme menus stay in the top corner (an inline style until December 2026) */
 .site-tools--fixed{position:fixed;top:1rem;right:1rem;z-index:100}
+/* 23 December 2026: the inner ring (200px) ran through the name on wide screens; on phones the cards covered the name */
+@media(min-width:700px){
+  .scroll-visual .orbit-ring:nth-child(1){width:340px;height:340px}
+  .scroll-visual .orbit-ring:nth-child(2){width:450px;height:450px}
+  .scroll-visual .orbit-ring:nth-child(3){width:560px;height:560px}
+}
+@media(max-width:699.98px){
+  #scroll-intro .scroll-graphic{align-items:flex-start}
+  .scroll-visual{height:46vh}
+}

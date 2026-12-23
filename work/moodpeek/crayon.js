@@ -21,21 +21,21 @@
       v: '{v} out of 5. The report says {g}, “{l}”.', bt: 'It also lists the two ends of the beam: best day {b}, tough day {t}.', n: '{n} different weeks with {k} logged days have this same average.', n1: 'With {k} logged days, this is the only week with this average.', few: 'The report needs at least two logged days. Drag a square up onto the beam.', shelf: 'Not logged', shelf0: 'Drag a day down here to leave it out', mix: 'Another week, same average', cal: 'Back to the week on the calendar', tok: '{d}, {m}' },
     zh: { happy: '开心', calm: '平静', neutral: '一般', sad: '难过', stressed: '压力大', erase: '橡皮', A: '大多开心', B: '总体平静', C: '有起有落', D: '不太容易的一周',
       sA: '这一周很有活力，也一直在记录。', sB: '大多平静，有一点起伏。对自己有帮助的习惯值得继续。', sC: '有高有低。写一句备注，也能看出是从哪里开始变化的。', sD: '这一周比较难。对自己温柔一点，小小的进步也算数。',
-      report: '每周报告', week: '{a}到{b}', wait: '记满两天，报告就会打开', waitp: '这一周现在记了 {n} 天。', logged: '记录天数', of7: '{n} / 7 天', best: '最好的一天', tough: '最难的一天', row: '连续记录', rowv: '{a} 天，最长 {b} 天',
+      report: '每周报告', week: '{a}到 {b}', wait: '记满两天，报告就会打开', waitp: '这一周现在记了 {n} 天。', logged: '记录天数', of7: '{n} / 7 天', best: '最好的一天', tough: '最难的一天', row: '连续记录', rowv: '{a} 天，最长 {b} 天',
       today: '今天', none: '没有记录', later: '还没到', crayons: '蜡笔', sheet: '到今天为止的五周', open: '打开{w}的报告', got: '记了 {n} 天',
-      q0: '今天过得怎么样？', q1: '{d}过得怎么样？', q: '{d}过得怎么样？', done: '七天都涂好了。', s0: '选一支蜡笔，在{d}那格涂一涂。', s1: '同一周再涂一天，报告就会打开。', s2: '想改哪天，直接在上面重涂。', s3: '还差最后一格：{d}。', sdone: '看看评分没说的事 ↓',
+      q0: '今天过得怎么样？', q1: '{d}过得怎么样？', q: '{d}过得怎么样？', done: '七天都涂好了。', s0: '选一支蜡笔，在 {d}那格涂一涂。', s1: '同一周再涂一天，报告就会打开。', s2: '想改哪天，直接在上面重涂。', s3: '还差最后一格：{d}。', sdone: '看看评分没说的事 ↓',
       oA: '写着「大多开心」，里面却有难熬的一天。', oB: '写着「总体平静」，却没有一天是平静的。', oC: '写着「有起有落」，其实每天都一样。', oD: '写着「不太容易的一周」，里面却有开心的一天。', olink: '看看平均分没说的事 ↓',
       v: '平均 {v} 分，满分 5 分。报告写着 {g}，「{l}」。', bt: '报告还会列出跷跷板的两头：最好的是{b}，最难的是{t}。', n: '同样记录 {k} 天，平均分也一样的一周，共有 {n} 种。', n1: '同样记录 {k} 天，只有这一种一周是这个平均分。', few: '至少记录两天才有报告。把下面的小方块拖到板上。', shelf: '没有记录', shelf0: '把某一天拖到这里，就当那天没记', mix: '换一周，平均分照旧', cal: '回到日历上的那一周', tok: '{d}，{m}' },
     tw: { happy: '開心', calm: '平靜', neutral: '一般', sad: '難過', stressed: '壓力大', erase: '橡皮擦', A: '大多開心', B: '整體平靜', C: '有起有落', D: '不太容易的一週',
       sA: '這一週很有活力，也一直在記錄。', sB: '大多平靜，有一點起伏。對自己有幫助的習慣值得繼續。', sC: '有高有低。寫一句備註，也能看出是從哪裡開始變化的。', sD: '這一週比較難。對自己溫柔一點，小小的進步也算數。',
-      report: '每週報告', week: '{a}到{b}', wait: '記滿兩天，報告就會打開', waitp: '這一週現在記了 {n} 天。', logged: '記錄天數', of7: '{n} / 7 天', best: '最好的一天', tough: '最難的一天', row: '連續記錄', rowv: '{a} 天，最長 {b} 天',
+      report: '每週報告', week: '{a}到 {b}', wait: '記滿兩天，報告就會打開', waitp: '這一週現在記了 {n} 天。', logged: '記錄天數', of7: '{n} / 7 天', best: '最好的一天', tough: '最難的一天', row: '連續記錄', rowv: '{a} 天，最長 {b} 天',
       today: '今天', none: '沒有記錄', later: '還沒到', crayons: '蠟筆', sheet: '到今天為止的五週', open: '打開{w}的報告', got: '記了 {n} 天',
-      q0: '今天過得怎麼樣？', q1: '{d}過得怎麼樣？', q: '{d}過得怎麼樣？', done: '七天都塗好了。', s0: '選一支蠟筆，在{d}那格塗一塗。', s1: '同一週再塗一天，報告就會打開。', s2: '想改哪天，直接在上面重塗。', s3: '還差最後一格：{d}。', sdone: '看看評分沒說的事 ↓',
+      q0: '今天過得怎麼樣？', q1: '{d}過得怎麼樣？', q: '{d}過得怎麼樣？', done: '七天都塗好了。', s0: '選一支蠟筆，在 {d}那格塗一塗。', s1: '同一週再塗一天，報告就會打開。', s2: '想改哪天，直接在上面重塗。', s3: '還差最後一格：{d}。', sdone: '看看評分沒說的事 ↓',
       oA: '寫著「大多開心」，裡面卻有難熬的一天。', oB: '寫著「整體平靜」，卻沒有一天是平靜的。', oC: '寫著「有起有落」，其實每天都一樣。', oD: '寫著「不太容易的一週」，裡面卻有開心的一天。', olink: '看看平均分沒說的事 ↓',
       v: '平均 {v} 分，滿分 5 分。報告寫著 {g}，「{l}」。', bt: '報告還會列出蹺蹺板的兩頭：最好的是{b}，最難的是{t}。', n: '同樣記錄 {k} 天，平均分也一樣的一週，共有 {n} 種。', n1: '同樣記錄 {k} 天，只有這一種一週是這個平均分。', few: '至少記錄兩天才有報告。把下面的小方塊拖到板上。', shelf: '沒有記錄', shelf0: '把某一天拖到這裡，就當那天沒記', mix: '換一週，平均分照舊', cal: '回到日曆上的那一週', tok: '{d}，{m}' },
     ja: { happy: 'うれしい', calm: '穏やか', neutral: 'ふつう', sad: 'かなしい', stressed: 'ストレス', erase: '消しゴム', A: 'おおむね前向き', B: 'おおむね穏やか', C: 'いろいろな日', D: '大変な週',
       sA: '明るい週で、記録も続いています。', sB: 'おおむね穏やかで、少し波がありました。助けになる習慣は続けましょう。', sC: '良い日もつらい日もありました。短いメモでも、変わり目が見えてきます。', sD: '大変な週でした。自分にやさしく、小さな前進も数えましょう。',
-      report: '週のレポート', week: '{a}から{b}', wait: '2 日記録するとレポートが開きます', waitp: 'この週の記録は今 {n} 日です。', logged: '記録した日', of7: '{n} / 7 日', best: 'いい日', tough: 'つらかった日', row: '連続記録', rowv: '{a} 日、最長 {b} 日',
+      report: '週のレポート', week: '{a}から {b}', wait: '2 日記録するとレポートが開きます', waitp: 'この週の記録は今 {n} 日です。', logged: '記録した日', of7: '{n} / 7 日', best: 'いい日', tough: 'つらかった日', row: '連続記録', rowv: '{a} 日、最長 {b} 日',
       today: '今日', none: '記録なし', later: 'これから', crayons: 'クレヨン', sheet: '今日までの 5 週間', open: '{w}のレポートを開く', got: '{n} 日記録',
       q0: '今日はどんな日？', q1: '{d}はどんな日だった？', q: '{d}はどんな日だった？', done: '7 日分、塗れました。', s0: 'クレヨンを選んで、{d}のマスを塗ってください。', s1: '同じ週をもう 1 日塗ると、レポートが開きます。', s2: '変えたい日は、上から塗り直せます。', s3: '残りは 1 マス、{d}です。', sdone: '評価に出ないことを見る ↓',
       oA: '「おおむね前向き」の中に、つらい日があります。', oB: '「おおむね穏やか」なのに、穏やかな日は 1 日もありません。', oC: '「いろいろな日」なのに、毎日が同じでした。', oD: '「大変な週」の中に、うれしい日があります。', olink: '平均点に出ないことを見る ↓',
@@ -58,7 +58,7 @@
   function lang() { var l = root.getAttribute('lang') || 'en'; l = l === 'zh-Hans' ? 'zh' : l === 'zh-Hant' ? 'tw' : l.slice(0, 2); return T[l] ? l : 'en'; }
   function w(k, o) { return T[lang()][k].replace(/\{(\w)\}/g, function (_, x) { return o[x]; }).replace('..', '.'); }
   var LC = { en: 'en-US', zh: 'zh-CN', tw: 'zh-TW', ja: 'ja', fr: 'fr', de: 'de' }, FM = {};
-  function fm(d, o, k) { var id = lang() + k; return (FM[id] = FM[id] || new Intl.DateTimeFormat(LC[lang()], o)).format(d); }
+  function fm(d, o, k) { var id = lang() + k; return (FM[id] = FM[id] || new Intl.DateTimeFormat(LC[lang()], o)).format(d).replace(/(\d)([年月日])/g, '$1 $2').replace(/([年月])(\d)/g, '$1 $2'); } /* the spaces around numbers in Chinese and Japanese dates since 23 December 2026 */
   function dShort(d) { return fm(d, { month: 'short', day: 'numeric' }, 's'); }
   function dLong(d) { return fm(d, { weekday: 'long', month: 'long', day: 'numeric' }, 'l'); }
   function dDay(d) { return fm(d, { weekday: 'long' }, 'd'); }

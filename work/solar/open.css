@@ -36,3 +36,12 @@
 @media(max-width:360px){[data-version="latest"] .stats-wrap .stat b{font-size:1.2rem}}
 /* the way back starts on the same line as the title */
 @media(min-width:901px){.wrap:has(>[data-version="latest"]:not([hidden]))>.back{margin-left:calc((100% - min(var(--op-vw,100vw) - 80px,1040px)) / 2)}}
+/* 23 December 2026: the dashboard: each question mark stays beside its number, and the controls start on one line */
+[data-version="latest"] #kpis .stat b{white-space:nowrap;font-size:clamp(1.15rem,.95rem + .6vw,1.4rem)}
+[data-version="latest"] .toolbar{align-items:flex-start}
+[data-version="latest"] .toolbar .seg-label{min-height:1.6rem}
+[data-version="latest"] .toolbar .seg-label .info{padding:0}
+[data-version="latest"] .toolbar .seg>.seg-label{width:0;min-width:100%}
+[data-version="latest"] .toolbar .err:empty{min-height:0}
+[data-version="latest"] .toolbar .btn-ghost{align-self:flex-end}
+@media(max-width:360px){[data-version="latest"] #kpis .stat b{white-space:normal}}

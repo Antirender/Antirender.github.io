@@ -342,8 +342,8 @@
   function t(k) { return S[k][lang()]; }
   function num(n) { return n.toLocaleString(LOC[lang()]); }
   function signed(n) { return (n > 0 ? '+' : n < 0 ? '\u2212' : '') + num(Math.abs(n)); }
-  function day(ms, year) { var o = { month: lang() === 'en' || lang() === 'fr' || lang() === 'de' ? 'short' : 'long', day: 'numeric', timeZone: 'UTC' }; if (year) o.year = 'numeric'; return new Intl.DateTimeFormat(LOC[lang()], o).format(ms); }
-  function month(ms, year) { var o = { month: 'short', timeZone: 'UTC' }; if (year) o.year = 'numeric'; return new Intl.DateTimeFormat(LOC[lang()], o).format(ms); }
+  function day(ms, year) { var o = { month: lang() === 'en' || lang() === 'fr' || lang() === 'de' ? 'short' : 'long', day: 'numeric', timeZone: 'UTC' }; if (year) o.year = 'numeric'; return new Intl.DateTimeFormat(LOC[lang()], o).format(ms).replace(/(\d)([年月日])/g, '$1 $2').replace(/([年月])(\d)/g, '$1 $2'); }
+  function month(ms, year) { var o = { month: 'short', timeZone: 'UTC' }; if (year) o.year = 'numeric'; return new Intl.DateTimeFormat(LOC[lang()], o).format(ms).replace(/(\d)([年月日])/g, '$1 $2').replace(/([年月])(\d)/g, '$1 $2'); }
   function measure() { root.style.setProperty('--bd-vw', root.clientWidth + 'px'); }
   measure();
 

@@ -1786,8 +1786,9 @@
     </aside>
 
     <nav class="pager" aria-label="Case studies">
-      <a class="prev" href="compositing.html"><small>&larr; Previous</small><b>Compositing in Nuke</b></a>
-      <a class="next" href="nightmare-hub.html"><small>Next &rarr;</small><b>Trafalgar Labyrinth</b></a>
+      <!-- until later on 23 December 2026 these two links were in English only: <small>&larr; Previous</small> and <small>Next &rarr;</small> -->
+      <a class="prev" href="compositing.html"><small><span data-lang="en">&larr; Previous</span><span data-lang="zh">&larr; 上一篇</span><span data-lang="tw">&larr; 上一篇</span><span data-lang="ja">&larr; 前へ</span><span data-lang="fr">&larr; Précédent</span><span data-lang="de">&larr; Zurück</span></small><b>Compositing in Nuke</b></a>
+      <a class="next" href="nightmare-hub.html"><small><span data-lang="en">Next &rarr;</span><span data-lang="zh">下一篇 &rarr;</span><span data-lang="tw">下一篇 &rarr;</span><span data-lang="ja">次へ &rarr;</span><span data-lang="fr">Suivant &rarr;</span><span data-lang="de">Weiter &rarr;</span></small><b>Trafalgar Labyrinth</b></a>
     </nav>
     <a class="pager-all" href="../work.html" data-i18n="work.back">&larr; All work</a>
   </div>
@@ -2175,7 +2176,7 @@
   function num(v) { var d = String(v).split('.')[1]; return fmt(v, d ? d.length : 0); }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function $(id) { return document.getElementById(id); }
-  function monthLabel(k) { var y = k.slice(0, 4), m = +k.slice(5); return L() === 'ja' ? y + '年' + m + '月' : cjk() ? y + ' 年 ' + m + ' 月' : L() === 'fr' ? MON_FR[m - 1] + ' ' + y : L() === 'de' ? MON_DE[m - 1] + ' ' + y : MON[m - 1] + ' ' + y; }
+  function monthLabel(k) { var y = k.slice(0, 4), m = +k.slice(5); /* Japanese months were set without spaces until later on 23 December 2026 */ return cjk() ? y + ' 年 ' + m + ' 月' : L() === 'fr' ? MON_FR[m - 1] + ' ' + y : L() === 'de' ? MON_DE[m - 1] + ' ' + y : MON[m - 1] + ' ' + y; }
   function dayLabel(k) { var d = new Date(k + 'T00:00:00'), m = +k.slice(5, 7), dd = +k.slice(8); return L() === 'ja' ? m + '月' + dd + '日（' + WD_JA[d.getDay()] + '）' : cjk() ? m + ' 月 ' + dd + ' 日（' + (L() === 'tw' ? '週' : '周') + WD_ZH[d.getDay()] + '）' : L() === 'fr' ? WD_FR[d.getDay()] + ' ' + dd + ' ' + MON_FR[m - 1] : L() === 'de' ? WD_DE[d.getDay()] + ', ' + dd + '. ' + MON_DE[m - 1] : WD_EN[d.getDay()] + ' ' + dd + ' ' + MON[m - 1]; }
   function niceStep(raw) { var p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; }
   function svgOpen(W, H, label) { return '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + label + '">'; }

@@ -68,7 +68,7 @@
   function w(k, v) { var s = T[lang()][k]; for (var n in v) s = s.split('{' + n + '}').join(v[n]); return s; }
   function money(v, d) { var s = v.toFixed(d === undefined ? 2 : d); return /^(fr|de)$/.test(lang()) ? s.replace('.', ',') + '\u00a0$' : '$' + s; }
   function clock(h, m) { return h + ':' + ('0' + (m || 0)).slice(-2); }
-  function day(d) { return new Intl.DateTimeFormat(LOC[lang()], { weekday: 'short', day: 'numeric', month: 'short' }).format(d); }
+  function day(d) { return new Intl.DateTimeFormat(LOC[lang()], { weekday: 'short', day: 'numeric', month: 'short' }).format(d).replace(/(\d)([年月日])/g, '$1 $2').replace(/([年月])(\d)/g, '$1 $2'); }
 
   /* ---- 1. the rides: src/data/seed.ts ---- */
   function seeded(seed) { var s = seed; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }

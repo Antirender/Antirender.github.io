@@ -15,3 +15,15 @@
 .rr-eff.is-on i:nth-child(3){background:var(--ink)}
 .rr-why{margin:.8rem 0 0;font-size:1.05rem;line-height:1.5;color:var(--sub);min-height:3em;max-width:44em}
 @media(max-width:640px){.rr-plot text{font-size:26px}.rr-why{min-height:4.5em}}
+
+/* 23 December 2026: what the three riders said, one dot per rider */
+.rr-said{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem clamp(1.4rem,4vw,3rem);margin:1.1rem 0 1.4rem}
+.rr-said p{margin:0 0 .35rem;font-family:var(--font-head);font-weight:750;color:var(--ink)}
+.content .rr-said ul{list-style:none;margin:0;padding:0}
+.content .rr-said li{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:.7rem;align-items:baseline;margin:0;padding:.7rem 0;border-top:1px solid var(--border);max-width:none;font-size:1rem;line-height:1.45;color:var(--ink)}
+.rr-said b{font-variant-numeric:tabular-nums}
+.rr-dots{display:inline-flex;gap:4px}
+.rr-dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--accent)}
+.rr-dots i.on{background:var(--accent)}
+.content .rr-said figcaption{grid-column:1/-1;margin:0;font-size:.85rem;line-height:1.5;color:var(--sub)}
+@media(max-width:640px){.rr-said{grid-template-columns:minmax(0,1fr)}}

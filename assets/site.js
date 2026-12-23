@@ -211,6 +211,15 @@
   if (iframe) {
     var label = document.getElementById('cwLabel');
     var vers = document.querySelectorAll('.version[data-src]');
+    /* 23 December 2026: the first version loads when the frame comes near the screen */
+    var first = iframe.getAttribute('data-src');
+    var load = function () { if (!iframe.getAttribute('src')) iframe.src = first; };
+    if (first && 'IntersectionObserver' in window) {
+      var near = new IntersectionObserver(function (es) {
+        if (es.some(function (x) { return x.isIntersecting; })) { near.disconnect(); load(); }
+      }, { rootMargin: '400px 0px' });
+      near.observe(iframe);
+    } else if (first) load();
     /* each card now has a Preview button and an Open link side by side: the button (or a click on the rest
        of the card) switches the preview and is pressed while its version shows; the link only opens a tab */
     vers.forEach(function (v) {
@@ -294,7 +303,7 @@
     /* data-i18n-date="2026-01" → "Jan 2026" / "2026年1月" / "janv. 2026" */
     document.querySelectorAll('[data-i18n-date]').forEach(function (el) {
       var p = el.getAttribute('data-i18n-date').split('-');
-      try { el.textContent = new Intl.DateTimeFormat(tag, { year: 'numeric', month: 'short' }).format(new Date(+p[0], p[1] - 1, 1)); } catch (_) {}
+      try { el.textContent = new Intl.DateTimeFormat(tag, { year: 'numeric', month: 'short' }).format(new Date(+p[0], p[1] - 1, 1)).replace(/(\d)([年月日])/g, '$1 $2').replace(/([年月])(\d)/g, '$1 $2'); } catch (_) {}
     });
     if (!root.hasAttribute('data-title-en')) root.setAttribute('data-title-en', document.title);
     document.title = d['page.title'] != null ? d['page.title'] : root.getAttribute('data-title-en');
