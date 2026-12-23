@@ -31,5 +31,6 @@
   .so .so-stage{height:clamp(560px,calc(100svh - 126px),720px)}
   .so-axis{font-size:.8rem}
 }
+@media(max-width:360px){[data-version="latest"] .stats-wrap .stat b{font-size:1.2rem}}
 /* the way back starts on the same line as the title */
 @media(min-width:901px){.wrap:has(>[data-version="latest"]:not([hidden]))>.back{margin-left:calc((100% - min(var(--op-vw,100vw) - 80px,1040px)) / 2)}}

@@ -1,0 +1,54 @@
+/* Solar, the AI chapter: what the power is used for. Every rule starts with ai-. The dark panel and yellow match the opening. */
+.content :is(.ai-moe,.ai-score,.ai-years,.ai-rain){margin:1rem 0 1.6rem}
+.content :is(.ai-moe,.ai-score,.ai-years) figcaption{max-width:var(--measure);margin-top:.6rem;font-size:.9rem;line-height:1.5;color:var(--muted)}
+.content .chapter :is(.ai-score,.ai-years,.ai-rain) :is(ul,ol){list-style:none;margin:0;padding:0}
+.content .chapter :is(.ai-score,.ai-years,.ai-rain) li{margin:0;max-width:none}
+/* 28 layers of 32 experts */
+.ai-panel{padding:clamp(12px,2vw,20px);background:#141a1f;color:#fff}
+.content .ai-panel .ai-edge{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;margin:0;max-width:none;font-size:.88rem;line-height:1.4;color:rgba(255,255,255,.86)}
+.ai-cells{display:block;width:100%;height:clamp(230px,36vw,340px);margin:.55rem 0}
+.ai-all{fill:rgba(255,255,255,.15)}
+.ai-on{fill:#ffd95a}
+.ai-sum{color:#ffd95a;font-weight:700}
+.ai-keys{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.ai-keys button{min-height:44px;padding:.45rem 1.1rem;border:1px solid var(--ink);border-radius:8px;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:.95rem;cursor:pointer}
+.ai-keys button:hover{background:var(--accent-soft)}
+.ai-keys .ai-full[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+/* the figures of the model, one line each */
+.content .ai-spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.2rem,4vw,3rem);margin:1.2rem 0 1.8rem}
+.ai-spec div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem 1rem;padding:.55rem 0;border-bottom:1px solid var(--border)}
+.ai-spec div:first-child{grid-column:1/-1}
+.ai-spec dt{color:var(--muted);font-size:.95rem}
+.ai-spec dd{margin:0;color:var(--ink);font-weight:700}
+.ai-spec small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.ai-spec div:first-child dd{text-align:right}
+/* scores: length is the share of 100 */
+.ai-score>div{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:.2rem 1.2rem;padding:.7rem 0;border-top:1px solid var(--border)}
+.content .ai-score>div>p{margin:0;font-weight:700;color:var(--ink);line-height:1.4}
+.ai-score li{display:grid;grid-template-columns:10.5rem minmax(0,1fr) 2.9rem;gap:.8rem;align-items:center;min-height:1.75rem;color:var(--sub);font-size:.95rem}
+.ai-score i{display:block;height:12px;background:linear-gradient(var(--accent),var(--accent)) 0 0/calc(var(--v) * 1%) 100% no-repeat,var(--accent-soft)}
+.ai-score b{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+/* sound: 2023 to 2026 */
+.ai-years li{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:.2rem 1.2rem;align-items:center;padding:.35rem 0}
+.content .ai-years li p{margin:0;line-height:1.35;color:var(--sub);font-size:.95rem}
+.ai-years li p b{display:block;color:var(--ink);font-size:1.02rem}
+.ai-years li div{position:relative;height:2.3rem;background:linear-gradient(90deg,var(--border) 1px,transparent 1px) 0 0/25% 100%}
+.ai-years i{position:absolute;inset-block:.2rem;left:var(--a);right:calc(100% - var(--b));display:flex;align-items:center;padding-inline:.7rem;background:var(--accent-fill);color:var(--on-accent);font-style:normal}
+.ai-years i.go{clip-path:polygon(0 0,calc(100% - .7rem) 0,100% 50%,calc(100% - .7rem) 100%,0 100%)}
+.ai-years em{font-style:normal;font-weight:700;font-size:.88rem;white-space:nowrap}
+.ai-axis{display:grid;grid-template-columns:repeat(4,1fr);margin-left:18.2rem;border-top:1px solid var(--border);padding-top:.3rem;font-size:.88rem;color:var(--muted)}
+/* rain: four steps in order */
+.content .chapter .ai-rain ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem clamp(1rem,2.4vw,1.8rem);counter-reset:r}
+.ai-rain li{counter-increment:r;padding-top:.6rem;border-top:3px solid var(--accent);font-size:.95rem;line-height:1.5;color:var(--sub)}
+.ai-rain li b{display:block;margin-bottom:.15rem;font-size:1.05rem;color:var(--ink)}
+.ai-rain li b::before{content:counter(r) " "}
+@media(max-width:760px){
+  .ai-score>div,.ai-years li{grid-template-columns:1fr}
+  .ai-score li{grid-template-columns:8.8rem minmax(0,1fr) 2.6rem;gap:.6rem}
+  .ai-axis{margin-left:0}
+  .content .chapter .ai-rain ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .content .ai-spec{grid-template-columns:1fr}
+  .ai-spec div:first-child dd{text-align:left}
+}
