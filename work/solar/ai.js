@@ -1,15 +1,15 @@
-/* Solar, the AI chapter: 28 layers of 32 experts, 4 lit in each layer for one token. The positions are random; the counts are the model's own. */
+/* Solar, the AI chapter: 40 layers of 96 experts, 6 lit in each layer for one token. The positions are random; the counts are the model's own. */
 (function () {
   var fig = document.querySelector('.ai-moe'); if (!fig || !window.Open) return;
   var all = fig.querySelector('.ai-all'), on = fig.querySelector('.ai-on'), sum = fig.querySelector('.ai-sum'), next = fig.querySelector('.ai-next'), full = fig.querySelector('.ai-full');
-  var LAYERS = 28, EXPERTS = 32, PICK = 4, rows = [], every = false, run = 0;
+  var LAYERS = 40, EXPERTS = 96, PICK = 6 /* v4.230 had 28, 32 and 4 */, rows = [], every = false, run = 0;
   var w = Open.words({
-    en: { one: '3.6 billion for this token', all: '20.9 billion in total' },
-    zh: { one: '这个词元用到 36 亿', all: '全部 209 亿' },
-    tw: { one: '這個詞元用到 36 億', all: '全部 209 億' },
-    ja: { one: 'このトークンで 36 億', all: '全部で 209 億' },
-    fr: { one: '3,6 milliards pour ce token', all: '20,9 milliards au total' },
-    de: { one: '3,6 Milliarden für dieses Token', all: '20,9 Milliarden insgesamt' }
+    en: { one: '4.8 billion for this token', all: '32 billion in total' },
+    zh: { one: '这个词元用到 48 亿', all: '全部 320 亿' },
+    tw: { one: '這個詞元用到 48 億', all: '全部 320 億' },
+    ja: { one: 'このトークンで 48 億', all: '全部で 320 億' },
+    fr: { one: '4,8 milliards pour ce token', all: '32 milliards au total' },
+    de: { one: '4,8 Milliarden für dieses Token', all: '32 Milliarden insgesamt' }
   });
   function cell(x, y) { return 'M' + (x * 10 + 1) + ' ' + (y * 10 + 1.5) + 'h8v7h-8z'; }
   function row(y, list) { return list.map(function (x) { return cell(x, y); }).join(''); }
