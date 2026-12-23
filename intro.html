@@ -173,9 +173,8 @@ de:{
 };
 /* the skip link speaks the page language too, with the homepage's words (site.js COMMON 'skip'), December 2026 */
 T.en.skip='Skip to content';T['zh-CN'].skip='\u8df3\u5230\u6b63\u6587';T['zh-TW'].skip='\u8df3\u5230\u6b63\u6587';T.ja.skip='\u672c\u6587\u3078\u79fb\u52d5';T.fr.skip='Aller au contenu';T.de.skip='Zum Inhalt springen';
-var _curLang='en';
 function applyLang(lang){
-  var dict=T[lang]||T.en;_curLang=lang;
+  var dict=T[lang]||T.en;
   document.querySelectorAll('[data-i18n]').forEach(function(el){
     var key=el.getAttribute('data-i18n');
     if(dict[key]!=null)el.textContent=dict[key];

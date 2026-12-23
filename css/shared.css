@@ -13,9 +13,6 @@ img{max-width:100%;height:auto;display:block}
 .wrap{max-width:860px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
 .back{display:inline-block;padding:1.5rem 0;font-size:.875rem;font-weight:600;color:var(--muted)}
 .back:hover{color:var(--ink);text-decoration:none}
-.nav-back{padding:2rem 0;border-top:1px solid var(--border);text-align:center}
-.nav-back a{font-weight:600;color:var(--muted);font-size:.9rem}
-.nav-back a:hover{color:var(--ink)}
 
 /* ===== Shared Components ===== */
 .btn{display:inline-block;padding:.45rem .85rem;border-radius:8px;background:var(--accent-fill);color:var(--on-accent);font-weight:700;font-size:.875rem}
@@ -36,7 +33,7 @@ img{max-width:100%;height:auto;display:block}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 /* Type roles (Dec 2026) */
-h1,h2,h3,h4,h5,h6,b,strong,th,summary,legend,label,button,.btn,.brand,.chip,nav,.row-cat,.stats b{font-family:var(--font-head)}
+h1,h2,h3,h4,h5,h6,b,strong,th,summary,legend,label,button,.btn,.brand,.chip,nav{font-family:var(--font-head)}
 
 /* Skip link: hidden until a keyboard user tabs to it */
 .skip-link{position:absolute;top:-100%;left:1rem;background:var(--accent);color:var(--on-blue);padding:.5rem 1rem;border-radius:8px;font-weight:700;z-index:999}

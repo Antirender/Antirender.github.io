@@ -115,7 +115,7 @@
   for (var i = 0; i < 35; i++) days.push(new Date(now.getFullYear(), now.getMonth(), now.getDate() - TODAY + i));
   function put(i, m, own) { marks[i] = { m: m, s: [hand(m, i * 31 + SCORE[m])], own: own }; }
   [[1, 'calm'], [3, 'neutral'], [8, 'happy'], [9, 'sad'], [14, 'happy'], [15, 'happy'], [16, 'neutral'], [17, 'stressed'], [18, 'happy'], [19, 'happy'], [20, 'sad']].forEach(function (q) { put(q[0], q[1], false); });
-  var week = 2, tool = 'happy', focus = TODAY, drew = false;
+  var week = 2, tool = 'happy', focus = TODAY;
 
   function grade(a) { return a >= 4.2 ? 'A' : a >= 3.4 ? 'B' : a >= 2.6 ? 'C' : 'D'; }
   /* list: [day index, mood], in order. Ties as in the app: the first best day, the last tough day */
@@ -182,7 +182,7 @@
   /* one mood a day */
   function apply(i, m) {
     if (i > TODAY) return;
-    drew = true; week = i / 7 | 0;
+    week = i / 7 | 0;
     if (m === 'erase') { delete marks[i]; run++; wax(); } else { put(i, m, true); scribble(i); }
     refresh(true);
   }
@@ -197,7 +197,7 @@
     try { grid.setPointerCapture(e.pointerId); } catch (_) {}
     if (tool === 'erase' && marks[i]) rub(i);
   });
-  function rub(i) { delete marks[i]; pen.any = drew = true; week = i / 7 | 0; wax(); refresh(true); }
+  function rub(i) { delete marks[i]; pen.any = true; week = i / 7 | 0; wax(); refresh(true); }
   function draw(p) {
     var a = pen.at, d = Math.hypot(p[0] - a[0], p[1] - a[1]); if (d < 1.5) return; pen.at = p; pen.all += d;
     var i = cellAt((a[0] + p[0]) / 2, (a[1] + p[1]) / 2); if (i < 0) { pen.last = -1; return; }
@@ -208,7 +208,7 @@
     stroke(g2, tool, [a, p], Math.max(3.4, Math.min(9, Math.min(G.w, G.h) * .095)));
     pen.len[i] = (pen.len[i] || 0) + d;
     if (!pen.done[i] && pen.len[i] > G.w * .55) {
-      pen.done[i] = pen.any = drew = true;
+      pen.done[i] = pen.any = true;
       if (!marks[i] || marks[i].m !== tool) { marks[i] = { m: tool, s: [], own: true }; }
       marks[i].own = true; pen.seg[i].forEach(function (s) { marks[i].s.push(s); }); if (marks[i].s.length > 24) marks[i].s.splice(0, marks[i].s.length - 24);
       week = i / 7 | 0; wax(); refresh(true);
@@ -390,6 +390,6 @@
     if (l.some(function (q) { return q.attributeName === 'data-theme'; })) { inks = {}; tiles = {}; toks.forEach(function (t) { t.shown = ''; }); pick(tool); wax(); }
     refresh(false);
   }).observe(root, { attributes: true, attributeFilter: ['lang', 'data-theme'] });
-  function resize() { var a = cv.width, h = cv.height; fitted = fit(); if (fitted && !pen) wax(); if (stage.clientWidth !== S.W) { S.ready = false; if (plan()) { S.ready = false; read(); go(); } } }
+  function resize() { fitted = fit(); if (fitted && !pen) wax(); if (stage.clientWidth !== S.W) { S.ready = false; if (plan()) { S.ready = false; read(); go(); } } }
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(resize); ro.observe(grid); ro.observe(stage.parentNode); } else window.addEventListener('resize', resize);
 })();

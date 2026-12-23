@@ -124,9 +124,6 @@ nav.primary a.active{color:var(--accent-ink);background:var(--accent-soft)}
 .site-foot{border-top:1px solid var(--border);padding:1.25rem 0 1.75rem;font-size:.8rem;color:var(--muted)}
 .site-foot .wrap{display:flex;flex-wrap:wrap;gap:.3rem 1.25rem;justify-content:center}
 .site-foot a{color:var(--muted)} .site-foot a:hover{color:var(--accent)}
-.nav-back{padding:2rem 0;border-top:1px solid var(--border);text-align:center}
-.nav-back a{font-weight:600;color:var(--muted);font-size:.9rem}
-.nav-back a:hover{color:var(--ink)}
 
 @media(max-width:640px){
   .header-inner{flex-wrap:wrap;row-gap:0;padding-top:.35rem;padding-bottom:.35rem}
@@ -193,8 +190,8 @@ h3>[data-lang=zh],h3>[data-lang=tw],h3>[data-lang=ja],.cs-take-t>[data-lang=zh],
 
 /* Touch screens: every small control gets a hit area of at least 44px, the look stays the same */
 @media (pointer:coarse){
-  nav.primary a,.theme-toggle,.footer-inner a,.footer-legal a,.hero-meta a,.chapter-nav a,a.back,.pager-all,.chip,.lang-sel{position:relative}
-  nav.primary a::after,.theme-toggle::after,.footer-inner a::after,.footer-legal a::after,.hero-meta a::after,.chapter-nav a::after,a.back::after,.pager-all::after,.chip::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+  nav.primary a,.theme-toggle,.chapter-nav a,a.back,.pager-all,.chip,.lang-sel{position:relative}
+  nav.primary a::after,.theme-toggle::after,.chapter-nav a::after,a.back::after,.pager-all::after,.chip::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
   .lang-sel{min-height:36px}
   .theme-toggle{width:36px;height:36px}
   /* footer links: room to tap */
@@ -221,8 +218,6 @@ h3>[data-lang=zh],h3>[data-lang=tw],h3>[data-lang=ja],.cs-take-t>[data-lang=zh],
   .site-header{view-transition-name:site-header}
 }
 /* card hover: the photo leans in, the arrow steps forward */
-.card-foot{transition:transform var(--dur-2) var(--ease)}
-a.card:hover .card-foot,a.card:focus-visible .card-foot{transform:translateX(5px)}
 a.card:hover .card-media img,a.card:focus-visible .card-media img{transform:scale(1.045)}
 a.card:focus-visible{transform:translateY(-3px);box-shadow:0 12px 28px var(--shadow);border-color:var(--accent)}
 /* cards rise in one after another */
@@ -233,7 +228,7 @@ a.card:focus-visible{transform:translateY(-3px);box-shadow:0 12px 28px var(--sha
 .mo .cs-keys .k{opacity:0;transition:opacity var(--dur-2) var(--ease)}
 .mo .cs-keys.kc .k{opacity:1}
 .cs-keys .k{font-variant-numeric:tabular-nums}
-@media(prefers-reduced-motion:reduce){.card-foot,.card-media img{transition:none}a.card:hover .card-foot{transform:none}}
+@media(prefers-reduced-motion:reduce){.card-media img{transition:none}}
 
 /* chapter nav: reading progress along the bottom, the dark pill slides to the current chapter */
 .chapter-nav{background:linear-gradient(var(--accent),var(--accent)) 0 100%/calc(var(--cn-p,0) * 100%) 2px no-repeat,var(--bg)}
@@ -311,7 +306,7 @@ a.card:focus-visible{transform:translateY(-3px);box-shadow:0 12px 28px var(--sha
 @media print{.fold-ic,.fold-all{display:none}}
 
 /* Type roles (Dec 2026) */
-h1,h2,h3,h4,h5,h6,b,strong,th,summary,legend,label,button,.btn,.brand,.chip,nav,.row-cat,.stats b{font-family:var(--font-head)}
+h1,h2,h3,h4,h5,h6,b,strong,th,summary,legend,label,button,.btn,.brand,.chip,nav,.stats b{font-family:var(--font-head)}
 .project-hero .cs-tagline{font-family:var(--font-tag);font-style:italic;font-weight:300}
 html:is([lang^="zh"],[lang="ja"]) .project-hero .cs-tagline{font-style:normal;font-weight:400}
 
@@ -408,10 +403,6 @@ html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
    Comparison tables (.cmp, .findings), app links, image grids and galleries: until then each page that used
    them carried the same rules in its own <style> block. The .shots modifiers stay on their pages: there they must
    come after each page's own .shots rule. */
-.cmp{width:100%;border-collapse:collapse;margin:1rem 0 1.5rem;font-size:.92rem;line-height:1.5}
-.cmp th,.cmp td{text-align:left;vertical-align:top;padding:.65rem .7rem;border-bottom:1px solid var(--border)}
-.cmp th{font-size:.8rem;color:var(--muted);font-weight:700}
-.cmp td:first-child{font-weight:700;white-space:nowrap}
 .cs-vers .tag{font-size:.75rem;font-weight:700;color:var(--muted)}
 .img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.75rem;margin:1rem 0 1.5rem}
 .img-grid img,.img-grid video{border-radius:8px;cursor:pointer;transition:opacity var(--dur-1) var(--ease)}
@@ -428,9 +419,6 @@ html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
 .findings th{text-align:left;font-size:.8rem;font-weight:700;color:var(--muted);padding:.45rem .6rem;border-bottom:1px solid var(--border)}
 .findings td{vertical-align:top;padding:.7rem .6rem;border-bottom:1px solid var(--border);color:var(--sub)}
 @media(max-width:640px){
-  .cmp thead{display:none}
-  .cmp tr{display:block;padding:.7rem 0;border-bottom:1px solid var(--border)}
-  .cmp td{display:block;border:0;padding:.12rem 0}
   .findings table,.findings tbody,.findings tr,.findings td{display:block;width:auto}
   .findings thead{display:none}
   .findings tr{border:1px solid var(--border);border-radius:12px;padding:.6rem .85rem;margin:0 0 .6rem;background:var(--card)}
