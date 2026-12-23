@@ -15,3 +15,9 @@
 .dk-say{flex:1 1 20em;margin:0;font-size:1.05rem;line-height:1.5;color:var(--sub);min-height:3em;padding-top:.7rem}
 @media(max-width:640px){.dk-pad kbd{font-size:.95rem;margin-bottom:.4rem}.dk-say{padding-top:0;min-height:4.5em}}
 @media(hover:none){.dk-pad kbd{min-width:1.6em}}
+/* on a phone the photos and clips stand in pairs; one above the other they filled eight screens */
+@media(max-width:560px){
+  [data-version="latest"] :is(.img-grid,.ip-figs--3){grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;align-items:start}
+}
+/* a picture left alone in a pair takes the whole row */
+.cs-quick [data-version="latest"] .ip-figs--2:has(>.q-hide){grid-template-columns:minmax(0,560px)}

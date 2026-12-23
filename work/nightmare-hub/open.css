@@ -24,3 +24,6 @@
 .th-say{margin:0;font-size:1.05rem;line-height:1.45;min-height:2.9em;display:flex;align-items:center}
 .project-hero.op.th .th-stage :focus-visible{outline-color:#fff}
 @media(max-width:700px){.th-stage{height:700px}.th-foot .op-in{grid-template-columns:minmax(0,1fr)}.th-say{min-height:4.4em;align-items:flex-start}.op .th-node{font-size:.95rem;padding:.3rem .6rem}}
+/* quick look keeps one picture for most findings; a picture left alone in its row does not grow to the full width */
+.cs-quick [data-version="latest"] .shots:not(.shots--wide)>figure{max-width:440px}
+.cs-quick [data-version="latest"] .shots>figure.q-tall{max-width:300px}
