@@ -101,13 +101,45 @@
         </div>
       </div>
 
+      <!-- December 2026: the three case studies that open with something to try come first. Their covers are the first
+           screens of those pages, and a mouse over a cover shows it after one action (card-then). Solar closes the list. -->
       <div class="card-grid card-grid--3 reveal">
-        <a class="card" href="work/solar.html">
-          <div class="card-media"><picture><source type="image/avif" srcset="work/solar/card-800.avif"><img width="800" height="600" src="work/solar/card-800.webp" alt="Aerial view of the solar arrays on a farmhouse roof" data-i18n-alt="alt.solar" loading="lazy"></picture></div>
+        <a class="card" href="work/moodpeek.html">
+          <div class="card-media card-media--then"><img width="800" height="500" src="work/moodpeek/card-800.webp" srcset="work/moodpeek/card-800.webp 800w, work/moodpeek/card-1600.webp 1600w" sizes="(min-width: 821px) 640px, 100vw" alt="MoodPeek Pro: six crayons above a month calendar, each day scribbled in the colour of its mood" data-i18n-alt="alt.mood" loading="lazy"><picture><source media="(hover: hover)" srcset="work/moodpeek/card-then-800.webp 800w, work/moodpeek/card-then-1600.webp 1600w" sizes="(min-width: 821px) 640px, 100vw"><img width="800" height="500" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" loading="lazy" decoding="async"></picture></div>
           <div class="card-body">
-            <span class="card-cat" data-i18n="card.solar.cat">Energy systems · Interactive data analysis</span>
-            <h3><span data-i18n="card.solar.h">Solar + Storage for AI Compute</span> <span class="year" data-i18n="yr.2426p">(2024 to 2026)</span></h3>
-            <p data-i18n="card.solar.desc">A self-built 49 kWp / 180 kWh station on a rented farmhouse roof, powering AI pretraining and inference, sharing the surplus with the village, explored through interactive charts.</p>
+            <span class="card-cat" data-i18n="card.mood.cat">Full-stack prototype</span>
+            <h3>MoodPeek Pro <span class="year">(2026)</span></h3>
+            <p data-i18n="card.mood.desc">One mood a day. Each week’s report sits beside the week.</p>
+            <span class="card-foot" data-i18n="home.go.mood">Colour in a day &rarr;</span>
+          </div>
+        </a>
+
+        <a class="card" href="work/farewind.html">
+          <div class="card-media card-media--then"><img width="800" height="500" src="work/farewind/card-800.webp" srcset="work/farewind/card-800.webp 800w, work/farewind/card-1600.webp 1600w" sizes="(min-width: 681px) 50vw, 100vw" alt="FareWind: a pile of demo ride receipts, each with its hour and its fare" data-i18n-alt="alt.fare" loading="lazy"><picture><source media="(hover: hover)" srcset="work/farewind/card-then-800.webp 800w, work/farewind/card-then-1600.webp 1600w" sizes="(min-width: 681px) 50vw, 100vw"><img width="800" height="500" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" loading="lazy" decoding="async"></picture></div>
+          <div class="card-body">
+            <span class="card-cat" data-i18n="w.fare.cat">Personal analytics</span>
+            <h3>FareWind <span class="year">(2026)</span></h3>
+            <p data-i18n="w.fare.p">It sorts ride receipts by the hour and says when the ride is cheap.</p>
+            <span class="card-foot" data-i18n="home.go.fare">Sort the receipts &rarr;</span>
+          </div>
+        </a>
+
+        <a class="card" href="work/fluxmap.html">
+          <div class="card-media card-media--then"><img width="800" height="500" src="work/fluxmap/card-800.webp" srcset="work/fluxmap/card-800.webp 800w, work/fluxmap/card-1600.webp 1600w" sizes="(min-width: 681px) 50vw, 100vw" alt="FluxMap: a dotted world map with red news spots, fed by five plugs and cables" data-i18n-alt="alt.flux" loading="lazy"><picture><source media="(hover: hover)" srcset="work/fluxmap/card-then-800.webp 800w, work/fluxmap/card-then-1600.webp 1600w" sizes="(min-width: 681px) 50vw, 100vw"><img width="800" height="500" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" loading="lazy" decoding="async"></picture></div>
+          <div class="card-body">
+            <span class="card-cat" data-i18n="w.flux.cat">Real-time data visualization</span>
+            <h3>FluxMap <span class="year">(2026)</span></h3>
+            <p data-i18n="w.flux.p">A live map of the news. When one source fails, the next in line takes over.</p>
+            <span class="card-foot" data-i18n="home.go.flux">Pull a plug &rarr;</span>
+          </div>
+        </a>
+
+        <a class="card" href="work/physical-computing.html">
+          <div class="card-media"><img width="800" height="500" src="work/physical-computing/card-800.webp" srcset="work/physical-computing/card-800.webp 800w, work/physical-computing/card-1600.webp 1600w" sizes="(min-width: 1001px) 360px, (min-width: 681px) 50vw, 100vw" alt="LUMAIR prototype glowing green" data-i18n-alt="alt.pc" loading="lazy"></div>
+          <div class="card-body">
+            <span class="card-cat" data-i18n="w.pc.cat">Physical computing</span>
+            <h3><span data-i18n="t.lamp">LUMAIR</span> <span class="year">(2025)</span></h3>
+            <p data-i18n="w.pc.p">Sensor-driven ambient lamp in a 3D-printed scene. Temperature, humidity and light map to colour states; ProtoPie mobile UI.</p>
             <span class="card-foot" data-i18n="card.read">Read case study &rarr;</span>
           </div>
         </a>
@@ -115,47 +147,26 @@
         <a class="card" href="work/nightmare-hub.html">
           <div class="card-media"><img width="800" height="500" src="work/nightmare-hub/key-art-wide-800w.webp" alt="Trafalgar Labyrinth key art: a golden thread through a Greek labyrinth" data-i18n-alt="alt.nh" loading="lazy"></div>
           <div class="card-body">
-            <span class="card-cat" data-i18n="card.nh.cat">Interactive narrative · Web + AR/VR</span>
+            <span class="card-cat" data-i18n="card.nh.cat">Interactive narrative</span>
             <h3>Trafalgar Labyrinth <span class="year">(2026)</span></h3>
             <p data-i18n="card.nh.desc">A campus-wide escape game across web puzzles, a visual novel, poster AR, a WebXR room and an envelope hidden in the library: two modes, three endings. I led the team and built the hub.</p>
             <span class="card-foot" data-i18n="card.read">Read case study &rarr;</span>
           </div>
         </a>
 
-        <a class="card" href="work/physical-computing.html">
-          <div class="card-media"><img width="800" height="500" src="work/physical-computing/card-800.webp" srcset="work/physical-computing/card-800.webp 800w, work/physical-computing/card-1600.webp 1600w" sizes="(min-width: 1001px) 360px, (min-width: 681px) 50vw, 100vw" alt="LUMAIR prototype glowing green" data-i18n-alt="alt.pc" loading="lazy"></div>
+        <a class="card" href="work/solar.html">
+          <div class="card-media"><picture><source type="image/avif" srcset="work/solar/card-800.avif"><img width="800" height="600" src="work/solar/card-800.webp" alt="Aerial view of the solar arrays on a farmhouse roof" data-i18n-alt="alt.solar" loading="lazy"></picture></div>
           <div class="card-body">
-            <span class="card-cat" data-i18n="w.pc.cat">Physical computing · Arduino</span>
-            <h3><span data-i18n="t.lamp">LUMAIR</span> <span class="year">(2025)</span></h3>
-            <p data-i18n="w.pc.p">Sensor-driven ambient lamp in a 3D-printed scene. Temperature, humidity and light map to colour states; ProtoPie mobile UI.</p>
+            <span class="card-cat" data-i18n="card.solar.cat">Energy systems</span>
+            <h3><span data-i18n="card.solar.h">Solar + Storage for AI Compute</span> <span class="year" data-i18n="yr.2426p">(2024 to 2026)</span></h3>
+            <p data-i18n="card.solar.desc">A self-built 49 kWp / 180 kWh station on a rented farmhouse roof, powering AI pretraining and inference, sharing the surplus with the village, explored through interactive charts.</p>
             <span class="card-foot" data-i18n="card.read">Read case study &rarr;</span>
           </div>
         </a>
-
       </div>
       <details class="more-fold">
         <summary><span data-i18n="home.fold">More case studies</span> <span class="fold-n"></span></summary>
         <div class="card-grid card-grid--3">
-
-        <a class="card" href="work/fluxmap.html">
-          <div class="card-media"><img width="800" height="500" src="work/fluxmap/card-800.webp" srcset="work/fluxmap/card-800.webp 800w, work/fluxmap/card-1600.webp 1600w" sizes="(min-width: 1001px) 360px, (min-width: 681px) 50vw, 100vw" alt="FluxMap: a news heatmap over a world map with trend and top-location panels" data-i18n-alt="alt.flux" loading="lazy"></div>
-          <div class="card-body">
-            <span class="card-cat" data-i18n="w.flux.cat">Data visualization · Real-time</span>
-            <h3>FluxMap <span class="year">(2026)</span></h3>
-            <p data-i18n="w.flux.p">A real-time news radar: three news APIs geocoded onto a deck.gl heatmap, linked to trend, ranking and article views, refreshing every 60 s, with a five-layer fallback when a source fails.</p>
-            <span class="card-foot" data-i18n="card.read">Read case study &rarr;</span>
-          </div>
-        </a>
-
-        <a class="card" href="work/farewind.html">
-          <div class="card-media"><img width="800" height="500" src="work/farewind/card-800.webp" srcset="work/farewind/card-800.webp 800w, work/farewind/card-1600.webp 1600w" sizes="(min-width: 1001px) 360px, (min-width: 681px) 50vw, 100vw" alt="FareWind Route Insights: fare range, key numbers and a fare-over-time chart, shown in a browser and on a phone" data-i18n-alt="alt.fare" loading="lazy"></div>
-          <div class="card-body">
-            <span class="card-cat" data-i18n="w.fare.cat">Data visualization · Personal analytics</span>
-            <h3>FareWind <span class="year">(2026)</span></h3>
-            <p data-i18n="w.fare.p">A privacy-first ride-fare timing tool: your logged rides become a price history per route, with a day × hour heatmap, trend chart, route map and rule-based advice on when to leave, wait or avoid.</p>
-            <span class="card-foot" data-i18n="card.read">Read case study &rarr;</span>
-          </div>
-        </a>
 
         <a class="card" href="work/ride-readout.html">
           <div class="card-media"><img width="800" height="500" src="work/ride-readout/card-800.webp" alt="The first screen of Ride Readout with a drop zone for a ride file" data-i18n-alt="alt.rr" loading="lazy"></div>
@@ -173,16 +184,6 @@
             <span class="card-cat" data-i18n="card.snap.cat">UX research · Privacy · Progressive disclosure</span>
             <h3><span data-i18n="t.snap">Snapchat Data Transparency</span> <span class="year">(2025)</span></h3>
             <p data-i18n="card.snap.desc">Privacy choices explained where people make them: each switch in Snapchat’s sign-up and settings says what it shares. Seven coded versions.</p>
-            <span class="card-foot" data-i18n="card.read">Read case study &rarr;</span>
-          </div>
-        </a>
-
-        <a class="card" href="work/moodpeek.html">
-          <div class="card-media"><img width="800" height="500" src="work/moodpeek/card-800.webp" srcset="work/moodpeek/card-800.webp 800w, work/moodpeek/card-1600.webp 1600w" sizes="(min-width: 1001px) 360px, (min-width: 681px) 50vw, 100vw" alt="MoodPeek Pro: calendar-first mood logging dashboard" data-i18n-alt="alt.mood" loading="lazy"></div>
-          <div class="card-body">
-            <span class="card-cat" data-i18n="card.mood.cat">Full-stack prototype · React · JWT</span>
-            <h3>MoodPeek Pro <span class="year">(2026)</span></h3>
-            <p data-i18n="card.mood.desc">Calendar-first mood logging built on Day → Week → Month continuity, with multi-user accounts and a weekly calendar reminder.</p>
             <span class="card-foot" data-i18n="card.read">Read case study &rarr;</span>
           </div>
         </a>
@@ -368,6 +369,9 @@ en: {
 },
 'zh-CN': {
 'home.fold':'其余案例研究',
+'home.go.flux':'拔掉一个插头 →',
+'home.go.fare':'把小票排好 →',
+'home.go.mood':'涂一天试试 →',
 'home.vfx.fold':'其余练习',
 'w.tv':'3D 与特效练习',
 'w.tv.sub':'Maya、Redshift 和 Nuke，一次练一项',
@@ -392,14 +396,14 @@ en: {
 'alt.vx':'一张草地照片投射到三张卡片上，一只乌鸦朝镜头飞来',
 'alt.ms':'有砖墙和霓虹灯牌、贴好材质的街机房',
 'alt.ml':'台灯和显示器照亮书桌的夜间渲染',
-'w.pc.cat':'物理计算 · Arduino',
+'w.pc.cat':'物理计算',
 'w.pc.p':'放在 3D 打印场景里、由传感器驱动的氛围灯。温度、湿度和光照映射为颜色状态；配有 ProtoPie 手机界面。',
-'w.flux.cat':'数据可视化 · 实时',
-'w.flux.p':'实时新闻雷达：三个新闻 API 经地理编码后画成 deck.gl 热力图，并与趋势、排行和文章视图联动，每 60 秒刷新一次，来源断线时由五层数据依次接替。',
-'alt.flux':'FluxMap：世界地图上的新闻热力图，配有趋势和热门地点面板',
-'w.fare.cat':'数据可视化 · 个人分析',
-'w.fare.p':'隐私优先的打车时机工具：你记录的行程变成每条路线的价格历史，配合星期 × 小时热力图、走势图、路线地图，以及告诉你何时出发、等待或避开的规则建议。',
-'alt.fare':'FareWind 路线分析页：价格区间、关键数字和票价走势图，分别显示在浏览器和手机上',
+'w.flux.cat':'实时数据可视化',
+'w.flux.p':'一张实时新闻地图。一个来源断了，排在后面的就顶上。',
+'alt.flux':'FluxMap：圆点拼成的世界地图，上面有红色新闻热点，下面接着五根插头线',
+'w.fare.cat':'个人数据分析',
+'w.fare.p':'它把打车小票按钟点排好，告诉你什么时候叫车便宜。',
+'alt.fare':'FareWind：一堆示例打车小票，每张都写着钟点和车费',
 'w.rr.cat':'产品设计 · 本地优先的网页应用 · 三人团队',
 'w.rr.p':'放进一次骑行的文件，读到几句大白话：骑得多累、从哪里开始吃力、和上次比怎么样。骑行数据从不离开设备。',
 'alt.rr':'Ride Readout 的首屏，有一个拖放骑行文件的区域',
@@ -427,7 +431,7 @@ en: {
 'card.physical.desc':'一盏内置于 3D 打印场景中的传感器氛围灯。温湿度和光照映射为颜色状态；ProtoPie 手机界面取代 LCD。',
 'card.solar.h':'为 AI 算力供电的光伏储能电站',
 'card.solar.desc':'租用农家屋顶自建的 49 kWp / 180 kWh 电站：给 AI 预训练和推理供电，余电与村里共享，并用交互图表分析运行数据。',
-'card.mood.desc':'以日历为中心的情绪记录，建立在日 → 周 → 月的连续性上，支持多用户账户和每周日历提醒。',
+'card.mood.desc':'一天记一种心情，周报就写在那一周旁边。',
 'music.h2':'音乐',
 'music.lede':'自 2019 年以来，以 Antirender 的名义自主发行 7 张专辑、36 首曲目。',
 'music.all':'全部音乐 →',
@@ -451,23 +455,26 @@ en: {
 'page.title':'Yiyang Zhang | 交互设计师',
 't.snap':'Snapchat 数据透明',
 't.lamp':'LUMAIR',
-'card.solar.cat':'能源系统 · 交互式数据分析',
-'card.mood.cat':'全栈原型 · React · JWT',
+'card.solar.cat':'能源系统',
+'card.mood.cat':'全栈原型',
 'card.snap.cat':'UX 研究 · 隐私 · 渐进式呈现',
 'music.single':'单曲',
 'hero.switch':'切换身份',
 'foot.intro':'简介',
 'alt.solar':'农舍屋顶上光伏阵列的航拍',
-'card.nh.cat':'互动叙事 · 网页 + AR/VR',
+'card.nh.cat':'互动叙事',
 'card.nh.desc':'横跨网页谜题、视觉小说、海报 AR、WebXR 房间和图书馆里一封信的校园解谜游戏：两种模式、三个结局。我担任组长并开发了网页中枢。',
 'alt.nh':'Trafalgar Labyrinth 主视觉：穿过希腊迷宫的金线',
 'row.lamp.t':'LUMAIR：传感器驱动的氛围灯',
-'alt.mood':'MoodPeek Pro：以日历为中心的情绪记录仪表盘',
+'alt.mood':'MoodPeek Pro：一排蜡笔下面是月历，每一天用当天心情的颜色涂满',
 'alt.snap':'Snapchat 数据透明原型',
 'alt.pc':'LUMAIR：发出绿光的 3D 打印楼梯场景'
 },
 'zh-TW': {
 'home.fold':'其餘案例研究',
+'home.go.flux':'拔掉一個插頭 →',
+'home.go.fare':'把收據排好 →',
+'home.go.mood':'塗一天試試 →',
 'home.vfx.fold':'其餘練習',
 'w.tv':'3D 與特效練習',
 'w.tv.sub':'Maya、Redshift 和 Nuke，一次練一項',
@@ -492,14 +499,14 @@ en: {
 'alt.vx':'一張草地照片投射到三張卡片上，一隻烏鴉朝鏡頭飛來',
 'alt.ms':'有磚牆和霓虹燈牌、貼好材質的街機房',
 'alt.ml':'檯燈和螢幕照亮書桌的夜間算繪',
-'w.pc.cat':'實體運算 · Arduino',
+'w.pc.cat':'實體運算',
 'w.pc.p':'放在 3D 列印場景裡、由感測器驅動的氛圍燈。溫度、濕度和光照對應為顏色狀態；配有 ProtoPie 手機介面。',
-'w.flux.cat':'資料視覺化 · 即時',
-'w.flux.p':'即時新聞雷達：三個新聞 API 經地理編碼後畫成 deck.gl 熱力圖，並與趨勢、排行和文章檢視連動，每 60 秒更新一次，來源斷線時由五層資料依序接替。',
-'alt.flux':'FluxMap：世界地圖上的新聞熱力圖，搭配趨勢和熱門地點面板',
-'w.fare.cat':'資料視覺化 · 個人分析',
-'w.fare.p':'隱私優先的叫車時機工具：你記錄的行程變成每條路線的價格歷史，搭配星期 × 小時熱力圖、走勢圖、路線地圖，以及告訴你何時出發、等待或避開的規則建議。',
-'alt.fare':'FareWind 路線分析頁：價格區間、關鍵數字和車資走勢圖，分別顯示在瀏覽器和手機上',
+'w.flux.cat':'即時資料視覺化',
+'w.flux.p':'一張即時新聞地圖。一個來源斷了，排在後面的就頂上。',
+'alt.flux':'FluxMap：圓點拼成的世界地圖，上面有紅色新聞熱點，下面接著五條插頭線',
+'w.fare.cat':'個人資料分析',
+'w.fare.p':'它把叫車收據按鐘點排好，告訴你什麼時候叫車便宜。',
+'alt.fare':'FareWind：一堆示範叫車收據，每張都寫著鐘點和車資',
 'w.rr.cat':'產品設計 · 本機優先的網頁應用 · 三人團隊',
 'w.rr.p':'放進一次騎行的檔案，讀到幾句白話：騎得多累、從哪裡開始吃力、和上次比怎麼樣。騎行資料從不離開裝置。',
 'alt.rr':'Ride Readout 的首屏，有一個拖放騎行檔案的區域',
@@ -539,18 +546,18 @@ en: {
 'page.title':'Yiyang Zhang | 互動設計師',
 't.snap':'Snapchat 資料透明',
 't.lamp':'LUMAIR',
-'card.solar.cat':'能源系統 · 互動式資料分析',
-'card.mood.cat':'全端原型 · React · JWT',
+'card.solar.cat':'能源系統',
+'card.mood.cat':'全端原型',
 'card.snap.cat':'UX 研究 · 隱私 · 漸進式呈現',
 'music.single':'單曲',
 'hero.switch':'切換身份',
 'foot.intro':'簡介',
 'alt.solar':'農舍屋頂上光伏陣列的航拍',
-'card.nh.cat':'互動敘事 · 網頁 + AR/VR',
+'card.nh.cat':'互動敘事',
 'card.nh.desc':'橫跨網頁謎題、視覺小說、海報 AR、WebXR 房間和圖書館裡一封信的校園解謎遊戲：兩種模式、三個結局。我擔任組長並開發了網頁中樞。',
 'alt.nh':'Trafalgar Labyrinth 主視覺：穿過希臘迷宮的金線',
 'row.lamp.t':'LUMAIR：感測器驅動的氛圍燈',
-'alt.mood':'MoodPeek Pro：以日曆為中心的情緒記錄儀表板',
+'alt.mood':'MoodPeek Pro：一排蠟筆下面是月曆，每一天用當天心情的顏色塗滿',
 'alt.snap':'Snapchat 資料透明原型',
 'alt.pc':'LUMAIR：發出綠光的 3D 列印樓梯場景',
 'ar.lede':'為那些放不進案例研究的創作而設的分身：7 張自發專輯、36 首原創曲目，在 Logic Pro 和 Ableton Live 中作曲、編曲、混音。另外還有建模、剪輯、遊戲、空拍和 cosplay。',
@@ -558,7 +565,7 @@ en: {
 'card.physical.desc':'一盞內建於 3D 列印場景中的感測器氛圍燈。溫濕度和光照對應為顏色狀態；ProtoPie 手機介面取代 LCD。',
 'card.solar.h':'為 AI 算力供電的光伏儲能電站',
 'card.solar.desc':'租用農家屋頂自建的 49 kWp / 180 kWh 電站：給 AI 預訓練和推理供電，餘電與村裡共享，並用互動圖表分析運轉資料。',
-'card.mood.desc':'以日曆為中心的情緒記錄，建立在日 → 週 → 月的連續性上，支援多使用者帳戶和每週日曆提醒。',
+'card.mood.desc':'一天記一種心情，週報就寫在那一週旁邊。',
 'how.1d':'從 Figma 到可執行的 HTML/CSS/JS 只需幾天：每個專案都交付可點選的成果。',
 'how.2d':'訪談、可用性測試、決策記錄，讓迭代有證據支撐。',
 'how.3d':'響應式、無障礙的頁面；需要時使用 React 和認證。',
@@ -568,6 +575,9 @@ en: {
 },
 ja: {
 'home.fold':'その他のケーススタディ',
+'home.go.flux':'プラグを抜いてみる →',
+'home.go.fare':'レシートを並べる →',
+'home.go.mood':'1 日を塗ってみる →',
 'home.vfx.fold':'残りの練習',
 'w.tv':'3D・VFX の練習',
 'w.tv.sub':'Maya、Redshift、Nuke をひとつずつ',
@@ -592,14 +602,14 @@ ja: {
 'alt.vx':'3 枚のカードに投影した草原の写真と、レンズに向かって飛ぶカラス',
 'alt.ms':'れんがの壁とネオンサインのある、質感付きのアーケードの部屋',
 'alt.ml':'ランプとモニターに照らされた机の夜のレンダー',
-'w.pc.cat':'フィジカルコンピューティング · Arduino',
+'w.pc.cat':'フィジカルコンピューティング',
 'w.pc.p':'3D プリントの情景に収めた、センサーで動くアンビエントランプ。温度・湿度・明るさを色の状態に対応させ、ProtoPie のモバイル UI を備える。',
-'w.flux.cat':'データビジュアライゼーション · リアルタイム',
-'w.flux.p':'リアルタイムのニュースレーダー。3 つのニュース API をジオコーディングして deck.gl のヒートマップに描き、トレンド、ランキング、記事のビューと連動。60 秒ごとに更新し、ソースが止まると、5 層のフォールバックが順に引き継ぎます。',
-'alt.flux':'FluxMap：世界地図上のニュースのヒートマップと、トレンドと上位の地点のパネル',
-'w.fare.cat':'データビジュアライゼーション · 個人分析',
-'w.fare.p':'プライバシー優先の配車タイミングツール。記録した乗車がルートごとの料金履歴になり、曜日 × 時間のヒートマップ、推移チャート、ルートマップ、そして今出るか・待つか・避けるかのルールベースの提案につながります。',
-'alt.fare':'FareWind の Route Insights：料金の幅、主要な数字、料金推移チャートをブラウザとスマホで表示',
+'w.flux.cat':'リアルタイムのデータビジュアライゼーション',
+'w.flux.p':'ニュースのライブ地図。ソースが 1 つ止まると、次のソースが引き継ぎます。',
+'alt.flux':'FluxMap：点で描いた世界地図に赤いニュースの点。下で 5 本のプラグがつながっている',
+'w.fare.cat':'個人データの分析',
+'w.fare.p':'配車のレシートを時間ごとに並べ、安い時間を教えてくれる。',
+'alt.fare':'FareWind：時刻と料金が書かれた、デモの配車レシートの山',
 'w.rr.cat':'プロダクトデザイン · ローカルファーストのウェブアプリ · 3 人チーム',
 'w.rr.p':'ライドのファイルを 1 つ入れると、短い言葉が返ってきます。どれくらいきつかったか、どこからきつくなったか、前回と比べてどうか。ライドは端末から出ません。',
 'alt.rr':'ライドのファイルを置くドロップゾーンがある Ride Readout の最初の画面',
@@ -639,23 +649,23 @@ ja: {
 'page.title':'Yiyang Zhang | インタラクションデザイナー',
 't.snap':'Snapchat データ透明性',
 't.lamp':'LUMAIR',
-'card.solar.cat':'エネルギーシステム · インタラクティブなデータ分析',
-'card.mood.cat':'フルスタックのプロトタイプ · React · JWT',
+'card.solar.cat':'エネルギーシステム',
+'card.mood.cat':'フルスタックのプロトタイプ',
 'card.snap.cat':'UX リサーチ · プライバシー · 段階的開示',
 'music.single':'シングル',
 'hero.switch':'アイデンティティを切り替え',
 'foot.intro':'イントロ',
 'alt.solar':'農家の屋根に並ぶ太陽光パネルの空撮',
-'card.nh.cat':'インタラクティブ・ナラティブ · ウェブ + AR/VR',
+'card.nh.cat':'インタラクティブ・ナラティブ',
 'card.nh.desc':'ウェブのパズル、ビジュアルノベル、ポスター AR、WebXR ルーム、図書館に隠された封筒をまたぐキャンパス脱出ゲーム：2 モード、3 エンディング。チームを率いてハブを開発しました。',
 'alt.nh':'Trafalgar Labyrinth のキービジュアル：ギリシャの迷宮を貫く金の糸',
 'row.lamp.t':'LUMAIR：センサーで動くアンビエントランプ',
-'alt.mood':'MoodPeek Pro：カレンダー中心の気分記録ダッシュボード',
+'alt.mood':'MoodPeek Pro：並んだクレヨンの下に月のカレンダー。その日の気分の色で塗られている',
 'alt.snap':'Snapchat データ透明性のプロトタイプ',
 'alt.pc':'LUMAIR：緑に光る 3D プリントの階段の情景',
 'card.solar.h':'AI コンピューティングのための太陽光 + 蓄電',
 'card.solar.desc':'借りた農家の屋根に自分たちで建てた 49 kWp / 180 kWh の発電所。AI の事前学習と推論に電力を供給し、余剰は村と分け合い、インタラクティブなグラフで運用データを分析しています。',
-'card.mood.desc':'日 → 週 → 月の連続性に基づく、カレンダー中心の気分記録。マルチユーザーアカウントと週 1 回のカレンダーリマインダーに対応。',
+'card.mood.desc':'気分は 1 日ひとつ。週のレポートは、その週のすぐ横に。',
 'card.snap.desc':'選ぶその場所でプライバシーを分かりやすく：Snapchat の登録と設定の各スイッチが、何を共有するかを伝える。7 つのコード版。',
 'card.physical.desc':'3D プリントの情景に収めた、センサーで動くアンビエントランプ。温度・湿度・明るさを色の状態に対応させ、LCD の代わりに ProtoPie のモバイル UI を使う。',
 'how.1d':'Figma から動く HTML/CSS/JS まで数日で：どのプロジェクトもクリックできる形で届けます。',
@@ -668,6 +678,9 @@ ja: {
 },
 fr: {
 'home.fold':'Autres études de cas',
+'home.go.flux':'Tirer une fiche →',
+'home.go.fare':'Trier les reçus →',
+'home.go.mood':'Colorier un jour →',
 'home.vfx.fold':'Autres exercices',
 'w.tv':'Exercices 3D et effets',
 'w.tv.sub':'Maya, Redshift et Nuke, une compétence à la fois',
@@ -692,14 +705,14 @@ fr: {
 'alt.vx':'Une photo de prairie projetée sur trois cartes, avec un corbeau qui vole vers l’objectif',
 'alt.ms':'Salle d’arcade texturée avec murs de briques et néons',
 'alt.ml':'Rendu de nuit d’un bureau éclairé par une lampe et un écran',
-'w.pc.cat':'Informatique physique · Arduino',
+'w.pc.cat':'Informatique physique',
 'w.pc.p':'Une lampe d’ambiance pilotée par capteurs dans une scène imprimée en 3D. Température, humidité et lumière deviennent des états de couleur ; interface mobile ProtoPie.',
-'w.flux.cat':'Visualisation de données · Temps réel',
-'w.flux.p':'Un radar de l’actualité en temps réel : trois API d’information géocodées sur une carte de chaleur deck.gl, liée à la tendance, au classement et aux articles, actualisée toutes les 60 s, avec un repli à cinq niveaux quand une source tombe.',
-'alt.flux':'FluxMap : une carte de chaleur de l’actualité sur une carte du monde, avec les panneaux de tendance et de lieux principaux',
-'w.fare.cat':'Visualisation de données · Analyse personnelle',
-'w.fare.p':'Un outil de timing pour les VTC, respectueux de la vie privée : les courses notées deviennent un historique de prix par trajet, avec carte de chaleur jour × heure, courbe, carte des trajets et conseils pour partir, attendre ou éviter.',
-'alt.fare':'Route Insights de FareWind : écart de prix, chiffres clés et courbe des prix, sur navigateur et sur téléphone',
+'w.flux.cat':'Visualisation de données en temps réel',
+'w.flux.p':'L’actualité sur une carte. Une source tombe, la suivante prend le relais.',
+'alt.flux':'FluxMap : une carte du monde en points avec des foyers d’actualité rouges, alimentée par cinq câbles',
+'w.fare.cat':'Analyse personnelle',
+'w.fare.p':'Il trie les reçus de course par heure et dit quand elle coûte moins.',
+'alt.fare':'FareWind : une pile de reçus de course de démo, chacun avec son heure et son prix',
 'w.rr.cat':'Design produit · App web locale d’abord · Équipe de trois',
 'w.rr.p':'Un fichier de sortie en entrée, quelques phrases simples en sortie : à quel point c’était dur, où ça s’est corsé et comment ça se compare à la sortie précédente. Les sorties ne quittent jamais l’appareil.',
 'alt.rr':'Le premier écran de Ride Readout avec une zone de dépôt pour un fichier de sortie',
@@ -708,7 +721,7 @@ fr: {
 'row.lamp.cat':'Informatique physique',
 'card.solar.h':'Solaire + stockage pour le calcul IA',
 'card.solar.desc':'Une centrale de 49 kWc / 180 kWh construite de nos mains sur le toit loué d’une ferme : elle alimente le pré-entraînement et l’inférence d’IA, partage son surplus avec le village et s’explore à travers des graphiques interactifs.',
-'card.mood.desc':'Un journal d’humeur centré sur le calendrier, fondé sur la continuité Jour → Semaine → Mois, avec comptes multi-utilisateurs et un rappel hebdomadaire pour le calendrier.',
+'card.mood.desc':'Une humeur par jour. Le bilan se lit à côté de la semaine.',
 'card.physical.desc':'Une lampe d’ambiance pilotée par capteurs dans une scène imprimée en 3D. Température, humidité et lumière se traduisent en états de couleur ; une interface mobile ProtoPie remplace l’écran LCD.',
 'card.snap.desc':'La confidentialité expliquée là où l’on choisit : chaque interrupteur de l’inscription et des réglages de Snapchat dit ce qu’il partage. Sept versions codées.',
 'how.1d':'De Figma à du HTML/CSS/JS fonctionnel en quelques jours : chaque projet aboutit à quelque chose de cliquable.',
@@ -751,23 +764,26 @@ fr: {
 'page.title':'Yiyang Zhang | Designer d’interaction',
 't.snap':'Transparence des données Snapchat',
 't.lamp':'LUMAIR',
-'card.solar.cat':'Systèmes énergétiques · Analyse de données interactive',
-'card.mood.cat':'Prototype full-stack · React · JWT',
+'card.solar.cat':'Systèmes énergétiques',
+'card.mood.cat':'Prototype full-stack',
 'card.snap.cat':'Recherche UX · Vie privée · Divulgation progressive',
 'music.single':'Single',
 'hero.switch':'Changer d’identité',
 'foot.intro':'Intro',
 'alt.solar':'Vue aérienne des panneaux solaires sur le toit d’une ferme',
-'card.nh.cat':'Narration interactive · Web + RA/RV',
+'card.nh.cat':'Narration interactive',
 'card.nh.desc':'Un jeu d’évasion à l’échelle du campus, entre énigmes web, visual novel, affiche en RA, salle WebXR et enveloppe cachée à la bibliothèque : deux modes, trois fins. J’ai dirigé l’équipe et développé le hub.',
 'alt.nh':'Visuel de Trafalgar Labyrinth : un fil d’or à travers un labyrinthe grec',
 'row.lamp.t':'LUMAIR : une lampe d’ambiance pilotée par capteurs',
-'alt.mood':'MoodPeek Pro : tableau de bord de suivi d’humeur centré sur le calendrier',
+'alt.mood':'MoodPeek Pro : des crayons de cire au-dessus d’un calendrier du mois, chaque jour colorié selon l’humeur',
 'alt.snap':'Prototype de transparence des données Snapchat',
 'alt.pc':'LUMAIR : scène d’escalier imprimée en 3D, allumée en vert'
 },
 de: {
 'home.fold':'Weitere Fallstudien',
+'home.go.flux':'Einen Stecker ziehen →',
+'home.go.fare':'Belege sortieren →',
+'home.go.mood':'Einen Tag ausmalen →',
 'home.vfx.fold':'Weitere Übungen',
 'w.tv':'3D und VFX Übungen',
 'w.tv.sub':'Maya, Redshift und Nuke, eine Fähigkeit nach der anderen',
@@ -792,14 +808,14 @@ de: {
 'alt.vx':'Ein Wiesenfoto, auf drei Karten projiziert, mit einer Krähe, die auf das Objektiv zufliegt',
 'alt.ms':'Texturierter Arcade-Raum mit Backsteinwänden und Leuchtschildern',
 'alt.ml':'Nachtrendering eines Schreibtischs im Licht von Lampe und Monitor',
-'w.pc.cat':'Physical Computing · Arduino',
+'w.pc.cat':'Physical Computing',
 'w.pc.p':'Sensorgesteuerte Stimmungslampe in einer 3D-gedruckten Szene. Temperatur, Luftfeuchte und Licht werden zu Farbzuständen; mobile Oberfläche in ProtoPie.',
-'w.flux.cat':'Datenvisualisierung · Echtzeit',
-'w.flux.p':'Ein Echtzeit-Nachrichtenradar: drei Nachrichten-APIs, geokodiert auf einer deck.gl-Heatmap, verknüpft mit Trend, Rangliste und Artikeln, alle 60 s aktualisiert, mit fünfstufigem Fallback, wenn eine Quelle ausfällt.',
-'alt.flux':'FluxMap: eine Nachrichten-Heatmap auf einer Weltkarte mit Trend- und Orte-Panels',
-'w.fare.cat':'Datenvisualisierung · Persönliche Analyse',
-'w.fare.p':'Ein datenschutzfreundliches Timing-Tool für Fahrdienste: Eingetragene Fahrten werden zur Preisgeschichte pro Strecke, mit Heatmap Wochentag × Stunde, Verlaufsdiagramm, Streckenkarte und regelbasierten Tipps zum Losfahren, Warten oder Meiden.',
-'alt.fare':'Route Insights von FareWind: Preisspanne, Kennzahlen und Preisverlauf im Browser und auf dem Handy',
+'w.flux.cat':'Datenvisualisierung in Echtzeit',
+'w.flux.p':'Eine Live-Karte der Nachrichten. Fällt eine Quelle aus, übernimmt die nächste.',
+'alt.flux':'FluxMap: eine gepunktete Weltkarte mit roten Nachrichtenpunkten, gespeist von fünf Kabeln',
+'w.fare.cat':'Persönliche Analyse',
+'w.fare.p':'Es sortiert Fahrtbelege nach Stunde und sagt, wann die Fahrt günstig ist.',
+'alt.fare':'FareWind: ein Stapel Demo-Fahrtbelege, jeder mit Uhrzeit und Preis',
 'w.rr.cat':'Produktdesign · Local-first Web-App · Dreierteam',
 'w.rr.p':'Eine Fahrtdatei rein, ein paar klare Sätze raus: wie hart es war, wo es hart wurde und wie es sich mit der letzten Fahrt vergleicht. Die Fahrten verlassen nie das Gerät.',
 'alt.rr':'Der erste Bildschirm von Ride Readout mit einer Ablagefläche für eine Fahrtdatei',
@@ -809,23 +825,23 @@ de: {
 'page.title':'Yiyang Zhang | Interaction Designer',
 't.snap':'Snapchat-Datentransparenz',
 't.lamp':'LUMAIR',
-'card.solar.cat':'Energiesysteme · Interaktive Datenanalyse',
-'card.mood.cat':'Full-Stack-Prototyp · React · JWT',
+'card.solar.cat':'Energiesysteme',
+'card.mood.cat':'Full-Stack-Prototyp',
 'card.snap.cat':'UX-Research · Datenschutz · Progressive Offenlegung',
 'music.single':'Single',
 'hero.switch':'Identität wechseln',
 'foot.intro':'Intro',
 'alt.solar':'Luftaufnahme der Solarmodule auf dem Dach eines Bauernhauses',
-'card.nh.cat':'Interaktives Erzählen · Web + AR/VR',
+'card.nh.cat':'Interaktives Erzählen',
 'card.nh.desc':'Ein campusweites Escape-Game aus Web-Rätseln, einer Visual Novel, Poster-AR, einem WebXR-Raum und einem in der Bibliothek versteckten Umschlag: zwei Modi, drei Enden. Ich habe das Team geleitet und den Hub gebaut.',
 'alt.nh':'Key Art von Trafalgar Labyrinth: ein goldener Faden durch ein griechisches Labyrinth',
 'row.lamp.t':'LUMAIR: sensorgesteuerte Stimmungslampe',
-'alt.mood':'MoodPeek Pro: kalenderzentriertes Dashboard für Stimmungseinträge',
+'alt.mood':'MoodPeek Pro: Wachsstifte über einem Monatskalender, jeder Tag in der Farbe seiner Stimmung ausgemalt',
 'alt.snap':'Prototyp zur Snapchat-Datentransparenz',
 'alt.pc':'LUMAIR: grün leuchtende, 3D-gedruckte Treppenszene',
 'card.solar.h':'Solar + Speicher für KI-Rechenleistung',
 'card.solar.desc':'Eine selbst gebaute 49-kWp-/180-kWh-Anlage auf dem gemieteten Dach eines Bauernhauses: sie versorgt KI-Vortraining und -Inferenz, teilt den Überschuss mit dem Dorf und lässt sich in interaktiven Diagrammen erkunden.',
-'card.mood.desc':'Kalenderzentriertes Stimmungstagebuch mit durchgängiger Ansicht Tag → Woche → Monat, Mehrbenutzerkonten und wöchentlicher Kalendererinnerung.',
+'card.mood.desc':'Eine Stimmung am Tag. Der Wochenbericht steht neben der Woche.',
 'card.snap.desc':'Privatsphäre dort erklärt, wo man entscheidet: Jeder Schalter in Snapchats Registrierung und Einstellungen sagt, was er teilt. Sieben programmierte Versionen.',
 'card.physical.desc':'Eine sensorgesteuerte Stimmungslampe in einer 3D-gedruckten Szene. Temperatur, Luftfeuchte und Licht werden zu Farbzuständen; eine mobile ProtoPie-Oberfläche ersetzt das LCD.',
 'how.1d':'Von Figma zu funktionierendem HTML/CSS/JS in Tagen: jedes Projekt endet als etwas Anklickbares.',

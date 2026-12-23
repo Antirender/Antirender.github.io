@@ -36,17 +36,24 @@ a.card:hover .card-media,a.card:focus-visible .card-media{transform:translateY(-
 .card-body{padding:.95rem 0 0}
 a.card:hover h3,a.card:focus-visible h3{color:var(--accent)}
 .card-body h3{transition:color var(--dur-1) var(--ease)}
-/* selected work: two columns instead of three, the first case study across the full width */
+/* selected work: two columns instead of three, the first and the last case study across the full width */
 @media(min-width:681px){
   #work>.wrap>.card-grid.reveal{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,40px);row-gap:clamp(28px,4vw,52px)}
-  #work>.wrap>.card-grid.reveal>.card:first-child{grid-column:1/-1}
+  #work>.wrap>.card-grid.reveal>.card:is(:first-child,:last-child){grid-column:1/-1}
 }
 @media(min-width:821px){
-  #work>.wrap>.card-grid.reveal>.card:first-child{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(22px,3.4vw,48px);align-items:center}
-  #work>.wrap>.card-grid.reveal>.card:first-child .card-body{padding:0}
-  #work>.wrap>.card-grid.reveal>.card:first-child h3{font-size:clamp(1.3rem,.9rem + 1vw,1.65rem)}
-  #work>.wrap>.card-grid.reveal>.card:first-child p{font-size:1rem}
+  #work>.wrap>.card-grid.reveal>.card:is(:first-child,:last-child){display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(22px,3.4vw,48px);align-items:center}
+  #work>.wrap>.card-grid.reveal>.card:is(:first-child,:last-child) .card-body{padding:0}
+  #work>.wrap>.card-grid.reveal>.card:is(:first-child,:last-child) h3{font-size:clamp(1.3rem,.9rem + 1vw,1.65rem)}
+  #work>.wrap>.card-grid.reveal>.card:is(:first-child,:last-child) p{font-size:1rem}
 }
+/* covers you can work: the second picture is the same screen after one action. It fades in where the first one is,
+   so these three do not zoom; screens without a mouse never load it */
+.card-media--then{position:relative}
+.card-media--then picture{position:absolute;inset:0;opacity:0;transition:opacity .45s var(--ease)}
+a.card:hover .card-media--then picture,a.card:focus-visible .card-media--then picture{opacity:1}
+a.card:hover .card-media--then img,a.card:focus-visible .card-media--then img{transform:none}
+@media(prefers-reduced-motion:reduce){.card-media--then picture{transition:none}}
 /* music: each track was a box inside a box; the outer box goes, the player keeps its one frame */
 .track-card{background:none;border:0;border-radius:0;padding:0}
 /* contact: the band keeps its tint, without the outline */
