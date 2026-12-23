@@ -87,7 +87,8 @@
   /* ---- Folds of extra cards (.more-fold): the summary shows how many they hold ---- */
   document.querySelectorAll('.more-fold').forEach(function (d) {
     var n = d.querySelector('.fold-n');
-    if (n) n.textContent = d.querySelectorAll('.card').length;
+    // if (n) n.textContent = d.querySelectorAll('.card').length;  until 23 December 2026
+    if (n) n.textContent = d.querySelectorAll('.card, .row').length; /* the archive on the work page holds rows */
   });
 
   /* ---- Category filter chips ---- */

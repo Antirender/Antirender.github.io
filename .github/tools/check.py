@@ -1,30 +1,34 @@
 #!/usr/bin/env python3
 """Site check (December 2026). Python's standard library only, so it runs anywhere, GitHub Actions included.
 
-    python3 tools/check.py          errors and warnings; the exit code is 1 when there is an error
-    python3 tools/check.py -q       errors only
-    python3 tools/check.py --chars  print every character the pages set in the heading font (for rebuilding it)
+    python3 .github/tools/check.py          errors and warnings; the exit code is 1 when there is an error
+    python3 .github/tools/check.py -q       errors only
+    python3 .github/tools/check.py --chars  print every character the pages set in the heading font (for rebuilding it)
 
 Errors (things a visitor would hit):
   1. a link, image, video, script or stylesheet that points at a local file which is not there
   2. two elements with the same id on one page; an <img> with no alt
   3. a page with a language menu that does not load assets/lang.js before its own language code
   4. a page whose early language script (top of <head>) differs from the one on index.html
-  5. a word that must stay off the site (school, course codes, a tester's name)
+  5. a word that must stay off the site (private-words.txt, kept on this computer only)
   6. a heading character missing from the heading font, so it would show in the system font. Only text in the
      markup and in the page dictionaries is seen; words that scripts build (the chapter menu, the scramble) were
      added to the font from the browser and are not checked here
 Warnings (worth a look, not always wrong):
   7. colours written as literals instead of css/tokens.css variables
   8. phrases the case studies avoid (first person, "rather than" and the like)
+It lives in .github because GitHub Pages does not publish that folder. blank.py beside it looks at the colours in a browser.
 Pages: every .html in the root folder and in work/, except index-old.html (kept as it is). Checks 3 and 4 apply to
 pages with a language menu, check 6 to pages that load assets/fonts/type.css."""
 import collections, glob, html.parser, os, re, sys, urllib.parse
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 QUIET = '-q' in sys.argv
 SKIP_PAGES = {'index-old.html'}
-BANNED = [r'Emily\s+Carr', r'\bECUAD\b', r'\bINTD\s*200\b', r'\bVFS\b', r'\b3D165\b', r'Lucy\s+Warren']
+# the words themselves are in private-words.txt beside this file, which git ignores: a public list of private words
+# would publish them. Without that file (GitHub Actions) check 5 is skipped, and the last line says so.
+PRIVATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'private-words.txt')
+BANNED = [w.strip() for w in open(PRIVATE, encoding='utf-8') if w.strip() and w[0] != '#'] if os.path.exists(PRIVATE) else []
 AVOID = [r'\bI\b(?!\s*/)', r'\bmy\b', r'rather than', r'instead of', '不是', '不能', '而是', '无法', 'ではなく', r'\bsondern\b', r'\bstatt\b']
 # the heading font: where css/shared.css, css/site.css and work/style.css use var(--font-head)
 HEAD_TAGS = {'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'b', 'strong', 'th', 'summary', 'legend', 'label', 'button', 'nav'}
@@ -73,7 +77,7 @@ class Page(html.parser.HTMLParser):
 early_ref = None
 dict_src = read(os.path.join(ROOT, 'assets', 'site.js'))
 font_chars = set()
-for line in read(os.path.join(ROOT, 'tools', 'heading-chars.txt')).splitlines():
+for line in read(os.path.join(ROOT, '.github', 'tools', 'heading-chars.txt')).splitlines():
     if not line.startswith('#'): font_chars.update(ord(c) for c in line)
 heading_need = collections.defaultdict(set)  # character -> pages
 all_heading_chars = set()
@@ -164,5 +168,6 @@ def show(title, groups):
 print('Checked %d pages.' % len(pages))
 show('ERROR', errors)
 if not QUIET: show('warning', warnings)
+if not BANNED: print('\nCheck 5 skipped: private-words.txt is not on this computer')
 print('\n%d errors, %d warnings' % (sum(map(len, errors.values())), sum(map(len, warnings.values()))))
 sys.exit(1 if errors else 0)

@@ -1,5 +1,5 @@
 # The characters (from U+2E80 up) in assets/fonts/resource-han-rounded/resource-han-rounded-cn-bold-headings.woff2.
-# tools/check.py reads this list, since Python's standard library cannot open a woff2 file.
+# .github/tools/check.py reads this list, since Python's standard library cannot open a woff2 file.
 # Rebuild the font and this list together.
 、。々《》「」〜あいうえおかがきぎくぐけげこごさざしじすずせぜそぞただちっつづてでとどなにねのはばひびふぶへべほまみむめもやゆょよらりるれろわをんァアィイウェエ
 ォオカガキギクグケゲコゴサザシジスズセゼソゾタダチッツテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョラリルレロワン・ー一丁七三上下不与专且

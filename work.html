@@ -50,6 +50,19 @@
     #archive .row>.row-thumb{grid-column:2;grid-row:1 / span 3;width:96px}
     #archive .row-side{justify-content:flex-start}
   }</style>
+  <style>/* folded sections (23 December 2026): the eight case studies and the client work stand open, the other lists open on a click */
+  .section--fold{padding-block:clamp(10px,1.6vw,18px)}
+  .section--fold:has(>.wrap>.tier-fold[open]){padding-bottom:clamp(40px,6vw,80px)}
+  .tier-fold{margin-top:0;border-top:0}
+  .tier-fold>summary.tier-label{align-items:center;gap:.4rem .75rem;margin:0}
+  .tier-fold[open]>summary.tier-label{margin-bottom:.8rem}
+  .tier-fold>summary .tier-sub{margin-left:auto;font-weight:400;font-size:.9rem;color:var(--muted)}
+  .tier-fold>summary.tier-label::after{margin-left:.5rem}
+  @media(max-width:680px){
+    .tier-fold>summary.tier-label{flex-wrap:wrap}
+    .tier-fold>summary.tier-label::after{margin-left:auto}
+    .tier-fold>summary .tier-sub{order:1;flex-basis:100%;margin:0}
+  }</style>
   <script src="assets/motion.js"></script>
 </head>
 <body>
@@ -84,7 +97,8 @@
 
   <section class="hero hero--compact">
     <div class="wrap">
-      <h1><span data-i18n="w.h1">UX designer,</span><br><span data-i18n="w.h1b">researcher,</span><br><span data-i18n="w.h1c">and developer</span></h1>
+      <!-- until 23 December 2026: <h1><span data-i18n="w.h1">UX designer,</span><br><span data-i18n="w.h1b">researcher,</span><br><span data-i18n="w.h1c">and developer</span></h1> -->
+      <h1><span data-i18n="w.h1">Interaction designer,</span><br><span class="dim" data-i18n="w.h1b">UX, research, code</span></h1>
     </div>
   </section>
 
@@ -119,7 +133,7 @@
         <a class="card" href="work/solar.html" data-cat="energy data">
           <div class="card-media"><picture><source type="image/avif" srcset="work/solar/card-800.avif"><img width="800" height="600" src="work/solar/card-800.webp" alt="Aerial view of the solar arrays" data-i18n-alt="alt.solar" loading="lazy"></picture></div>
           <div class="card-body">
-            <span class="card-cat" data-i18n="w.solar.cat">Energy systems · Solar + storage</span>
+            <!-- until 23 December 2026: Energy systems · Solar + storage --><span class="card-cat" data-i18n="w.solar.cat">System design · Solar + storage</span>
             <h3><span data-i18n="w.solar.h">Solar + Storage for AI Compute</span> <span class="year" data-i18n="yr.2426p">(2024 to 2026)</span></h3>
             <!-- until 23 December 2026: <p data-i18n="w.solar.p">A 49 kWp array and 180 kWh battery bank on a rented farmhouse roof in Nanjing, powering AI pretraining and inference, with the surplus shared with the farm and the village.</p> -->
             <p data-i18n="w.solar.p">A 49 kWp array and 200 kWh battery bank at a rented farmhouse in Nanjing. The farmhouse comes first, then the village, then the AI servers.</p>
@@ -202,14 +216,36 @@
   </section>
 
   <!-- ===== 02 More projects ===== -->
-  <section class="section" id="projects" data-group>
+  <section class="section section--fold" id="projects" data-group>
     <div class="wrap">
-      <div class="tier-label reveal">
+      <!-- until 23 December 2026 this section stood open: <div class="tier-label reveal">, with "reveal" on the lists below too -->
+      <details class="more-fold tier-fold">
+      <summary class="tier-label">
         <span class="num">02</span>
-        <h2 data-i18n="w.tp">More projects</h2>
-        <p data-i18n="w.tp.sub">Shorter projects, each with its process</p>
-      </div>
-      <div class="card-grid card-grid--3 reveal">
+        <h2 data-i18n="w.tp">More projects</h2> <span class="fold-n"></span>
+        <span class="tier-sub" data-i18n="w.tp.sub">Shorter projects, each with its process</span>
+      </summary>
+      <div class="card-grid card-grid--3">
+
+        <a class="card" href="work/antirender.html" data-cat="games">
+          <div class="card-media"><img width="800" height="500" src="work/antirender/card-800.webp" alt="A dark grid with a few lit cells in every row" data-i18n-alt="alt.ant" loading="lazy"></div>
+          <div class="card-body">
+            <span class="card-cat" data-i18n="w.ant.cat">Language model · Under construction</span>
+            <h3>Antirender AI <span class="year">(2026)</span></h3>
+            <p data-i18n="w.ant.p">A language model that reads text, pictures and short videos. Write a few words and see which parts of it light up. Scores are self-reported for now.</p>
+            <span class="card-foot" data-i18n="card.view">View project &rarr;</span>
+          </div>
+        </a>
+
+        <a class="card" href="work/rtx-5090.html" data-cat="physical">
+          <div class="card-media"><img width="800" height="500" src="work/rtx-5090/card-800.webp" alt="A sketch of a graphics card, front and back, with 16 memory chips on each side" data-i18n-alt="alt.gpu" loading="lazy"></div>
+          <div class="card-body">
+            <span class="card-cat" data-i18n="w.gpu.cat">Hardware · Under construction</span>
+            <h3>RTX 5090, 96 GB <span class="year">(2026)</span></h3>
+            <p data-i18n="w.gpu.p">A 32 GB graphics card rebuilt to hold three times the memory. Drag the speed and see where the picture breaks up.</p>
+            <span class="card-foot" data-i18n="card.view">View project &rarr;</span>
+          </div>
+        </a>
 
         <a class="card" href="work/infoviz.html" data-cat="data">
           <div class="card-media"><img width="800" height="500" src="work/infoviz/card-800.webp" srcset="work/infoviz/card-800.webp 800w, work/infoviz/card-1600.webp 1600w" sizes="(min-width: 1001px) 360px, (min-width: 641px) 50vw, 100vw" alt="Toronto’s winter-warming scatter beside the Pulse of Vancouver journey map" data-i18n-alt="alt.iv" loading="lazy"></div>
@@ -281,11 +317,12 @@
           </div>
         </a>
 
+      <!-- until 23 December 2026 the rest sat in a fold of their own, now the whole section folds:
       </div>
-      <!-- In All the rest fold away here; a filter lifts every matching card into one list (assets/site.js) -->
       <details class="more-fold">
         <summary><span data-i18n="w.fold">Other projects</span> <span class="fold-n"></span></summary>
-        <div class="card-grid card-grid--3">
+        <div class="card-grid card-grid--3"> -->
+      <!-- a filter lifts every matching card into one list (assets/site.js) -->
 
         <a class="card" href="work/ai-in-motion.html" data-cat="physical client">
           <div class="card-media"><img width="800" height="500" src="work/ai-in-motion/card-800.webp" alt="The AI letters in a frame, with glowing LED lines running out across the timeline wall" data-i18n-alt="alt.aim" loading="lazy"></div>
@@ -373,14 +410,16 @@
   </section>
 
   <!-- ===== 03 3D and VFX practice ===== -->
-  <section class="section" id="practice" data-group>
+  <section class="section section--fold" id="practice" data-group>
     <div class="wrap">
-      <div class="tier-label reveal">
+      <!-- until 23 December 2026 this section stood open: <div class="tier-label reveal">, with "reveal" on the lists below too -->
+      <details class="more-fold tier-fold">
+      <summary class="tier-label">
         <span class="num">03</span>
-        <h2 data-i18n="w.tv">3D and VFX practice</h2>
-        <p data-i18n="w.tv.sub">Maya, Redshift and Nuke, one skill at a time</p>
-      </div>
-      <div class="card-grid card-grid--3 reveal">
+        <h2 data-i18n="w.tv">3D and VFX practice</h2> <span class="fold-n"></span>
+        <span class="tier-sub" data-i18n="w.tv.sub">Maya, Redshift and Nuke, one skill at a time</span>
+      </summary>
+      <div class="card-grid card-grid--3">
 
         <a class="card" href="work/maya-modeling.html" data-cat="vfx">
           <div class="card-media"><img width="800" height="500" src="work/maya-modeling/card-800.webp" alt="Grey render of the Street Fighter II arcade cabinet" data-i18n-alt="alt.mm" loading="lazy"></div>
@@ -433,6 +472,7 @@
         </a>
 
       </div>
+      </details>
     </div>
   </section>
 
@@ -489,17 +529,19 @@
   </section>
 
   <!-- ===== 05 Archive ===== -->
-  <section class="section" id="archive" data-group>
+  <section class="section section--fold" id="archive" data-group>
     <div class="wrap">
-      <div class="tier-label reveal">
+      <!-- until 23 December 2026 this section stood open: <div class="tier-label reveal">, with "reveal" on the lists below too -->
+      <details class="more-fold tier-fold">
+      <summary class="tier-label">
         <span class="num">05</span>
-        <h2 data-i18n="w.t3">Archive</h2>
-        <p data-i18n="w.t3.sub">Every version, by category</p>
-      </div>
+        <h2 data-i18n="w.t3">Archive</h2> <span class="fold-n"></span>
+        <span class="tier-sub" data-i18n="w.t3.sub">Every version, by category</span>
+      </summary>
 
       <!-- UX & Web -->
       <!-- style="margin-bottom:2.4rem" moved to the page style block (December 2026) -->
-      <div class="reveal archive-group" data-group>
+      <div class="archive-group" data-group>
         <span class="eyebrow" data-i18n="w.f.ux">UX &amp; web</span>
         <ul class="row-list">
           <li class="row" data-cat="ux">
@@ -661,7 +703,7 @@
 
       <!-- Physical & Interactive -->
       <!-- style="margin-bottom:2.4rem" moved to the page style block (December 2026) -->
-      <div class="reveal archive-group" data-group>
+      <div class="archive-group" data-group>
         <span class="eyebrow" data-i18n="w.f.physical">Physical &amp; interactive</span>
         <ul class="row-list">
           <li class="row" data-cat="physical">
@@ -710,7 +752,7 @@
 
       <!-- Games & Tools -->
       <!-- style="margin-bottom:2.4rem" moved to the page style block (December 2026) -->
-      <div class="reveal archive-group" data-group>
+      <div class="archive-group" data-group>
         <span class="eyebrow" data-i18n="w.f.games">Games &amp; tools</span>
         <ul class="row-list">
           <li class="row" data-cat="games">
@@ -823,6 +865,7 @@
         </ul>
       </div>
 
+      </details>
     </div>
   </section>
 
@@ -908,13 +951,16 @@ en: {
 'w.ne.t3':'插画：塔塔',
 'w.client.desc':'一家由高校教师主理的工作室，业务涵盖城市环境、景观建筑、空间设计和公共艺术。我设计并搭建了公司的中英双语官网，在三次迭代中不断打磨品牌表达、内容层级和呈现方式。',
 'w.f.energy':'能源',
-'w.solar.cat':'能源系统 · 光伏 + 储能',
+// until 23 December 2026: 'w.solar.cat':'能源系统 · 光伏 + 储能',
+'w.solar.cat':'系统设计 · 光伏 + 储能',
 'w.solar.h':'为 AI 算力供电的光伏储能电站',
 // until 23 December 2026: 'w.solar.p':'租用南京六合农家屋顶自建的 49 kWp 光伏和 180 kWh 储能，优先给 AI 预训练和推理供电，余电反哺农家和社区。',
 'w.solar.p':'租用南京六合农家屋顶自建的 49 kWp 光伏和 200 kWh 储能，先供农家，再供村里，最后供 AI 服务器。',
-'w.h1':'用户体验设计师，',
-'w.h1b':'研究者，',
-'w.h1c':'以及开发者',
+// until 23 December 2026: 'w.h1':'用户体验设计师，',
+'w.h1':'交互设计师，',
+// until 23 December 2026: 'w.h1b':'研究者，',
+'w.h1b':'体验、研究和代码',
+// until 23 December 2026: 'w.h1c':'以及开发者',
 'w.f.all':'全部',
 'w.f.ux':'UX 与网页',
 'w.f.physical':'实体与交互',
@@ -1061,6 +1107,12 @@ en: {
 'w.typo.p':'手绘字母、一份用 CSS Grid 重建的双语巧克力包装网格练习，以及为字体设计师 Rod McDonald 做的网站：三个练习，每个最后都落到代码上。',
 'alt.vl':'黑白对比练习、情绪构图和绿色的 The Tea Pot 标志',
 'w.vl.cat':'构图 · 标志 · 品牌规范',
+'w.ant.cat':'语言模型 · 施工中',
+'w.ant.p':'能读文字、图片和短视频的语言模型。写几个字，看看模型的哪些部分会亮起来。成绩目前是自报的。',
+'w.gpu.cat':'硬件 · 施工中',
+'w.gpu.p':'把 32 GB 的显卡改成三倍显存。拖动速度，看看画面从哪里开始花掉。',
+'alt.ant':'深色网格，每行有几格亮着',
+'alt.gpu':'显卡正反面示意图，每面 16 颗显存',
 'w.vl.p':'只用三种形状的七种对比练习、两种相反情绪的彩色构图、从真实茶壶画出的茶壶标志，以及一本 29 页的规范手册。','w.vx.cat':'合成 · Nuke · 摄像机投射','t.vx':'Nuke 合成','w.vx.p':'跟踪贴图、颜色匹配、擦除和两个摄像机投射，通过六个练习一次学一种技术。','alt.vx':'一张草地照片投射到三张卡片上，一只乌鸦朝镜头飞来','w.dd.cat':'音乐制作 · Logic Pro · 混音','w.dd.p':'一首 2021 年只有六条合成器轨的草稿，用它自己的分轨重建，五天里完成录音、混音和母带，然后发行。','alt.dd':'Dear Deer 封面：森林里，披红斗篷的女孩抱着一只小鹿','w.rr.cat':'产品设计 · 本地优先的网页应用 · 三人团队','w.rr.p':'放进一次骑行的文件，读到几句大白话：骑得多累、从哪里开始吃力、和上次比怎么样。骑行数据从不离开设备。','alt.rr':'Ride Readout 的首屏，有一个拖放骑行文件的区域','t.mm':'Maya 建模','w.mm.cat':'3D 建模 · Maya · Redshift','w.mm.p':'按真实尺寸做的派对杯、参考 41 张图做的两台街机，以及一整间完成布置和渲染的街机房。','alt.mm':'《街头霸王 II》街机的灰模渲染','t.ms':'Redshift 材质','w.ms.cat':'材质 · Redshift · Substance','w.ms.p':'HDR 图像光照、带凹凸贴图的杯子、4K 贴图组和 Substance 材质，最后完成一间贴好材质的街机房。','alt.ms':'有砖墙和霓虹灯牌、贴好材质的街机房','t.ml':'Redshift 灯光','w.ml.cat':'灯光 · Redshift · Photoshop','w.ml.p':'三种阳光下的球体、白天和夜晚的卧室，以及按真实街机厅打光的街机房。','alt.ml':'台灯和显示器照亮书桌的夜间渲染','t.ma':'Maya 动画','w.ma.cat':'动画 · Maya · 关键帧','w.ma.p':'六个每秒 24 帧的关键帧练习，从钟摆、弹跳球一直到和球玩耍的台灯。','alt.ma':'房间里正在跳起的台灯',
 'alt.cs':'应用改版海报、“没用的盒子”海报和太空食物视频的一帧',
 'w.cs.cat':'应用改版 · Arduino · 视频原型',
@@ -1116,9 +1168,11 @@ en: {
 'w.ne.p':'一部開發中的選擇驅動型心理驚悚視覺小說：八個章節、六個結局（其中一個隱藏），開發過程中持續發布可試玩的網頁版本。即將登陸 Steam。',
 'w.ne.t3':'插畫：塔塔',
 'w.f.energy':'能源',
-'w.h1':'使用者體驗設計師，',
-'w.h1b':'研究者，',
-'w.h1c':'以及開發者',
+// until 23 December 2026: 'w.h1':'使用者體驗設計師，',
+'w.h1':'互動設計師，',
+// until 23 December 2026: 'w.h1b':'研究者，',
+'w.h1b':'體驗、研究和程式',
+// until 23 December 2026: 'w.h1c':'以及開發者',
 'w.f.all':'全部',
 'w.f.ux':'UX 與網頁',
 'w.f.physical':'實體與互動',
@@ -1156,7 +1210,8 @@ en: {
 'w.t1.sub':'問題 → 版本 → 測試 → 結果',
 'w.t2.sub':'真實需求，三次迭代',
 'w.t3.sub':'每個版本，按類別',
-'w.solar.cat':'能源系統 · 光伏 + 儲能',
+// until 23 December 2026: 'w.solar.cat':'能源系統 · 光伏 + 儲能',
+'w.solar.cat':'系統設計 · 光伏 + 儲能',
 'w.solar.h':'為 AI 算力供電的光伏儲能電站',
 'w.learn.cat':'UX/UI · 網頁應用',
 'w.learn.p':'面向初學者的卡片式層級學習應用。七個經過測試的版本（v10 至 v17，無 v15），外加一個 App Store 頁面。',
@@ -1270,6 +1325,12 @@ en: {
 'w.typo.p':'手繪字母、一份用 CSS Grid 重建的雙語巧克力包裝網格練習，以及為字型設計師 Rod McDonald 做的網站：三個練習，每個最後都落到程式碼上。',
 'alt.vl':'黑白對比練習、情緒構圖和綠色的 The Tea Pot 標誌',
 'w.vl.cat':'構圖 · 標誌 · 品牌規範',
+'w.ant.cat':'語言模型 · 施工中',
+'w.ant.p':'能讀文字、圖片和短影片的語言模型。寫幾個字，看看模型的哪些部分會亮起來。成績目前是自報的。',
+'w.gpu.cat':'硬體 · 施工中',
+'w.gpu.p':'把 32 GB 的顯示卡改成三倍記憶體。拖動速度，看看畫面從哪裡開始花掉。',
+'alt.ant':'深色網格，每行有幾格亮著',
+'alt.gpu':'顯示卡正反面示意圖，每面 16 顆記憶體',
 'w.vl.p':'只用三種形狀的七種對比練習、兩種相反情緒的彩色構圖、從真實茶壺畫出的茶壺標誌，以及一本 29 頁的規範手冊。','w.vx.cat':'合成 · Nuke · 攝影機投射','t.vx':'Nuke 合成','w.vx.p':'追蹤貼圖、顏色匹配、擦除和兩個攝影機投射，透過六個練習一次學一種技術。','alt.vx':'一張草地照片投射到三張卡片上，一隻烏鴉朝鏡頭飛來','w.dd.cat':'音樂製作 · Logic Pro · 混音','w.dd.p':'一首 2021 年只有六條合成器軌的草稿，用它自己的分軌重建，五天裡完成錄音、混音和母帶，然後發行。','alt.dd':'Dear Deer 封面：森林裡，披紅斗篷的女孩抱著一隻小鹿','w.rr.cat':'產品設計 · 本機優先的網頁應用 · 三人團隊','w.rr.p':'放進一次騎行的檔案，讀到幾句白話：騎得多累、從哪裡開始吃力、和上次比怎麼樣。騎行資料從不離開裝置。','alt.rr':'Ride Readout 的首屏，有一個拖放騎行檔案的區域','t.mm':'Maya 建模','w.mm.cat':'3D 建模 · Maya · Redshift','w.mm.p':'按真實尺寸做的派對杯、參考 41 張圖做的兩台街機，以及一整間完成佈置和算繪的街機房。','alt.mm':'《快打旋風 II》街機的灰模算繪','t.ms':'Redshift 材質','w.ms.cat':'材質 · Redshift · Substance','w.ms.p':'HDR 影像光照、帶凹凸貼圖的杯子、4K 貼圖組和 Substance 材質，最後完成一間貼好材質的街機房。','alt.ms':'有磚牆和霓虹燈牌、貼好材質的街機房','t.ml':'Redshift 燈光','w.ml.cat':'燈光 · Redshift · Photoshop','w.ml.p':'三種陽光下的球體、白天和夜晚的臥室，以及按真實街機廳打光的街機房。','alt.ml':'檯燈和螢幕照亮書桌的夜間算繪','t.ma':'Maya 動畫','w.ma.cat':'動畫 · Maya · 關鍵影格','w.ma.p':'六個每秒 24 格的關鍵影格練習，從鐘擺、彈跳球一直到和球玩耍的檯燈。','alt.ma':'房間裡正在跳起的檯燈',
 'alt.cs':'應用改版海報、「沒用的盒子」海報和太空食物影片的一幀',
 'w.cs.cat':'應用改版 · Arduino · 影片原型',
@@ -1325,9 +1386,11 @@ ja: {
 'w.ne.p':'開発中の、選択で分岐するサイコスリラー・ビジュアルノベル。全 8 章、隠しを含む 6 つのエンディングで、制作途中のウェブ版も遊べます。Steam で近日公開。',
 'w.ne.t3':'イラスト：塔塔',
 'w.f.energy':'エネルギー',
-'w.h1':'UXデザイナー、',
-'w.h1b':'リサーチャー、',
-'w.h1c':'そして開発者',
+// until 23 December 2026: 'w.h1':'UXデザイナー、',
+'w.h1':'インタラクションデザイナー、',
+// until 23 December 2026: 'w.h1b':'リサーチャー、',
+'w.h1b':'UX、リサーチ、コード',
+// until 23 December 2026: 'w.h1c':'そして開発者',
 'w.f.all':'すべて',
 'w.f.ux':'UX・ウェブ',
 'w.f.physical':'フィジカル・インタラクティブ',
@@ -1365,7 +1428,8 @@ ja: {
 'w.t1.sub':'課題 → バージョン → テスト → 結果',
 'w.t2.sub':'実際の依頼、3 回の改訂',
 'w.t3.sub':'全バージョンをカテゴリー別に',
-'w.solar.cat':'エネルギーシステム · 太陽光 + 蓄電',
+// until 23 December 2026: 'w.solar.cat':'エネルギーシステム · 太陽光 + 蓄電',
+'w.solar.cat':'システムデザイン · 太陽光 + 蓄電',
 'w.solar.h':'AI コンピューティングのための太陽光 + 蓄電',
 // until 23 December 2026: 'w.solar.p':'南京の農家の屋根を借りて設置した 49 kWp のパネルと 180 kWh の蓄電池。AI の事前学習と推論に電力を供給し、余剰は農家と村に分けています。',
 'w.solar.p':'南京の農家の屋根を借りて設置した 49 kWp のパネルと 200 kWh の蓄電池。まず農家、次に村、最後に AI サーバーへ電力を送ります。',
@@ -1479,6 +1543,12 @@ ja: {
 'w.typo.p':'手描きの字形、CSS Grid で組み直したバイリンガルのチョコレート包装のグリッド演習、書体デザイナー Rod McDonald のためのウェブサイト。3 つの練習は、どれもコードで仕上げました。',
 'alt.vl':'白黒のコントラスト習作、気分の構成、緑の The Tea Pot のロゴ',
 'w.vl.cat':'構成 · ロゴ · ブランド基準',
+'w.ant.cat':'言語モデル · 工事中',
+'w.ant.p':'文章、画像、短い動画を読む言語モデル。言葉を書くと、モデルのどこが光るかが見えます。点数はいまのところ自己申告です。',
+'w.gpu.cat':'ハードウェア · 工事中',
+'w.gpu.p':'32 GB のグラフィックカードを改造し、メモリを 3 倍に。速度を動かして、画面が乱れ始めるところを見てください。',
+'alt.ant':'暗い格子の各行でいくつかのマスが光っている',
+'alt.gpu':'グラフィックカードの表裏の略図。各面にメモリチップ 16 個',
 'w.vl.p':'3 つの形による 7 つのコントラスト習作、正反対の気分を表す 2 つのカラー構成、本物の急須から描いたロゴ、29 ページの基準マニュアル。','w.vx.cat':'コンポジット · Nuke · カメラプロジェクション','t.vx':'Nuke でのコンポジット','w.vx.p':'トラッキング合成、色合わせ、ペイントによる除去、2 つのカメラプロジェクション。6 つの課題で技法を 1 つずつ身につけました。','alt.vx':'3 枚のカードに投影した草原の写真と、レンズに向かって飛ぶカラス','w.dd.cat':'音楽制作 · Logic Pro · ミックス','w.dd.p':'2021 年のシンセ 6 トラックのスケッチを自分のステムで組み直し、5 日間で録音、ミックス、マスタリングしてリリース。','alt.dd':'Dear Deer のジャケット：森で赤いケープの少女が子鹿を抱いている','w.rr.cat':'プロダクトデザイン · ローカルファーストのウェブアプリ · 3 人チーム','w.rr.p':'ライドのファイルを 1 つ入れると、短い言葉が返ってきます。どれくらいきつかったか、どこからきつくなったか、前回と比べてどうか。ライドは端末から出ません。','alt.rr':'ライドのファイルを置くドロップゾーンがある Ride Readout の最初の画面','t.mm':'Maya モデリング','w.mm.cat':'3D モデリング · Maya · Redshift','w.mm.p':'実寸どおりのパーティーカップ、41 枚の参考画像から作った 2 台の筐体、レイアウトからレンダリングまで仕上げたアーケードの部屋。','alt.mm':'「ストリートファイター II」筐体のグレーモデルのレンダー','t.ms':'Redshift サーフェシング','w.ms.cat':'サーフェシング · Redshift · Substance','w.ms.p':'HDR 画像による照明、バンプマップ付きのカップ、4K テクスチャ一式、Substance マテリアル。最後は質感を作り込んだアーケードの部屋。','alt.ms':'れんがの壁とネオンサインのある、質感付きのアーケードの部屋','t.ml':'Redshift ライティング','w.ml.cat':'ライティング · Redshift · Photoshop','w.ml.p':'3 つの太陽の下の球体、昼と夜の寝室、本物のアーケードに合わせて照らしたアーケードの部屋。','alt.ml':'ランプとモニターに照らされた机の夜のレンダー','t.ma':'Maya アニメーション','w.ma.cat':'アニメーション · Maya · キーフレーム','w.ma.p':'24 fps のキーフレーム課題 6 つ。振り子と弾むボールから、ボールで遊ぶランプまで。','alt.ma':'部屋の中で跳ねている途中のデスクランプ',
 'alt.cs':'アプリのリデザインのポスター、役に立たない箱のポスター、宇宙食の映像の 1 コマ',
 'w.cs.cat':'アプリのリデザイン · Arduino · 映像のプロトタイプ',
@@ -1534,14 +1604,17 @@ fr: {
 'w.ne.p':'Un visual novel de thriller psychologique piloté par les choix, en développement : huit chapitres, six fins dont une cachée et des versions web jouables en chemin. Bientôt sur Steam.',
 'w.ne.t3':'Illustrations : TaTa',
 'w.client.desc':'Un studio dirigé par des enseignants, actif en environnement urbain, architecture du paysage, design d’espace et art public. J’ai conçu et développé le site bilingue de l’entreprise, en affinant l’expression de la marque, la hiérarchie des contenus et la présentation sur trois itérations.',
-'w.solar.cat':'Systèmes énergétiques · Solaire + stockage',
+// until 23 December 2026: 'w.solar.cat':'Systèmes énergétiques · Solaire + stockage',
+'w.solar.cat':'Conception de systèmes · Solaire + stockage',
 'w.solar.h':'Solaire + stockage pour le calcul IA',
 // until 23 December 2026: 'w.solar.p':'Un champ de 49 kWc et 180 kWh de batteries sur le toit loué d’une ferme à Nankin : il alimente le pré-entraînement et l’inférence d’IA, et le surplus est partagé avec la ferme et le village.',
 'w.solar.p':'Un champ de 49 kWc et 200 kWh de batteries sur le toit loué d’une ferme à Nankin : la ferme passe d’abord, puis le village, puis les serveurs IA.',
 'w.f.energy':'Énergie',
-'w.h1':'Designer UX,',
-'w.h1b':'chercheur,',
-'w.h1c':'et développeur',
+// until 23 December 2026: 'w.h1':'Designer UX,',
+'w.h1':'Designer d’interaction,',
+// until 23 December 2026: 'w.h1b':'chercheur,',
+'w.h1b':'UX, recherche, code',
+// until 23 December 2026: 'w.h1c':'et développeur',
 'w.f.all':'Tout',
 'w.f.ux':'UX & Web',
 'w.f.physical':'Physique & interactif',
@@ -1688,6 +1761,12 @@ fr: {
 'w.typo.p':'Des lettres dessinées à la main, une étude de grille sur un emballage chocolaté bilingue reconstruite en CSS Grid, et un site pour le dessinateur de caractères Rod McDonald : trois exercices, chacun terminé en code.',
 'alt.vl':'Études de contraste noir et blanc, une composition d’humeur et le logo vert The Tea Pot',
 'w.vl.cat':'Composition · Logo · Normes de marque',
+'w.ant.cat':'Modèle de langue · En travaux',
+'w.ant.p':'Un modèle de langue qui lit du texte, des images et de courtes vidéos. Écrivez quelques mots et voyez quelles parties s’allument. Les scores sont pour l’instant déclarés par Yiyang.',
+'w.gpu.cat':'Matériel · En travaux',
+'w.gpu.p':'Une carte graphique de 32 Go, refaite pour tripler sa mémoire. Faites glisser la vitesse et voyez où l’image se brouille.',
+'alt.ant':'Une grille sombre avec quelques cases allumées par ligne',
+'alt.gpu':'Croquis d’une carte graphique, recto et verso, 16 puces de mémoire par face',
 'w.vl.p':'Sept études de contraste en trois formes, deux humeurs opposées en couleur, un logo dessiné d’après une vraie théière, et un manuel de normes de 29 pages.','w.vx.cat':'Compositing · Nuke · Projection caméra','t.vx':'Compositing dans Nuke','w.vx.p':'Une incrustation suivie, un raccord couleur, des effacements et deux projections caméra, une technique à la fois sur six exercices.','alt.vx':'Une photo de prairie projetée sur trois cartes, avec un corbeau qui vole vers l’objectif','w.dd.cat':'Production musicale · Logic Pro · Mixage','w.dd.p':'Une esquisse de 2021 à six pistes de synthé, reconstruite sur ses propres stems, enregistrée, mixée et masterisée en cinq jours, puis publiée.','alt.dd':'Pochette de Dear Deer : une fille en cape rouge tient un faon dans une forêt','w.rr.cat':'Design produit · App web locale d’abord · Équipe de trois','w.rr.p':'Un fichier de sortie en entrée, quelques phrases simples en sortie : à quel point c’était dur, où ça s’est corsé et comment ça se compare à la sortie précédente. Les sorties ne quittent jamais l’appareil.','alt.rr':'Le premier écran de Ride Readout avec une zone de dépôt pour un fichier de sortie','t.mm':'Modélisation dans Maya','w.mm.cat':'Modélisation 3D · Maya · Redshift','w.mm.p':'Un gobelet à taille réelle, deux bornes d’arcade d’après 41 images de référence et toute une salle d’arcade agencée et rendue.','alt.mm':'Rendu gris de la borne Street Fighter II','t.ms':'Surfaçage dans Redshift','w.ms.cat':'Surfaçage · Redshift · Substance','w.ms.p':'Lumière d’image HDR, un gobelet avec relief, des jeux de textures 4K et des matériaux Substance, jusqu’à une salle d’arcade texturée.','alt.ms':'Salle d’arcade texturée avec murs de briques et néons','t.ml':'Éclairage dans Redshift','w.ml.cat':'Éclairage · Redshift · Photoshop','w.ml.p':'Une sphère sous trois soleils, une chambre de jour et de nuit, et une arcade éclairée d’après une vraie salle.','alt.ml':'Rendu de nuit d’un bureau éclairé par une lampe et un écran','t.ma':'Animation dans Maya','w.ma.cat':'Animation · Maya · Images clés','w.ma.p':'Six exercices par images clés à 24 i/s, du pendule et de la balle qui rebondit à une lampe qui joue avec un ballon.','alt.ma':'Une lampe de bureau en plein saut dans une pièce',
 'alt.cs':'L’affiche de la refonte, l’affiche de la boîte inutile et une image de la vidéo sur la nourriture spatiale',
 'w.cs.cat':'Refonte d’app · Arduino · Prototype vidéo',
@@ -1742,9 +1821,11 @@ de: {
 'v.finalOnly':'Endfassung',
 'v.appstore':'{v}: App-Store-Seite',
 'v.variant':'Variante {v}',
-'w.h1':'UX-Designer,',
-'w.h1b':'Researcher,',
-'w.h1c':'und Entwickler',
+// until 23 December 2026: 'w.h1':'UX-Designer,',
+'w.h1':'Interaction Designer,',
+// until 23 December 2026: 'w.h1b':'Researcher,',
+'w.h1b':'UX, Research, Code',
+// until 23 December 2026: 'w.h1c':'und Entwickler',
 'w.f.all':'Alle',
 'w.f.energy':'Energie',
 'w.f.ux':'UX & Web',
@@ -1762,7 +1843,8 @@ de: {
 'row.case':'Fallstudie',
 'w.cta.h2':'Sprechen wir',
 'w.cta.p':'Offen für Praktika, Co-op-Stellen und Kooperationen im Interaction Design.',
-'w.solar.cat':'Energiesysteme · Solar + Speicher',
+// until 23 December 2026: 'w.solar.cat':'Energiesysteme · Solar + Speicher',
+'w.solar.cat':'Systemdesign · Solar + Speicher',
 'w.solar.h':'Solar + Speicher für KI-Rechenleistung',
 // until 23 December 2026: 'w.solar.p':'Eine 49-kWp-Anlage und 180 kWh Batteriespeicher auf dem gemieteten Dach eines Bauernhauses in Nanjing: sie versorgen KI-Vortraining und -Inferenz, der Überschuss geht an den Hof und das Dorf.',
 'w.solar.p':'Eine 49-kWp-Anlage und 200 kWh Batteriespeicher auf dem gemieteten Dach eines Bauernhauses in Nanjing: zuerst das Bauernhaus, dann das Dorf, dann die KI-Server.',
@@ -1897,6 +1979,12 @@ de: {
 'w.typo.p':'Handgezeichnete Buchstaben, eine Rasterstudie zu einer zweisprachigen Schokoladenverpackung, neu gebaut mit CSS Grid, und eine Website für den Schriftgestalter Rod McDonald: drei Übungen, jede endet im Code.',
 'alt.vl':'Schwarz-Weiß-Kontraststudien, eine Stimmungskomposition und das grüne Logo von The Tea Pot',
 'w.vl.cat':'Komposition · Logo · Markenrichtlinien',
+'w.ant.cat':'Sprachmodell · Im Bau',
+'w.ant.p':'Ein Sprachmodell, das Text, Bilder und kurze Videos liest. Schreiben Sie ein paar Wörter und sehen Sie, welche Teile aufleuchten. Die Werte sind vorerst Eigenangaben.',
+'w.gpu.cat':'Hardware · Im Bau',
+'w.gpu.p':'Eine Grafikkarte mit 32 GB, umgebaut auf die dreifache Speichermenge. Ziehen Sie am Tempo und sehen Sie, wo das Bild zerfällt.',
+'alt.ant':'Ein dunkles Raster mit einigen leuchtenden Feldern je Zeile',
+'alt.gpu':'Skizze einer Grafikkarte, vorn und hinten, mit 16 Speicherchips je Seite',
 'w.vl.p':'Sieben Kontraststudien aus drei Formen, zwei gegensätzliche Stimmungen in Farbe, ein Logo nach einer echten Teekanne und ein Richtlinienhandbuch mit 29 Seiten.','w.vx.cat':'Compositing · Nuke · Kameraprojektion','t.vx':'Compositing in Nuke','w.vx.p':'Ein getrackter Einsatz, ein Farbabgleich, Retuschen und zwei Kameraprojektionen, Technik für Technik in sechs Übungen.','alt.vx':'Ein Wiesenfoto, auf drei Karten projiziert, mit einer Krähe, die auf das Objektiv zufliegt','w.dd.cat':'Musikproduktion · Logic Pro · Mix','w.dd.p':'Eine Synth-Skizze mit sechs Spuren von 2021, auf ihren eigenen Stems neu aufgebaut, in fünf Tagen aufgenommen, gemischt, gemastert und veröffentlicht.','alt.dd':'Cover von Dear Deer: ein Mädchen im roten Umhang hält ein Rehkitz im Wald','w.rr.cat':'Produktdesign · Local-first Web-App · Dreierteam','w.rr.p':'Eine Fahrtdatei rein, ein paar klare Sätze raus: wie hart es war, wo es hart wurde und wie es sich mit der letzten Fahrt vergleicht. Die Fahrten verlassen nie das Gerät.','alt.rr':'Der erste Bildschirm von Ride Readout mit einer Ablagefläche für eine Fahrtdatei','t.mm':'Modellieren in Maya','w.mm.cat':'3D-Modellierung · Maya · Redshift','w.mm.p':'Ein Partybecher in Originalgröße, zwei Arcade-Automaten nach 41 Referenzbildern und ein ganzer Arcade-Raum, angeordnet und gerendert.','alt.mm':'Graues Rendering des Street-Fighter-II-Automaten','t.ms':'Surfacing in Redshift','w.ms.cat':'Surfacing · Redshift · Substance','w.ms.p':'Licht aus HDR-Bildern, ein Becher mit Bump-Map, 4K-Textursätze und Substance-Materialien, bis zum texturierten Arcade-Raum.','alt.ms':'Texturierter Arcade-Raum mit Backsteinwänden und Leuchtschildern','t.ml':'Licht in Redshift','w.ml.cat':'Licht · Redshift · Photoshop','w.ml.p':'Eine Kugel unter drei Sonnen, ein Schlafzimmer bei Tag und Nacht und eine Spielhalle, beleuchtet nach einer echten.','alt.ml':'Nachtrendering eines Schreibtischs im Licht von Lampe und Monitor','t.ma':'Animation in Maya','w.ma.cat':'Animation · Maya · Keyframes','w.ma.p':'Sechs Keyframe-Übungen mit 24 fps, vom Pendel und springenden Ball bis zur Lampe, die mit einem Ball spielt.','alt.ma':'Eine Schreibtischlampe mitten im Sprung in einem Raum',
 'alt.cs':'Plakat zum App-Redesign, Plakat der nutzlosen Box und Standbild aus dem Video über Weltraumessen',
 'w.cs.cat':'App-Redesign · Arduino · Videoprototyp',
@@ -1914,6 +2002,8 @@ de: {
 }
 };
   </script>
+  <script>/* a link to a folded section (work.html#archive and the like) opens it */
+  (function(){function go(){var t=location.hash.length>1&&document.getElementById(location.hash.slice(1)),d=t&&t.matches('.section--fold')&&t.querySelector('.tier-fold');if(d&&!d.open){d.open=true;t.scrollIntoView();}}go();addEventListener('hashchange',go);})();</script>
   <script src="assets/lang.js"></script>
   <script src="assets/site.js"></script>
   <script src="assets/theme-fade.js"></script>

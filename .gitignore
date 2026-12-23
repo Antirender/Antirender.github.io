@@ -1,1 +1,3 @@
 .DS_Store
+.github/tools/private-words.txt
+__pycache__/

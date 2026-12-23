@@ -7,13 +7,14 @@
   var GEN = [['2025-04', 322.9], ['2025-05', 1076], ['2025-06', 1882.9], ['2025-07', 2869.9], ['2025-08', 3555.6], ['2025-09', 3181.6], ['2025-10', 3058.9], ['2025-11', 3660.9], ['2025-12', 3061.8],
     ['2026-01', 2866.3], ['2026-02', 3297.3], ['2026-03', 3636.4], ['2026-04', 3885.6], ['2026-05', 3534.1], ['2026-06', 3562.8], ['2026-07', 4025.9]];
   var BILL = 32888, HOUR = BILL / 30 / 24, TOP = 4025.9;
+  /* until 23 December 2026 the line said the sun ran the servers, although they come last in line for it: en "In {m}, one day of sun ran the servers for {t}."; zh "{m}，一天的日照够服务器跑 {t}。"; tw "{m}，一天的日照夠伺服器跑 {t}。"; ja "{m}、1 日分の日差しで動いたサーバーの時間は {t}。"; fr "En {m}, un jour de soleil a fait tourner les serveurs {t}."; de "Im {m} reichte ein Tag Sonne für {t} Serverbetrieb." */
   var w = Open.words({
-    en: { say: 'In {m}, one day of sun ran the servers for {t}.', sub: '{k} kWh came off the roof that month; the servers use about {d}.', t: '{h} h {n} min', t0: '{n} min', aria: 'Month', stop: 'Pause the drone film, December 2024', go: 'Play the drone film, December 2024' },
-    zh: { say: '{m}，一天的日照够服务器跑 {t}。', sub: '屋顶当月发电 {k} kWh，服务器一个月约用 {d} kWh。', t: '{h} 小时 {n} 分', t0: '{n} 分钟', aria: '月份', stop: '暂停 2024 年 12 月的航拍', go: '播放 2024 年 12 月的航拍' },
-    tw: { say: '{m}，一天的日照夠伺服器跑 {t}。', sub: '屋頂當月發電 {k} kWh，伺服器一個月約用 {d} kWh。', t: '{h} 小時 {n} 分', t0: '{n} 分鐘', aria: '月份', stop: '暫停 2024 年 12 月的航拍', go: '播放 2024 年 12 月的航拍' },
-    ja: { say: '{m}、1 日分の日差しで動いたサーバーの時間は {t}。', sub: 'この月の発電量は {k} kWh、サーバーは月に約 {d} kWh を使います。', t: '{h} 時間 {n} 分', t0: '{n} 分', aria: '月', stop: '2024 年 12 月の空撮を止める', go: '2024 年 12 月の空撮を再生' },
-    fr: { say: 'En {m}, un jour de soleil a fait tourner les serveurs {t}.', sub: '{k} kWh produits ce mois-là ; les serveurs en consomment environ {d}.', t: '{h} h {n} min', t0: '{n} min', aria: 'Mois', stop: 'Mettre en pause le survol de décembre 2024', go: 'Lire le survol de décembre 2024' },
-    de: { say: 'Im {m} reichte ein Tag Sonne für {t} Serverbetrieb.', sub: '{k} kWh kamen in diesem Monat vom Dach; die Server brauchen rund {d}.', t: '{h} Std. {n} Min.', t0: '{n} Min.', aria: 'Monat', stop: 'Drohnenflug vom Dezember 2024 anhalten', go: 'Drohnenflug vom Dezember 2024 abspielen' }
+    en: { say: 'In {m}, a day of sun equalled what the servers use in {t}.', sub: '{k} kWh came off the roof that month; the servers use about {d}.', t: '{h} h {n} min', t0: '{n} min', aria: 'Month', stop: 'Pause the drone film, December 2024', go: 'Play the drone film, December 2024' },
+    zh: { say: '{m}，一天的日照相当于服务器 {t} 的用电量。', sub: '屋顶当月发电 {k} kWh，服务器一个月约用 {d} kWh。', t: '{h} 小时 {n} 分', t0: '{n} 分钟', aria: '月份', stop: '暂停 2024 年 12 月的航拍', go: '播放 2024 年 12 月的航拍' },
+    tw: { say: '{m}，一天的日照相當於伺服器 {t} 的用電量。', sub: '屋頂當月發電 {k} kWh，伺服器一個月約用 {d} kWh。', t: '{h} 小時 {n} 分', t0: '{n} 分鐘', aria: '月份', stop: '暫停 2024 年 12 月的航拍', go: '播放 2024 年 12 月的航拍' },
+    ja: { say: '{m}、1 日分の日差しは、サーバーが {t} で使う電力と同じでした。', sub: 'この月の発電量は {k} kWh、サーバーは月に約 {d} kWh を使います。', t: '{h} 時間 {n} 分', t0: '{n} 分', aria: '月', stop: '2024 年 12 月の空撮を止める', go: '2024 年 12 月の空撮を再生' },
+    fr: { say: 'En {m}, un jour de soleil équivalait à {t} de consommation des serveurs.', sub: '{k} kWh produits ce mois-là ; les serveurs en consomment environ {d}.', t: '{h} h {n} min', t0: '{n} min', aria: 'Mois', stop: 'Mettre en pause le survol de décembre 2024', go: 'Lire le survol de décembre 2024' },
+    de: { say: 'Im {m} entsprach ein Tag Sonne dem Verbrauch der Server in {t}.', sub: '{k} kWh kamen in diesem Monat vom Dach; die Server brauchen rund {d}.', t: '{h} Std. {n} Min.', t0: '{n} Min.', aria: 'Monat', stop: 'Drohnenflug vom Dezember 2024 anhalten', go: 'Drohnenflug vom Dezember 2024 abspielen' }
   });
   var say = stage.querySelector('.so-say'), sub = stage.querySelector('.so-sub'), axis = stage.querySelector('.so-axis');
   var cols = GEN.map(function (g) { var i = document.createElement('i'); i.style.setProperty('--h', (g[1] / TOP * 100).toFixed(1)); bars.appendChild(i); return i; });

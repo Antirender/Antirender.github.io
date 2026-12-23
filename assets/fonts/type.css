@@ -22,7 +22,7 @@
    (346 KB): the headings, labels, buttons and bold words of every page in 简中, 繁中 and 日本語, found in the browser.
    Until December 2026 it held all 2,926 CJK characters of the site (536 KB, the -subset file), body text included,
    which this font never draws. Characters added later fall back to the system font until the subset is rebuilt;
-   tools/check.py lists them.
+   .github/tools/check.py lists them.
    梦魇逃亡 sits in a title that English pages show too, so those four characters live in their own 2 KB file
    and the big file's range skips them: English visitors never download the 536 KB file. */
 @font-face{font-family:'Resource Han Rounded';font-style:normal;font-weight:500 1000;font-display:swap;

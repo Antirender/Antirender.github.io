@@ -6,11 +6,11 @@
 /* 40 layers of 96 experts, folded under the figures of the model */
 .ai-fold{border-bottom:1px solid var(--border)}
 .ai-fold[open]{padding-bottom:1rem}
-.ai-fold summary{display:flex;align-items:center;gap:.8rem;min-height:52px;padding:.5rem 0;cursor:pointer;list-style:none;font-weight:700;color:var(--ink)}
-.ai-fold summary::-webkit-details-marker{display:none}
-.ai-fold summary::after{content:"";flex:none;width:.55em;height:.55em;margin:0 .25rem 0 auto;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-25%) rotate(45deg)}
-.ai-fold[open] summary::after{transform:translateY(25%) rotate(-135deg)}
-.ai-fold summary:hover{color:var(--accent)}
+.ai-fold>summary{display:flex;align-items:center;gap:.8rem;min-height:52px;padding:.5rem 0;cursor:pointer;list-style:none;font-weight:700;color:var(--ink)}
+.ai-fold>summary::-webkit-details-marker{display:none}
+.ai-fold>summary::after{content:"";flex:none;width:.55em;height:.55em;margin:0 .25rem 0 auto;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-25%) rotate(45deg)}
+.ai-fold[open]>summary::after{transform:translateY(25%) rotate(-135deg)}
+.ai-fold>summary:hover{color:var(--accent)}
 .ai-panel{padding:clamp(12px,2vw,20px);background:#141a1f;color:#fff}
 .content .ai-panel .ai-edge{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;margin:0;max-width:none;font-size:.88rem;line-height:1.4;color:rgba(255,255,255,.86)}
 .ai-cells{display:block;width:100%;height:clamp(230px,36vw,340px);margin:.55rem 0}
@@ -131,3 +131,17 @@
   .content .so-batt .use span{font-size:.95rem}
   .content .so-batt .keep{font-size:.78rem;gap:.15rem}
 }
+/* the whole AI chapter in one fold (23 December 2026) */
+.ai-whole{margin-top:1.4rem;border-top:1px solid var(--border)}
+.ai-whole>h3{font-size:1.14rem;line-height:1.4;margin:2.1rem 0 .5rem;max-width:var(--measure)}
+.content .chapter .links{margin:1rem 0;padding:0}
+/* under construction: a strip of site tape beside the words */
+.uc{position:relative;max-width:46em;margin:.9rem 0 0;padding:.15rem 0 .15rem 1.35rem;font-size:1rem;line-height:1.5;color:var(--sub)}
+.uc::before,.uc-list::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:repeating-linear-gradient(-45deg,#ffd95a 0 7px,#141a1f 7px 14px)}
+.uc b{color:var(--ink)}
+.uc-a{font-weight:650;white-space:nowrap}
+.content .uc{margin:.2rem 0 1.1rem}
+.content .uc-list{position:relative;margin:1rem 0 1.4rem;padding:.2rem 0 .2rem 1.6rem}
+.content .uc-list ul{list-style:none;margin:0 0 .5rem;padding:0}
+.content .uc-list li{margin:0 0 .35rem;font-size:1.02rem;color:var(--ink)}
+.content .uc-list figcaption{font-size:.95rem;line-height:1.5;color:var(--muted)}

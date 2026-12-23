@@ -1,5 +1,5 @@
-# Runs tools/check.py on every push and pull request (December 2026): missing files, duplicate ids, missing alt
-# text, the language scripts, words that stay off the site and the heading font. The deploy in static.yml does not
+# Runs .github/tools/check.py on every push and pull request (December 2026): missing files, duplicate ids, missing alt
+# text, the language scripts and the heading font. The deploy in static.yml does not
 # wait for it; a red mark here means a look is needed.
 name: Site check
 
@@ -18,4 +18,4 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
       - name: Check the site
-        run: python3 tools/check.py
+        run: python3 .github/tools/check.py

@@ -265,7 +265,7 @@
   if (saved.t) audio.currentTime = saved.t;
 
   /* First the player asks for attention, then it gets out of the way. On the first page of a
-     visit it opens for a few seconds with a small hop. Once the visitor scrolls down it tucks into
+     visit the disc hops (until 23 December 2026 the whole bar opened for four seconds and covered the page). Once the visitor scrolls down it tucks into
      the right edge, with only a sliver of the disc showing; scrolling back up or reaching the top
      brings it out again. A tap on the tucked disc only brings it out, the next tap plays. */
   var HINT_KEY = 'siteMusicHint';
@@ -276,8 +276,9 @@
     setTimeout(function () {
       if (!audio.paused || root.classList.contains('is-tucked')) return;
       try { sessionStorage.setItem(HINT_KEY, '1'); } catch (_) {}
-      root.classList.add('is-open', 'is-hint');
-      statusEl.textContent = text().hint;
+      // root.classList.add('is-open', 'is-hint');
+      // statusEl.textContent = text().hint;
+      root.classList.add('is-hint');
       setTimeout(function () { root.classList.remove('is-open', 'is-hint'); render(); }, 4000);
     }, 1600);
   }

@@ -1,0 +1,17 @@
+/* Antirender: a sentence runs through the model one word at a time. Every rule starts with an-. The grid (.ai-cells) comes from solar/ai.css. */
+.an{background:#141a1f;color:#fff;padding-block:clamp(20px,3vw,40px) clamp(18px,2.4vw,30px)}
+.an label{display:block;font-family:var(--font-body);font-size:1rem;line-height:1.45;color:rgba(255,255,255,.88)}
+.an input{display:block;width:100%;min-height:56px;margin:.15rem 0 0;padding:.3rem 0;border:0;border-bottom:2px solid rgba(255,255,255,.6);border-radius:0;background:none;color:#fff;font-family:var(--font-head);font-weight:700;font-size:clamp(1.25rem,1rem + 1.5vw,2.1rem);line-height:1.3}
+.an input::selection{background:#ffd95a;color:#141a1f}
+.project-hero.op .an :is(input,button):focus-visible{outline:3px solid #ffd95a;outline-offset:3px}
+/* two rows are kept free, so the grid stays put while the words change */
+.an-words{display:flex;flex-wrap:wrap;align-content:flex-start;gap:.45rem;min-height:44px;margin:.9rem 0 .7rem}
+.an-words button{min-height:44px;min-width:44px;padding:.3rem .8rem;border:1px solid rgba(255,255,255,.5);border-radius:6px;background:none;color:#fff;font-size:1.02rem;font-weight:650;cursor:pointer}
+.an-words button:hover{border-color:#ffd95a}
+.an-words button[aria-pressed="true"]{background:#ffd95a;border-color:#ffd95a;color:#141a1f}
+.an .an-edge{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem 1rem;margin:0;font-size:.9rem;line-height:1.4;color:rgba(255,255,255,.86)}
+.an .ai-cells{height:clamp(200px,36svh,340px);margin:.45rem 0}
+.an-sum{display:block;min-height:1.35em;margin:0 0 .8rem;font-family:var(--font-head);font-weight:700;font-size:clamp(1.1rem,1rem + .6vw,1.4rem);line-height:1.35;text-wrap:balance}
+.an-sum b{color:#ffd95a;font-weight:800}
+.an-note{max-width:62ch;margin:.5rem 0 0;font-size:.9rem;line-height:1.5;color:rgba(255,255,255,.76)}
+@media(max-width:560px){.an-words{min-height:calc(88px + .45rem)}.an-sum{min-height:2.7em}}
