@@ -1,8 +1,8 @@
 /* Solar, the AI chapter: what the power is used for. Every rule starts with ai-. The dark panel and yellow match the opening. */
 .content :is(.ai-moe,.ai-score,.ai-years,.ai-rain){margin:1rem 0 1.6rem}
 .content :is(.ai-moe,.ai-score,.ai-years) figcaption{max-width:var(--measure);margin-top:.6rem;font-size:.9rem;line-height:1.5;color:var(--muted)}
-.content .chapter :is(.ai-score,.ai-years,.ai-rain) :is(ul,ol){list-style:none;margin:0;padding:0}
-.content .chapter :is(.ai-score,.ai-years,.ai-rain) li{margin:0;max-width:none}
+.content .chapter :is(.ai-years,.ai-rain) :is(ul,ol){list-style:none;margin:0;padding:0}
+.content .chapter :is(.ai-years,.ai-rain) li{margin:0;max-width:none}
 /* 28 layers of 32 experts */
 .ai-panel{padding:clamp(12px,2vw,20px);background:#141a1f;color:#fff}
 .content .ai-panel .ai-edge{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;margin:0;max-width:none;font-size:.88rem;line-height:1.4;color:rgba(255,255,255,.86)}
@@ -22,12 +22,32 @@
 .ai-spec dd{margin:0;color:var(--ink);font-weight:700}
 .ai-spec small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
 .ai-spec div:first-child dd{text-align:right}
-/* scores: length is the share of 100 */
-.ai-score>div{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:.2rem 1.2rem;padding:.7rem 0;border-top:1px solid var(--border)}
-.content .ai-score>div>p{margin:0;font-weight:700;color:var(--ink);line-height:1.4}
-.ai-score li{display:grid;grid-template-columns:10.5rem minmax(0,1fr) 2.9rem;gap:.8rem;align-items:center;min-height:1.75rem;color:var(--sub);font-size:.95rem}
-.ai-score i{display:block;height:12px;background:linear-gradient(var(--accent),var(--accent)) 0 0/calc(var(--v) * 1%) 100% no-repeat,var(--accent-soft)}
-.ai-score b{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+/* scores: the bar is Antirender, the marks are the models it is compared with; the figures stand beside them */
+.ai-score table{width:100%;border-collapse:collapse}
+.ai-score tr{display:grid;grid-template-columns:11.2rem minmax(0,1fr) repeat(4,4.7rem);gap:0 .55rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--border)}
+.ai-score :is(th,td){padding:0;border:0;text-align:left;font-weight:400;color:var(--sub);line-height:1.35}
+.ai-score tbody th{font-family:var(--font-head);font-weight:700;font-size:1rem;color:var(--ink)}
+.ai-score th small{display:block;font-family:var(--font-body);font-weight:400;font-size:.88rem;color:var(--muted)}
+.ai-score thead tr{align-items:start;border-bottom-color:var(--ink)}
+.ai-score thead th{font-size:.84rem;font-weight:700;color:var(--ink);text-align:right}
+.ai-score thead th:first-child{text-align:left}
+.ai-score thead .k{display:block;margin:0 0 .25rem auto}
+.ai-score .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ai-score .me{color:var(--accent);font-size:1.1rem}
+.ai-score .no{font-weight:400;font-size:.84rem;color:var(--muted)}
+.ai-score .n small{display:none}
+.ai-score tbody .t{position:relative;height:36px;margin-inline:.5rem}
+.ai-score tbody .t::before,.ai-score .b{content:"";position:absolute;left:0;top:13px;height:10px;width:100%;background:var(--accent-soft)}
+.ai-score .b{width:calc(var(--v) * 1%);min-width:2px;background:var(--accent)}
+/* a square for Antirender, a dot, a triangle from above and one from below: told apart without colour */
+.ai-score .k{display:inline-block;width:11px;height:11px;background:var(--accent)}
+.ai-score .k-o{border-radius:50%;background:var(--muted)}
+.ai-score .k-d{background:var(--accent-2);clip-path:polygon(0 0,100% 0,50% 100%)}
+.ai-score .k-g{background:var(--ink);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.ai-score .t .k{position:absolute;left:calc(var(--v) * 1%);margin-left:-5.5px}
+.ai-score .t .k-o{top:12px;width:12px;height:12px;box-shadow:0 0 0 2px var(--bg)}
+.ai-score .t .k-d{top:1px}
+.ai-score .t .k-g{top:24px}
 /* sound: 2023 to 2026 */
 .ai-years li{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:.2rem 1.2rem;align-items:center;padding:.35rem 0}
 .content .ai-years li p{margin:0;line-height:1.35;color:var(--sub);font-size:.95rem}
@@ -43,12 +63,26 @@
 .ai-rain li b{display:block;margin-bottom:.15rem;font-size:1.05rem;color:var(--ink)}
 .ai-rain li b::before{content:counter(r) " "}
 @media(max-width:760px){
-  .ai-score>div,.ai-years li{grid-template-columns:1fr}
-  .ai-score li{grid-template-columns:8.8rem minmax(0,1fr) 2.6rem;gap:.6rem}
+  .ai-years li{grid-template-columns:1fr}
   .ai-axis{margin-left:0}
   .content .chapter .ai-rain ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:860px){
+  .ai-score thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .ai-score tbody tr{grid-template-columns:repeat(4,minmax(0,1fr));gap:.1rem .5rem;padding:.8rem 0}
+  .ai-score tbody :is(th,.t){grid-column:1/-1}
+  .ai-score tbody .t{margin-inline:6px}
+  .ai-score .n{text-align:left;align-self:start}
+  .ai-score .n small{display:block;font-size:.82rem;font-weight:400;color:var(--muted);white-space:nowrap}
+  .ai-score .n .k{width:9px;height:9px;margin-right:.25rem}
 }
 @media(max-width:560px){
   .content .ai-spec{grid-template-columns:1fr}
   .ai-spec div:first-child dd{text-align:left}
 }
+@media(max-width:374px){.ai-score tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* the farmhouse: the monitor of its own inverter */
+.content .so-farm{max-width:460px;margin:1rem 0 1.4rem}
+.so-farm a{display:block;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.so-farm img{display:block;width:100%;height:auto}
+.content .so-farm figcaption{margin-top:.5rem;font-size:.9rem;line-height:1.5;color:var(--muted)}
