@@ -1,4 +1,13 @@
 User-agent: *
 Allow: /
 
+# mytw.html (a design doc with spoilers) stays out of search. Google and Bing go by the noindex tag on the page,
+# so they have to be let in to read it. The crawlers below go by this file.
+User-agent: Baiduspider
+User-agent: Sogou web spider
+User-agent: 360Spider
+User-agent: YisouSpider
+User-agent: Bytespider
+Disallow: /mytw.html
+
 Sitemap: https://antirender.github.io/sitemap.xml
