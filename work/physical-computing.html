@@ -101,13 +101,11 @@
     .tier i{display:block;height:2.4rem;border-radius:8px;background:var(--c);box-shadow:0 0 18px var(--c);margin-bottom:.45rem;opacity:.9}
     .tier b{color:var(--ink);font-size:1rem}
     @media(max-width:640px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
-      /* LUMAIR (December 2026): the latest version is a product page. One idea per screen, very large titles,
-       dark and light screens in turn, a sub nav that appears after the hero, spec cards and a spec table,
-       and the process folded into groups. Layout and pace follow product launch pages; every picture,
+      /* LUMAIR (December 2026): the latest version is a product page. The first screen is the finished lamp,
+       then the sketch it runs, spec cards and a spec table, and the process folded into groups. Layout and pace follow product launch pages; every picture,
        word and colour is the project's own. Warm amber, taken from the portfolio cover, marks only small
        headings and numbers: #e0a868 on dark screens (8:1), #8a5a24 on light ones (5.7:1).
-       Motion: fade in and rise 24px, numbers count up, colour bands open one after another. All of it
-       stops with reduced motion. Everything here is scoped to .lm, so the previous version is untouched. */
+       Everything here is scoped to .lm, so the previous version is untouched. */
     body{overflow-x:clip}
     /* The way back lines up with the name in the header while this version is shown; the older version keeps the narrow column */
     .wrap:has(>.lm:not([hidden]))>.back{margin-left:calc(50% - var(--lm-vw,100vw) / 2 + max(0px,(var(--lm-vw,100vw) - 1120px) / 2) + clamp(16px,4vw,40px));padding:.85rem 0}
@@ -119,23 +117,13 @@
     .lm-soft{background:var(--card);color:var(--ink)}
     .lm-dark{background:#14100c;color:#f3ece4;--bg:#14100c;--ink:#f3ece4;--sub:#cdbfae;--muted:#a8998a;--card:#211913;--border:#3a2e24;--shadow:rgba(0,0,0,.5);--amber:#e0a868;--accent:#e0a868}
     :root[data-theme="dark"] .lm-dark{background:#0b0907;--bg:#0b0907;--card:#1a140f}
-    .lm-t{font-family:var(--font-head);font-weight:800;font-size:clamp(48px,8vw,120px);line-height:.98;letter-spacing:-.02em;margin:0;color:var(--ink)}
     .lm-t2{font-family:var(--font-head);font-weight:800;font-size:clamp(36px,5.2vw,72px);line-height:1.04;letter-spacing:-.015em;margin:0;color:var(--ink);max-width:16ch}
     .lm-sub{font-size:clamp(19px,1.1rem + .7vw,28px);line-height:1.4;color:var(--sub);margin:1rem 0 0;max-width:680px}
-    .lm-sub2{font-size:clamp(17px,1rem + .2vw,19px);line-height:1.55;color:var(--muted);margin:.6rem 0 0;max-width:680px}
-    .lm-kick{font-family:var(--font-head);font-size:.95rem;font-weight:800;color:var(--amber);margin:0 0 .8rem}
     /* Hero: the scene photo on the left fades into the dark room, the name on the right */
     .lm .lm-hero{position:relative;display:grid;align-items:center;min-height:calc(100svh - var(--lm-head,64px));padding:0;border:0;background:#1a120b;color:#f6efe6;overflow:hidden}
-    .lm-hero-img{position:absolute;inset:0 auto 0 0;width:min(70%,1480px);height:100%;object-fit:cover;object-position:35% 50%;-webkit-mask-image:linear-gradient(90deg,#000 58%,transparent);mask-image:linear-gradient(90deg,#000 58%,transparent)}
-    .lm-hero-text{position:relative;z-index:1;width:min(48%,640px);margin-left:auto;padding:8vh var(--lm-pad) 8vh 0}
-    .lm-hero .lm-eyebrow{font-size:.95rem;font-weight:700;color:#e0a868;margin:0 0 1rem}
     .lm .lm-hero h1{font-family:var(--font-head);font-weight:800;font-size:clamp(48px,8vw,120px);line-height:.95;letter-spacing:-.02em;margin:0;max-width:none;color:#fff}
-    .lm-hero .lm-slogan{font-family:var(--font-tag);font-style:italic;font-weight:300;font-size:clamp(22px,1.2rem + 1.2vw,36px);line-height:1.2;color:#f2e6d8;margin:.8rem 0 0}
-    .lm-hero .lm-pos{font-size:clamp(17px,1rem + .2vw,19px);line-height:1.5;color:#cdbfae;margin:1.2rem 0 0;max-width:30em}
     @media(max-width:760px){
       .lm .lm-hero{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch}
-      .lm-hero-img{width:100%;height:68%;object-position:30% 40%;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
-      .lm-hero-text{width:auto;margin:0;padding:0 var(--lm-pad) 2.5rem}
     }
     /* Under the hero: the key finding, the version switch and the reading mode */
     .lm-intro{padding:clamp(28px,4vw,48px) 0 clamp(20px,3vw,32px)}
@@ -146,36 +134,6 @@
     .lm-intro .cs-read{margin:.6rem 0 0}
     @media(max-width:860px){.lm-intro .lm-in{grid-template-columns:1fr}}
     /* The links to the parts of the page: assets/immersive.css */
-    /* One idea per screen: title, one line, one wide picture or loop */
-    .lm-feat{padding:clamp(80px,12vw,168px) 0 clamp(56px,8vw,112px)}
-    .lm-media{max-width:var(--lm-max);margin:clamp(32px,5vw,64px) auto 0;padding:0 var(--lm-pad)}
-    .lm-media img,.lm-media video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:clamp(12px,1.6vw,22px);background:var(--media-bg)}
-    .lm-media--shot img{object-fit:contain;background:var(--shot-bg)}
-    /* Signal flow under Show */
-    .lm-flow{margin-top:clamp(28px,4vw,48px)}
-    .lm-flow .flow{margin:0}
-    /* Big numbers */
-    .lm-nums{padding:clamp(72px,10vw,140px) 0}
-    .lm-nums ul{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem 1.5rem}
-    .lm-big{font-family:var(--font-head);font-weight:800;font-size:clamp(52px,6.6vw,104px);line-height:1;letter-spacing:-.02em;color:var(--amber);margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
-    .lm-big .lm-u{font-size:.42em;font-weight:700;letter-spacing:0;margin-left:.08em}
-    .lm-big .lm-to{font-size:.42em;font-weight:700;letter-spacing:0;margin:0 .18em}
-    .lm-cap{margin:.7rem 0 0;font-size:clamp(16px,1rem + .1vw,18px);line-height:1.45;color:var(--sub);max-width:16em}
-    @media(max-width:760px){.lm-nums ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    /* Colour bands */
-    .lm-tiers{padding:clamp(80px,11vw,150px) 0 0}
-    .lm-bands{list-style:none;margin:clamp(32px,5vw,56px) 0 0;padding:0}
-    .lm-band{background:var(--c);color:#0b1220;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;min-height:clamp(132px,15vw,200px)}
-    .lm-band-t{padding:1.2rem var(--lm-pad) 1.2rem max(var(--lm-pad),calc((var(--lm-vw,100vw) - var(--lm-max)) / 2 + var(--lm-pad)));display:flex;flex-direction:column;justify-content:center;gap:.2rem}
-    .lm-band .lm-bn{font-family:var(--font-head);font-size:clamp(30px,4vw,60px);font-weight:800;line-height:1;letter-spacing:-.01em}
-    .lm-band .lm-br{font-size:clamp(17px,1rem + .2vw,20px);font-weight:650}
-    .lm-band img{display:block;width:clamp(132px,15vw,200px);height:100%;object-fit:cover}
-    .lm-steps{padding:clamp(56px,8vw,96px) 0 clamp(40px,6vw,72px)}
-    .lm-steps ol{list-style:none;counter-reset:st;margin:clamp(24px,3vw,36px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem}
-    .lm-steps li{counter-increment:st;font-size:clamp(16px,1rem + .1vw,18px);line-height:1.5;color:var(--sub)}
-    .lm-steps li::before{content:counter(st);display:grid;place-items:center;width:2.2rem;height:2.2rem;margin-bottom:.7rem;border-radius:50%;border:1.5px solid var(--amber);color:var(--amber);font-family:var(--font-head);font-weight:800}
-    @media(max-width:860px){.lm-steps ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:520px){.lm-steps ol{grid-template-columns:1fr}}
     /* Where it lives: concept renders */
     .lm-home{padding:clamp(24px,4vw,48px) 0 clamp(80px,11vw,150px)}
     .lm-gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:clamp(28px,4vw,48px)}
@@ -248,17 +206,6 @@
     .lm-stats small{display:block;margin-top:.5rem;font-size:.82rem;color:var(--muted)}
     @media(max-width:640px){.lm-stats{grid-template-columns:1fr}}
     /* motion: only with JS and without reduced motion */
-    @media(prefers-reduced-motion:no-preference){
-      /* until December 2026 every block faded in and rose 24px:
-      .lm-js .lm-rv{opacity:0;transform:translateY(24px);transition:opacity var(--dur-3) var(--ease),transform var(--dur-3) var(--ease)}
-      .lm-js .lm-rv.is-in{opacity:1;transform:none}
-      */
-      .lm-js .lm-band{clip-path:inset(0 100% 0 0);transition:clip-path .9s var(--ease)}
-      .lm-js .lm-bands.is-in .lm-band{clip-path:inset(0 0 0 0)}
-      .lm-js .lm-bands.is-in .lm-band:nth-child(2){transition-delay:.12s}
-      .lm-js .lm-bands.is-in .lm-band:nth-child(3){transition-delay:.24s}
-      .lm-js .lm-bands.is-in .lm-band:nth-child(4){transition-delay:.36s}
-    }
     @media print{.lm-nav{display:none}.lm-fold-body{display:block!important}.lm-rv{opacity:1!important;transform:none!important}}
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "LUMAIR", "description": "LUMAIR: an ambient lamp that turns indoor temperature and humidity into one calm colour, housed in a 3D-printed staircase scene with a phone app for detail.", "url": "https://antirender.github.io/work/physical-computing.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/physical-computing/og.jpg"}</script>
@@ -302,9 +249,7 @@
     <div class="lm q-count" data-version="latest">
       <nav class="lm-nav imm-nav" aria-label="LUMAIR">
         <div class="lm-nav-in imm-in">
-          <!-- <a class="lm-nav-name" href="#lm-overview">LUMAIR</a> -->
           <ul class="lm-nav-links imm-links" id="lmNavLinks"><li><a href="#lm-overview"><span data-lang="en">Overview</span><span data-lang="zh">概览</span><span data-lang="tw">概覽</span><span data-lang="ja">概要</span><span data-lang="fr">Aperçu</span><span data-lang="de">Überblick</span></a></li><li><a href="#lm-how"><span data-lang="en">How it works</span><span data-lang="zh">工作原理</span><span data-lang="tw">運作原理</span><span data-lang="ja">しくみ</span><span data-lang="fr">Fonctionnement</span><span data-lang="de">So funktioniert’s</span></a></li><li><a href="#lm-specs"><span data-lang="en">Specs</span><span data-lang="zh">规格</span><span data-lang="tw">規格</span><span data-lang="ja">スペック</span><span data-lang="fr">Caractéristiques</span><span data-lang="de">Technische Daten</span></a></li><li><a href="#lm-process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a></li></ul>
-          <!-- <a class="lm-nav-cta" href="#lm-process"><span data-lang="en">See the process</span><span data-lang="zh">看制作过程</span><span data-lang="tw">看製作過程</span><span data-lang="ja">制作過程を見る</span><span data-lang="fr">Voir la démarche</span><span data-lang="de">Zum Prozess</span></a> -->
           <button type="button" class="lm-nav-menu imm-menu" aria-expanded="false" aria-controls="lmNavLinks"><span data-lang="en">Menu</span><span data-lang="zh">菜单</span><span data-lang="tw">選單</span><span data-lang="ja">メニュー</span><span data-lang="fr">Menu</span><span data-lang="de">Menü</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </nav>
@@ -330,17 +275,6 @@
           <p class="lw-note"><span data-lang="en">The picture comes from a video of the finished lamp. The parts on it work too. The temperature is simulated; the colour follows the lamp’s own code.</span><span data-lang="zh">画面取自成品灯的实拍视频，画面上的零件也可以直接点。温度是模拟的，颜色按灯里的代码变化。</span><span data-lang="tw">畫面取自成品燈的實拍影片，畫面上的零件也可以直接點。溫度是模擬的，顏色按燈裡的程式碼變化。</span><span data-lang="ja">画像は完成したランプの動画から作りました。写っている部品にも触れられます。温度はシミュレーションで、色はランプのコードどおりに変わります。</span><span data-lang="fr">L’image vient d’une vidéo de la lampe terminée, et les pièces y réagissent aussi. La température est simulée ; la couleur suit le code de la lampe.</span><span data-lang="de">Das Bild stammt aus einem Video der fertigen Lampe, auch die Teile darauf reagieren. Die Temperatur ist simuliert, die Farbe folgt dem Code der Lampe.</span></p>
         </div>
       </section>
-      <!-- Until December 2026 the first screen was an AI-generated scene with a person reading:
-<section class="project-hero lm-hero" id="lm-overview" aria-labelledby="lmTitle">
-        <img class="lm-hero-img" src="physical-computing/lumair/hero-1480.webp" srcset="physical-computing/lumair/hero-960.webp 960w, physical-computing/lumair/hero-1480.webp 1480w" sizes="(max-width: 760px) 100vw, 70vw" width="1480" height="1150" fetchpriority="high" decoding="async" alt="AI-generated scene: an older person reads in a warm living room while LUMAIR glows on the side table" data-alt-zh="AI 生成的场景：一位老人在暖色调的客厅里看书，LUMAIR 在边桌上发光" data-alt-tw="AI 生成的場景：一位長者在暖色調的客廳裡看書，LUMAIR 在邊桌上發光" data-alt-ja="AI で生成した情景：暖かな居間で本を読む高齢の人と、サイドテーブルで光る LUMAIR" data-alt-fr="Scène générée par IA : une personne âgée lit dans un salon chaleureux, LUMAIR allumée sur la table d’appoint" data-alt-de="Mit KI erzeugte Szene: Eine ältere Person liest in einem warmen Wohnzimmer, LUMAIR leuchtet auf dem Beistelltisch">
-        <div class="lm-hero-text">
-          <p class="lm-eyebrow"><span data-lang="en">Physical computing · 2025</span><span data-lang="zh">物理计算 · 2025</span><span data-lang="tw">實體運算 · 2025</span><span data-lang="ja">フィジカルコンピューティング · 2025</span><span data-lang="fr">Informatique physique · 2025</span><span data-lang="de">Physical Computing · 2025</span></p>
-          <h1 id="lmTitle">LUMAIR</h1>
-          <p class="lm-slogan"><span data-lang="en">Making the Invisible Visible</span><span data-lang="zh">让看不见的，被看见</span><span data-lang="tw">讓看不見的，被看見</span><span data-lang="ja">見えないものを、見えるように</span><span data-lang="fr">Rendre visible l’invisible</span><span data-lang="de">Das Unsichtbare sichtbar machen</span></p>
-          <p class="lm-pos"><span data-lang="en">An ambient lamp that turns room comfort into one colour</span><span data-lang="zh">一盏把房间舒适度变成一种颜色的氛围灯</span><span data-lang="tw">一盞把房間舒適度變成一種顏色的氛圍燈</span><span data-lang="ja">部屋の快適さを 1 色で伝えるアンビエントランプ</span><span data-lang="fr">Une lampe d’ambiance qui traduit le confort d’une pièce en une seule couleur</span><span data-lang="de">Eine Stimmungslampe, die das Raumklima in eine einzige Farbe übersetzt</span></p>
-        </div>
-      </section>
-      -->
       <div class="lm-light lm-intro">
         <div class="lm-in">
           <p class="cs-take"><span class="cs-take-l"><span data-lang="en">What feedback changed</span><span data-lang="zh">反馈带来的改变</span><span data-lang="tw">回饋帶來的改變</span><span data-lang="ja">フィードバックで変わったこと</span><span data-lang="fr">Ce que les retours ont changé</span><span data-lang="de">Was die Rückmeldungen änderten</span></span>
@@ -380,86 +314,6 @@
           </div>
         </div>
       </section>
-      <!-- Until December 2026: three one word screens, the numbers, the four colour bands and the four steps. The lamp on the first screen and the running sketch now show all of it:
-<section class="lm-light lm-feat" id="lm-how" aria-labelledby="lmT1">
-        <div class="lm-in lm-rv">
-          <p class="lm-kick">01 / 03</p>
-          <h2 class="lm-t" id="lmT1"><span data-lang="en">Sense</span><span data-lang="zh">感知</span><span data-lang="tw">感知</span><span data-lang="ja">感じる</span><span data-lang="fr">Capter</span><span data-lang="de">Erfassen</span></h2>
-          <p class="lm-sub"><span data-lang="en">A DHT11 and a light sensor read the room every 1 to 2 seconds.</span><span data-lang="zh">DHT11 和光线传感器每 1 到 2 秒读取一次房间。</span><span data-lang="tw">DHT11 和光線感測器每 1 到 2 秒讀取一次房間。</span><span data-lang="ja">DHT11 と光センサーが 1 から 2 秒ごとに部屋を読み取ります。</span><span data-lang="fr">Un DHT11 et un capteur de lumière lisent la pièce toutes les une à deux secondes.</span><span data-lang="de">Ein DHT11 und ein Lichtsensor lesen den Raum alle ein bis zwei Sekunden.</span></p>
-        </div>
-        <div class="lm-media lm-rv"><video poster="physical-computing/lumair/poster-sense.webp" data-autoplay src="../DESN30146P3/images/AdditionalResearch/006.mp4" width="800" height="450" muted loop playsinline preload="none" aria-label="Touch switch and sensors test" data-alt-zh="触摸开关与传感器测试" data-alt-tw="觸控開關與感測器測試" data-alt-ja="タッチスイッチとセンサーのテスト" data-alt-fr="Test de l’interrupteur tactile et des capteurs" data-alt-de="Test von Touch-Schalter und Sensoren"></video></div>
-      </section>
-      <section class="lm-dark lm-feat" aria-labelledby="lmT2">
-        <div class="lm-in lm-rv">
-          <p class="lm-kick">02 / 03</p>
-          <h2 class="lm-t" id="lmT2"><span data-lang="en">Decide</span><span data-lang="zh">判断</span><span data-lang="tw">判斷</span><span data-lang="ja">判断する</span><span data-lang="fr">Décider</span><span data-lang="de">Entscheiden</span></h2>
-          <p class="lm-sub"><span data-lang="en">The Arduino picks a comfort tier, with a ±0.7 °C margin so the light never flickers.</span><span data-lang="zh">Arduino 选出舒适档位，并留出 ±0.7 °C 的回差，灯光在临界处保持稳定。</span><span data-lang="tw">Arduino 選出舒適檔位，並留出 ±0.7 °C 的回差區間，燈光在臨界處保持穩定。</span><span data-lang="ja">Arduino が快適さの段階を選び、±0.7 °C のヒステリシスで境目でも光がちらつきません。</span><span data-lang="fr">L’Arduino choisit un palier de confort, avec une marge de ±0,7 °C pour que la lumière ne clignote jamais.</span><span data-lang="de">Der Arduino wählt eine Komfortstufe, mit ±0,7 °C Spielraum, damit das Licht nie flackert.</span></p>
-        </div>
-        <div class="lm-media lm-media--shot lm-rv"><img decoding="async" width="2288" height="1804" src="../DESN30146P2/images/Activity2/009.png" srcset="../DESN30146P2/images/Activity2/009-800w.webp 800w, ../DESN30146P2/images/Activity2/009-1200w.webp 1200w, ../DESN30146P2/images/Activity2/009.png 2288w" sizes="(max-width: 1200px) 100vw, 1100px" alt="Arduino sketch with tiers and hysteresis" data-alt-zh="带档位和迟滞的 Arduino 程序" data-alt-tw="帶檔位和回差的 Arduino 程式" data-alt-ja="段階とヒステリシスを組み込んだ Arduino スケッチ" data-alt-fr="Sketch Arduino avec paliers et hystérésis" data-alt-de="Arduino-Sketch mit Stufen und Hysterese" loading="lazy"></div>
-      </section>
-      <section class="lm-light lm-feat" aria-labelledby="lmT3">
-        <div class="lm-in lm-rv">
-          <p class="lm-kick">03 / 03</p>
-          <h2 class="lm-t" id="lmT3"><span data-lang="en">Show</span><span data-lang="zh">显示</span><span data-lang="tw">顯示</span><span data-lang="ja">示す</span><span data-lang="fr">Montrer</span><span data-lang="de">Zeigen</span></h2>
-          <p class="lm-sub"><span data-lang="en">A NeoPixel ring glows one calm colour, its brightness following the room.</span><span data-lang="zh">NeoPixel 灯环只发出一种平静的颜色，亮度跟随房间的光线。</span><span data-lang="tw">NeoPixel 燈環只發出一種平靜的顏色，亮度跟隨房間的光線。</span><span data-lang="ja">NeoPixel のリングが落ち着いた 1 色で光り、明るさは部屋の光に合わせます。</span><span data-lang="fr">Un anneau NeoPixel diffuse une seule couleur calme, sa luminosité suit celle de la pièce.</span><span data-lang="de">Ein NeoPixel-Ring leuchtet in einer ruhigen Farbe, seine Helligkeit folgt dem Raum.</span></p>
-          <p class="lm-sub2"><span data-lang="en">A ProtoPie phone app adds the exact values and the controls.</span><span data-lang="zh">ProtoPie 手机应用补上精确数值和控制。</span><span data-lang="tw">ProtoPie 手機應用程式補上精確數值和控制。</span><span data-lang="ja">ProtoPie のスマホアプリが正確な値と操作を補います。</span><span data-lang="fr">Une application ProtoPie sur téléphone ajoute les valeurs exactes et les commandes.</span><span data-lang="de">Eine ProtoPie-App auf dem Handy liefert die genauen Werte und die Steuerung.</span></p>
-          <div class="lm-flow">
-            <div class="flow">
-              <div class="node"><b><span data-lang="en">Room</span><span data-lang="zh">房间</span><span data-lang="tw">房間</span><span data-lang="ja">部屋</span><span data-lang="fr">Pièce</span><span data-lang="de">Raum</span></b><span><span data-lang="en">Temperature, humidity, light</span><span data-lang="zh">温度、湿度、光线</span><span data-lang="tw">溫度、濕度、光線</span><span data-lang="ja">温度・湿度・明るさ</span><span data-lang="fr">Température, humidité, lumière</span><span data-lang="de">Temperatur, Feuchte, Licht</span></span></div>
-              <span class="arr" aria-hidden="true">→</span>
-              <div class="node"><b><span data-lang="en">Sensors</span><span data-lang="zh">传感器</span><span data-lang="tw">感測器</span><span data-lang="ja">センサー</span><span data-lang="fr">Capteurs</span><span data-lang="de">Sensoren</span></b><span><span data-lang="en">DHT11 and LDR, read every 1 to 2 s</span><span data-lang="zh">DHT11 和 LDR，每 1 到 2 秒读取一次</span><span data-lang="tw">DHT11 和 LDR，每 1 到 2 秒讀取一次</span><span data-lang="ja">DHT11 と LDR。1 から 2 秒ごとに計測</span><span data-lang="fr">DHT11 et LDR, mesure toutes les 1 à 2 s</span><span data-lang="de">DHT11 und LDR, Messung alle 1 bis 2 s</span></span></div>
-              <span class="arr" aria-hidden="true">→</span>
-              <div class="node"><b><span data-lang="en">Arduino</span><span data-lang="zh">Arduino</span><span data-lang="tw">Arduino</span><span data-lang="ja">Arduino</span><span data-lang="fr">Arduino</span><span data-lang="de">Arduino</span></b><span><span data-lang="en">Picks a tier, ±0.7 °C hysteresis</span><span data-lang="zh">选出档位，±0.7 °C 回差</span><span data-lang="tw">選出檔位，±0.7 °C 回差</span><span data-lang="ja">段階を選択、±0.7 °C のヒステリシス</span><span data-lang="fr">Choisit le palier, hystérésis ±0,7 °C</span><span data-lang="de">Wählt die Stufe, ±0,7 °C Hysterese</span></span></div>
-              <span class="arr" aria-hidden="true">→</span>
-              <div class="node"><b><span data-lang="en">Light</span><span data-lang="zh">灯光</span><span data-lang="tw">燈光</span><span data-lang="ja">光</span><span data-lang="fr">Lumière</span><span data-lang="de">Licht</span></b><span><span data-lang="en">One calm colour</span><span data-lang="zh">一种柔和的颜色</span><span data-lang="tw">一種柔和的顏色</span><span data-lang="ja">落ち着いた 1 色</span><span data-lang="fr">Une couleur douce</span><span data-lang="de">Eine ruhige Farbe</span></span></div>
-              <span class="arr arr-phone" aria-hidden="true">⇅<small class="arr-to"> Arduino</small></span>
-              <div class="node node-phone"><b><span data-lang="en">Phone app (ProtoPie)</span><span data-lang="zh">手机应用（ProtoPie）</span><span data-lang="tw">手機應用程式（ProtoPie）</span><span data-lang="ja">スマホアプリ（ProtoPie）</span><span data-lang="fr">Application mobile (ProtoPie)</span><span data-lang="de">Handy-App (ProtoPie)</span></b><span><span data-lang="en">Shows live values and modes; sends commands back to the Arduino over serial</span><span data-lang="zh">显示实时数值和模式，通过串口把指令传回 Arduino</span><span data-lang="tw">顯示即時數值和模式，透過序列埠把指令傳回 Arduino</span><span data-lang="ja">ライブの数値とモードを表示し、シリアル通信で Arduino へ指令を返す</span><span data-lang="fr">Affiche les valeurs en direct et les modes ; renvoie des commandes à l’Arduino par liaison série</span><span data-lang="de">Zeigt Live-Werte und Modi; sendet Befehle seriell an den Arduino zurück</span></span></div>
-            </div>
-          </div>
-        </div>
-        <div class="lm-media lm-rv"><video poster="physical-computing/lumair/poster-show.webp" data-autoplay src="../DESN30146P3/images/final/002.mp4" width="800" height="450" muted loop playsinline preload="none" aria-label="Final prototype cycling through rainbow and tiered colours" data-alt-zh="最终原型在彩虹色和各档位颜色之间循环" data-alt-tw="最終原型在彩虹色和各檔位顏色之間循環" data-alt-ja="虹色と各段階の色を順に切り替える最終プロトタイプ" data-alt-fr="Prototype final passant par l’arc-en-ciel et les couleurs des paliers" data-alt-de="Finaler Prototyp wechselt durch Regenbogen- und Stufenfarben"></video></div>
-      </section>
-      <section class="lm-dark lm-nums" aria-labelledby="lmNums">
-        <div class="lm-in">
-          <h2 class="lm-kick lm-rv" id="lmNums"><span data-lang="en">In numbers</span><span data-lang="zh">数字一览</span><span data-lang="tw">數字一覽</span><span data-lang="ja">数字で見る</span><span data-lang="fr">En chiffres</span><span data-lang="de">In Zahlen</span></h2>
-          <ul class="lm-rv">
-            <li><p class="lm-big"><span class="lm-n" data-to="4">4</span></p><p class="lm-cap"><span data-lang="en">comfort tiers</span><span data-lang="zh">个舒适档位</span><span data-lang="tw">個舒適檔位</span><span data-lang="ja">段階の快適レベル</span><span data-lang="fr">paliers de confort</span><span data-lang="de">Komfortstufen</span></p></li>
-            <li><p class="lm-big">±<span class="lm-n" data-to="0.7" data-dp="1">0.7</span><span class="lm-u">°C</span></p><p class="lm-cap"><span data-lang="en">of hysteresis, so a boundary never flickers</span><span data-lang="zh">回差，临界处不闪烁</span><span data-lang="tw">回差，臨界處不閃爍</span><span data-lang="ja">のヒステリシスで、境目でもちらつかない</span><span data-lang="fr">d’hystérésis, sans clignotement aux limites</span><span data-lang="de">Hysterese, kein Flackern an den Grenzen</span></p></li>
-            <li><p class="lm-big"><span class="lm-n" data-to="1">1</span><span class="lm-to"><span data-lang="en">to</span><span data-lang="zh">至</span><span data-lang="tw">至</span><span data-lang="ja">から</span><span data-lang="fr">à</span><span data-lang="de">bis</span></span><span class="lm-n" data-to="2">2</span><span class="lm-u"><span data-lang="en">s</span><span data-lang="zh">秒</span><span data-lang="tw">秒</span><span data-lang="ja">秒</span><span data-lang="fr">s</span><span data-lang="de">s</span></span></p><p class="lm-cap"><span data-lang="en">between sensor readings</span><span data-lang="zh">读取一次传感器</span><span data-lang="tw">讀取一次感測器</span><span data-lang="ja">ごとにセンサーを読み取る</span><span data-lang="fr">entre deux mesures</span><span data-lang="de">zwischen zwei Messungen</span></p></li>
-            <li><p class="lm-big"><span class="lm-n" data-to="6">6</span></p><p class="lm-cap"><span data-lang="en">parts in one lamp</span><span data-lang="zh">个零件组成一盏灯</span><span data-lang="tw">個零件組成一盞燈</span><span data-lang="ja">つの部品で 1 台のランプ</span><span data-lang="fr">pièces dans une lampe</span><span data-lang="de">Bauteile in einer Lampe</span></p></li>
-          </ul>
-        </div>
-      </section>
-      <section class="lm-light lm-tiers" aria-labelledby="lmBands">
-        <div class="lm-in lm-rv">
-          <h2 class="lm-t2" id="lmBands"><span data-lang="en">Four colours, one meaning each</span><span data-lang="zh">四种颜色，各有一个意思</span><span data-lang="tw">四種顏色，各有一個意思</span><span data-lang="ja">4 つの色に、それぞれ 1 つの意味</span><span data-lang="fr">Quatre couleurs, un sens chacune</span><span data-lang="de">Vier Farben, je eine Bedeutung</span></h2>
-          <p class="lm-sub"><span data-lang="en">Temperature sets the colour; the light sensor sets how bright it glows.</span><span data-lang="zh">温度决定颜色，光线传感器决定亮度。</span><span data-lang="tw">溫度決定顏色，光線感測器決定亮度。</span><span data-lang="ja">色は温度で、明るさは光センサーで決まります。</span><span data-lang="fr">La température fixe la couleur, le capteur de lumière fixe l’intensité.</span><span data-lang="de">Die Temperatur bestimmt die Farbe, der Lichtsensor die Helligkeit.</span></p>
-        </div>
-        <ol class="lm-bands">
-            <li class="lm-band" style="--c:#7cb4ff"><div class="lm-band-t"><span class="lm-bn"><span data-lang="en">Cold</span><span data-lang="zh">冷</span><span data-lang="tw">冷</span><span data-lang="ja">低温</span><span data-lang="fr">Froid</span><span data-lang="de">Kalt</span></span><span class="lm-br"><span data-lang="en">Blue</span><span data-lang="zh">蓝</span><span data-lang="tw">藍</span><span data-lang="ja">青</span><span data-lang="fr">Bleu</span><span data-lang="de">Blau</span><span aria-hidden="true"> · </span><span data-lang="en">Below 16 °C</span><span data-lang="zh">低于 16 °C</span><span data-lang="tw">低於 16 °C</span><span data-lang="ja">16 °C 未満</span><span data-lang="fr">Moins de 16 °C</span><span data-lang="de">Unter 16 °C</span></span></div><img src="physical-computing/lumair/tier-blue.webp" width="300" height="285" loading="lazy" decoding="async" alt="The printed scene glowing blue" data-alt-zh="发出蓝光的打印场景" data-alt-tw="發出藍光的列印場景" data-alt-ja="青く光る印刷した情景" data-alt-fr="La scène imprimée éclairée en bleu" data-alt-de="Die gedruckte Szene leuchtet blau"></li>
-            <li class="lm-band" style="--c:#5fd68a"><div class="lm-band-t"><span class="lm-bn"><span data-lang="en">Comfortable</span><span data-lang="zh">舒适</span><span data-lang="tw">舒適</span><span data-lang="ja">快適</span><span data-lang="fr">Confortable</span><span data-lang="de">Angenehm</span></span><span class="lm-br"><span data-lang="en">Green</span><span data-lang="zh">绿</span><span data-lang="tw">綠</span><span data-lang="ja">緑</span><span data-lang="fr">Vert</span><span data-lang="de">Grün</span><span aria-hidden="true"> · </span><span data-lang="en">16 to 26 °C</span><span data-lang="zh">16 至 26 °C</span><span data-lang="tw">16 至 26 °C</span><span data-lang="ja">16 から 26 °C</span><span data-lang="fr">De 16 à 26 °C</span><span data-lang="de">16 bis 26 °C</span></span></div><img src="physical-computing/lumair/tier-green.webp" width="301" height="285" loading="lazy" decoding="async" alt="The printed scene glowing green" data-alt-zh="发出绿光的打印场景" data-alt-tw="發出綠光的列印場景" data-alt-ja="緑に光る印刷した情景" data-alt-fr="La scène imprimée éclairée en vert" data-alt-de="Die gedruckte Szene leuchtet grün"></li>
-            <li class="lm-band" style="--c:#f5cc3d"><div class="lm-band-t"><span class="lm-bn"><span data-lang="en">Warm</span><span data-lang="zh">暖</span><span data-lang="tw">暖</span><span data-lang="ja">暖かい</span><span data-lang="fr">Chaud</span><span data-lang="de">Warm</span></span><span class="lm-br"><span data-lang="en">Yellow</span><span data-lang="zh">黄</span><span data-lang="tw">黃</span><span data-lang="ja">黄</span><span data-lang="fr">Jaune</span><span data-lang="de">Gelb</span><span aria-hidden="true"> · </span><span data-lang="en">27 to 34 °C</span><span data-lang="zh">27 至 34 °C</span><span data-lang="tw">27 至 34 °C</span><span data-lang="ja">27 から 34 °C</span><span data-lang="fr">De 27 à 34 °C</span><span data-lang="de">27 bis 34 °C</span></span></div><img src="physical-computing/lumair/tier-yellow.webp" width="300" height="288" loading="lazy" decoding="async" alt="The printed scene glowing yellow" data-alt-zh="发出黄光的打印场景" data-alt-tw="發出黃光的列印場景" data-alt-ja="黄色く光る印刷した情景" data-alt-fr="La scène imprimée éclairée en jaune" data-alt-de="Die gedruckte Szene leuchtet gelb"></li>
-            <li class="lm-band" style="--c:#ff8a80"><div class="lm-band-t"><span class="lm-bn"><span data-lang="en">Hot</span><span data-lang="zh">热</span><span data-lang="tw">熱</span><span data-lang="ja">暑い</span><span data-lang="fr">Très chaud</span><span data-lang="de">Heiß</span></span><span class="lm-br"><span data-lang="en">Red</span><span data-lang="zh">红</span><span data-lang="tw">紅</span><span data-lang="ja">赤</span><span data-lang="fr">Rouge</span><span data-lang="de">Rot</span><span aria-hidden="true"> · </span><span data-lang="en">35 °C and above</span><span data-lang="zh">35 °C 及以上</span><span data-lang="tw">35 °C 及以上</span><span data-lang="ja">35 °C 以上</span><span data-lang="fr">35 °C et plus</span><span data-lang="de">Ab 35 °C</span></span></div><img src="physical-computing/lumair/tier-red.webp" width="301" height="288" loading="lazy" decoding="async" alt="The printed scene glowing red" data-alt-zh="发出红光的打印场景" data-alt-tw="發出紅光的列印場景" data-alt-ja="赤く光る印刷した情景" data-alt-fr="La scène imprimée éclairée en rouge" data-alt-de="Die gedruckte Szene leuchtet rot"></li>
-        </ol>
-      </section>
-      <section class="lm-light lm-steps" aria-labelledby="lmSteps">
-        <div class="lm-in lm-rv">
-          <h2 class="lm-t2" id="lmSteps"><span data-lang="en">Using the lamp takes four steps</span><span data-lang="zh">使用这盏灯只需四步</span><span data-lang="tw">使用這盞燈只需四步</span><span data-lang="ja">使い方は 4 ステップ</span><span data-lang="fr">La lampe s’utilise en quatre gestes</span><span data-lang="de">Die Bedienung hat vier Schritte</span></h2>
-          <p data-lang="en" class="lm-sub2">The steps follow a typical day at a desk or bookshelf at home.</p>
-          <p data-lang="zh" class="lm-sub2">下面的步骤对应在家中书桌或书架旁的日常使用。</p>
-          <p data-lang="tw" class="lm-sub2">下面的步驟對應在家中書桌或書架旁的日常使用。</p>
-          <p data-lang="ja" class="lm-sub2">家の机や本棚のそばでの、ふだんの使い方に沿った手順です。</p>
-          <p data-lang="fr" class="lm-sub2">Les étapes suivent une journée ordinaire, la lampe posée sur un bureau ou une étagère.</p>
-          <p data-lang="de" class="lm-sub2">Die Schritte folgen einem normalen Tag mit der Lampe auf Schreibtisch oder Regal.</p>
-          <ol>
-            <li><span data-lang="en">Touch the switch on the side to turn the lamp on.</span><span data-lang="zh">轻触侧面的开关，打开灯。</span><span data-lang="tw">輕觸側面的開關，打開燈。</span><span data-lang="ja">側面のスイッチに触れて点灯します。</span><span data-lang="fr">Toucher l’interrupteur sur le côté pour allumer la lampe.</span><span data-lang="de">Den Schalter an der Seite berühren, um die Lampe einzuschalten.</span></li>
-            <li><span data-lang="en">Glance at the colour. Green means the room is comfortable.</span><span data-lang="zh">看一眼颜色。绿色表示房间舒适。</span><span data-lang="tw">看一眼顏色。綠色表示房間舒適。</span><span data-lang="ja">色をひと目見ます。緑なら部屋は快適です。</span><span data-lang="fr">Jeter un œil à la couleur : vert, la pièce est confortable.</span><span data-lang="de">Auf die Farbe schauen. Grün heißt: Der Raum ist angenehm.</span></li>
-            <li><span data-lang="en">When the colour changes, the room has crossed a comfort tier, and it is time to adjust it, for example by opening a window.</span><span data-lang="zh">颜色变了，说明房间跨过了一个舒适档位，这时可以调整房间，比如开窗。</span><span data-lang="tw">顏色變了，表示房間跨過了一個舒適檔位，這時可以調整房間，比如開窗。</span><span data-lang="ja">色が変わったら、部屋が快適さの段階をまたいだ合図です。窓を開けるなどして調整します。</span><span data-lang="fr">Quand la couleur change, la pièce a franchi un palier : c’est le moment d’agir, par exemple en ouvrant une fenêtre.</span><span data-lang="de">Wechselt die Farbe, hat der Raum eine Komfortstufe überschritten; Zeit, etwas zu ändern, etwa ein Fenster zu öffnen.</span></li>
-            <li><span data-lang="en">Open the phone app for exact values, to change modes or to send a command to the lamp.</span><span data-lang="zh">打开手机应用，查看精确数值、切换模式或向灯发送指令。</span><span data-lang="tw">打開手機應用程式，查看精確數值、切換模式或向燈發送指令。</span><span data-lang="ja">スマホアプリを開くと、正確な値の確認、モードの切り替え、ランプへの指令ができます。</span><span data-lang="fr">Ouvrir l’application mobile pour les valeurs exactes, changer de mode ou envoyer une commande à la lampe.</span><span data-lang="de">Die Handy-App öffnen, um genaue Werte zu sehen, den Modus zu wechseln oder der Lampe einen Befehl zu senden.</span></li>
-          </ol>
-        </div>
-      </section>
-      -->
       <section class="lm-light lm-home" aria-labelledby="lmHome">
         <div class="lm-in">
           <div class="lm-rv">
@@ -1394,7 +1248,7 @@ if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)')
    2. The sub nav appears once the hero has left the screen and marks the part on screen; on phones it is a menu.
    3. Process groups: quick look keeps them shut, full story opens them all, and each one opens on its own.
       A link to a part inside a shut group opens the group first.
-   4. Screens fade in and rise, numbers count up, colour bands open in turn. Reduced motion keeps everything still. */
+   4. Each part gets is-in once it has been on screen. */
 (function () {
   var root = document.documentElement;
   var box = document.querySelector('.lm');
@@ -1484,35 +1338,16 @@ if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)')
   if (t0 && box.contains(t0)) { openFor(t0); setTimeout(function () { t0.scrollIntoView(); }, 0); }
 
   /* 4 */
-  function sep() { return /^(fr|de)/.test(root.getAttribute('lang') || '') ? ',' : '.'; }
-  function fixed(el) { return parseFloat(el.getAttribute('data-to')).toFixed(+(el.getAttribute('data-dp') || 0)).replace('.', sep()); }
-  /* the decimal sign follows the language: 0.7 in English, 0,7 in French and German */
-  function signs() { box.querySelectorAll('.lm-n[data-dp]').forEach(function (el) { if (!el._counting) el.textContent = fixed(el); }); }
-  if (window.SiteLang && SiteLang.on) SiteLang.on(function () { setTimeout(signs, 0); });
-  signs();
   if (reduced || !('IntersectionObserver' in window)) return;
   root.classList.add('lm-js');
-  function count(el) {
-    var to = parseFloat(el.getAttribute('data-to')), dp = +(el.getAttribute('data-dp') || 0), start = null;
-    el._counting = true;
-    function step(t) {
-      if (start === null) start = t;
-      var k = Math.min(1, (t - start) / 1200), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = (to * e).toFixed(dp).replace('.', sep());
-      if (k < 1) requestAnimationFrame(step); else { el._counting = false; el.textContent = fixed(el); }
-    }
-    el.textContent = (0).toFixed(dp).replace('.', sep());
-    requestAnimationFrame(step);
-  }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
       io.unobserve(e.target);
       e.target.classList.add('is-in');
-      e.target.querySelectorAll('.lm-n[data-to]').forEach(count);
     });
   }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-  box.querySelectorAll('.lm-rv, .lm-bands').forEach(function (el) { io.observe(el); });
+  box.querySelectorAll('.lm-rv').forEach(function (el) { io.observe(el); });
 })();
 </script>
 <script src="../assets/immersive.js"></script>

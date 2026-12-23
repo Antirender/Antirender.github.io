@@ -39,46 +39,29 @@
     @media(max-width:640px){
     }
       /* FluxMap (December 2026): the latest version is a product page in the manner of a phone launch page.
-       Light screens with soft grey bands, very large centred titles, one wide picture under each title,
-       a sideways highlights reel, big numbers beside a picture, one black screen for the fallback chain,
-       a compare card, three tiles, a question list, a spec table, then the process in folded groups.
+       The first screen is a wire desk (fluxmap/wire.js), then a question list, a spec table and the process
+       in folded groups. Light screens with soft grey bands.
        Layout and pace only; every picture, word and colour is the project's own. Blue comes from the
-       FluxMap app itself: #1769c2 on light (5.4:1 on white), #6cb4ff on dark. Motion: fade in and rise,
-       the hero devices settle, numbers count up; all of it stops with reduced motion. Scoped to .fm. */
+       FluxMap app itself: #1769c2 on light (5.4:1 on white), #6cb4ff on dark.
+       Scoped to .fm. */
     body{overflow-x:clip}
     /* The way back lines up with the name in the header while this version is shown; the older version keeps the narrow column */
     .wrap:has(>.fm:not([hidden]))>.back{margin-left:calc(50% - var(--fm-vw,100vw) / 2 + max(0px,(var(--fm-vw,100vw) - 1120px) / 2) + clamp(16px,4vw,40px));padding:.85rem 0}
-    .fm{margin-inline:calc(50% - var(--fm-vw,100vw) / 2);--fm-max:1120px/* was 1180px: the page now shares both edges with the site header */;--fm-pad:clamp(16px,4vw,40px)/* was clamp(20px,5vw,56px) */;--fm-blue:#1769c2;--fm-grey:#f5f5f7;--fm-tile:#fff;--fm-r:clamp(18px,2.2vw,28px);--c1:#6e3cc8;--c2:#b25000;--c3:#0a7d6e}
-    :root[data-theme="dark"] .fm{--fm-blue:#6cb4ff;--fm-grey:#141416;--fm-tile:#1f1f23;--c1:#b59cff;--c2:#ffa25e;--c3:#4fd1bf}
+    .fm{margin-inline:calc(50% - var(--fm-vw,100vw) / 2);--fm-max:1120px/* was 1180px: the page now shares both edges with the site header */;--fm-pad:clamp(16px,4vw,40px)/* was clamp(20px,5vw,56px) */;--fm-blue:#1769c2;--fm-grey:#f5f5f7;--fm-r:clamp(18px,2.2vw,28px);--c1:#6e3cc8;--c2:#b25000;--c3:#0a7d6e}
+    :root[data-theme="dark"] .fm{--fm-blue:#6cb4ff;--fm-grey:#141416;--c1:#b59cff;--c2:#ffa25e;--c3:#4fd1bf}
     .fm [id]{scroll-margin-top:calc(var(--fm-head,64px) + 64px)}
-    .fm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
     .fm-in{max-width:var(--fm-max);margin:0 auto;padding:0 var(--fm-pad)}
     .fm-white{background:var(--bg);color:var(--ink)}
     .fm-grey{background:var(--fm-grey);color:var(--ink)}
-    .fm-black{background:#000;color:#f5f5f7;--bg:#000;--ink:#f5f5f7;--sub:#d2d2d7;--muted:#a1a1a6;--border:#2c2c30;--fm-blue:#6cb4ff;--fm-tile:#161618;--shadow:rgba(0,0,0,.6)}
-    .fm-c{text-align:center}
     .fm-k{font-family:var(--font-head);font-weight:800;font-size:clamp(19px,1rem + .4vw,24px);line-height:1.2;color:var(--ink);margin:0 0 .6rem}
-    .fm-t{font-family:var(--font-head);font-weight:800;font-size:clamp(40px,6.2vw,84px);line-height:1.04;letter-spacing:-.02em;margin:0 auto;color:var(--ink);max-width:15ch}
     .fm-t2{font-family:var(--font-head);font-weight:800;font-size:clamp(32px,4.4vw,56px);line-height:1.08;letter-spacing:-.015em;margin:0;color:var(--ink)}
     .fm-p{font-size:clamp(17px,1rem + .35vw,21px);line-height:1.5;color:var(--sub);margin:1.4rem auto 0;max-width:40em}
     .fm-p b{color:var(--ink);font-weight:700}
     .fm-sec{padding:clamp(88px,12vw,168px) 0}
-    .fm-sec--tight{padding-top:0}
-    .fm-pic{max-width:var(--fm-max);margin:clamp(40px,6vw,80px) auto 0;padding:0 var(--fm-pad)}
-    .fm-pic img{display:block;width:100%;height:auto;border-radius:var(--fm-r)}
     /* Hero: name, one big line, the tagline, two actions, the devices */
     .fm .fm-hero{display:block;margin:0;padding:clamp(48px,7vw,96px) 0 0;border:0;background:var(--bg);text-align:center;overflow:hidden}
     .fm .fm-hero h1{font-family:var(--font-head);font-weight:800;font-size:clamp(22px,1rem + 1vw,32px);line-height:1.1;margin:0 0 .5rem;max-width:none;color:var(--ink)}
-    .fm-big{font-family:var(--font-head);font-weight:800;font-size:clamp(44px,8.2vw,108px);line-height:1;letter-spacing:-.025em;margin:0 auto;max-width:14ch;color:var(--ink)}
-    .fm-tag{font-size:clamp(19px,1rem + .6vw,26px);line-height:1.35;color:var(--sub);margin:1rem auto 0;max-width:30em}
     .fm-acts{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.6rem 1.6rem;margin:1.6rem 0 0}
-    .fm-btn{display:inline-block;padding:.7rem 1.35rem;border-radius:999px;background:var(--fm-blue);color:#fff;font-size:1.02rem;font-weight:700;line-height:1.2}
-    :root[data-theme="dark"] .fm-btn{color:#06121f}
-    .fm-btn:hover{text-decoration:none;filter:brightness(1.08)}
-    .fm-a{color:var(--fm-blue);font-size:1.02rem;font-weight:700}
-    .fm-btn:focus-visible,.fm-a:focus-visible{outline:3px solid var(--fm-blue);outline-offset:3px}
-    .fm-hero-pic{max-width:var(--fm-max)/* was 1180px */;margin:clamp(32px,5vw,64px) auto 0;padding:0 var(--fm-pad)}
-    .fm-hero-pic img{display:block;width:100%;height:auto;aspect-ratio:1181/843;border-radius:var(--fm-r);background:#e6e9f2}
     /* Under the hero: the key finding, the version switch and the reading mode */
     .fm-intro{padding:clamp(40px,6vw,72px) 0 clamp(28px,4vw,48px)}
     .fm-intro .fm-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1rem 3rem;align-items:center}
@@ -87,62 +70,6 @@
     .fm-intro .cs-mode,.fm-intro .cs-read{margin:.6rem 0 0}
     @media(max-width:860px){.fm-intro .fm-in{grid-template-columns:1fr}}
     /* The links to the parts of the page: assets/immersive.css */
-    /* Highlights: a sideways reel of large cards */
-    .fm-hl{padding:clamp(72px,10vw,140px) 0 clamp(56px,8vw,96px)}
-    .fm-hl-head{display:flex;align-items:end;justify-content:space-between;gap:1rem}
-    .fm-reel{display:flex;gap:clamp(14px,1.6vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin:clamp(28px,4vw,48px) 0 0;padding:0 max(var(--fm-pad),calc((var(--fm-vw,100vw) - var(--fm-max)) / 2 + var(--fm-pad))) 8px;scroll-padding-inline:max(var(--fm-pad),calc((var(--fm-vw,100vw) - var(--fm-max)) / 2 + var(--fm-pad)));scrollbar-width:none;list-style:none}
-    .fm-reel::-webkit-scrollbar{display:none}
-    .fm-reel:focus-visible{outline:3px solid var(--fm-blue);outline-offset:-3px}
-    .fm-card{flex:0 0 min(84vw,880px);scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:clamp(20px,3vw,36px);padding:clamp(32px,4.5vw,56px) clamp(20px,3vw,40px) 0;border-radius:var(--fm-r);background:var(--fm-tile);overflow:hidden;min-height:clamp(340px,38vw,520px)}
-    .fm-card p{margin:0;text-align:center;font-family:var(--font-head);font-weight:800;font-size:clamp(21px,1rem + 1vw,32px);line-height:1.2;color:var(--ink);max-width:18em}
-    .fm-card img{display:block;width:100%;height:auto;max-height:clamp(260px,32vw,440px);object-fit:contain;object-position:50% 100%;margin-top:auto}
-    .fm-card--tall img{width:auto;max-width:100%}
-    .fm-reel-bar{display:flex;justify-content:center;align-items:center;gap:.75rem;margin:clamp(20px,3vw,32px) 0 0;padding:0 var(--fm-pad)}
-    .fm-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem;padding:.3rem;border-radius:999px;background:var(--fm-tile)}
-    .fm-tabs button,.fm-arrow{appearance:none;-webkit-appearance:none;border:0;font:inherit;cursor:pointer}
-    .fm-tabs button{padding:.45rem .9rem;border-radius:999px;background:none;color:var(--muted);font-size:.9rem;font-weight:650}
-    .fm-tabs button[aria-current="true"]{background:var(--ink);color:var(--bg)}
-    .fm-arrow{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--fm-tile);color:var(--ink)}
-    .fm-arrow:disabled{opacity:.4;cursor:default}
-    .fm-tabs button:focus-visible,.fm-arrow:focus-visible{outline:3px solid var(--fm-blue);outline-offset:2px}
-    @media(max-width:640px){.fm-tabs{display:none}.fm-card{min-height:0;padding-bottom:20px}.fm-card img{margin-top:0}}
-    /* Controls: the list beside the annotated screen */
-    .fm-split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(40px,6vw,72px)}
-    .fm-split img{display:block;width:100%;height:auto;border-radius:clamp(12px,1.4vw,18px);border:1px solid var(--border)}
-    .fm-list{list-style:none;margin:0;padding:0;display:grid;gap:1.3rem}
-    .fm-list li{font-size:clamp(16px,1rem + .15vw,18px);line-height:1.5;color:var(--sub)}
-    .fm-list b{display:block;font-size:clamp(18px,1rem + .4vw,22px);font-weight:800;font-family:var(--font-head);color:var(--ink);margin-bottom:.15rem}
-    .fm-list .pd{display:block}
-    @media(max-width:860px){.fm-split{grid-template-columns:1fr}.fm-split>figure,.fm-split>img{order:-1}}
-    /* Numbers beside the phones */
-    .fm-nums{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;margin-top:clamp(40px,6vw,72px)}
-    .fm-nums ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,48px) 1.5rem}
-    .fm-big2{font-family:var(--font-head);font-weight:800;font-size:clamp(48px,5.6vw,80px);line-height:1;letter-spacing:-.02em;margin:0;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-    .fm-big2 .fm-u{font-size:.42em;font-weight:700;letter-spacing:0;margin-left:.1em}
-    .fm-big2 .fm-pre{display:block;font-size:.26em;font-weight:700;letter-spacing:0;color:var(--muted);margin-bottom:.25em}
-    .fm-cap{margin:.55rem 0 0;font-size:clamp(15px,.95rem + .1vw,17px);line-height:1.45;color:var(--sub);max-width:15em}
-    .fm-nums figure{margin:0}
-    .fm-nums img{display:block;width:100%;height:auto;border-radius:var(--fm-r)}
-    .fm-nums figcaption{margin:.8rem 0 0;font-size:.95rem;color:var(--muted)}
-    @media(max-width:860px){.fm-nums{grid-template-columns:1fr}}
-    /* Five layers on black */
-    .fm-layers{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center;margin-top:clamp(40px,6vw,72px);text-align:left}
-    .fm-layers ol{list-style:none;margin:0;padding:0;counter-reset:ly}
-    .fm-layers li{counter-increment:ly;display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:.2rem 1rem;padding:1.1rem 0;border-top:1px solid var(--border)}
-    .fm-layers li:last-child{border-bottom:1px solid var(--border)}
-    .fm-layers li::before{content:counter(ly);grid-row:span 2;display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--fm-blue);color:#000;font-family:var(--font-head);font-weight:800}
-    .fm-layers b{font-family:var(--font-head);font-size:clamp(19px,1rem + .5vw,24px);font-weight:800;color:var(--ink)}
-    .fm-layers span.fm-ld{color:var(--sub);line-height:1.5}
-    .fm-layers img{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;border-radius:var(--fm-r)}
-    @media(max-width:860px){.fm-layers{grid-template-columns:1fr}}
-    .fm-narrow{max-width:620px}
-    /* Compare card */
-    .fm-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin:clamp(40px,6vw,72px) auto 0;padding:clamp(28px,4vw,56px);border-radius:var(--fm-r);background:var(--fm-tile);max-width:1000px;text-align:center}
-    .fm-cmp figure{margin:0}
-    .fm-cmp img{display:block;width:100%;height:auto;aspect-ratio:1200/736;object-fit:cover;object-position:50% 0;border-radius:12px;border:1px solid var(--border)}
-    .fm-cmp h3{font-family:var(--font-head);font-weight:800;font-size:clamp(24px,1rem + 1vw,34px);margin:1.4rem 0 .5rem;color:var(--ink)}
-    .fm-cmp figcaption p{margin:0 auto;max-width:24em;color:var(--sub);line-height:1.5}
-    @media(max-width:700px){.fm-cmp{grid-template-columns:1fr}}
     /* Spec table */
     .fm-table{width:100%;border-collapse:collapse;margin-top:clamp(28px,4vw,48px);font-size:clamp(16px,1rem + .1vw,18px);line-height:1.5;text-align:left}
     .fm-table tbody th[colspan]{padding:2.2rem 0 .7rem;font-family:var(--font-head);font-size:clamp(22px,1rem + .8vw,30px);font-weight:800;color:var(--ink);border-bottom:1px solid var(--ink)}
@@ -151,13 +78,6 @@
     .fm-table td{padding:.9rem 0;vertical-align:top;color:var(--sub);border-bottom:1px solid var(--border);overflow-wrap:anywhere}
     .fm-table td a{color:var(--fm-blue);font-weight:650;margin-right:1.2rem;white-space:nowrap}
     @media(max-width:640px){.fm-table,.fm-table tbody,.fm-table tr{display:block}.fm-table tbody th[colspan]{display:block}.fm-table th[scope="row"],.fm-table td{display:block;width:auto;padding:0;border:0}.fm-table th[scope="row"]{padding-top:.9rem}.fm-table td{padding:.15rem 0 .9rem;border-bottom:1px solid var(--border)}}
-    /* Lessons tiles */
-    .fm-tiles{list-style:none;margin:clamp(32px,5vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
-    .fm-tiles li{padding:clamp(24px,3vw,36px);border-radius:var(--fm-r);background:var(--fm-tile)}
-    .fm-tiles svg{display:block;width:34px;height:34px;color:var(--c)}
-    .fm-tiles b{display:block;margin:1.1rem 0 .5rem;font-family:var(--font-head);font-size:clamp(20px,1rem + .6vw,26px);line-height:1.2;font-weight:800;color:var(--c)}
-    .fm-tiles span.fm-tt{color:var(--sub);line-height:1.5}
-    @media(max-width:860px){.fm-tiles{grid-template-columns:1fr}}
     /* Questions */
     .fm-faq{padding-top:0}
     .fm-faq-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:clamp(20px,3vw,32px)}
@@ -206,7 +126,7 @@
       .fm-js .fm-hero-pic.is-in img{transform:none}
       */
     }
-    @media print{.fm-nav,.fm-reel-bar{display:none}.fm-fold-body{display:block!important}.fm-rv{opacity:1!important;transform:none!important}.fm-reel{flex-wrap:wrap}}
+    @media print{.fm-nav{display:none}.fm-fold-body{display:block!important}.fm-rv{opacity:1!important;transform:none!important}}
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "FluxMap", "description": "FluxMap is a live news heatmap: three news APIs, four linked views and a five-layer fallback that keeps the map working when a source fails.", "url": "https://antirender.github.io/work/fluxmap.html", "author": {"@type": "Person", "name": "Yiyang Zhang", "url": "https://antirender.github.io/"}, "image": "https://antirender.github.io/work/fluxmap/og.jpg"}</script>
   <link rel="stylesheet" href="../assets/immersive.css">
@@ -251,9 +171,7 @@
     <div class="fm q-count" data-version="latest">
       <nav class="fm-nav imm-nav" aria-label="FluxMap">
         <div class="fm-nav-in imm-in">
-          <!-- <a class="fm-nav-name" href="#fm-overview">FluxMap</a> -->
           <ul class="fm-nav-links imm-links" id="fmNavLinks"><li><a href="#fm-overview"><span data-lang="en">Overview</span><span data-lang="zh">概览</span><span data-lang="tw">概覽</span><span data-lang="ja">概要</span><span data-lang="fr">Aperçu</span><span data-lang="de">Überblick</span></a></li><li><a href="#fm-how"><span data-lang="en">Places</span><span data-lang="zh">地点</span><span data-lang="tw">地點</span><span data-lang="ja">場所</span><span data-lang="fr">Lieux</span><span data-lang="de">Orte</span></a></li><li><a href="#fm-screens"><span data-lang="en">Screens</span><span data-lang="zh">画面</span><span data-lang="tw">畫面</span><span data-lang="ja">画面</span><span data-lang="fr">Écrans</span><span data-lang="de">Bildschirme</span></a></li><li><a href="#fm-specs"><span data-lang="en">Specs</span><span data-lang="zh">规格</span><span data-lang="tw">規格</span><span data-lang="ja">スペック</span><span data-lang="fr">Caractéristiques</span><span data-lang="de">Technische Daten</span></a></li><li><a href="#fm-process"><span data-lang="en">Process</span><span data-lang="zh">过程</span><span data-lang="tw">過程</span><span data-lang="ja">プロセス</span><span data-lang="fr">Démarche</span><span data-lang="de">Prozess</span></a></li></ul>
-          <!-- <a class="fm-btn" href="https://fluxmap.vercel.app/explore" target="_blank" rel="noopener"><span data-lang="en">Open the live app ↗</span><span data-lang="zh">打开在线版 ↗</span><span data-lang="tw">開啟線上版 ↗</span><span data-lang="ja">ライブ版を開く ↗</span><span data-lang="fr">Ouvrir l’application ↗</span><span data-lang="de">Live-App öffnen ↗</span></a> -->
           <button type="button" class="fm-nav-menu imm-menu" aria-expanded="false" aria-controls="fmNavLinks"><span data-lang="en">Menu</span><span data-lang="zh">菜单</span><span data-lang="tw">選單</span><span data-lang="ja">メニュー</span><span data-lang="fr">Menu</span><span data-lang="de">Menü</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </nav>
@@ -269,22 +187,11 @@
           <p class="wd-note"><span data-lang="en">The order and the waiting limits come from the app’s own code. NewsData.io’s dots are its answer on 22 December 2026 and the demo dots are the app’s own set; the dots for The Guardian and GDELT are examples.</span><span data-lang="zh">顺序和等待上限取自应用源码。NewsData.io 的点来自它 2026 年 12 月 22 日的真实回答，演示数据的点是应用自带的；The Guardian 和 GDELT 的点是举例。</span><span data-lang="tw">順序和等待上限取自應用原始碼。NewsData.io 的點來自它 2026 年 12 月 22 日的真實回答，示範資料的點是應用自帶的；The Guardian 和 GDELT 的點是舉例。</span><span data-lang="ja">順番と待ち時間の上限は、アプリのコードのとおりです。NewsData.io の点は 2026 年 12 月 22 日の実際の回答、デモデータの点はアプリに入っているもの、The Guardian と GDELT の点は例です。</span><span data-lang="fr">L’ordre et les délais viennent du code de l’appli. Les points de NewsData.io sont sa réponse du 22 décembre 2026, ceux de la démo sont dans l’appli ; ceux du Guardian et de GDELT sont des exemples.</span><span data-lang="de">Reihenfolge und Wartezeiten stammen aus dem Code der App. Die Punkte von NewsData.io sind die Antwort vom 22. Dezember 2026, die Demopunkte liegen in der App; die Punkte für The Guardian und GDELT sind Beispiele.</span></p>
         </div>
       </section>
-      <!-- Until December 2026 the first screen was a centred slogan, two buttons and a picture of three devices:
-<section class="project-hero fm-hero" id="fm-overview" aria-labelledby="fmTitle">
-        <div class="fm-in">
-          <h1 id="fmTitle">FluxMap</h1>
-          <p class="fm-big"><span data-lang="en">See where the news is.</span><span data-lang="zh">新闻在哪里，一眼看见。</span><span data-lang="tw">新聞在哪裡，一眼看見。</span><span data-lang="ja">ニュースの場所が、ひと目で。</span><span data-lang="fr">Voir où se passe l’actualité.</span><span data-lang="de">Sehen, wo die Nachrichten sind.</span></p>
-          <p class="fm-tag"><span data-lang="en">A real-time news radar that never goes blank</span><span data-lang="zh">永不空白的实时新闻雷达</span><span data-lang="tw">永不空白的即時新聞雷達</span><span data-lang="ja">決して空にならない、リアルタイムのニュースレーダー</span><span data-lang="fr">Un radar d’actualité en temps réel qui ne reste jamais vide</span><span data-lang="de">Ein Echtzeit-Nachrichtenradar, das nie leer bleibt</span></p>
-          <div class="fm-acts"><a class="fm-btn" href="https://fluxmap.vercel.app/explore" target="_blank" rel="noopener"><span data-lang="en">Open the live app ↗</span><span data-lang="zh">打开在线版 ↗</span><span data-lang="tw">開啟線上版 ↗</span><span data-lang="ja">ライブ版を開く ↗</span><span data-lang="fr">Ouvrir l’application ↗</span><span data-lang="de">Live-App öffnen ↗</span></a><a class="fm-a" href="https://fluxmap.vercel.app/" target="_blank" rel="noopener"><span data-lang="en">Story mode ↗</span><span data-lang="zh">故事模式 ↗</span><span data-lang="tw">故事模式 ↗</span><span data-lang="ja">ストーリーモード ↗</span><span data-lang="fr">Mode récit ↗</span><span data-lang="de">Story-Modus ↗</span></a></div>
-        </div>
-        <div class="fm-hero-pic"><img src="fluxmap/product/devices-1181.webp" srcset="fluxmap/product/devices-800.webp 800w, fluxmap/product/devices-1181.webp 1181w" sizes="(max-width: 1180px) 100vw, 1080px" width="1181" height="843" fetchpriority="high" decoding="async" alt="FluxMap on a laptop, a tablet and a phone: the Explore dashboard, a Story step and the welcome screen" data-alt-zh="FluxMap 在笔记本、平板和手机上：Explore 仪表盘、一个 Story 步骤和欢迎页" data-alt-tw="FluxMap 在筆電、平板和手機上：Explore 儀表板、一個 Story 步驟和歡迎頁" data-alt-ja="ノート PC、タブレット、スマホの FluxMap：Explore のダッシュボード、Story の 1 ステップ、ようこそ画面" data-alt-fr="FluxMap sur un portable, une tablette et un téléphone : le tableau de bord Explore, une étape de Story et l’écran d’accueil" data-alt-de="FluxMap auf Laptop, Tablet und Handy: das Explore Dashboard, ein Story Schritt und der Willkommensbildschirm"></div>
-      </section>
-      -->
       <div class="fm-white fm-intro">
         <div class="fm-in">
           <p class="cs-take"><span class="cs-take-l"><span data-lang="en">What testing broke</span><span data-lang="zh">测试暴露的问题</span><span data-lang="tw">測試暴露的問題</span><span data-lang="ja">テストで壊れたもの</span><span data-lang="fr">Ce que les tests ont cassé</span><span data-lang="de">Was der Test aufdeckte</span></span>
                 <span class="cs-take-t"><span data-lang="en">In testing, one news source fed error text straight into the map. Now <mark>each of five layers takes over when the one above fails</mark>, so the map keeps running even with every live source down.</span><span data-lang="zh">测试时，一个新闻源<wbr>把报错文字<wbr>直接<wbr>送进了<wbr>地图。现在<mark><wbr>五层依次<wbr>接替，上一层失效<wbr>就由下一层顶上</mark>，就算<wbr>所有实时数据源<wbr>都断了，地图<wbr>照样能<wbr>用。</span><span data-lang="tw">測試時，一個新聞<wbr>來源<wbr>把錯誤<wbr>文字<wbr>直接送進了地圖。現在<mark><wbr>五層依序<wbr>接替，上一層失效<wbr>就由下一層頂上</mark>，就算<wbr>所有<wbr>即時<wbr>資料<wbr>來源<wbr>都斷了，地圖<wbr>照樣能<wbr>用。</span><span data-lang="ja">テストでは、ある<wbr>ニュースソースが<wbr>エラーの<wbr>文字列をそのまま<wbr>地図に<wbr>流し<wbr>込みました。いまは<mark>5&nbsp;つの<wbr>層が<wbr>上から<wbr>順に<wbr>引き継ぎ</mark>、ライブの<wbr>ソースがすべて<wbr>止まっても<wbr>地図は<wbr>動き<wbr>続けます。</span><span data-lang="fr">En test, une source d’actualités envoyait du texte d’erreur directement sur la carte. Désormais, <mark>cinq couches prennent le relais l’une après l’autre</mark>, et la carte tourne même quand toutes les sources en direct tombent.</span><span data-lang="de">Im Test schickte eine Nachrichtenquelle Fehlertext direkt in die Karte. Jetzt <mark>übernimmt jede von fünf Ebenen, wenn die darüber ausfällt</mark>, und die Karte funktioniert auch, wenn alle Livequellen ausfallen.</span></span>
-                <a class="cs-take-a" href="#fm-gdelt"><span data-lang="en">See how it was fixed ↓</span><span data-lang="zh">看看是怎么修好的 ↓</span><span data-lang="tw">看看是怎麼修好的 ↓</span><span data-lang="ja">どう直したかを見る ↓</span><span data-lang="fr">Voir comment c’est réglé ↓</span><span data-lang="de">So wurde es behoben ↓</span></a><!-- <a class="cs-take-a" href="#fm-layers"><span data-lang="en">See the five layers ↓</span><span data-lang="zh">看这五层 ↓</span><span data-lang="tw">看這五層 ↓</span><span data-lang="ja">5 つの層を見る ↓</span><span data-lang="fr">Voir les cinq couches ↓</span><span data-lang="de">Die fünf Ebenen ansehen ↓</span></a> --></p>
+                <a class="cs-take-a" href="#fm-gdelt"><span data-lang="en">See how it was fixed ↓</span><span data-lang="zh">看看是怎么修好的 ↓</span><span data-lang="tw">看看是怎麼修好的 ↓</span><span data-lang="ja">どう直したかを見る ↓</span><span data-lang="fr">Voir comment c’est réglé ↓</span><span data-lang="de">So wurde es behoben ↓</span></a></p>
           <div>
             <div class="ver-toggle" role="group" aria-label="Page version"><button type="button" data-v="latest" aria-pressed="true"><span data-lang="en">Latest version</span><span data-lang="zh">最新版</span><span data-lang="tw">最新版</span><span data-lang="ja">最新版</span><span data-lang="fr">Version actuelle</span><span data-lang="de">Neue Fassung</span></button><button type="button" data-v="previous" aria-pressed="false"><span data-lang="en">Previous version</span><span data-lang="zh">上一版</span><span data-lang="tw">上一版</span><span data-lang="ja">前の版</span><span data-lang="fr">Version précédente</span><span data-lang="de">Vorherige Fassung</span></button></div>
             <p class="cs-read"><span data-lang="en">About 16 min read</span><span data-lang="zh">约 16 分钟读完</span><span data-lang="tw">約 16 分鐘讀完</span><span data-lang="ja">約 16 分で読めます</span><span data-lang="fr">Environ 16 min de lecture</span><span data-lang="de">Etwa 16 Min. Lesezeit</span></p>
@@ -308,104 +215,6 @@
           </div>
         </div>
       </section>
-      <!-- Until December 2026: the highlights reel, linked views, controls, six numbers, the five layers, the refresh cycle and live beside demo. The process groups below still hold the controls, the layers, the refresh cycle and every state:
-<section class="fm-grey fm-hl" id="fm-highlights" aria-labelledby="fmHl">
-        <div class="fm-in fm-hl-head fm-rv"><h2 class="fm-t2" id="fmHl"><span data-lang="en">Get the highlights.</span><span data-lang="zh">先看亮点。</span><span data-lang="tw">先看亮點。</span><span data-lang="ja">まずはハイライト。</span><span data-lang="fr">L’essentiel.</span><span data-lang="de">Das Wichtigste.</span></h2></div>
-        <ul class="fm-reel" tabindex="0" role="region" aria-label="Highlights, scroll sideways">
-            <li class="fm-card" id="fmH1"><p><span data-lang="en">Four linked views on one screen.</span><span data-lang="zh">一屏之内，四个视图联动。</span><span data-lang="tw">一個畫面，四個視圖連動。</span><span data-lang="ja">1 画面で、4 つのビューが連動。</span><span data-lang="fr">Quatre vues liées sur un seul écran.</span><span data-lang="de">Vier verknüpfte Ansichten auf einem Bildschirm.</span></p><img src="fluxmap/hero.webp" srcset="fluxmap/hero-800w.webp 800w, fluxmap/hero-1200w.webp 1200w, fluxmap/hero.webp 1600w" sizes="(max-width: 900px) 84vw, 820px" width="1600" height="542" loading="lazy" decoding="async" alt="FluxMap’s Explore dashboard: a news heatmap over a world map, with the volume trend and top locations beside it" data-alt-zh="FluxMap 的 Explore 仪表盘：世界地图上的新闻热力图，旁边是声量趋势和热门地点" data-alt-tw="FluxMap 的 Explore 儀表板：世界地圖上的新聞熱力圖，旁邊是聲量趨勢和熱門地點" data-alt-ja="FluxMap の Explore ダッシュボード：世界地図上のニュースのヒートマップと、その横のボリュームトレンドと上位の地点" data-alt-fr="Le tableau de bord Explore de FluxMap : une carte de chaleur de l’actualité sur une carte du monde, avec la tendance de volume et les lieux principaux à côté" data-alt-de="Das Explore-Dashboard von FluxMap: eine Nachrichten-Heatmap auf einer Weltkarte, daneben der Volumentrend und die wichtigsten Orte"></li>
-            <li class="fm-card" id="fmH2"><p><span data-lang="en">Eight topics. Five time windows.</span><span data-lang="zh">八个主题，五种时间窗口。</span><span data-lang="tw">八個主題，五種時間視窗。</span><span data-lang="ja">8 つのトピック、5 つの時間幅。</span><span data-lang="fr">Huit thèmes. Cinq fenêtres de temps.</span><span data-lang="de">Acht Themen. Fünf Zeitfenster.</span></p><img src="fluxmap/controls.webp" srcset="fluxmap/controls-800w.webp 800w, fluxmap/controls-1200w.webp 1200w, fluxmap/controls.webp 1600w" sizes="(max-width: 900px) 84vw, 820px" width="1600" height="673" loading="lazy" decoding="async" alt="Annotated Explore screen: topic channels, time windows, keyword search, source pin, layer controls and the click-through to evidence" data-alt-zh="带标注的 Explore 界面：主题频道、时间窗口、关键词搜索、数据源锁定、图层控制，以及点击查看证据" data-alt-tw="附標註的 Explore 介面：主題頻道、時間窗口、關鍵字搜尋、資料來源鎖定、圖層控制，以及點擊查看證據" data-alt-ja="注釈付きの Explore 画面：トピックチャンネル、時間幅、キーワード検索、ソースのピン留め、レイヤー設定、エビデンスへのクリック" data-alt-fr="Écran Explore annoté : canaux thématiques, fenêtres temporelles, recherche par mot-clé, source épinglée, réglages des calques et accès aux articles sources" data-alt-de="Annotierter Explore-Bildschirm: Themenkanäle, Zeitfenster, Stichwortsuche, angeheftete Quelle, Ebenen-Einstellungen und der Klick zu den Belegen"></li>
-            <li class="fm-card" id="fmH3"><p><span data-lang="en">A seven step story teaches the map.</span><span data-lang="zh">七步故事，教会怎么读图。</span><span data-lang="tw">七步故事，教會怎麼讀圖。</span><span data-lang="ja">7 ステップの物語で、地図の読み方を。</span><span data-lang="fr">Un récit en sept étapes apprend à lire la carte.</span><span data-lang="de">Eine Geschichte in sieben Schritten erklärt die Karte.</span></p><img src="fluxmap/day.webp" srcset="fluxmap/day-800w.webp 800w, fluxmap/day-1200w.webp 1200w, fluxmap/day.webp 1600w" sizes="(max-width: 900px) 84vw, 820px" width="1600" height="974" loading="lazy" decoding="async" alt="Day theme: a laptop showing the Story page beside a grid of Story and Explore screens" data-alt-zh="日间主题：笔记本电脑上的 Story 页，旁边是一组 Story 与 Explore 界面" data-alt-tw="日間主題：筆電上的 Story 頁，旁邊是一組 Story 與 Explore 介面" data-alt-ja="昼のテーマ：Story ページを映すノート PC と、Story と Explore の画面の一覧" data-alt-fr="Thème clair : un ordinateur portable affichant la page Story, à côté d’une grille d’écrans Story et Explore" data-alt-de="Helles Design: ein Laptop mit der Story-Seite neben einem Raster aus Story- und Explore-Bildschirmen"></li>
-            <li class="fm-card fm-card--tall" id="fmH4"><p><span data-lang="en">Five layers, so the map never goes blank.</span><span data-lang="zh">五层后备，地图永远有内容。</span><span data-lang="tw">五層備援，地圖永遠有內容。</span><span data-lang="ja">5 層の予備で、地図はいつも空になりません。</span><span data-lang="fr">Cinq couches, et la carte reste pleine.</span><span data-lang="de">Fünf Ebenen, und die Karte bleibt gefüllt.</span></p><img src="fluxmap/chain.webp" sizes="(max-width: 900px) 84vw, 820px" width="1000" height="1300" loading="lazy" decoding="async" alt="Five-layer fallback chain: NewsData.io, The Guardian, GDELT, localStorage cache and demo data, with the trigger for each hand-off" data-alt-zh="五层回退链：NewsData.io、The Guardian、GDELT、localStorage 缓存和演示数据，以及每一层的接手条件" data-alt-tw="五層備援鏈：NewsData.io、The Guardian、GDELT、localStorage 快取和示範資料，以及每一層的接手條件" data-alt-ja="5 層のフォールバックチェーン：NewsData.io、The Guardian、GDELT、localStorage のキャッシュ、デモデータと、それぞれの引き継ぎ条件" data-alt-fr="Chaîne de repli à cinq niveaux : NewsData.io, The Guardian, GDELT, cache localStorage et données de démonstration, avec le déclencheur de chaque relais" data-alt-de="Fünfstufige Fallback-Kette: NewsData.io, The Guardian, GDELT, localStorage-Cache und Demodaten, jeweils mit dem Auslöser der Übergabe"></li>
-            <li class="fm-card" id="fmH5"><p><span data-lang="en">A dark basemap for late reading.</span><span data-lang="zh">深色底图，适合夜里看。</span><span data-lang="tw">深色底圖，適合夜裡看。</span><span data-lang="ja">夜に読みやすい、ダークな地図。</span><span data-lang="fr">Un fond sombre pour lire tard le soir.</span><span data-lang="de">Eine dunkle Karte für spätes Lesen.</span></p><img src="fluxmap/night.webp" srcset="fluxmap/night-800w.webp 800w, fluxmap/night-1200w.webp 1200w, fluxmap/night.webp 1600w" sizes="(max-width: 900px) 84vw, 820px" width="1600" height="974" loading="lazy" decoding="async" alt="Night theme: the same Story and Explore screens on the dark basemap" data-alt-zh="夜间主题：深色底图上的同一组 Story 与 Explore 界面" data-alt-tw="夜間主題：深色底圖上的同一組 Story 與 Explore 介面" data-alt-ja="夜のテーマ：ダークなベースマップ上の同じ Story と Explore の画面" data-alt-fr="Thème sombre : les mêmes écrans Story et Explore sur le fond de carte sombre" data-alt-de="Dunkles Design: dieselben Story- und Explore-Bildschirme auf der dunklen Basiskarte"></li>
-        </ul>
-        <div class="fm-reel-bar">
-          <button type="button" class="fm-arrow" data-dir="-1"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fm-sr"><span data-lang="en">Previous highlight</span><span data-lang="zh">上一个亮点</span><span data-lang="tw">上一個亮點</span><span data-lang="ja">前のハイライト</span><span data-lang="fr">Point fort précédent</span><span data-lang="de">Vorheriges Highlight</span></span></button>
-          <div class="fm-tabs"><button type="button" aria-controls="fmH1"><span data-lang="en">Views</span><span data-lang="zh">视图</span><span data-lang="tw">視圖</span><span data-lang="ja">ビュー</span><span data-lang="fr">Vues</span><span data-lang="de">Ansichten</span></button><button type="button" aria-controls="fmH2"><span data-lang="en">Topics</span><span data-lang="zh">主题</span><span data-lang="tw">主題</span><span data-lang="ja">トピック</span><span data-lang="fr">Thèmes</span><span data-lang="de">Themen</span></button><button type="button" aria-controls="fmH3"><span data-lang="en">Story</span><span data-lang="zh">故事</span><span data-lang="tw">故事</span><span data-lang="ja">ストーリー</span><span data-lang="fr">Récit</span><span data-lang="de">Story</span></button><button type="button" aria-controls="fmH4"><span data-lang="en">Fallback</span><span data-lang="zh">后备</span><span data-lang="tw">備援</span><span data-lang="ja">予備</span><span data-lang="fr">Secours</span><span data-lang="de">Ausfall</span></button><button type="button" aria-controls="fmH5"><span data-lang="en">Night</span><span data-lang="zh">夜间</span><span data-lang="tw">夜間</span><span data-lang="ja">ナイト</span><span data-lang="fr">Nuit</span><span data-lang="de">Nacht</span></button></div>
-          <button type="button" class="fm-arrow" data-dir="1"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="fm-sr"><span data-lang="en">Next highlight</span><span data-lang="zh">下一个亮点</span><span data-lang="tw">下一個亮點</span><span data-lang="ja">次のハイライト</span><span data-lang="fr">Point fort suivant</span><span data-lang="de">Nächstes Highlight</span></span></button>
-        </div>
-      </section>
-      <section class="fm-white fm-sec" aria-labelledby="fmLv">
-        <div class="fm-in fm-c fm-rv">
-          <p class="fm-k"><span data-lang="en">Linked views</span><span data-lang="zh">联动视图</span><span data-lang="tw">連動視圖</span><span data-lang="ja">連動ビュー</span><span data-lang="fr">Vues liées</span><span data-lang="de">Verknüpfte Ansichten</span></p>
-          <h2 class="fm-t" id="fmLv"><span data-lang="en">One map. Four views. One story.</span><span data-lang="zh">一张地图，四个视图，同一个故事。</span><span data-lang="tw">一張地圖，四個視圖，同一個故事。</span><span data-lang="ja">1 枚の地図、4 つのビュー、1 つの物語。</span><span data-lang="fr">Une carte. Quatre vues. Une seule histoire.</span><span data-lang="de">Eine Karte. Vier Ansichten. Eine Geschichte.</span></h2>
-          <p class="fm-p"><span data-lang="en">The heatmap, the volume trend, the top locations and the articles all read from one store. Change a topic or a time window and <b>all four update together</b>, so the map, the chart and the evidence always agree.</span><span data-lang="zh">热力图、声量趋势、热门地点和文章列表都读取同一个状态仓库。换一个主题或时间窗口，<b>四个视图一起更新</b>，地图、图表和证据始终一致。</span><span data-lang="tw">熱力圖、聲量趨勢、熱門地點和文章列表都讀取同一個狀態倉庫。換一個主題或時間視窗，<b>四個視圖一起更新</b>，地圖、圖表和證據始終一致。</span><span data-lang="ja">ヒートマップ、件数の推移、上位の地点、記事リストは、すべて 1 つのストアから読み込みます。トピックや時間幅を変えると<b>4 つが一緒に更新され</b>、地図とグラフと根拠がいつも一致します。</span><span data-lang="fr">La carte de chaleur, la tendance, le classement des lieux et les articles lisent tous le même store. Changez de thème ou de fenêtre de temps et <b>les quatre se mettent à jour ensemble</b> : carte, courbe et sources disent toujours la même chose.</span><span data-lang="de">Heatmap, Trend, Rangliste der Orte und Artikel lesen alle aus demselben Store. Wer Thema oder Zeitfenster wechselt, sieht <b>alle vier zugleich aktualisiert</b>, damit Karte, Diagramm und Belege immer übereinstimmen.</span></p>
-        </div>
-        <div class="fm-pic fm-rv"><img src="fluxmap/card-1600.webp" srcset="fluxmap/card-800.webp 800w, fluxmap/card-1600.webp 1600w" sizes="(max-width: 1180px) 100vw, 1080px" width="1600" height="1000" loading="lazy" decoding="async" alt="Two Explore screens side by side: the All News heatmap and the Protest channel with its trend and articles" data-alt-zh="两个并排的 Explore 画面：All News 热力图和 Protest 频道的趋势与文章" data-alt-tw="兩個並排的 Explore 畫面：All News 熱力圖和 Protest 頻道的趨勢與文章" data-alt-ja="並んだ 2 つの Explore 画面：All News のヒートマップと、Protest チャンネルの推移と記事" data-alt-fr="Deux écrans Explore côte à côte : la carte de chaleur All News et le canal Protest avec sa tendance et ses articles" data-alt-de="Zwei Explore Ansichten nebeneinander: die All News Heatmap und der Kanal Protest mit Trend und Artikeln"></div>
-      </section>
-      <section class="fm-white fm-sec fm-sec--tight" aria-labelledby="fmCt">
-        <div class="fm-in">
-          <div class="fm-c fm-rv">
-            <p class="fm-k"><span data-lang="en">Controls</span><span data-lang="zh">控制</span><span data-lang="tw">控制</span><span data-lang="ja">操作</span><span data-lang="fr">Commandes</span><span data-lang="de">Steuerung</span></p>
-            <h2 class="fm-t" id="fmCt"><span data-lang="en">Every control writes to the same map.</span><span data-lang="zh">每个控件，都改写同一张地图。</span><span data-lang="tw">每個控制項，都改寫同一張地圖。</span><span data-lang="ja">どの操作も、同じ地図を書き換える。</span><span data-lang="fr">Chaque commande agit sur la même carte.</span><span data-lang="de">Jede Steuerung wirkt auf dieselbe Karte.</span></h2>
-          </div>
-          <div class="fm-split fm-rv">
-            <ul class="fm-list">
-              <li><b><span data-lang="en">Topic channels</span><span data-lang="zh">主题频道</span><span data-lang="tw">主題頻道</span><span data-lang="ja">トピックチャンネル</span><span data-lang="fr">Canaux thématiques</span><span data-lang="de">Themenkanäle</span></b><span class="pd"><span data-lang="en">All News plus Protest, Wildfire, Earthquake, Flood, Cyber, Health, Economy and Elections, each a Boolean query such as “protest OR demonstration OR riot”.</span><span data-lang="zh">All News，加上 Protest、Wildfire、Earthquake、Flood、Cyber、Health、Economy 和 Elections，每个都是一条布尔查询，例如“protest OR demonstration OR riot”。</span><span data-lang="tw">All News，加上 Protest、Wildfire、Earthquake、Flood、Cyber、Health、Economy 和 Elections，每個都是一條布林查詢，例如「protest OR demonstration OR riot」。</span><span data-lang="ja">All News と、Protest、Wildfire、Earthquake、Flood、Cyber、Health、Economy、Elections。どれも「protest OR demonstration OR riot」のようなブール検索。</span><span data-lang="fr">All News et Protest, Wildfire, Earthquake, Flood, Cyber, Health, Economy et Elections, chacun une requête booléenne comme « protest OR demonstration OR riot ».</span><span data-lang="de">All News plus Protest, Wildfire, Earthquake, Flood, Cyber, Health, Economy und Elections, jeweils eine boolesche Abfrage wie „protest OR demonstration OR riot“.</span></span></li>
-              <li><b><span data-lang="en">Time windows</span><span data-lang="zh">时间窗口</span><span data-lang="tw">時間視窗</span><span data-lang="ja">時間幅</span><span data-lang="fr">Fenêtres de temps</span><span data-lang="de">Zeitfenster</span></b><span class="pd"><span data-lang="en">15 minutes, 1 hour, 6 hours, 24 hours or 7 days; short windows catch breaking events, long ones show lasting attention.</span><span data-lang="zh">15 分钟、1 小时、6 小时、24 小时或 7 天；短窗口抓住突发事件，长窗口显示持续的关注。</span><span data-lang="tw">15 分鐘、1 小時、6 小時、24 小時或 7 天；短視窗抓住突發事件，長視窗顯示持續的關注。</span><span data-lang="ja">15 分、1 時間、6 時間、24 時間、7 日。短い幅は速報を、長い幅は続く注目を捉える。</span><span data-lang="fr">15 minutes, 1 heure, 6 heures, 24 heures ou 7 jours ; les courtes saisissent l’événement, les longues l’attention qui dure.</span><span data-lang="de">15 Minuten, 1, 6 oder 24 Stunden oder 7 Tage; kurze Fenster fangen Eilmeldungen, lange zeigen anhaltende Aufmerksamkeit.</span></span></li>
-              <li><b><span data-lang="en">Keyword search</span><span data-lang="zh">关键词搜索</span><span data-lang="tw">關鍵字搜尋</span><span data-lang="ja">キーワード検索</span><span data-lang="fr">Recherche par mot-clé</span><span data-lang="de">Stichwortsuche</span></b><span class="pd"><span data-lang="en">Filters the current results in the browser, with no new API call.</span><span data-lang="zh">在浏览器里筛选当前结果，不会发出新的 API 请求。</span><span data-lang="tw">在瀏覽器裡篩選當前結果，不會發出新的 API 請求。</span><span data-lang="ja">今の結果をブラウザの中で絞り込み、新しい API リクエストは発生しない。</span><span data-lang="fr">Filtre les résultats affichés dans le navigateur, sans nouvel appel d’API.</span><span data-lang="de">Filtert die aktuellen Ergebnisse im Browser, ohne neuen API-Aufruf.</span></span></li>
-              <li><b><span data-lang="en">Layers and source</span><span data-lang="zh">图层与来源</span><span data-lang="tw">圖層與來源</span><span data-lang="ja">レイヤーとソース</span><span data-lang="fr">Calques et source</span><span data-lang="de">Ebenen und Quelle</span></b><span class="pd"><span data-lang="en">Show or hide heat and dots, tune radius and intensity, switch palette, or pin one source to skip the chain.</span><span data-lang="zh">显示或隐藏热度和点，调整半径和强度，切换配色，或者锁定某个来源跳过整条链。</span><span data-lang="tw">顯示或隱藏熱度和點，調整半徑和強度，切換配色，或者鎖定某個來源跳過整條鏈。</span><span data-lang="ja">熱と点の表示を切り替え、半径と強さを調整し、配色を替え、ソースを 1 つに固定してチェーンを飛ばす。</span><span data-lang="fr">Afficher ou masquer chaleur et points, régler rayon et intensité, changer de palette, ou épingler une source pour sauter la chaîne.</span><span data-lang="de">Hitze und Punkte ein- oder ausblenden, Radius und Intensität einstellen, Palette wechseln oder eine Quelle festlegen und die Kette überspringen.</span></span></li>
-              <li><b><span data-lang="en">Evidence</span><span data-lang="zh">证据</span><span data-lang="tw">證據</span><span data-lang="ja">根拠</span><span data-lang="fr">Sources</span><span data-lang="de">Belege</span></b><span class="pd"><span data-lang="en">Click a hotspot and the article list narrows to that place, with headline, source and link.</span><span data-lang="zh">点击一个热点，文章列表就缩小到这个地点，显示标题、来源和链接。</span><span data-lang="tw">點擊一個熱點，文章列表就縮小到這個地點，顯示標題、來源和連結。</span><span data-lang="ja">ホットスポットをクリックすると、記事のリストがその場所に絞られ、見出し、出典、リンクが出る。</span><span data-lang="fr">Un clic sur un point chaud réduit la liste d’articles à ce lieu, avec titre, source et lien.</span><span data-lang="de">Ein Klick auf einen Brennpunkt grenzt die Artikelliste auf diesen Ort ein, mit Schlagzeile, Quelle und Link.</span></span></li>
-            </ul>
-            <img src="fluxmap/controls.webp" srcset="fluxmap/controls-800w.webp 800w, fluxmap/controls-1200w.webp 1200w, fluxmap/controls.webp 1600w" sizes="(max-width: 860px) 100vw, 640px" width="1600" height="673" loading="lazy" decoding="async" alt="Annotated Explore screen: topic channels, time windows, keyword search, source pin, layer controls and the click-through to evidence" data-alt-zh="带标注的 Explore 界面：主题频道、时间窗口、关键词搜索、数据源锁定、图层控制，以及点击查看证据" data-alt-tw="附標註的 Explore 介面：主題頻道、時間窗口、關鍵字搜尋、資料來源鎖定、圖層控制，以及點擊查看證據" data-alt-ja="注釈付きの Explore 画面：トピックチャンネル、時間幅、キーワード検索、ソースのピン留め、レイヤー設定、エビデンスへのクリック" data-alt-fr="Écran Explore annoté : canaux thématiques, fenêtres temporelles, recherche par mot-clé, source épinglée, réglages des calques et accès aux articles sources" data-alt-de="Annotierter Explore-Bildschirm: Themenkanäle, Zeitfenster, Stichwortsuche, angeheftete Quelle, Ebenen-Einstellungen und der Klick zu den Belegen">
-          </div>
-        </div>
-      </section>
-      <section class="fm-grey fm-sec" aria-labelledby="fmNm">
-        <div class="fm-in">
-          <div class="fm-c fm-rv">
-            <p class="fm-k"><span data-lang="en">In numbers</span><span data-lang="zh">数字一览</span><span data-lang="tw">數字一覽</span><span data-lang="ja">数字で見る</span><span data-lang="fr">En chiffres</span><span data-lang="de">In Zahlen</span></p>
-            <h2 class="fm-t" id="fmNm"><span data-lang="en">Live, light and quick.</span><span data-lang="zh">实时，轻便，够快。</span><span data-lang="tw">即時，輕便，夠快。</span><span data-lang="ja">ライブで、軽くて、速い。</span><span data-lang="fr">En direct, léger et rapide.</span><span data-lang="de">Live, leicht und schnell.</span></h2>
-          </div>
-          <div class="fm-nums fm-rv">
-            <ul>
-              <li><p class="fm-big2"><span class="fm-n" data-to="3">3</span></p><p class="fm-cap"><span data-lang="en">news APIs feed the map</span><span data-lang="zh">个新闻 API 供给地图</span><span data-lang="tw">個新聞 API 供給地圖</span><span data-lang="ja">つのニュース API が地図を支える</span><span data-lang="fr">API d’actualité alimentent la carte</span><span data-lang="de">Nachrichten APIs speisen die Karte</span></p></li>
-              <li><p class="fm-big2"><span class="fm-n" data-to="5">5</span></p><p class="fm-cap"><span data-lang="en">fallback layers</span><span data-lang="zh">层后备</span><span data-lang="tw">層備援</span><span data-lang="ja">層の予備</span><span data-lang="fr">couches de secours</span><span data-lang="de">Ausfallebenen</span></p></li>
-              <li><p class="fm-big2"><span class="fm-n" data-to="60">60</span><span class="fm-u"><span data-lang="en">s</span><span data-lang="zh">秒</span><span data-lang="tw">秒</span><span data-lang="ja">秒</span><span data-lang="fr">s</span><span data-lang="de">s</span></span></p><p class="fm-cap"><span data-lang="en">between automatic refreshes</span><span data-lang="zh">自动刷新一次</span><span data-lang="tw">自動更新一次</span><span data-lang="ja">ごとに自動で更新</span><span data-lang="fr">entre deux mises à jour</span><span data-lang="de">zwischen zwei Aktualisierungen</span></p></li>
-              <li><p class="fm-big2"><span class="fm-n" data-to="30">30</span><span class="fm-u"><span data-lang="en">min</span><span data-lang="zh">分钟</span><span data-lang="tw">分鐘</span><span data-lang="ja">分</span><span data-lang="fr">min</span><span data-lang="de">Min.</span></span></p><p class="fm-cap"><span data-lang="en">of local cache per channel</span><span data-lang="zh">本地缓存，按频道保存</span><span data-lang="tw">本機快取，按頻道保存</span><span data-lang="ja">チャンネルごとのローカルキャッシュ</span><span data-lang="fr">de cache local par canal</span><span data-lang="de">lokaler Cache pro Kanal</span></p></li>
-              <li><p class="fm-big2"><span class="fm-pre"><span data-lang="en">about</span><span data-lang="zh">约</span><span data-lang="tw">約</span><span data-lang="ja">約</span><span data-lang="fr">environ</span><span data-lang="de">rund</span></span><span class="fm-n" data-to="150">150</span></p><p class="fm-cap"><span data-lang="en">places in the built in geocoder</span><span data-lang="zh">个地点，收在内置地理编码词典里</span><span data-lang="tw">個地點，收在內建地理編碼詞典裡</span><span data-lang="ja">の地点を内蔵ジオコーダーに収録</span><span data-lang="fr">lieux dans le géocodeur intégré</span><span data-lang="de">Orte im eingebauten Geocoder</span></p></li>
-              <li><p class="fm-big2"><span class="fm-n" data-to="11">11</span></p><p class="fm-cap"><span data-lang="en">commits from first deploy to V3</span><span data-lang="zh">次提交，从首次部署到 V3</span><span data-lang="tw">次提交，從首次部署到 V3</span><span data-lang="ja">回のコミットで、初回公開から V3 まで</span><span data-lang="fr">commits du premier déploiement à la V3</span><span data-lang="de">Commits vom ersten Deploy bis V3</span></p></li>
-            </ul>
-            <figure><img src="fluxmap/product/phones-757.webp" width="757" height="515" loading="lazy" decoding="async" alt="FluxMap on several phones: topic chips, time windows, heat clusters and the latest articles" data-alt-zh="多部手机上的 FluxMap：主题按钮、时间窗口、热点和最新文章" data-alt-tw="多支手機上的 FluxMap：主題按鈕、時間視窗、熱點和最新文章" data-alt-ja="数台のスマホに映る FluxMap：トピックのボタン、時間幅、ヒートの集まり、最新記事" data-alt-fr="FluxMap sur plusieurs téléphones : thèmes, fenêtres de temps, foyers et derniers articles" data-alt-de="FluxMap auf mehreren Handys: Themen, Zeitfenster, Brennpunkte und neueste Artikel"><figcaption><span data-lang="en">The same map on a phone, for a quick check between other things.</span><span data-lang="zh">同一张地图放在手机上，忙里偷闲也能看一眼。</span><span data-lang="tw">同一張地圖放在手機上，忙裡偷閒也能看一眼。</span><span data-lang="ja">同じ地図をスマホでも。合間にさっと確認できます。</span><span data-lang="fr">La même carte sur téléphone, pour un coup d’œil entre deux choses.</span><span data-lang="de">Dieselbe Karte auf dem Handy, für einen kurzen Blick zwischendurch.</span></figcaption></figure>
-          </div>
-        </div>
-      </section>
-      <section class="fm-black fm-sec" id="fm-layers" aria-labelledby="fmFl">
-        <div class="fm-in">
-          <div class="fm-c fm-rv">
-            <p class="fm-k"><span data-lang="en">Provider chain</span><span data-lang="zh">数据源链</span><span data-lang="tw">資料來源鏈</span><span data-lang="ja">プロバイダーチェーン</span><span data-lang="fr">Chaîne de sources</span><span data-lang="de">Anbieterkette</span></p>
-            <h2 class="fm-t" id="fmFl"><span data-lang="en">Five layers. Never a blank map.</span><span data-lang="zh">五层接力，地图永不空白。</span><span data-lang="tw">五層接力，地圖永不空白。</span><span data-lang="ja">5 層のリレーで、地図は空になりません。</span><span data-lang="fr">Cinq couches. Jamais de carte vide.</span><span data-lang="de">Fünf Ebenen. Nie eine leere Karte.</span></h2>
-            <p class="fm-p"><span data-lang="en">In testing, every source failed at least once. Now each layer takes over when the one above fails or returns too little, and a banner always says whether the data is live, cached or demo.</span><span data-lang="zh">测试时，每个数据源都至少失效过一次。现在上一层失效或结果太少，下一层就接手；横幅始终标明数据是实时、缓存还是演示。</span><span data-lang="tw">測試時，每個資料來源都至少失效過一次。現在上一層失效或結果太少，下一層就接手；橫幅始終標明資料是即時、快取還是示範。</span><span data-lang="ja">テストでは、どのソースも一度は止まりました。いまは上の層が失敗するか結果が少なすぎると、次の層が引き継ぎます。バナーは、データがライブかキャッシュかデモかを常に表示します。</span><span data-lang="fr">Pendant les tests, chaque source est tombée au moins une fois. Désormais chaque couche prend le relais quand celle du dessus échoue ou renvoie trop peu, et un bandeau indique toujours si les données sont en direct, en cache ou de démonstration.</span><span data-lang="de">Im Test fiel jede Quelle mindestens einmal aus. Jetzt übernimmt jede Ebene, wenn die darüber ausfällt oder zu wenig liefert, und ein Banner zeigt immer, ob die Daten live, aus dem Cache oder Demo sind.</span></p>
-          </div>
-          <div class="fm-layers fm-rv">
-            <ol>
-              <li><b><span data-lang="en">NewsData.io</span><span data-lang="zh">NewsData.io</span><span data-lang="tw">NewsData.io</span><span data-lang="ja">NewsData.io</span><span data-lang="fr">NewsData.io</span><span data-lang="de">NewsData.io</span></b><span class="fm-ld"><span data-lang="en">Breaking headlines, the first live source.</span><span data-lang="zh">突发标题，第一个实时来源。</span><span data-lang="tw">突發標題，第一個即時來源。</span><span data-lang="ja">速報の見出し。最初のライブソース。</span><span data-lang="fr">Les dernières nouvelles, première source en direct.</span><span data-lang="de">Eilmeldungen, die erste Live Quelle.</span></span></li>
-              <li><b><span data-lang="en">The Guardian</span><span data-lang="zh">The Guardian</span><span data-lang="tw">The Guardian</span><span data-lang="ja">The Guardian</span><span data-lang="fr">The Guardian</span><span data-lang="de">The Guardian</span></b><span class="fm-ld"><span data-lang="en">Quality reporting, the second live source.</span><span data-lang="zh">高质量报道，第二个实时来源。</span><span data-lang="tw">高品質報導，第二個即時來源。</span><span data-lang="ja">質の高い報道。2 番目のライブソース。</span><span data-lang="fr">Un journalisme de qualité, deuxième source en direct.</span><span data-lang="de">Qualitätsjournalismus, die zweite Live Quelle.</span></span></li>
-              <li><b><span data-lang="en">GDELT</span><span data-lang="zh">GDELT</span><span data-lang="tw">GDELT</span><span data-lang="ja">GDELT</span><span data-lang="fr">GDELT</span><span data-lang="de">GDELT</span></b><span class="fm-ld"><span data-lang="en">Geocoded media mentions, called when both fail.</span><span data-lang="zh">自带地理编码的媒体提及，前两层都失效时调用。</span><span data-lang="tw">自帶地理編碼的媒體提及，前兩層都失效時呼叫。</span><span data-lang="ja">ジオコード付きのメディア言及。上の 2 つが失敗したときに呼び出す。</span><span data-lang="fr">Des mentions déjà géocodées, appelées si les deux premières échouent.</span><span data-lang="de">Geokodierte Erwähnungen, wenn beide ausfallen.</span></span></li>
-              <li><b><span data-lang="en">Local cache</span><span data-lang="zh">本地缓存</span><span data-lang="tw">本機快取</span><span data-lang="ja">ローカルキャッシュ</span><span data-lang="fr">Cache local</span><span data-lang="de">Lokaler Cache</span></b><span class="fm-ld"><span data-lang="en">The last good result, kept for 30 minutes.</span><span data-lang="zh">最近一次成功的结果，保留 30 分钟。</span><span data-lang="tw">最近一次成功的結果，保留 30 分鐘。</span><span data-lang="ja">最後に成功した結果を 30 分間保持。</span><span data-lang="fr">Le dernier bon résultat, gardé 30 minutes.</span><span data-lang="de">Das letzte gute Ergebnis, 30 Minuten lang.</span></span></li>
-              <li><b><span data-lang="en">Demo data</span><span data-lang="zh">演示数据</span><span data-lang="tw">示範資料</span><span data-lang="ja">デモデータ</span><span data-lang="fr">Données de démo</span><span data-lang="de">Demodaten</span></b><span class="fm-ld"><span data-lang="en">Real articles bundled with the app, so it works offline.</span><span data-lang="zh">随应用打包的真实文章，离线也能用。</span><span data-lang="tw">隨應用程式打包的真實文章，離線也能用。</span><span data-lang="ja">アプリに同梱した実際の記事。オフラインでも動く。</span><span data-lang="fr">De vrais articles livrés avec l’application, pour fonctionner hors ligne.</span><span data-lang="de">Echte Artikel in der App, damit sie offline läuft.</span></span></li>
-            </ol>
-            <img src="fluxmap/chain.webp" width="1000" height="1300" loading="lazy" decoding="async" alt="Five layer fallback chain: NewsData.io, The Guardian, GDELT, localStorage cache and demo data, with the trigger for each hand off" data-alt-zh="五层后备链：NewsData.io、The Guardian、GDELT、localStorage 缓存和演示数据，以及每次交接的触发条件" data-alt-tw="五層備援鏈：NewsData.io、The Guardian、GDELT、localStorage 快取和示範資料，以及每次交接的觸發條件" data-alt-ja="5 層のフォールバック：NewsData.io、The Guardian、GDELT、localStorage キャッシュ、デモデータと、それぞれの引き継ぎ条件" data-alt-fr="Chaîne de secours à cinq couches : NewsData.io, The Guardian, GDELT, cache localStorage et données de démo, avec le déclencheur de chaque relais" data-alt-de="Fünfstufige Ausfallkette: NewsData.io, The Guardian, GDELT, localStorage Cache und Demodaten, mit dem Auslöser jeder Übergabe">
-          </div>
-        </div>
-      </section>
-      <section class="fm-white fm-sec" aria-labelledby="fmRf">
-        <div class="fm-in fm-c fm-rv">
-          <p class="fm-k"><span data-lang="en">Refresh cycle</span><span data-lang="zh">刷新循环</span><span data-lang="tw">更新循環</span><span data-lang="ja">更新サイクル</span><span data-lang="fr">Cycle de mise à jour</span><span data-lang="de">Aktualisierung</span></p>
-          <h2 class="fm-t" id="fmRf"><span data-lang="en">Fresh every minute. Easy on free APIs.</span><span data-lang="zh">每分钟都新，又不把免费 API 用光。</span><span data-lang="tw">每分鐘都新，又不把免費 API 用光。</span><span data-lang="ja">毎分新しく、無料 API にもやさしく。</span><span data-lang="fr">À jour chaque minute. Sans épuiser les API gratuites.</span><span data-lang="de">Jede Minute frisch. Schonend für Gratis APIs.</span></h2>
-          <p class="fm-p"><span data-lang="en">Every request goes through a serverless proxy, so keys never reach the browser. Answers are cached at the edge for five minutes and in the browser for thirty, so <b>most refreshes never reach the source</b>.</span><span data-lang="zh">每个请求都经过无服务器代理，密钥永远不会到达浏览器。结果在边缘缓存五分钟，在浏览器里缓存三十分钟，所以<b>大多数刷新都不会打到数据源</b>。</span><span data-lang="tw">每個請求都經過無伺服器代理，金鑰永遠不會到達瀏覽器。結果在邊緣快取五分鐘，在瀏覽器裡快取三十分鐘，所以<b>大多數更新都不會打到資料來源</b>。</span><span data-lang="ja">リクエストはすべてサーバーレスのプロキシを通るので、キーはブラウザに届きません。結果はエッジで 5 分、ブラウザで 30 分キャッシュされ、<b>ほとんどの更新は元のソースまで届きません</b>。</span><span data-lang="fr">Chaque requête passe par un proxy serverless, et les clés n’atteignent jamais le navigateur. Les réponses restent cinq minutes en cache en périphérie et trente dans le navigateur : <b>la plupart des mises à jour n’atteignent jamais la source</b>.</span><span data-lang="de">Jede Anfrage läuft über einen Serverless Proxy, die Schlüssel erreichen nie den Browser. Antworten liegen fünf Minuten im Edge Cache und dreißig im Browser, also <b>erreichen die meisten Aktualisierungen die Quelle nie</b>.</span></p>
-        </div>
-        <div class="fm-pic fm-narrow fm-rv"><img src="fluxmap/refresh.webp" width="1000" height="1038" loading="lazy" decoding="async" alt="Refresh cycle: auto refresh every 60 s, serverless proxy, edge cache, normalise and geocode, update the UI, localStorage" data-alt-zh="刷新循环：每 60 秒自动刷新、无服务器代理、边缘缓存、规范化与地理编码、更新界面、localStorage" data-alt-tw="更新循環：每 60 秒自動更新、無伺服器代理、邊緣快取、正規化與地理編碼、更新介面、localStorage" data-alt-ja="更新サイクル：60 秒ごとの自動更新、サーバーレスのプロキシ、エッジキャッシュ、正規化とジオコーディング、UI の更新、localStorage" data-alt-fr="Cycle de mise à jour : rafraîchissement toutes les 60 s, proxy serverless, cache en périphérie, normalisation et géocodage, mise à jour de l’interface, localStorage" data-alt-de="Aktualisierungszyklus: alle 60 s, Serverless Proxy, Edge Cache, Normalisieren und Geokodieren, UI Update, localStorage"></div>
-      </section>
-      <section class="fm-grey fm-sec" aria-labelledby="fmSt">
-        <div class="fm-in">
-          <h2 class="fm-t fm-c fm-rv" id="fmSt"><span data-lang="en">Live or offline, it still works.</span><span data-lang="zh">在线也好，离线也好，照样能用。</span><span data-lang="tw">在線也好，離線也好，照樣能用。</span><span data-lang="ja">ライブでもオフラインでも、そのまま動く。</span><span data-lang="fr">En direct ou hors ligne, elle fonctionne.</span><span data-lang="de">Live oder offline, sie funktioniert.</span></h2>
-          <div class="fm-cmp fm-rv">
-            <figure><img src="fluxmap/state-b.webp" srcset="fluxmap/state-b-800w.webp 800w, fluxmap/state-b.webp 1200w" sizes="(max-width: 700px) 90vw, 440px" width="1200" height="736" loading="lazy" decoding="async" alt="FluxMap with The Guardian pinned on the Protest channel: red clusters over the US and Iran" data-alt-zh="FluxMap 锁定 The Guardian 并切到 Protest 频道：美国和伊朗上方出现红色热点" data-alt-tw="FluxMap 鎖定 The Guardian 並切到 Protest 頻道：美國和伊朗上方出現紅色熱點" data-alt-ja="The Guardian をピン留めし Protest チャンネルにした FluxMap：アメリカとイランに赤いクラスター" data-alt-fr="FluxMap avec The Guardian épinglé sur le canal Protest : des foyers rouges sur les États-Unis et l’Iran" data-alt-de="FluxMap mit angeheftetem Guardian im Kanal Protest: rote Cluster über den USA und dem Iran"><figcaption><h3><span data-lang="en">Live</span><span data-lang="zh">实时</span><span data-lang="tw">即時</span><span data-lang="ja">ライブ</span><span data-lang="fr">En direct</span><span data-lang="de">Live</span></h3><p><span data-lang="en">The Guardian pinned on the Protest channel: new clusters, a new trend, new evidence.</span><span data-lang="zh">The Guardian 固定在 Protest 频道：新的热点、新的趋势、新的证据。</span><span data-lang="tw">The Guardian 固定在 Protest 頻道：新的熱點、新的趨勢、新的證據。</span><span data-lang="ja">Protest チャンネルで The Guardian を固定：新しい集まり、新しい推移、新しい根拠。</span><span data-lang="fr">The Guardian épinglé sur le canal Protest : nouveaux foyers, nouvelle tendance, nouvelles sources.</span><span data-lang="de">The Guardian auf den Kanal Protest gesetzt: neue Cluster, neuer Trend, neue Belege.</span></p></figcaption></figure>
-            <figure><img src="fluxmap/state-a.webp" srcset="fluxmap/state-a-800w.webp 800w, fluxmap/state-a.webp 1200w" sizes="(max-width: 700px) 90vw, 440px" width="1200" height="649" loading="lazy" decoding="async" alt="FluxMap in demo mode: world heatmap, volume trend, top locations and latest articles" data-alt-zh="FluxMap 的演示模式：世界热力图、声量趋势、热门地点和最新文章" data-alt-tw="FluxMap 的示範模式：世界熱力圖、聲量趨勢、熱門地點和最新文章" data-alt-ja="デモモードの FluxMap：世界のヒートマップ、ボリュームトレンド、上位の地点、最新の記事" data-alt-fr="FluxMap en mode démo : carte de chaleur mondiale, tendance de volume, lieux principaux et derniers articles" data-alt-de="FluxMap im Demomodus: Welt-Heatmap, Volumentrend, wichtigste Orte und neueste Artikel"><figcaption><h3><span data-lang="en">Demo</span><span data-lang="zh">演示</span><span data-lang="tw">示範</span><span data-lang="ja">デモ</span><span data-lang="fr">Démo</span><span data-lang="de">Demo</span></h3><p><span data-lang="en">Every live API down: the full interface still runs on bundled articles.</span><span data-lang="zh">所有实时 API 都断了：整个界面仍靠打包的文章运行。</span><span data-lang="tw">所有即時 API 都斷了：整個介面仍靠打包的文章運行。</span><span data-lang="ja">ライブ API がすべて停止：同梱の記事で、画面はそのまま動きます。</span><span data-lang="fr">Toutes les API en direct coupées : l’interface tourne sur les articles intégrés.</span><span data-lang="de">Alle Live APIs aus: die ganze Oberfläche läuft mit mitgelieferten Artikeln.</span></p></figcaption></figure>
-          </div>
-        </div>
-      </section>
-      -->
       <section class="fm-white fm-sec" id="fm-specs" aria-labelledby="fmSpecs">
         <div class="fm-in fm-rv">
           <h2 class="fm-t2" id="fmSpecs"><span data-lang="en">Tech specs</span><span data-lang="zh">技术规格</span><span data-lang="tw">技術規格</span><span data-lang="ja">技術スペック</span><span data-lang="fr">Fiche technique</span><span data-lang="de">Technische Daten</span></h2>
@@ -440,18 +249,6 @@
           </table>
         </div>
       </section>
-            <!-- Until December 2026: the three lessons as tiles; the last process group still holds them:
-<section class="fm-grey fm-sec" aria-labelledby="fmLs">
-        <div class="fm-in fm-rv">
-          <h2 class="fm-t2" id="fmLs"><span data-lang="en">What the project taught.</span><span data-lang="zh">这个项目教会了什么。</span><span data-lang="tw">這個專案教會了什麼。</span><span data-lang="ja">このプロジェクトで学んだこと。</span><span data-lang="fr">Ce que le projet a appris.</span><span data-lang="de">Was das Projekt gelehrt hat.</span></h2>
-          <ul class="fm-tiles">
-            <li style="--c:var(--c1)"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 4l13 23H3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 13v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="23" r="1.6" fill="currentColor"/></svg><b><span data-lang="en">Design the failure states first.</span><span data-lang="zh">先设计出错时的样子。</span><span data-lang="tw">先設計出錯時的樣子。</span><span data-lang="ja">まず、失敗したときの状態をデザインする。</span><span data-lang="fr">Concevoir d’abord les états d’échec.</span><span data-lang="de">Zuerst die Fehlerzustände gestalten.</span></b><span class="fm-tt"><span data-lang="en">Every live source failed in testing, so empty, cached and offline states needed as much care as the normal path.</span><span data-lang="zh">测试时每个实时来源都出过错，所以空状态、缓存状态和离线状态，要和正常流程一样用心设计。</span><span data-lang="tw">測試時每個即時來源都出過錯，所以空狀態、快取狀態和離線狀態，要和正常流程一樣用心設計。</span><span data-lang="ja">テストではどのライブソースも止まったので、空、キャッシュ、オフラインの状態にも通常と同じ手間が必要でした。</span><span data-lang="fr">Toutes les sources en direct sont tombées pendant les tests : les états vide, en cache et hors ligne méritaient autant de soin que le parcours normal.</span><span data-lang="de">Jede Live Quelle fiel im Test aus, also brauchten leere, gecachte und Offline Zustände so viel Sorgfalt wie der Normalfall.</span></span></li>
-            <li style="--c:var(--c2)"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M3 16s5-9 13-9 13 9 13 9-5 9-13 9S3 16 3 16z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="16" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><b><span data-lang="en">Show where the data comes from.</span><span data-lang="zh">标明数据从哪里来。</span><span data-lang="tw">標明資料從哪裡來。</span><span data-lang="ja">データの出どころを見せる。</span><span data-lang="fr">Montrer d’où viennent les données.</span><span data-lang="de">Zeigen, woher die Daten kommen.</span></b><span class="fm-tt"><span data-lang="en">A banner with the source and the time makes cached and demo data read as honest.</span><span data-lang="zh">一条写明来源和时间的横幅，让缓存和演示数据显得坦诚可信。</span><span data-lang="tw">一條寫明來源和時間的橫幅，讓快取和示範資料顯得坦誠可信。</span><span data-lang="ja">出典と時刻を示すバナーがあれば、キャッシュやデモのデータも誠実に見えます。</span><span data-lang="fr">Un bandeau avec la source et l’heure rend les données en cache ou de démo honnêtes.</span><span data-lang="de">Ein Banner mit Quelle und Uhrzeit lässt Cache und Demodaten ehrlich wirken.</span></span></li>
-            <li style="--c:var(--c3)"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 9v7l5 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b><span data-lang="en">Cadence is a design decision.</span><span data-lang="zh">刷新节奏，也是设计决定。</span><span data-lang="tw">更新節奏，也是設計決定。</span><span data-lang="ja">更新のリズムも、デザインの判断。</span><span data-lang="fr">La cadence est une décision de design.</span><span data-lang="de">Der Takt ist eine Gestaltungsentscheidung.</span></b><span class="fm-tt"><span data-lang="en">Sixty seconds balances a live feel against cost and the limits of free APIs.</span><span data-lang="zh">六十秒，是在鲜活感、成本和免费 API 限额之间取的平衡。</span><span data-lang="tw">六十秒，是在鮮活感、成本和免費 API 限額之間取的平衡。</span><span data-lang="ja">60 秒は、ライブ感と、コストや無料 API の上限とのバランスです。</span><span data-lang="fr">Soixante secondes équilibrent l’effet direct, le coût et les limites des API gratuites.</span><span data-lang="de">Sechzig Sekunden halten Lebendigkeit, Kosten und die Grenzen der Gratis APIs im Gleichgewicht.</span></span></li>
-          </ul>
-        </div>
-      </section>
-      -->
       <section class="fm-grey fm-sec fm-faq" aria-labelledby="fmFaq">
         <div class="fm-in fm-rv">
           <div class="fm-faq-head"><h2 class="fm-t2" id="fmFaq"><span data-lang="en">Common questions</span><span data-lang="zh">常见问题</span><span data-lang="tw">常見問題</span><span data-lang="ja">よくある質問</span><span data-lang="fr">Questions fréquentes</span><span data-lang="de">Häufige Fragen</span></h2><button type="button" class="fm-faq-all" aria-pressed="false"><span class="fm-all-o"><span data-lang="en">Open all</span><span data-lang="zh">全部展开</span><span data-lang="tw">全部展開</span><span data-lang="ja">すべて開く</span><span data-lang="fr">Tout ouvrir</span><span data-lang="de">Alle öffnen</span></span><span class="fm-all-c" hidden><span data-lang="en">Close all</span><span data-lang="zh">全部收起</span><span data-lang="tw">全部收合</span><span data-lang="ja">すべて閉じる</span><span data-lang="fr">Tout fermer</span><span data-lang="de">Alle schließen</span></span></button></div>
@@ -1136,14 +933,13 @@
 <script src="../assets/chapter-nav.js"></script>
 <script src="../assets/quick.js"></script>
 <script>
-/* FluxMap (December 2026): the floating sub nav, the highlights reel, the questions, the folded process groups and the motion.
+/* FluxMap (December 2026): the floating sub nav, the questions, the folded process groups and the motion.
    1. The page width and the header height, so the bands run edge to edge and the sub nav sits under the header.
    2. The sub nav appears once the hero has left the screen and marks the part on screen; on phones it is a menu.
-   3. Highlights: arrows and tabs move the reel one card at a time; the tab of the card in view is marked.
-   4. Questions: one button opens or closes them all.
-   5. Process groups: quick look keeps them shut, full story opens them all, and each one opens on its own.
+   3. Questions: one button opens or closes them all.
+   4. Process groups: quick look keeps them shut, full story opens them all, and each one opens on its own.
       A link to a part inside a shut group opens the group first.
-   6. Screens fade in and rise, the hero devices settle, numbers count up. Reduced motion keeps everything still. */
+   5. Each part gets is-in once it has been on screen. */
 (function () {
   var root = document.documentElement;
   var box = document.querySelector('.fm');
@@ -1202,37 +998,6 @@
   }
 
   /* 3 */
-  var reel = box.querySelector('.fm-reel');
-  if (reel) {
-    var cards = [].slice.call(reel.children);
-    var tabs = [].slice.call(box.querySelectorAll('.fm-tabs button'));
-    var prev = box.querySelector('.fm-arrow[data-dir="-1"]'), next = box.querySelector('.fm-arrow[data-dir="1"]');
-    function current() {
-      var x = reel.scrollLeft, best = 0, d = Infinity;
-      cards.forEach(function (c, i) { var k = Math.abs(c.offsetLeft - cards[0].offsetLeft - x); if (k < d) { d = k; best = i; } });
-      return best;
-    }
-    function go(i) {
-      i = Math.max(0, Math.min(cards.length - 1, i));
-      reel.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: reduced ? 'auto' : 'smooth' });
-    }
-    function mark() {
-      var i = current(), end = reel.scrollLeft + reel.clientWidth >= reel.scrollWidth - 4;
-      if (end) i = cards.length - 1;
-      tabs.forEach(function (t, k) { if (k === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
-      if (prev) prev.disabled = reel.scrollLeft <= 4;
-      if (next) next.disabled = end;
-    }
-    tabs.forEach(function (t, k) { t.addEventListener('click', function () { go(k); }); });
-    if (prev) prev.addEventListener('click', function () { go(current() - 1); });
-    if (next) next.addEventListener('click', function () { go(current() + 1); });
-    var rt = false;
-    reel.addEventListener('scroll', function () { if (!rt) { rt = true; requestAnimationFrame(function () { rt = false; mark(); }); } }, { passive: true });
-    window.addEventListener('resize', mark);
-    mark();
-  }
-
-  /* 4 */
   var all = box.querySelector('.fm-faq-all');
   if (all) {
     var qs = [].slice.call(box.querySelectorAll('.fm-faq details'));
@@ -1251,7 +1016,7 @@
     label();
   }
 
-  /* 5 */
+  /* 4 */
   var folds = [].slice.call(box.querySelectorAll('.fm-fold'));
   function quick() { return root.classList.contains('cs-quick'); }
   function isOpen(f) { return quick() ? f.classList.contains('is-open') : !f.classList.contains('is-shut'); }
@@ -1282,29 +1047,17 @@
   var t0 = byHash(location.hash);
   if (t0 && box.contains(t0)) { openFor(t0); setTimeout(function () { t0.scrollIntoView(); }, 0); }
 
-  /* 6 */
+  /* 5 */
   if (reduced || !('IntersectionObserver' in window)) return;
   root.classList.add('fm-js');
-  function count(el) {
-    var to = parseFloat(el.getAttribute('data-to')), start = null;
-    function step(t) {
-      if (start === null) start = t;
-      var k = Math.min(1, (t - start) / 1200), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = String(Math.round(to * e));
-      if (k < 1) requestAnimationFrame(step);
-    }
-    el.textContent = '0';
-    requestAnimationFrame(step);
-  }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
       io.unobserve(e.target);
       e.target.classList.add('is-in');
-      e.target.querySelectorAll('.fm-n[data-to]').forEach(count);
     });
   }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-  box.querySelectorAll('.fm-rv, .fm-hero-pic').forEach(function (el) { io.observe(el); });
+  box.querySelectorAll('.fm-rv').forEach(function (el) { io.observe(el); });
 })();
 </script>
 <script src="../assets/immersive.js"></script>
