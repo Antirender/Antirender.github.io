@@ -100,8 +100,19 @@
 .pano-strip.is-dragging{cursor:grabbing;user-select:none}
 .pano-strip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .pano-strip-fig figcaption{margin-top:.55rem;font-size:.86rem;line-height:1.45;color:var(--muted)}
-@media(min-width:861px){.alt-grid--3>:last-child:nth-child(3n+1){grid-column:2}}
+/* the seven aerial photos: three at 3:2, then four at 4:3, so both rows are full (was .alt-grid--3>:last-child:nth-child(3n+1){grid-column:2}, the seventh alone in a third row) */
+@media(min-width:861px){.alt-grid--3{grid-template-columns:repeat(12,minmax(0,1fr))}.alt-grid--3>*{grid-column:span 4}.alt-grid--3>:nth-child(n+4){grid-column:span 3}.alt-grid--3>:nth-child(n+4) img{aspect-ratio:4/3;object-fit:cover}}
 @media(max-width:640px){.pano canvas{aspect-ratio:4/3}}
+/* 3D, since later on 23 December 2026: the film and the Maya page lead with two pictures of one height, the six smaller pieces follow in pairs */
+.mo-lead{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:1.2rem;margin:0 0 1.8rem}
+.mo-lead a{display:flex;flex-direction:column;color:var(--ink)}
+.mo-lead img{display:block;width:100%;height:clamp(200px,31vw,400px);object-fit:cover;border-radius:12px;border:1px solid var(--border);transition:opacity var(--dur-1) var(--ease)}
+.mo-lead a:hover{text-decoration:none}
+.mo-lead a:hover img{opacity:.88}
+.mo-lead a:hover b{text-decoration:underline;text-underline-offset:.2em}
+.mo-lead b{margin:.8rem 0 .15rem;font-size:clamp(1.15rem,1rem + .6vw,1.45rem);line-height:1.3}
+.mo-lead span{color:var(--sub);line-height:1.5}
+@media(max-width:640px){.mo-lead{grid-template-columns:minmax(0,1fr)}.mo-lead img{height:auto;aspect-ratio:16/10}}
 .lb-thumb{cursor:zoom-in;transition:opacity var(--dur-1) var(--ease)}
 .lb-thumb:hover{opacity:.88}
 .lb-thumb:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -121,6 +132,7 @@
 html:has(.lightbox[open]){overflow:hidden}
 @media(max-width:640px){.lightbox figure{padding:56px 8px 72px}.lb-prev,.lb-next{top:auto;bottom:14px;transform:none}.lb-prev{left:calc(50% - 56px)}.lb-next{right:calc(50% - 56px)}}
 @media(max-width:860px){.alt-grid--3{grid-template-columns:1fr}}
+@media(min-width:561px) and (max-width:860px){.alt-grid--3{grid-template-columns:repeat(2,minmax(0,1fr))}.alt-grid--3>:first-child{grid-column:1/-1}}
     @media(max-width:560px){.alt-grid--2{grid-template-columns:1fr}}
   </style>
   <script src="assets/motion.js"></script>
@@ -180,7 +192,7 @@ html:has(.lightbox[open]){overflow:hidden}
   <nav class="jump-rail" id="jumpRail" aria-label="On this page">
     <ol>
       <li><a href="#tracks" data-i18n="m.j1">Music</a></li>
-      <li><a href="#modeling" data-i18n="m.j2">3D modeling</a></li>
+      <li><a href="#modeling" data-i18n="m.j2">3D</a></li>
       <li><a href="#compositing" data-i18n="m.j7">Compositing</a></li>
       <li><a href="#games" data-i18n="m.j5">Games</a></li>
       <li><a href="#aerial" data-i18n="m.j6">Aerial</a></li>
@@ -269,17 +281,23 @@ html:has(.lightbox[open]){overflow:hidden}
   <section class="section" id="modeling">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2><span data-i18n="m.mo.h2">3D modeling</span></h2>
-        <p class="lede" data-i18n="m.mo.lede">Models, lit and shaded renders and short animations, from a kitbashed city to a chain reaction built in Blender.</p>
+        <h2><span data-i18n="m.mo.h2">3D and animation</span></h2>
+        <p class="lede" data-i18n="m.mo.lede">A fan film, one arcade room over seven weeks, and smaller pieces: a kitbashed city, two chain reactions and a lamp that hops.</p>
       </div>
-      <div class="alt-grid alt-grid--2 reveal" data-lightbox data-collapse="12">
+      <div class="mo-lead reveal">
+        <a href="work/jiaran-movie.html"><img src="work/jiaran-movie/s/39.webp" width="1200" height="675" alt="Neon signs join into a giant bow behind a girl in a rainy street" data-i18n-alt="m.mo.f1a" loading="lazy" decoding="async"><b data-i18n="m.mo.f1">Jiaran: The Movie &rarr;</b><span data-i18n="m.mo.f1s">A fan trailer made in Blender, 3 minutes 25 seconds. The opening can be played with sound, and every shot sits on one strip of colour.</span></a>
+        <a href="work/maya.html"><img src="work/maya/tall.webp" width="720" height="820" alt="An arcade cabinet split by a white line: coloured on the left, a white model on the right" data-i18n-alt="m.mo.f2a" loading="lazy" decoding="async"><b data-i18n="m.mo.f2">Seven Weeks in Maya &rarr;</b><span data-i18n="m.mo.f2s">Modeling, surfacing, lighting and animation in one page.</span></a>
+      </div>
+      <div class="alt-grid alt-grid--2 reveal" data-lightbox>
         <figure><img src="image/alter/city.webp" width="1600" height="900" alt="Overhead render of a modular city block in warm, foggy light" data-i18n-alt="m.mo.a1" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c1">Modular City: a kitbashed street grid in volumetric light, 2023.</span></figcaption></figure>
         <figure><img src="image/alter/city-street.webp" width="1600" height="900" alt="Street-level render: a crosswalk, a yellow taxi and shop signs" data-i18n-alt="m.mo.a2" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c2">Modular City at street level: signs, traffic and crossings, 2023.</span></figcaption></figure>
         <figure><video data-autoplay controls playsinline preload="none" poster="image/alter/rube-goldberg.webp" width="1280" height="720" src="image/alter/rube-goldberg.mp4"></video><figcaption><span data-i18n="m.mo.c4">Rube Goldberg machine: a chain reaction ball run built and rendered in Blender, 2022.</span></figcaption></figure>
         <figure><video data-autoplay controls playsinline preload="none" poster="image/alter/ball-run-v04.webp" width="1280" height="720" src="image/alter/ball-run-v04.mp4"></video><figcaption><span data-i18n="m.mo.c7">Ball run, version 0.4: an earlier indoor draft of the chain reaction, 2022.</span></figcaption></figure>
         <figure><video data-autoplay controls playsinline preload="none" poster="image/alter/lamp-jump.webp" width="1280" height="720" src="image/alter/lamp-jump.mp4"></video><figcaption><span data-i18n="m.mo.c3">Lamp Jump: a short desk lamp animation, 2023.</span></figcaption></figure>
-        <figure><video data-autoplay controls playsinline preload="none" poster="image/alter/anim-exercises.webp" width="1280" height="720" src="image/alter/anim-exercises.mp4"></video><figcaption><span data-i18n="m.mo.c11">Animation exercises in Maya: a bouncing ball, a heavy and a light ball, a ball with a tail and a lamp playing with a ball, 2023.</span></figcaption></figure>
         <figure><img src="image/alter/bowl.webp" width="1600" height="900" alt="Render of a white bowl and an egg beater on a wooden stand in a kitchen" data-i18n-alt="m.mo.a5" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c5">Product render: the bowl and egg beater from Oxygen Not Included, modeled and set in a kitchen scene.</span></figcaption></figure>
+      </div>
+      <!-- until later on 23 December 2026 this grid held fifteen pieces and folded the last three. These nine belong to the four Maya courses and are on work/maya.html now:
+        <figure><video data-autoplay controls playsinline preload="none" poster="image/alter/anim-exercises.webp" width="1280" height="720" src="image/alter/anim-exercises.mp4"></video><figcaption><span data-i18n="m.mo.c11">Animation exercises in Maya: a bouncing ball, a heavy and a light ball, a ball with a tail and a lamp playing with a ball, 2023.</span></figcaption></figure>
         <figure><img src="image/alter/arcade-room-1.webp" width="1600" height="900" alt="Render of an arcade room with textured and untextured cabinets and stools" data-i18n-alt="m.mo.a8" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c8">Arcade room: finished cabinets beside grey-box ones.</span></figcaption></figure>
         <figure><img src="image/alter/arcade-room-2.webp" width="1600" height="900" alt="Wide render of the arcade room with cabinets, a pinball table, racing seats and metal shelves" data-i18n-alt="m.mo.a9" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c9">The room from the corner: cabinets, a pinball table, racing seats and shelving.</span></figcaption></figure>
         <figure><img src="image/alter/arcade-room-3.webp" width="1600" height="900" alt="Arcade cabinets, stools and shelves in a row against a dark wall" data-i18n-alt="m.mo.a10" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c10">The same cabinets in a row under low light.</span></figcaption></figure>
@@ -288,13 +306,15 @@ html:has(.lightbox[open]){overflow:hidden}
         <figure><img src="image/alter/light-room.webp" width="960" height="540" alt="Daylight render of a study: sun from a window falls across a desk, a chair and white shelves" data-i18n-alt="m.mo.a13" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c13">Lighting: a study in afternoon sun, light from the window falling across the desk and shelves, 2023.</span></figcaption></figure>
         <figure><img src="image/alter/surf-cup.webp" width="1600" height="900" alt="Render of a red plastic cup in a white room by a window" data-i18n-alt="m.mo.a14" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c14">Surfacing: a red plastic cup, shaded and lit in a white room, 2023.</span></figcaption></figure>
         <figure><img src="image/alter/surf-wood.webp" width="960" height="540" alt="Three wooden spheres by a window, each with a different wood material" data-i18n-alt="m.mo.a15" loading="lazy" decoding="async"><figcaption><span data-i18n="m.mo.c15">Surfacing: three wood materials tried on spheres, 2023.</span></figcaption></figure>
-      </div>
+      -->
+      <!-- until later on 23 December 2026 four links, one for each course:
       <div class="cs-link-grid reveal">
         <a class="alt-link alt-link--row" href="work/maya-modeling.html"><span data-i18n="m.mo.l1">Modeling in Maya &rarr;</span><small data-i18n="m.mo.l1s">A cup, two cabinets and the arcade room</small></a>
         <a class="alt-link alt-link--row" href="work/maya-surfacing.html"><span data-i18n="m.mo.l2">Surfacing in Redshift &rarr;</span><small data-i18n="m.mo.l2s">Texture sets, Substance and the finished room</small></a>
         <a class="alt-link alt-link--row" href="work/maya-lighting.html"><span data-i18n="m.mo.l3">Lighting in Redshift &rarr;</span><small data-i18n="m.mo.l3s">Three suns and a bedroom by day and night</small></a>
         <a class="alt-link alt-link--row" href="work/maya-animation.html"><span data-i18n="m.mo.l4">Animation in Maya &rarr;</span><small data-i18n="m.mo.l4s">Six exercises, from a pendulum to a lamp</small></a>
       </div>
+      -->
     </div>
   </section>
 
@@ -580,8 +600,16 @@ en: {
 'm.mo.c14':'材质：一只红色塑料杯，在白色房间里完成材质和打光，2023 年。',
 'm.mo.a15':'窗边的三个木球，各用一种不同的木纹材质',
 'm.mo.c15':'材质：在球体上试做的三种木纹，2023 年。',
-'m.mo.h2':'3D 建模',
-'m.mo.lede':'模型、灯光与材质渲染和短动画：从拼装建模搭出的城市，到用 Blender 做的连锁反应装置。',
+// until later on 23 December 2026: 'm.mo.h2':'3D 建模'
+'m.mo.h2':'3D 与动画',
+// until later on 23 December 2026: 'm.mo.lede':'模型、灯光与材质渲染和短动画：从拼装建模搭出的城市，到用 Blender 做的连锁反应装置。'
+'m.mo.lede':'一支同人预告片，一间做了七周的街机房，还有几件小作品：拼装的城市、两套连锁反应装置和一盏会跳的台灯。',
+'m.mo.f1':'嘉然大电影 →',
+'m.mo.f1s':'用 Blender 做的同人预告片，3 分 25 秒。开头可以带声音播放，全部镜头排在一条色带上。',
+'m.mo.f1a':'雨夜街道上，霓虹灯牌在女孩身后拼成巨大的蝴蝶结',
+'m.mo.f2':'Maya 里的七周 →',
+'m.mo.f2s':'建模、材质、灯光和动画，合在一页。',
+'m.mo.f2a':'被一条白线分开的街机：左边有颜色，右边是白模',
 'm.ed.c5':'手绘动态分镜，2022 年。',
 'm.ed.r1c':'渲染与音乐 · 4K 120 帧',
 'm.ed.r1t':'舞蹈渲染和音乐剪辑',
@@ -606,7 +634,8 @@ en: {
 'm.kg.h2':'Cosplay',
 'm.kg.lede':'Kigurumi（kig），一种戴全脸头壳的 cosplay：“关于”页面里的那个角色，头壳、假发和服装都齐了。在室内、江边、春天的樱花树下，也在漫展上。14 张照片都放进了下面这篇随笔。',
 'm.j1':'音乐',
-'m.j2':'建模',
+// until later on 23 December 2026: 'm.j2':'建模'
+'m.j2':'3D',
 'm.j3':'剪辑',
 'm.j4':'Cosplay',
 'm.s3n':'2019 年起',
@@ -723,8 +752,16 @@ en: {
 'm.mo.c14':'材質：一只紅色塑膠杯，在白色房間裡完成材質和打光，2023 年。',
 'm.mo.a15':'窗邊的三顆木球，各用一種不同的木紋材質',
 'm.mo.c15':'材質：在球體上試做的三種木紋，2023 年。',
-'m.mo.h2':'3D 建模',
-'m.mo.lede':'模型、燈光與材質渲染和短動畫：從拼裝建模搭出的城市，到用 Blender 做的連鎖反應裝置。',
+// until later on 23 December 2026: 'm.mo.h2':'3D 建模'
+'m.mo.h2':'3D 與動畫',
+// until later on 23 December 2026: 'm.mo.lede':'模型、燈光與材質渲染和短動畫：從拼裝建模搭出的城市，到用 Blender 做的連鎖反應裝置。'
+'m.mo.lede':'一支同人預告片，一間做了七週的街機房，還有幾件小作品：拼裝的城市、兩套連鎖反應裝置和一盞會跳的檯燈。',
+'m.mo.f1':'嘉然大電影 →',
+'m.mo.f1s':'用 Blender 做的同人預告片，3 分 25 秒。開頭可以帶聲音播放，全部鏡頭排在一條色帶上。',
+'m.mo.f1a':'雨夜街道上，霓虹燈牌在女孩身後拼成巨大的蝴蝶結',
+'m.mo.f2':'Maya 裡的七週 →',
+'m.mo.f2s':'建模、材質、燈光和動畫，合在一頁。',
+'m.mo.f2a':'被一條白線分開的街機：左邊有顏色，右邊是白模',
 'm.ed.c5':'手繪動態分鏡，2022 年。',
 'm.ed.r1c':'渲染與音樂 · 4K 120 幀',
 'm.ed.r1t':'舞蹈渲染和音樂剪輯',
@@ -749,7 +786,8 @@ en: {
 'm.kg.h2':'Cosplay',
 'm.kg.lede':'Kigurumi（kig），一種戴全臉頭殼的 cosplay：「關於」頁面裡的那個角色，頭殼、假髮和服裝都齊了。在室內、江邊、春天的櫻花樹下，也在漫展上。14 張照片都放進了下面這篇隨筆。',
 'm.j1':'音樂',
-'m.j2':'建模',
+// until later on 23 December 2026: 'm.j2':'建模'
+'m.j2':'3D',
 'm.j3':'剪輯',
 'm.j4':'Cosplay',
 'm.s3n':'2019 年起',
@@ -866,8 +904,16 @@ ja: {
 'm.mo.c14':'サーフェシング：赤いプラスチックカップを白い部屋でシェーディングとライティング。2023 年。',
 'm.mo.a15':'窓辺の 3 つの木の球。それぞれ違う木のマテリアル',
 'm.mo.c15':'サーフェシング：球で試した 3 種類の木のマテリアル。2023 年。',
-'m.mo.h2':'3D モデリング',
-'m.mo.lede':'モデル、ライティングとサーフェシングのレンダリング、短いアニメーション。キットバッシュで組んだ街から、Blender で作った連鎖反応装置まで。',
+// until later on 23 December 2026: 'm.mo.h2':'3D モデリング'
+'m.mo.h2':'3D とアニメーション',
+// until later on 23 December 2026: 'm.mo.lede':'モデル、ライティングとサーフェシングのレンダリング、短いアニメーション。キットバッシュで組んだ街から、Blender で作った連鎖反応装置まで。'
+'m.mo.lede':'二次創作の予告編、7 週間かけたアーケードの部屋、そして小さな作品。キットバッシュの街、2 つの連鎖反応装置、跳ねるランプ。',
+'m.mo.f1':'嘉然 ザ・ムービー →',
+'m.mo.f1s':'Blender で作った 3 分 25 秒の予告編。冒頭は音つきで再生でき、全カットが 1 本の色の帯に並びます。',
+'m.mo.f1a':'雨の通りで、ネオン看板が少女の後ろで大きなリボンになる',
+'m.mo.f2':'Maya の 7 週間 →',
+'m.mo.f2s':'モデリング、質感、ライティング、アニメーションを 1 ページに。',
+'m.mo.f2a':'白い線で分かれた筐体。左は色つき、右は白いモデル',
 'm.ed.c5':'手描きのアニマティック。2022 年。',
 'm.ed.r1c':'レンダリングと音楽 · 4K 120 fps',
 'm.ed.r1t':'ダンスのレンダリングと音楽編集',
@@ -892,7 +938,8 @@ ja: {
 'm.kg.h2':'コスプレ',
 'm.kg.lede':'着ぐるみ（kigurumi）は、顔全体を覆うマスクをかぶるコスプレのスタイルです。About ページのキャラクターを、マスク、ウィッグ、衣装までフル装備で。屋内で、川辺で、春の桜の下で、イベントで。写真 14 枚は下のエッセイにまとめました。',
 'm.j1':'音楽',
-'m.j2':'3D モデリング',
+// until later on 23 December 2026: 'm.j2':'3D モデリング'
+'m.j2':'3D',
 'm.j3':'映像編集',
 'm.j4':'コスプレ',
 'm.s3n':'2019 年から',
@@ -1009,8 +1056,16 @@ fr: {
 'm.mo.c14':'Surfaçage : un gobelet en plastique rouge, ombré et éclairé dans une pièce blanche, 2023.',
 'm.mo.a15':'Trois sphères en bois près d’une fenêtre, chacune avec une matière de bois différente',
 'm.mo.c15':'Surfaçage : trois matières de bois essayées sur des sphères, 2023.',
-'m.mo.h2':'Modélisation 3D',
-'m.mo.lede':'Modèles, rendus d’éclairage et de matières, courtes animations, d’une ville en kitbash à une réaction en chaîne sous Blender.',
+// until later on 23 December 2026: 'm.mo.h2':'Modélisation 3D'
+'m.mo.h2':'3D et animation',
+// until later on 23 December 2026: 'm.mo.lede':'Modèles, rendus d’éclairage et de matières, courtes animations, d’une ville en kitbash à une réaction en chaîne sous Blender.'
+'m.mo.lede':'Une bande-annonce de fan, une salle d’arcade en sept semaines, et de plus petites pièces : une ville en kitbash, deux réactions en chaîne et une lampe qui saute.',
+'m.mo.f1':'Jiaran, le film →',
+'m.mo.f1s':'Une bande-annonce de fan faite dans Blender, 3 min 25 s. Le début peut se lire avec le son, et tous les plans tiennent sur une bande de couleur.',
+'m.mo.f1a':'Dans une rue sous la pluie, des néons forment un grand nœud derrière une fille',
+'m.mo.f2':'Sept semaines dans Maya →',
+'m.mo.f2s':'Modélisation, matières, éclairage et animation sur une page.',
+'m.mo.f2a':'Une borne d’arcade coupée par une ligne blanche : en couleurs à gauche, modèle blanc à droite',
 'm.ed.c5':'Animatique dessinée à la main, 2022.',
 'm.ed.r1c':'Rendus et musique · 4K 120 i/s',
 'm.ed.r1t':'Rendus de danse et montages musicaux',
@@ -1035,7 +1090,8 @@ fr: {
 'm.kg.h2':'Cosplay',
 'm.kg.lede':'Le kigurumi, un style de cosplay avec un masque intégral : le personnage de la page À propos, avec masque, perruque et tenue. En intérieur, au bord du fleuve, sous les cerisiers au printemps et en convention. Les 14 photos sont dans l’essai ci-dessous.',
 'm.j1':'Musique',
-'m.j2':'Modélisation 3D',
+// until later on 23 December 2026: 'm.j2':'Modélisation 3D'
+'m.j2':'3D',
 'm.j3':'Montage vidéo',
 'm.j4':'Cosplay',
 'm.s3n':'Depuis 2019',
@@ -1152,8 +1208,16 @@ de: {
 'm.mo.c14':'Surfacing: ein roter Plastikbecher, schattiert und beleuchtet in einem weißen Raum, 2023.',
 'm.mo.a15':'Drei Holzkugeln am Fenster, jede mit einem anderen Holzmaterial',
 'm.mo.c15':'Surfacing: drei Holzmaterialien, an Kugeln ausprobiert, 2023.',
-'m.mo.h2':'3D-Modellierung',
-'m.mo.lede':'Modelle, Licht- und Material-Renderings und kurze Animationen, von einer Kitbash-Stadt bis zu einer Kettenreaktion in Blender.',
+// until later on 23 December 2026: 'm.mo.h2':'3D-Modellierung'
+'m.mo.h2':'3D und Animation',
+// until later on 23 December 2026: 'm.mo.lede':'Modelle, Licht- und Material-Renderings und kurze Animationen, von einer Kitbash-Stadt bis zu einer Kettenreaktion in Blender.'
+'m.mo.lede':'Ein Fan-Trailer, eine Spielhalle in sieben Wochen und kleinere Stücke: eine Kitbash-Stadt, zwei Kettenreaktionen und eine Lampe, die hüpft.',
+'m.mo.f1':'Jiaran: Der Film →',
+'m.mo.f1s':'Ein Fan-Trailer aus Blender, 3 Minuten 25 Sekunden. Der Anfang lässt sich mit Ton abspielen, alle Einstellungen liegen auf einem Farbstreifen.',
+'m.mo.f1a':'Auf verregneter Straße fügen sich Neonschilder hinter einem Mädchen zu einer großen Schleife',
+'m.mo.f2':'Sieben Wochen in Maya →',
+'m.mo.f2s':'Modelle, Material, Licht und Animation auf einer Seite.',
+'m.mo.f2a':'Ein Automat, von einer weißen Linie geteilt: links farbig, rechts als weißes Modell',
 'm.ed.c5':'Handgezeichnetes Animatic, 2022.',
 'm.ed.r1c':'Renderings und Musik · 4K 120 fps',
 'm.ed.r1t':'Tanz-Renderings und Musikschnitte',
@@ -1178,7 +1242,8 @@ de: {
 'm.kg.h2':'Cosplay',
 'm.kg.lede':'Kigurumi, eine Cosplay-Form mit Vollmaske: die Figur von der Über-mich-Seite mit Maske, Perücke und Outfit. Drinnen, am Fluss, unter Kirschblüten im Frühling und auf Conventions. Alle 14 Fotos stehen im Essay unten.',
 'm.j1':'Musik',
-'m.j2':'3D-Modellierung',
+// until later on 23 December 2026: 'm.j2':'3D-Modellierung'
+'m.j2':'3D',
 'm.j3':'Videoschnitt',
 'm.j4':'Cosplay',
 'm.s3n':'Seit 2019',

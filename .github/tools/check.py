@@ -37,7 +37,7 @@ FONT_RANGE = lambda c: 0x2E80 <= c <= 0x9FFF or 0xF900 <= c <= 0xFAFF or 0xFE30 
 TITLE_FONT = {0x4EA1, 0x68A6, 0x9003, 0x9B47}  # drawn by the -titles file
 # heading characters the font files in the repo have never held: adding them needs the full Resource Han Rounded
 # font, a download. Listed as warnings, so only a new gap stops the check.
-KNOWN_GAPS = set(map(ord, '儿捕矩罠'))
+KNOWN_GAPS = set()  # 儿 捕 矩 罠 stood here until later on 23 December 2026; they are in the -more file now
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 
 errors, warnings = collections.defaultdict(list), collections.defaultdict(list)

@@ -214,7 +214,17 @@
   if (t0) {
     var g0 = root.classList.contains('cs-quick') && groupOf(t0);
     if (g0) openGroup(g0, true);
-    setTimeout(function () { t0.scrollIntoView(); }, 0);
+    // until December 2026: setTimeout(function () { t0.scrollIntoView(); }, 0);
+    /* December 2026: the scripts after this one build the objects on a page, then fonts and pictures arrive, and the page grows by up to
+       a thousand pixels. So stay with the chapter until a second and a half after loading, and stop as soon as the reader moves */
+    var moved = false, ro = null, again = function () { if (!moved) t0.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+    setTimeout(again, 0);
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (n) { addEventListener(n, function () { moved = true; }, { once: true, passive: true }); });
+    document.addEventListener('DOMContentLoaded', function () {
+      setTimeout(again, 0);
+      if ('ResizeObserver' in window) { ro = new ResizeObserver(again); ro.observe(document.body); }
+    });
+    addEventListener('load', function () { setTimeout(again, 0); setTimeout(function () { again(); if (ro) ro.disconnect(); }, 1500); });
   }
   label();
   document.querySelectorAll('.lang-sel').forEach(function (s) { s.addEventListener('change', function () { setTimeout(label, 0); }); });

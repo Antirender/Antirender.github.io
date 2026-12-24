@@ -1,0 +1,33 @@
+/* Seven Weeks in Maya (23 December 2026): one camera, six dates. The picture on the left of the line is the next date.
+   Rules start with ro-; the objects of the four courses keep their own files (maya-modeling, maya-surfacing,
+   maya-lighting and maya-animation). */
+.ro-stage{position:relative;height:min(56.25vw,max(300px,100svh - 352px));overflow:hidden;background:#14110f;cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.ro-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%;-webkit-user-drag:none;pointer-events:none}
+.ro-b{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.ro-line{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+.ro-line::before{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 15l-8 8 8 8M28 15l8 8-8 8'/%3E%3C/svg%3E");box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+.ro-stage.whole .ro-line{opacity:0}
+.ro-tag{position:absolute;bottom:0;padding:.42rem .8rem;background:rgba(12,10,9,.82);color:#fff;font-size:.95rem;font-weight:650;line-height:1.3;pointer-events:none}
+.ro-tag.new{left:0}
+.ro-tag.old{right:0}
+.ro-foot{margin-top:.9rem}
+.ro-days{position:relative;height:44px;margin:0 13px}
+.op .ro-days button{appearance:none;-webkit-appearance:none;position:absolute;top:0;left:calc(var(--i)*20%);min-width:44px;height:44px;padding:0 .3rem;transform:translateX(-50%);border:0;background:none;color:var(--sub);font-size:.95rem;font-weight:600;white-space:nowrap;cursor:pointer}
+.op .ro-days button:first-child{transform:translateX(-13px);padding-left:0;text-align:left}
+.op .ro-days button:last-child{transform:translateX(calc(-100% + 13px));padding-right:0;text-align:right}
+.op .ro-days button[aria-current="true"]{color:var(--ink);font-weight:750;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+.ro-say{margin:.35rem 0 0;font-family:var(--font-head);font-weight:700;font-size:clamp(1.15rem,1rem + .7vw,1.5rem);line-height:1.35;color:var(--ink);min-height:2.7em}
+@media(min-width:760px){.ro-say{min-height:1.35em}}
+@media(max-width:480px){.op .ro-days button{font-size:.84rem;padding:0 .1rem}}
+/* the objects of the four courses inside the chapters */
+.mx-obj{margin:1.2rem 0 1.6rem}
+/* the text rules of a chapter colour every paragraph; these stand on their own grounds */
+.mx-obj :is(.sf-say,.an-say){color:#fff;max-width:none}
+.mx-obj :is(.md-name,.md-poly){color:#0d0d0d;max-width:none}
+.mx-obj .su-say{color:var(--ink);max-width:none}
+.cs-figs.mx-pair,.cs-figs.mx-ends{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mx-clips>:nth-child(n+3){grid-column:1/-1}
+.mx-clips video{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:var(--media-bg)}
+@media(max-width:640px){.cs-figs.mx-pair,.cs-figs.mx-ends{gap:.7rem}}
+/* four wide pictures sit inside the chapters here, so the chapter bar's ground runs the full width when it passes over them */
+.chapter-nav{box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
