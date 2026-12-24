@@ -377,7 +377,7 @@
     sv('text', { x: l, y: H - 2 }, svg, w('rno', { n: 1 })); sv('text', { x: W - rgt, y: H - 2, 'text-anchor': 'end' }, svg, w('rno', { n: N }));
     /* words */
     var now = roll.querySelector('.fd-now'), vals = a.low && { h: clock(a.low.h), x: clock(a.high.h), a: money(a.low.avg), b: money(a.high.avg), r: name(rs.id) };
-    say(now.querySelector('.fd-said'), w(rs.at === 1 && T[lang()].after1 ? 'after1' : 'after', { n: rs.at }) + ', ' + day(L[rs.at - 1].date));
+    say(now.querySelector('.fd-said'), w(rs.at === 1 && T[lang()].after1 ? 'after1' : 'after', { n: rs.at }) + ({ zh: '，', tw: '，', ja: '、' }[lang()] || ', ') + day(L[rs.at - 1].date));
     say(now.querySelector('.fd-tip'), a.ok ? w('tip', vals) : w('wait')); say(now.querySelector('.fd-why'), a.ok ? w(a.low === a.high ? 'solo' : 'body', vals) : w('waitwhy', { m: rs.min, n: rs.at }));
     var ch = []; all.forEach(function (t, i) { if (i && all[i - 1] !== null && t !== all[i - 1]) ch.push(i + 1); });
     out.textContent = rs.min; say(roll.querySelector('.fd-changed'), w(!ch.length ? 'kept' : ch.length === 1 ? 'once' : 'many', { n: ch.length, l: ch.join(', ') }));

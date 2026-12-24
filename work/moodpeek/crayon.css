@@ -161,3 +161,26 @@
 .cr-shots p{margin:.1rem 0 0;line-height:1.5;color:var(--sub)}
 @media(max-width:760px){.cr-shots{grid-template-columns:minmax(0,1fr)}}
 @media print{.cr-tray{display:none}}
+/* 24 December 2026: role, problem and result on the left, three decisions and what each one changed on the right */
+.cr-sum{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:1.6rem clamp(28px,5vw,64px);margin:clamp(22px,3vw,38px) 0 0;padding:clamp(22px,2.6vw,32px) 0 0;border-top:1px solid var(--cr-rule)}
+.cr-sum dl{display:grid;align-content:start;gap:1rem;margin:0}
+.cr-sum dt{font-family:var(--font-head);font-weight:800;font-size:1rem;line-height:1.35;color:var(--cr-text)}
+.cr-sum dd{margin:.1rem 0 0;font-size:1rem;line-height:1.5;color:var(--cr-soft)}
+.cr-dec h2{margin:0 0 1rem;max-width:none;font-family:var(--font-head);font-weight:800;font-size:clamp(20px,1.05rem + .55vw,25px);line-height:1.25;letter-spacing:0;color:var(--cr-text)}
+.cr-dec ul{margin:0;padding:0;list-style:none}
+.cr-dec li{margin:0;max-width:none}
+.cr-dec strong{font-family:var(--font-head);font-weight:800;font-size:1.1rem;line-height:1.35;color:var(--cr-text)}
+.cr-dec span{font-size:1.05rem;line-height:1.45;color:var(--cr-soft)}
+.cr-dec h2 span{font:inherit;color:inherit}
+@media(max-width:860px){.cr-sum{grid-template-columns:minmax(0,1fr)}}
+/* each decision has a day of its own, filled in with a crayon */
+.cr-dec ul{display:grid;gap:0}
+.cr-dec li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:1.1rem;align-items:center}
+.cr-dayw{display:block;width:72px;height:66px;box-sizing:border-box;border:1px solid var(--cr-rule);background:var(--cr-paper)}
+.cr-dec li+li .cr-dayw{border-top:0}
+.cr-dayw path{fill:none;stroke:var(--m);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.cr-dayw .s{stroke-width:2;opacity:.9;stroke-dasharray:9 3 4 2}
+.mk .cr-dec p{margin:0;max-width:none}
+.cr-dec p>:is(strong,span){display:block}
+@media(max-width:640px){.cr-dec ul{gap:.9rem}.cr-dec li{align-items:start}.cr-dec li+li .cr-dayw{border-top:1px solid var(--cr-rule)}}
+.cr-dec strong span{font:inherit;color:inherit}

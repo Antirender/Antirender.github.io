@@ -36,3 +36,21 @@
   Open.on(function () { say.textContent = w('say'); key.textContent = w('wave'); count(); });
   light(false);
 })();
+/* 24 December 2026: the wall at four stages. A stage opens under the pointer, by its button, or by a tap on its strip */
+(function () {
+  var box = document.querySelector('.am-stage'); if (!box) return;
+  var frame = box.querySelector('.am-frame'), keys = [].slice.call(box.querySelectorAll('[data-st]')), held = -1;
+  function open(i) {
+    frame.className = 'am-frame' + (i < 0 ? '' : ' on-' + i);
+    keys.forEach(function (k, n) { k.setAttribute('aria-pressed', n === i); });
+  }
+  function strip(e) { /* which strip lies under the pointer: read the borders from the state that is showing */
+    var r = frame.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, s = getComputedStyle(frame);
+    var e3 = ['--a', '--b', '--c'].map(function (v) { return parseFloat(s.getPropertyValue(v)) / 100; });
+    return x < e3[0] ? 0 : x < e3[1] ? 1 : x < e3[2] ? 2 : 3;
+  }
+  keys.forEach(function (k, n) { k.addEventListener('click', function () { held = held === n ? -1 : n; open(held); }); });
+  frame.addEventListener('click', function (e) { var n = strip(e); held = held === n ? -1 : n; open(held); });
+  frame.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' && held < 0) open(strip(e)); });
+  frame.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') open(held); });
+})();

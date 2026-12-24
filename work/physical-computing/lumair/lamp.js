@@ -207,6 +207,14 @@
     both('lights').forEach(function (e) { e.setAttribute('aria-pressed', S.lights); });
     bench.querySelector('.lw-mini').setAttribute('aria-pressed', S.on);
     box.style.setProperty('--lamp', S.on ? CSSC[shown.tier] : '#5a565c');
+    wire();
+  }
+  /* the messages between the lamp and the phone, further down: the ones the lamp sends follow this lamp */
+  var link = document.querySelector('.lm-link');
+  function wire() {
+    if (!link) return;
+    var v = { t: shown.t.toFixed(1), t2: num(shown.t) + ' °C', l: S.lights && !S.cover ? 1 : 0, s: shown.tier === 'YELL' ? 'YELLOW' : shown.tier, p: S.on ? 1 : 0 };
+    [].forEach.call(link.querySelectorAll('[data-say]'), function (e) { var s = String(v[e.getAttribute('data-say')]); if (e.textContent !== s) e.textContent = s; });
   }
   function used() { spots.forEach(function (e) { e.classList.remove('is-next'); }); }
   var ACT = {
@@ -344,20 +352,21 @@
   });
 
   /* ---- run ---- */
-  var near = { hero: true, bench: false }, acc = 0, past = performance.now();
+  var near = { hero: true, bench: false, link: false }, acc = 0, past = performance.now();
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.target === hero) { near.hero = e.isIntersecting; if (vHero) vHero.seen = near.hero; }
+        if (e.target === link) near.link = e.isIntersecting;
+        else if (e.target === hero) { near.hero = e.isIntersecting; if (vHero) vHero.seen = near.hero; }
         else { near.bench = e.isIntersecting; if (vMini) vMini.seen = near.bench; }
       });
       paint(); if (near.bench) show();
     }, { rootMargin: '80px 0px' });
-    io.observe(hero); io.observe(bench);
+    io.observe(hero); io.observe(bench); if (link) io.observe(link);
   } else near.bench = true;
   setInterval(function () {
     var t = performance.now(), dt = Math.min(.5, (t - past) / 1000); past = t;
-    if (document.hidden || box.hidden || !(near.hero || near.bench)) return;
+    if (document.hidden || box.hidden || !(near.hero || near.bench || near.link)) return;
     step(dt);
     if (heat) heat.style.setProperty('--heat', S.hand ? Math.min(1, (S.sensor - S.room) / 12 + .25).toFixed(2) : 0);
     acc += dt;

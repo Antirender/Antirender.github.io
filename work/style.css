@@ -430,3 +430,27 @@ html[lang="de"] [data-lang="en"]:has(~ [data-lang="de"]){display:none!important}
 }
 /* a heading inside a lesson card: no rule line above it (an inline style on each until December 2026) */
 .content h2.h2-plain{border:0;padding:0;margin:.25rem 0 .5rem}
+
+/* 24 December 2026: pictures open large on the page (assets/lightbox.js). A second click shows the real size, for small print. */
+.lb-thumb{cursor:zoom-in}
+.lb-thumb:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lightbox{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--on-media);overflow:hidden}
+.lightbox::backdrop{background:var(--overlay)}
+.lightbox figure{box-sizing:border-box;width:100%;height:100%;margin:0;padding:56px 76px 32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem}
+.lightbox img{min-height:0;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:8px;background:var(--shot-bg);user-select:none;-webkit-user-drag:none}
+.lightbox.can-full img{cursor:zoom-in}
+.lightbox figcaption{flex:none;max-width:64ch;margin:0;font-size:1rem;line-height:1.45;text-align:center;color:inherit}
+.lightbox.is-full figure{display:block;padding:0;overflow:auto;overscroll-behavior:contain}
+.lightbox.is-full img{display:block;max-width:none;max-height:none;margin:auto;border-radius:0;cursor:zoom-out}
+.lightbox.is-full figcaption,.lightbox.is-full .lb-prev,.lightbox.is-full .lb-next,.lightbox.is-full .lb-count{display:none}
+.lb-btn{position:absolute;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--on-media) 14%,transparent);color:var(--on-media);font:400 1.7rem/1 system-ui,sans-serif;cursor:pointer}
+.lb-btn:hover{background:color-mix(in srgb,var(--on-media) 28%,transparent)}
+.lb-btn:focus-visible{outline:2px solid var(--on-media);outline-offset:2px}
+.lightbox.is-full .lb-btn{background:rgba(8,10,14,.72)}
+.lb-close{top:12px;right:12px}
+.lb-prev,.lb-next{top:50%;transform:translateY(-50%)}
+.lb-prev{left:14px}.lb-next{right:14px}
+.lightbox.is-single .lb-prev,.lightbox.is-single .lb-next{display:none}
+.lb-count{position:absolute;top:24px;left:20px;font-size:1rem;color:inherit}
+html:has(.lightbox[open]){overflow:hidden}
+@media(max-width:640px){.lightbox figure{padding:56px 8px 72px}.lb-prev,.lb-next{top:auto;bottom:14px;transform:none}.lb-prev{left:calc(50% - 56px)}.lb-next{right:calc(50% - 56px)}}

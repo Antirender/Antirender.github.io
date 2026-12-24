@@ -8,3 +8,8 @@
 .ty-sheet text{font-family:Helvetica,Arial,sans-serif;font-size:10.4px;fill:#000}
 :root[data-theme="dark"] .ty-sheet{border-color:#fff}
 @media(max-width:760px){.ty-split{grid-template-columns:minmax(0,1fr)}.ty-ctl{margin-top:1rem}.ty-say{min-height:4.5em}}
+/* 24 December 2026: the longest French and German word is wider than the column at the full size and ran under the poster,
+   so in these two languages the title follows the width of its column */
+.ty-split>div:first-child{container-type:inline-size}
+html[lang^="fr"] .ty-split h1{font-size:min(clamp(2.6rem,1.4rem + 3.6vw,4.2rem),13.6cqi)}
+html[lang^="de"] .ty-split h1{font-size:min(clamp(2.6rem,1.4rem + 3.6vw,4.2rem),18.2cqi)}

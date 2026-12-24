@@ -31,7 +31,7 @@
   var MEDIA = 'img, video, iframe, canvas, picture';
   /* blocks that stay whole: pictures with captions, demos, diagrams, quotes, and links to try the work */
   var WHOLE = 'figure, img, video, iframe, canvas, picture, svg, [data-slot], .preview, .version-bar, .shots, .cs-figs, .ux-figs, ' +
-    '.cs-flow, .ux-paths, .ux-flow, .ip-flow, .aflow, .ne-route, .flow, .sc-flow, .sc-path, .sys, .share, .tiers, .ip-keys, ' +
+    '.cs-flow, .ux-paths, .ux-flow, .ip-flow, .aflow, .ne-route, .flow, .sc-flow, .sc-path, .sc-steps, .sys, .share, .tiers, .ip-keys, ' +
     '.cs-quote, .links, .app-links';
   /* plain wrappers: look inside them */
   var WRAP = 'div, section, article, ol, ul, dl, aside';

@@ -31,10 +31,10 @@
 @font-face{font-family:'Resource Han Rounded';font-style:normal;font-weight:500 1000;font-display:swap;
   src:url(resource-han-rounded/resource-han-rounded-cn-bold-headings.woff2) format('woff2');
   unicode-range:U+2E80-4EA0,U+4EA2-68A5,U+68A7-9002,U+9004-9B46,U+9B48-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF}
-/* Twenty-one characters added on 23 December 2026, in a file of their own. Twelve are taken from the older subset beside
-   it. 嘉 拳 猎 獵 鼻 儿 捕 矩 罠 were in neither file: they are the Noto Sans CJK SC Bold drawings (OFL, the design
+/* Thirty-five characters in a file of their own: twenty-one added on 23 December 2026, fourteen more (亲办抵溶焊父猜親辦鋼钢邻居鄰)
+   on 24 December 2026. Twenty-six are taken from the older subset beside it. 嘉 拳 猎 獵 鼻 儿 捕 矩 罠 were in neither file: they are the Noto Sans CJK SC Bold drawings (OFL, the design
    Resource Han Rounded is made from), with the corners rounded in the same way. To rebuild everything in one file, start
    from the full Resource Han Rounded CN Bold. */
 @font-face{font-family:'Resource Han Rounded';font-style:normal;font-weight:500 1000;font-display:swap;
   src:url(resource-han-rounded/resource-han-rounded-cn-bold-more.woff2) format('woff2');
-  unicode-range:U+505C,U+513F,U+523A,U+5609,U+5954,U+5DE1,U+60B6,U+6226,U+62F3,U+6355,U+649E,U+730E,U+7375,U+76AE,U+77E9,U+7834,U+7F60,U+8DD1,U+95F7,U+9769,U+9F3B}
+  unicode-range:U+4EB2,U+505C,U+513F,U+523A,U+529E,U+5609,U+5954,U+5C45,U+5DE1,U+60B6,U+6226,U+62B5,U+62F3,U+6355,U+649E,U+6EB6,U+710A,U+7236,U+730E,U+731C,U+7375,U+76AE,U+77E9,U+7834,U+7F60,U+89AA,U+8DD1,U+8FA6,U+90BB,U+9130,U+92FC,U+94A2,U+95F7,U+9769,U+9F3B}

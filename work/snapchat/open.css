@@ -20,3 +20,5 @@
 [aria-checked="true"] .sn-sw{background:#1d6b45;border-color:#1d6b45}
 [aria-checked="true"] .sn-sw::after{background:#fff;transform:translateX(26px)}
 @media(max-width:640px){.sn-in{grid-template-columns:minmax(0,1fr);align-items:stretch}.sn-way{margin:0}.sn-me+.sn-way{margin-top:150px}}
+/* 24 December 2026: the request example is a phone dialog, so it keeps a phone's width */
+[data-version="latest"] .sc-figs--phone{max-width:300px}

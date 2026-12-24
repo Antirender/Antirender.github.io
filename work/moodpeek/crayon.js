@@ -24,8 +24,8 @@
       report: '每周报告', week: '{a}到 {b}', wait: '记满两天，报告就会打开', waitp: '这一周现在记了 {n} 天。', logged: '记录天数', of7: '{n} / 7 天', best: '最好的一天', tough: '最难的一天', row: '连续记录', rowv: '{a} 天，最长 {b} 天',
       today: '今天', none: '没有记录', later: '还没到', crayons: '蜡笔', sheet: '到今天为止的五周', open: '打开{w}的报告', got: '记了 {n} 天',
       q0: '今天过得怎么样？', q1: '{d}过得怎么样？', q: '{d}过得怎么样？', done: '七天都涂好了。', s0: '选一支蜡笔，在 {d}那格涂一涂。', s1: '同一周再涂一天，报告就会打开。', s2: '想改哪天，直接在上面重涂。', s3: '还差最后一格：{d}。', sdone: '看看评分没说的事 ↓',
-      oA: '写着「大多开心」，里面却有难熬的一天。', oB: '写着「总体平静」，却没有一天是平静的。', oC: '写着「有起有落」，其实每天都一样。', oD: '写着「不太容易的一周」，里面却有开心的一天。', olink: '看看平均分没说的事 ↓',
-      v: '平均 {v} 分，满分 5 分。报告写着 {g}，「{l}」。', bt: '报告还会列出跷跷板的两头：最好的是{b}，最难的是{t}。', n: '同样记录 {k} 天，平均分也一样的一周，共有 {n} 种。', n1: '同样记录 {k} 天，只有这一种一周是这个平均分。', few: '至少记录两天才有报告。把下面的小方块拖到板上。', shelf: '没有记录', shelf0: '把某一天拖到这里，就当那天没记', mix: '换一周，平均分照旧', cal: '回到日历上的那一周', tok: '{d}，{m}' },
+      oA: '写着“大多开心”，里面却有难熬的一天。', oB: '写着“总体平静”，却没有一天是平静的。', oC: '写着“有起有落”，其实每天都一样。', oD: '写着“不太容易的一周”，里面却有开心的一天。', olink: '看看平均分没说的事 ↓',
+      v: '平均 {v} 分，满分 5 分。报告写着 {g}，“{l}”。', bt: '报告还会列出跷跷板的两头：最好的是{b}，最难的是{t}。', n: '同样记录 {k} 天，平均分也一样的一周，共有 {n} 种。', n1: '同样记录 {k} 天，只有这一种一周是这个平均分。', few: '至少记录两天才有报告。把下面的小方块拖到板上。', shelf: '没有记录', shelf0: '把某一天拖到这里，就当那天没记', mix: '换一周，平均分照旧', cal: '回到日历上的那一周', tok: '{d}，{m}' },
     tw: { happy: '開心', calm: '平靜', neutral: '一般', sad: '難過', stressed: '壓力大', erase: '橡皮擦', A: '大多開心', B: '整體平靜', C: '有起有落', D: '不太容易的一週',
       sA: '這一週很有活力，也一直在記錄。', sB: '大多平靜，有一點起伏。對自己有幫助的習慣值得繼續。', sC: '有高有低。寫一句備註，也能看出是從哪裡開始變化的。', sD: '這一週比較難。對自己溫柔一點，小小的進步也算數。',
       report: '每週報告', week: '{a}到 {b}', wait: '記滿兩天，報告就會打開', waitp: '這一週現在記了 {n} 天。', logged: '記錄天數', of7: '{n} / 7 天', best: '最好的一天', tough: '最難的一天', row: '連續記錄', rowv: '{a} 天，最長 {b} 天',
@@ -56,6 +56,8 @@
       v: '{v} von 5. Der Bericht sagt {g}, „{l}“.', bt: 'Dazu nennt er die beiden Enden der Wippe: bester Tag {b}, schwerster Tag {t}.', n: '{n} verschiedene Wochen mit {k} Einträgen haben denselben Durchschnitt.', n1: 'Mit {k} Einträgen hat nur diese Woche diesen Durchschnitt.', few: 'Der Bericht braucht mindestens zwei Einträge. Ein Quadrat auf die Wippe ziehen.', shelf: 'Ohne Eintrag', shelf0: 'Einen Tag hierher ziehen, um ihn auszulassen', mix: 'Andere Woche, gleicher Durchschnitt', cal: 'Zurück zur Woche im Kalender', tok: '{d}, {m}' }
   };
   function lang() { var l = root.getAttribute('lang') || 'en'; l = l === 'zh-Hans' ? 'zh' : l === 'zh-Hant' ? 'tw' : l.slice(0, 2); return T[l] ? l : 'en'; }
+  /* 24 December 2026: Chinese and Japanese have a comma of their own; it was ', ' in every language */
+  function COMMA() { return { zh: '，', tw: '，', ja: '、' }[lang()] || ', '; }
   function w(k, o) { return T[lang()][k].replace(/\{(\w)\}/g, function (_, x) { return o[x]; }).replace('..', '.'); }
   var LC = { en: 'en-US', zh: 'zh-CN', tw: 'zh-TW', ja: 'ja', fr: 'fr', de: 'de' }, FM = {};
   function fm(d, o, k) { var id = lang() + k; return (FM[id] = FM[id] || new Intl.DateTimeFormat(LC[lang()], o)).format(d).replace(/(\d)([年月日])/g, '$1 $2').replace(/([年月])(\d)/g, '$1 $2'); } /* the spaces around numbers in Chinese and Japanese dates since 23 December 2026 */
@@ -242,11 +244,11 @@
     el('p', 'cr-k', w('report'), rep); el('p', 'cr-w', weekName(week), rep);
     if (r.n < 2) { el('p', 'cr-g', w('wait'), rep); el('p', 'cr-say', w('waitp', { n: r.n }), rep); return weekName(week) + '. ' + w('waitp', { n: r.n }); }
     var b = el('p', 'cr-big', null, rep); el('b', '', one(r.avg), b); b.appendChild(document.createTextNode(' / 5'));
-    el('p', 'cr-g', r.g + ', ' + w(r.g), rep); el('p', 'cr-say', w('s' + r.g), rep);
+    el('p', 'cr-g', r.g + COMMA() + w(r.g), rep); el('p', 'cr-say', w('s' + r.g), rep);
     var dl = el('dl', '', null, rep);
     line(dl, w('logged'), w('of7', { n: r.n })); line(dl, w('best'), dShort(days[r.best[0]]), w(r.best[1])); line(dl, w('tough'), dShort(days[r.tough[0]]), w(r.tough[1])); line(dl, w('row'), w('rowv', { a: k.now, b: k.best }));
     if (r.odd) { var o = el('p', 'cr-odd', w(r.odd) + ' ', rep), a = el('a', '', w('olink'), o); a.href = '#mk-how'; }
-    return weekName(week) + '. ' + one(r.avg) + ' / 5, ' + r.g + ', ' + w(r.g);
+    return weekName(week) + '. ' + one(r.avg) + ' / 5' + COMMA() + r.g + COMMA() + w(r.g);
   }
   function ask() {
     var left = [], n = 0, i; for (i = TODAY; i > TODAY - 7; i--) if (!marks[i]) left.push(i); else n++;

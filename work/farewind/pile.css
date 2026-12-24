@@ -110,3 +110,26 @@
 /* the app's advice screen, which was the hero picture before */
 .fd-app{margin:0 0 clamp(14px,1.6vw,20px)}
 .fd-app img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--border)}
+/* 24 December 2026: role, problem and result on the left, three decisions and what each one changed on the right */
+.fd-sum{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:1.6rem clamp(28px,5vw,64px);margin:clamp(22px,3vw,38px) 0 0;padding:clamp(22px,2.6vw,32px) 0 0;border-top:1px solid var(--border)}
+.fd-sum dl{display:grid;align-content:start;gap:1rem;margin:0}
+.fd-sum dt{font-family:var(--font-head);font-weight:800;font-size:1rem;line-height:1.35;color:var(--ink)}
+.fd-sum dd{margin:.1rem 0 0;font-size:1rem;line-height:1.5;color:var(--sub)}
+.fd-dec h2{margin:0 0 1rem;max-width:none;font-family:var(--font-head);font-weight:800;font-size:clamp(20px,1.05rem + .55vw,25px);line-height:1.25;letter-spacing:0;color:var(--ink)}
+.fd-dec ul{margin:0;padding:0;list-style:none}
+.fd-dec li{margin:0;max-width:none}
+.fd-dec strong{font-family:var(--font-head);font-weight:800;font-size:1.1rem;line-height:1.35;color:var(--ink)}
+.fd-dec span{font-size:1.05rem;line-height:1.45;color:var(--sub)}
+.fd-dec h2 span{font:inherit;color:inherit}
+@media(max-width:860px){.fd-sum{grid-template-columns:minmax(0,1fr)}}
+/* three receipts: the decision, a dashed line, what it changed */
+.fd-dec ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem clamp(12px,1.6vw,20px)}
+.fd-dec li{position:relative;display:grid;grid-row:span 2;grid-template-rows:subgrid;gap:0;padding:14px 14px 16px;background:#f5f1e7;color:#2a2723;box-shadow:0 1px 1px rgba(0,0,0,.16),0 6px 14px rgba(0,0,0,.12)}
+.fd-dec li::after{content:"";position:absolute;left:0;right:0;top:100%;height:6px;background:linear-gradient(135deg,#f5f1e7 50%,transparent 51%) 0 0/8px 6px,linear-gradient(225deg,#f5f1e7 50%,transparent 51%) 0 0/8px 6px}
+.fd-dec strong{padding:0 0 .7rem;color:#2a2723}
+.fd-dec strong{text-wrap:balance}
+.fd-dec li>span{text-wrap:pretty}
+.fd-dec span{color:#4a453d}
+.fd-dec li>span{padding:.7rem 0 0;border-top:1px dashed #a59d8e;font-size:1rem}
+.fd-dec strong span{font:inherit;color:inherit}
+@media(max-width:640px){.fd-dec ul{grid-template-columns:minmax(0,1fr)}.fd-dec li{display:block}.fd-dec li>*{display:block}}
