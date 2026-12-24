@@ -25,7 +25,13 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/effects.css">
   <link rel="stylesheet" href="css/site.css">
-  <style>.card-lock{display:inline-block;vertical-align:-2px;margin-left:.3rem}</style>
+  <style>.card-lock{display:inline-block;vertical-align:-2px;margin-left:.3rem}
+/* channel data card: the words on the chart are text, so they follow the language; the box matches the picture, also when it grows on hover */
+.card-media .bd-cap{position:absolute;inset:clamp(10px,1.3vw,14px);width:calc(100% - 2*clamp(10px,1.3vw,14px));height:calc(100% - 2*clamp(10px,1.3vw,14px));pointer-events:none;transition:transform var(--dur-3) var(--ease);fill:#3b4a5e;font-size:33px;font-weight:600}
+.bd-cap text{paint-order:stroke;stroke:#d6ebff;stroke-width:10px;stroke-linejoin:round}
+.bd-cap .n{fill:#1a2738;font-family:var(--font-head);font-size:78px;font-weight:800}
+a.card:hover .bd-cap,a.card:focus-visible .bd-cap{transform:scale(1.045)}
+@media(prefers-reduced-motion:reduce){.card-media .bd-cap{transition:none}}</style>
   <style>/* client work (December 2026): each version card has a Preview button and an Open link side by side, each at least 44px tall */
   .version-acts{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.5rem}
   .version .version-pick,.version .version-open{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0;border-radius:10px;font-size:.84rem;font-weight:700;line-height:1.2}
@@ -281,11 +287,12 @@
         </a>
 
         <a class="card" href="work/bilibili-data.html" data-cat="data">
-          <div class="card-media"><img width="800" height="500" src="work/bilibili-data/card-800.webp" srcset="work/bilibili-data/card-800.webp 800w, work/bilibili-data/card-1600.webp 1600w" sizes="(min-width: 1001px) 360px, (min-width: 641px) 50vw, 100vw" alt="A bar chart of daily views with one tall peak of 78,647" data-i18n-alt="alt.bd" loading="lazy"></div>
+          <div class="card-media"><img width="800" height="500" src="work/bilibili-data/card-800.webp" srcset="work/bilibili-data/card-800.webp 800w, work/bilibili-data/card-1600.webp 1600w" sizes="(min-width: 1001px) 360px, (min-width: 641px) 50vw, 100vw" alt="A bar chart of daily views with one tall peak of 78,647" data-i18n-alt="alt.bd" loading="lazy"><!-- until 24 December 2026: the number and its English words were part of the picture --><svg class="bd-cap" viewBox="0 0 800 500" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><text x="431" y="161" class="n" data-i18n="w.bd.n">78,647</text><text x="433" y="207" data-i18n="w.bd.l">views in one day</text></svg></div>
           <div class="card-body">
             <span class="card-cat" data-i18n="w.bd.cat">Data visualization · Own channel</span>
             <h3><span data-i18n="w.bd.h">Bilibili Channel Data</span> <span class="year" data-i18n="yr.2526p">(2025 to 2026)</span></h3>
-            <p data-i18n="w.bd.p">Seven dashboard exports joined into one timeline: half of six months of views came in a single week, and the charts show what stayed afterwards.</p>
+            <!-- until 24 December 2026: <p data-i18n="w.bd.p">Seven dashboard exports joined into one timeline: half of six months of views came in a single week, and the charts show what stayed afterwards.</p> -->
+            <p data-i18n="w.bd.p">A channel with over 1.06 million views. Eight dashboard exports joined into one timeline: half of six months of views came in a single week, and the charts show what stayed afterwards.</p>
             <span class="card-foot" data-i18n="card.view">View project &rarr;</span>
           </div>
         </a>
@@ -998,7 +1005,7 @@ en: {
 // until later on 23 December 2026: 'w.fare.p':'隐私优先的打车时机工具：你记录的行程变成每条路线的价格历史，配合星期 × 小时热力图、走势图、路线地图，以及告诉你何时出发、等待或避开的规则建议。',
 'w.fare.p':'它把打车小票按钟点排好，告诉你几点便宜。在示例通勤里，记到第 10 趟，建议就稳定在 7:00 左右叫车。',
 'w.f.data':'数据可视化',
-'w.bd.cat':'数据可视化 · 自己的频道','w.bd.h':'B 站频道数据','w.bd.p':'把七份后台导出数据拼成一条时间线：半年的播放有一半来自同一周，图表再看之后留下了什么。','alt.bd':'每日播放柱状图，其中一根高峰为 78,647',
+'w.bd.cat':'数据可视化 · 自己的频道','w.bd.h':'B 站频道数据',/* until 24 December 2026: 'w.bd.p':'把七份后台导出数据拼成一条时间线：半年的播放有一半来自同一周，图表再看之后留下了什么。', */ 'w.bd.p':'频道累计播放超过 106 万次。把八份后台导出数据拼成一条时间线：半年的播放有一半来自同一周，图表再看之后留下了什么。','w.bd.n':'78,647','w.bd.l':'单日播放量','alt.bd':'每日播放柱状图，其中一根高峰为 78,647',
 'w.iv.cat':'信息设计 · Tableau',
 'w.iv.h':'信息图表',
 'w.iv.p':'把多伦多 77 年的气温做成关于冬季变暖的六图 Tableau 叙事，再把一次 53.8 公里的骑行变成温哥华的感官地图。',
@@ -1246,7 +1253,7 @@ en: {
 // until later on 23 December 2026: 'w.fare.p':'隱私優先的叫車時機工具：你記錄的行程變成每條路線的價格歷史，搭配星期 × 小時熱力圖、走勢圖、路線地圖，以及告訴你何時出發、等待或避開的規則建議。',
 'w.fare.p':'它把叫車收據按鐘點排好，告訴你幾點便宜。在示例通勤裡，記到第 10 趟，建議就穩定在 7:00 左右叫車。',
 'w.f.data':'資料視覺化',
-'w.bd.cat':'資料視覺化 · 自己的頻道','w.bd.h':'B 站頻道資料','w.bd.p':'把七份後台匯出資料拼成一條時間線：半年的播放有一半來自同一週，圖表再看之後留下了什麼。','alt.bd':'每日播放長條圖，其中一根高峰為 78,647',
+'w.bd.cat':'資料視覺化 · 自己的頻道','w.bd.h':'B 站頻道資料',/* until 24 December 2026: 'w.bd.p':'把七份後台匯出資料拼成一條時間線：半年的播放有一半來自同一週，圖表再看之後留下了什麼。', */ 'w.bd.p':'頻道累計播放超過 106 萬次。把八份後台匯出資料拼成一條時間線：半年的播放有一半來自同一週，圖表再看之後留下了什麼。','w.bd.n':'78,647','w.bd.l':'單日播放量','alt.bd':'每日播放長條圖，其中一根高峰為 78,647',
 'w.iv.cat':'資訊設計 · Tableau',
 'w.iv.h':'資訊圖表',
 'w.iv.p':'把多倫多 77 年的氣溫做成關於冬季變暖的六圖 Tableau 敘事，再把一次 53.8 公里的騎行變成溫哥華的感官地圖。',
@@ -1493,7 +1500,7 @@ ja: {
 // until later on 23 December 2026: 'w.fare.p':'プライバシー優先の配車タイミングツール。記録した乗車がルートごとの料金履歴になり、曜日 × 時間のヒートマップ、推移チャート、ルートマップ、そして今出るか・待つか・避けるかのルールベースの提案につながります。',
 'w.fare.p':'乗車レシートを時間ごとに並べ、安い時間を教えます。デモの通勤では、10 回目で「7:00 ごろに呼ぶ」に落ち着きました。',
 'w.f.data':'データ可視化',
-'w.bd.cat':'データ可視化 · 自分のチャンネル','w.bd.h':'Bilibili チャンネルのデータ','w.bd.p':'管理画面の 7 つの書き出しを 1 本の時間軸に。半年分の再生の半分は 1 週間に集中し、その後に何が残ったかをグラフで見ます。','alt.bd':'1 日の再生数の棒グラフ。78,647 回の高い山が 1 つ',
+'w.bd.cat':'データ可視化 · 自分のチャンネル','w.bd.h':'Bilibili チャンネルのデータ',/* until 24 December 2026: 'w.bd.p':'管理画面の 7 つの書き出しを 1 本の時間軸に。半年分の再生の半分は 1 週間に集中し、その後に何が残ったかをグラフで見ます。', */ 'w.bd.p':'累計再生 106 万回を超えるチャンネルです。管理画面の 8 つの書き出しを 1 本の時間軸に。半年分の再生の半分は 1 週間に集中し、その後に何が残ったかをグラフで見ます。','w.bd.n':'78,647','w.bd.l':'1 日の再生数','alt.bd':'1 日の再生数の棒グラフ。78,647 回の高い山が 1 つ',
 'w.iv.cat':'情報デザイン · Tableau',
 'w.iv.h':'インフォメーション・グラフィックス',
 'w.iv.p':'トロントの 77 年分の気温を、冬の温暖化をめぐる 6 枚の Tableau のストーリーに。53.8 km の 1 回の走行を、バンクーバーの感覚の地図に。',
@@ -1740,7 +1747,7 @@ fr: {
 // until later on 23 December 2026: 'w.fare.p':'Un outil de timing pour les VTC, respectueux de la vie privée : les courses notées deviennent un historique de prix par trajet, avec carte de chaleur jour × heure, courbe, carte des trajets et conseils pour partir, attendre ou éviter.',
 'w.fare.p':'Il classe les reçus de course par heure et dit quand c’est moins cher. Dans le trajet de démo, le conseil se fixe au dixième trajet : réserver vers 7 h.',
 'w.f.data':'Dataviz',
-'w.bd.cat':'Visualisation de données · Ma chaîne','w.bd.h':'Données de la chaîne Bilibili','w.bd.p':'Sept exports réunis en une seule chronologie : la moitié de six mois de vues tient en une semaine, et les graphiques montrent ce qui est resté ensuite.','alt.bd':'Histogramme des vues par jour avec un seul grand pic à 78 647',
+'w.bd.cat':'Visualisation de données · Ma chaîne','w.bd.h':'Données de la chaîne Bilibili',/* until 24 December 2026: 'w.bd.p':'Sept exports réunis en une seule chronologie : la moitié de six mois de vues tient en une semaine, et les graphiques montrent ce qui est resté ensuite.', */ 'w.bd.p':'Une chaîne à plus de 1,06 million de vues. Huit exports réunis en une seule chronologie : la moitié de six mois de vues tient en une semaine, et les graphiques montrent ce qui est resté ensuite.','w.bd.n':'78 647','w.bd.l':'vues en une journée','alt.bd':'Histogramme des vues par jour avec un seul grand pic à 78 647',
 'w.iv.cat':'Design d’information · Tableau',
 'w.iv.h':'Infographies',
 'w.iv.p':'77 ans de températures à Toronto en un récit Tableau de six graphiques sur le réchauffement hivernal, et une sortie à vélo de 53,8 km transformée en carte sensorielle de Vancouver.',
@@ -2040,7 +2047,7 @@ de: {
 // until later on 23 December 2026: 'w.fare.p':'Ein datenschutzfreundliches Timing-Tool für Fahrdienste: Eingetragene Fahrten werden zur Preisgeschichte pro Strecke, mit Heatmap Wochentag × Stunde, Verlaufsdiagramm, Streckenkarte und regelbasierten Tipps zum Losfahren, Warten oder Meiden.',
 'w.fare.p':'Sortiert Fahrtbelege nach Uhrzeit und sagt, wann es günstig ist. Im Demo-Pendelweg steht der Rat nach zehn Fahrten fest: gegen 7:00 buchen.',
 'w.f.data':'Datenvisualisierung',
-'w.bd.cat':'Datenvisualisierung · Eigener Kanal','w.bd.h':'Daten des Bilibili-Kanals','w.bd.p':'Sieben Exporte in einer Zeitachse: Die Hälfte der Aufrufe aus sechs Monaten kam in einer Woche, und die Diagramme zeigen, was danach blieb.','alt.bd':'Balkendiagramm der Aufrufe pro Tag mit einer hohen Spitze von 78.647',
+'w.bd.cat':'Datenvisualisierung · Eigener Kanal','w.bd.h':'Daten des Bilibili-Kanals',/* until 24 December 2026: 'w.bd.p':'Sieben Exporte in einer Zeitachse: Die Hälfte der Aufrufe aus sechs Monaten kam in einer Woche, und die Diagramme zeigen, was danach blieb.', */ 'w.bd.p':'Ein Kanal mit über 1,06 Millionen Aufrufen. Acht Exporte in einer Zeitachse: Die Hälfte der Aufrufe aus sechs Monaten kam in einer Woche, und die Diagramme zeigen, was danach blieb.','w.bd.n':'78.647','w.bd.l':'Aufrufe an einem Tag','alt.bd':'Balkendiagramm der Aufrufe pro Tag mit einer hohen Spitze von 78.647',
 'w.iv.cat':'Informationsdesign · Tableau',
 'w.iv.h':'Informationsgrafiken',
 'w.iv.p':'77 Jahre Temperaturen in Toronto als Tableau-Geschichte in sechs Diagrammen zur Wintererwärmung, und eine 53,8-km-Radtour als Sinneskarte von Vancouver.',
