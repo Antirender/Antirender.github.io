@@ -297,7 +297,9 @@
         <div class="so-sky" data-slot="hero"><figure class="hero-media" data-piece="hero">
       <video id="heroVideo" muted loop playsinline preload="metadata" poster="solar/poster-1280.avif" aria-label="Drone flyover of the solar arrays">
         <source src="solar/aerial-loop-480.mp4" type="video/mp4" media="(max-width: 700px)">
-        <source src="solar/aerial-loop.mp4" type="video/mp4">
+        <!-- until 24 December 2026: <source src="solar/aerial-loop.mp4" type="video/mp4"> alone; it is HEVC, so a browser without HEVC now takes the H.264 file below -->
+        <source src="solar/aerial-loop.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"'>
+        <source src="solar/aerial-loop-480.mp4" type="video/mp4">
       </video>
       <figcaption><span data-lang="en">Drone flyover of the first build, December 2024.</span><span data-lang="zh">2024 年 12 月第一版建成后的航拍。</span><span data-lang="fr">Survol en drone de la première installation, décembre 2024.</span><span data-lang="de">Drohnenflug über den ersten Ausbau, Dezember 2024.</span><span data-lang="tw">2024 年 12 月第一版建成後的航拍。</span><span data-lang="ja">初号機のドローン空撮（2024 年 12 月）。</span></figcaption>
     </figure></div>

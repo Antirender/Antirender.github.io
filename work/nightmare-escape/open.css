@@ -37,3 +37,5 @@
 /* every step sits in the same cell, so the page keeps its height while the sentence changes */
 .content .cg.on .cg-steps li{grid-area:1/1;margin:0;visibility:hidden;font-size:1.05rem;line-height:1.5;color:var(--ink)}
 .content .cg.on .cg-steps li.now{visibility:visible}
+/* 24 December 2026: before the game starts, a phone shows the whole title drawing; the stage grows when the game begins (it was 560px from the start and cut the logo) */
+@media(max-width:640px){.nv-stage:not(.is-in){height:clamp(250px,76vw,420px)}.nv-stage:not(.is-in)>img{object-position:44% 0}}
