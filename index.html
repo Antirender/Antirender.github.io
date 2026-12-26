@@ -81,7 +81,8 @@
       <!-- Persona figures: click to switch between Yiyang (designer) and Antirender (music) -->
       <div class="hero-figures" id="heroFigures">
         <button class="hero-fig hero-fig-primary" id="heroFigPrimary" type="button" aria-label="Switch identity" data-i18n-alt="hero.switch">
-          <img src="image/outer.webp" alt="Yiyang Zhang" id="heroImgPrimary" width="780" height="1040" fetchpriority="high">
+          <!-- until 26 December 2026, the picture with the red hoodie: image/outer.webp -->
+          <img src="image/yiyang.webp" alt="Yiyang Zhang" id="heroImgPrimary" width="780" height="1040" fetchpriority="high">
         </button>
         <button class="hero-fig hero-fig-secondary" id="heroFigSecondary" type="button" aria-label="Switch identity" data-i18n-alt="hero.switch">
           <img src="image/inner.webp" alt="Antirender" id="heroImgSecondary" width="780" height="1040">
@@ -1113,7 +1114,8 @@ de: {
   if(!heroText||!figPrimary||!figSecondary)return;
   var cta1=document.getElementById('heroCta1'), cta2=document.getElementById('heroCta2');
   var identities={
-    outer:{img:'image/outer.webp',alt:'Yiyang Zhang',prefix:'hero.',cta1:'#work',cta2:'image/Yiyang-Zhang-Resume.pdf',cta2dl:true},
+    /* until 26 December 2026: outer:{img:'image/outer.webp' */
+    outer:{img:'image/yiyang.webp',alt:'Yiyang Zhang',prefix:'hero.',cta1:'#work',cta2:'image/Yiyang-Zhang-Resume.pdf',cta2dl:true},
     inner:{img:'image/inner.webp',alt:'Antirender',prefix:'ar.',cta1:'music.html',cta2:'https://open.spotify.com/artist/6IjMPyKB4LeW2H3cSgZLmW',cta2dl:false}
   };
   var primaryId='outer', swapping=false;

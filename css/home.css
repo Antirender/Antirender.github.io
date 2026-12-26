@@ -15,13 +15,14 @@
 .hero{overflow-x:clip}
 .hero-figures::before{content:"";position:absolute;left:-16%;right:-12%;top:2%;bottom:0;z-index:0;pointer-events:none;
   background:radial-gradient(ellipse 58% 62% at 44% 62%,var(--hero-glow) 0%,transparent 72%)}
-/* both photos fade out toward the bottom and toward the right, where they were cut, so no straight edge shows;
-   the persona swap moves the figures and the fade goes with them */
+/* both photos fade out toward the bottom, where they were cut, so no straight edge shows;
+   the persona swap moves the figures and the fade goes with them.
+   Until 26 December 2026 there was a second fade, linear-gradient(to left,transparent 0,#000 20%) joined with mask-composite,
+   for the red hoodie photo that was cut on the right; the new photo is whole there, and the fade made the hand pale.
+   no-repeat: a repeated mask drew a hairline under the feet */
 .hero-fig img{
-  -webkit-mask-image:linear-gradient(to bottom,#000 52%,transparent 95%),linear-gradient(to left,transparent 0,#000 20%);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(to bottom,#000 52%,transparent 95%),linear-gradient(to left,transparent 0,#000 20%);
-  mask-composite:intersect}
+  -webkit-mask:linear-gradient(to bottom,#000 52%,transparent 95%) no-repeat;
+  mask:linear-gradient(to bottom,#000 52%,transparent 95%) no-repeat}
 /* the other identity: a dark silhouette until hovered; the swap animation reads these values and
    turns the front figure into the silhouette while the back one comes forward in colour */
 .hero-fig-secondary{opacity:var(--hero-shade);filter:brightness(0)}
