@@ -63,3 +63,25 @@ html[data-theme="dark"] .content{--mv-red:#f07f91}
 @media(max-width:640px){.mv-fights>:first-child{grid-column:1/-1}}
 /* 24 December 2026: the making of is under construction; the credits stay, as plain text */
 .content .mv-cred{max-width:46em;font-size:1rem;color:var(--sub)}
+
+/* how it was made (26 December 2026) */
+.content ol.mk-tools{list-style:none;margin:1rem 0 1.4rem;padding:0;max-width:none}
+#making .decision{margin:1.4rem 0}
+#making .decision dl{display:grid;grid-template-columns:3.4em 1fr;gap:.45rem .9rem;margin:.5rem 0 0;max-width:44rem}
+html:not([lang^="zh"]) #making .decision dl{grid-template-columns:4.8em 1fr}
+#making .decision dt{font-weight:650;color:var(--ink)}
+#making .decision dd{margin:0;color:var(--sub)}
+.mk-tools li{display:grid;grid-template-columns:minmax(9rem,.8fr) 2fr;gap:.3rem 1.4rem;margin:0;padding:.85rem 0;border-top:1px solid var(--border)}
+.mk-tools li:last-child{border-bottom:1px solid var(--border)}
+.cs-figs.mk-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.cs-figs.mk-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.mk-tall{max-width:560px}
+#making .mk-steps{list-style:none;margin:1.6rem 0 1.4rem;padding:0;max-width:none}
+#making .mk-step{position:relative;margin:0;padding:0 0 1.9rem 3rem}
+#making .mk-step::before{content:"";position:absolute;left:1rem;top:.4rem;bottom:-.4rem;width:2px;background:var(--border)}
+#making .mk-step:last-child::before{bottom:0}
+#making .mk-step h3{margin:0 0 .5rem;line-height:1.45}
+#making .mk-step h3 i{position:absolute;left:0;top:-.1rem;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--ink);color:var(--bg,#fff);font-style:normal;font-size:.95rem}
+#making .mk-next{margin:.9rem 0 0;padding:.6rem .85rem;border-left:3px solid var(--mv-red);background:color-mix(in srgb,var(--mv-red) 7%,transparent);color:var(--ink)}
+#making .mk-next b{margin-right:.35em;color:var(--mv-red)}
+@media(max-width:620px){#making .mk-step{padding-left:2.7rem}.mk-tools li{grid-template-columns:1fr}.cs-figs.mk-2:not(.mk-tall){grid-template-columns:1fr}}
