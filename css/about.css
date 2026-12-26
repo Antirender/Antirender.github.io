@@ -10,6 +10,19 @@
 .about-section h1,.about-section h2{font-size:clamp(1.4rem,1.3rem + .6vw,1.8rem);font-variation-settings:"wght" 700;margin:0 0 .8rem;line-height:1.2}
 .about-section p{max-width:68ch;margin:0 0 .75rem;color:var(--sub)}
 
+/* Personal text: six languages in the page, one shown (html lang is set by assets/lang.js) */
+.self-text [data-lang]{display:none}
+html:lang(en) .self-text div[data-lang="en"],html:lang(zh-Hans) .self-text div[data-lang="zh"],html:lang(zh-Hant) .self-text div[data-lang="tw"],html:lang(ja) .self-text div[data-lang="ja"],html:lang(fr) .self-text div[data-lang="fr"],html:lang(de) .self-text div[data-lang="de"]{display:block}
+html:lang(en) .self-text span[data-lang="en"],html:lang(zh-Hans) .self-text span[data-lang="zh"],html:lang(zh-Hant) .self-text span[data-lang="tw"],html:lang(ja) .self-text span[data-lang="ja"],html:lang(fr) .self-text span[data-lang="fr"],html:lang(de) .self-text span[data-lang="de"]{display:inline}
+.self-text summary{display:inline-block;padding:.5rem 0;color:var(--accent-ink);font-weight:700;font-size:.95rem;cursor:pointer}
+.self-text summary::-webkit-details-marker{display:none}
+.self-text summary::after{content:"";display:inline-block;width:.42em;height:.42em;margin-left:.55em;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-.2em) rotate(45deg)}
+.self-text details[open]>summary::after{transform:translateY(.05em) rotate(225deg)}
+.self-text summary:hover{text-decoration:underline;text-underline-offset:.2em}
+.self-text summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.self-text details p{line-height:1.75}
+.self-text details div{padding-top:.5rem}
+
 /* Identity cards */
 .identity-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:1rem 0}
 .identity-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:clamp(16px,2.5vw,24px);text-align:center;transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-1) var(--ease)}
