@@ -8,6 +8,22 @@
       Music tracks lose their outer box and the contact band its outline.
    4. How I work: each card opens with a picture from the work it links to, so a skill is seen as well as read. */
 
+/* 1. First screen: keep the hero near 80% of the viewport so the first work card peeks in at the bottom
+   (January 2027, after teacher feedback). The switch button sits beside the figures instead of hanging
+   below them, so it stays on screen on short laptop displays. */
+@media(min-width:821px){
+  .hero{padding:clamp(36px,5.5vw,72px) 0 clamp(20px,3vw,40px)}
+  .hero h1{font-size:clamp(2.4rem,1.5rem + 3.6vw,4.2rem)}
+  .hero .lede{margin:1rem 0 1.2rem}
+  .hero-actions{margin-bottom:1.2rem}
+  .hero-figures{height:min(clamp(300px,38vw,520px),calc(80vh - 280px))}
+  .hero-switch{bottom:auto;top:0;left:auto;right:0}
+}
+@media(max-width:820px){
+  .hero{padding:clamp(32px,7vw,56px) 0 clamp(20px,4vw,32px)}
+  .hero-figures{margin:.4rem 0 1rem}
+}
+
 /* 2. Portraits */
 :root{--hero-glow:rgba(0,150,214,.3);--hero-shade:.3}
 :root[data-theme="dark"]{--hero-glow:rgba(0,183,234,.3);--hero-shade:.72}
