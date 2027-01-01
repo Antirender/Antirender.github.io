@@ -81,10 +81,10 @@
       <div class="hero-figures" id="heroFigures">
         <button class="hero-fig hero-fig-primary" id="heroFigPrimary" type="button" aria-label="Switch identity" data-i18n-alt="hero.switch">
           <!-- until 26 December 2026, the picture with the red hoodie: image/outer.webp -->
-          <img src="image/yiyang.webp" alt="Yiyang Zhang" id="heroImgPrimary" width="780" height="1040" fetchpriority="high">
+          <img src="image/hero/yiyang-400.webp" srcset="image/hero/yiyang-260.webp 260w, image/hero/yiyang-400.webp 400w, image/hero/yiyang-600.webp 600w, image/yiyang.webp 780w" sizes="(min-width: 1281px) 390px, (min-width: 1001px) 34vw, (min-width: 821px) 38vw, 48vw" alt="Yiyang Zhang" id="heroImgPrimary" width="780" height="1040" fetchpriority="high">
         </button>
         <button class="hero-fig hero-fig-secondary" id="heroFigSecondary" type="button" aria-label="Switch identity" data-i18n-alt="hero.switch">
-          <img src="image/inner.webp" alt="Antirender" id="heroImgSecondary" width="780" height="1040">
+          <img src="image/hero/inner-400.webp" srcset="image/hero/inner-260.webp 260w, image/hero/inner-400.webp 400w, image/hero/inner-600.webp 600w, image/inner.webp 780w" sizes="(min-width: 1281px) 320px, (min-width: 1001px) 28vw, (min-width: 821px) 31vw, 37vw" alt="Antirender" id="heroImgSecondary" width="780" height="1040">
         </button>
         <button class="hero-switch" id="heroSwitch" type="button" data-i18n="hero.toAr">Switch to Antirender ⇄</button>
       </div>
@@ -1119,8 +1119,9 @@ de: {
   var cta1=document.getElementById('heroCta1'), cta2=document.getElementById('heroCta2');
   var identities={
     /* until 26 December 2026: outer:{img:'image/outer.webp' */
-    outer:{img:'image/yiyang.webp',alt:'Yiyang Zhang',prefix:'hero.',cta1:'#work',cta2:'image/Yiyang-Zhang-Resume.pdf',cta2dl:true},
-    inner:{img:'image/inner.webp',alt:'Antirender',prefix:'ar.',cta1:'music.html',cta2:'https://open.spotify.com/artist/6IjMPyKB4LeW2H3cSgZLmW',cta2dl:false}
+    /* until 1 January 2027: img:'image/yiyang.webp' — the hero now picks a sized variant via srcset */
+    outer:{img:'image/yiyang.webp',srcset:'image/hero/yiyang-260.webp 260w, image/hero/yiyang-400.webp 400w, image/hero/yiyang-600.webp 600w, image/yiyang.webp 780w',sizes:'(min-width: 1281px) 390px, (min-width: 1001px) 34vw, (min-width: 821px) 38vw, 48vw',alt:'Yiyang Zhang',prefix:'hero.',cta1:'#work',cta2:'image/Yiyang-Zhang-Resume.pdf',cta2dl:true},
+    inner:{img:'image/inner.webp',srcset:'image/hero/inner-260.webp 260w, image/hero/inner-400.webp 400w, image/hero/inner-600.webp 600w, image/inner.webp 780w',sizes:'(min-width: 1281px) 320px, (min-width: 1001px) 28vw, (min-width: 821px) 31vw, 37vw',alt:'Antirender',prefix:'ar.',cta1:'music.html',cta2:'https://open.spotify.com/artist/6IjMPyKB4LeW2H3cSgZLmW',cta2dl:false}
   };
   var primaryId='outer', swapping=false;
   function secondaryId(){return primaryId==='outer'?'inner':'outer';}
@@ -1140,8 +1141,8 @@ de: {
     else{cta2.removeAttribute('download');cta2.target='_blank';cta2.rel='noopener';}
     }
     if(part!=='text'){
-    imgPrimary.src=p.img; imgPrimary.alt=p.alt;
-    imgSecondary.src=s.img; imgSecondary.alt=s.alt;
+    imgPrimary.src=p.img; imgPrimary.srcset=p.srcset; imgPrimary.sizes=p.sizes; imgPrimary.alt=p.alt;
+    imgSecondary.src=s.img; imgSecondary.srcset=s.srcset; imgSecondary.sizes=s.sizes; imgSecondary.alt=s.alt;
     }
   }
   function doSwap(){

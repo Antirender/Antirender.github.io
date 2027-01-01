@@ -41,7 +41,7 @@ section{padding:clamp(24px,4vw,48px) 0;border-bottom:1px solid var(--border)}
 #scroll-intro .scroll-steps{position:relative;z-index:1}
 .scroll-step{min-height:70vh;display:flex;align-items:center;padding:2rem clamp(16px,3.5vw,32px)}
 .scroll-step .step-inner{max-width:420px;background:var(--glass);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(18px,3vw,28px);box-shadow:0 8px 32px var(--shadow)}
-.scroll-step .step-inner h3{font-size:clamp(1.1rem,1rem + .3vw,1.3rem);margin:0 0 .4rem}
+.scroll-step .step-inner h2{font-size:clamp(1.1rem,1rem + .3vw,1.3rem);margin:0 0 .4rem}
 .scroll-step .step-inner p{font-size:.95rem;color:var(--sub);margin:0;line-height:1.55}
 .scroll-step .step-inner .step-tag{display:inline-block;font-size:.8rem;font-weight:700;color:var(--accent);margin-bottom:.4rem}
 
