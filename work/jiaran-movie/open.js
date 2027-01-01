@@ -85,24 +85,4 @@
     if (on && auto && !held && mode === 'film' && v.paused) film(); else if (!on && !v.paused) v.pause();
   }, { threshold: [0, .4, .7] }).observe(screen);
   Open.on(function () { scene = ''; hint.textContent = w('hint'); rng.setAttribute('aria-label', w('pos')); draw(); names(); });
-
-  /* ---- chapter Sound: five cuts, each with its own sound ---- */
-  var cue = document.querySelector('.mv-cues'); if (!cue) return;
-  var cv = cue.querySelector('video'), bs = [].slice.call(cue.querySelectorAll('button')), now = null;
-  cv.removeAttribute('controls');
-  function mark() { bs.forEach(function (b) { var on = b === now && !cv.paused; b.setAttribute('aria-pressed', on ? 'true' : 'false'); if (b !== now) b.style.setProperty('--q', 0); }); }
-  function pick(b) {
-    if (b === now && !cv.paused) { cv.pause(); return; }
-    if (!v.paused) { held = true; v.pause(); }
-    if (b !== now) { now = b; cv.poster = 'jiaran-movie/s/' + b.getAttribute('data-still') + '.webp'; cv.src = 'jiaran-movie/cue-' + b.getAttribute('data-cue') + '.mp4'; }
-    else if (cv.ended) cv.currentTime = 0;
-    var p = cv.play(); if (p && p.catch) p.catch(mark);
-  }
-  bs.forEach(function (b) { b.addEventListener('click', function () { pick(b); }); });
-  cv.addEventListener('click', function () { pick(now || bs[0]); });
-  cv.addEventListener('timeupdate', function () { if (now && cv.duration) now.style.setProperty('--q', (cv.currentTime / cv.duration).toFixed(3)); });
-  ['play', 'pause', 'ended'].forEach(function (n) { cv.addEventListener(n, mark); });
-  v.addEventListener('play', function () { if (!v.muted && !cv.paused) cv.pause(); });
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { if (!e[0].isIntersecting && !cv.paused) cv.pause(); }).observe(cue);
-  mark();
 })();
